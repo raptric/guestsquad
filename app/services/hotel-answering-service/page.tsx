@@ -14,7 +14,7 @@ import { ServicePageViewTracker } from "@/components/site/service-page-view-trac
 import { hotelAnsweringServiceData as d } from "@/lib/service-content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hotel Answering Service | 24/7 Live Calls",
+  title: "Hotel Answering Service | 24/7 Live Hotel Support",
   description:
     "Hotel answering service: live calls answered in your hotel's name, 24/7, after hours or on overflow. Priced to your hours, channels and call volume.",
   path: "/services/hotel-answering-service",
@@ -54,6 +54,10 @@ const FAQS = [
   {
     q: "Can you also handle guest messages and OTA inboxes?",
     a: "Yes. Guest messaging and OTA inbox support are included within the agreed channels and workload allowance.",
+  },
+  {
+    q: "Do you offer service-level agreements and call performance reporting?",
+    a: "Service-level agreements and reporting requirements can be established based on your hotel's coverage hours, call volumes and operational needs. Available performance metrics depend on your telephone system, reservation workflows and agreed reporting requirements.",
   },
 ];
 
@@ -126,6 +130,9 @@ const CAPABILITY_TABLE = [
   { cap: "Booking actions", how: "Only those you authorize, in systems you grant access to" },
   { cap: "Messages and OTA inboxes", how: "Included alongside live phone answering, using your approved messaging channels and OTA platforms within the agreed coverage hours and workload allowance." },
   { cap: "Pricing basis", how: "Tailored to your hours, call volume, channels and booking actions required" },
+  { cap: "Service-level standards", how: "Coverage hours, call response expectations and escalation procedures are agreed during onboarding." },
+  { cap: "Call quality assurance", how: "Guest interactions are handled according to property-specific procedures and approved communication standards." },
+  { cap: "Operational performance reporting", how: "Call activity, reservation outcomes, guest requests, escalations and outstanding actions are documented and shared with your team." },
 ];
 
 export default function HotelAnsweringServicePage() {
@@ -147,7 +154,7 @@ export default function HotelAnsweringServicePage() {
             "@type": "WebPage",
             "@id": `${SITE.url}${PATH}#webpage`,
             "url": `${SITE.url}${PATH}`,
-            "name": "Hotel Answering Service | 24/7 Live Calls",
+            "name": "Hotel Answering Service | 24/7 Live Hotel Support",
             "description": d.description,
             "inLanguage": "en",
             "isPartOf": { "@id": `${SITE.url}/#website` },
@@ -248,7 +255,7 @@ export default function HotelAnsweringServicePage() {
       <Section id="hotel-call-center">
         <SectionHeading
           eyebrow="How It Works"
-          title="A hotel call center that answers in your hotel's name."
+          title="A dedicated hotel answering team that answers in your hotel's name."
           description="Our hotel call-answering team learns your room types, policies, approved rates and escalation contacts before coverage begins. Agents answer in your hotel's name and complete only the actions you authorize."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -447,7 +454,7 @@ export default function HotelAnsweringServicePage() {
       <Section surface id="capabilities-to-check">
         <SectionHeading
           eyebrow="Capabilities to Check"
-          title="Before you choose a provider."
+          title="Hotel Answering Service Capabilities."
           description="Whether you are weighing a human team, an AI voice agent or a larger call center, ask each provider the same questions. Here are ours."
         />
         <div className="mt-8 overflow-x-auto rounded-lg border border-line">
@@ -497,7 +504,7 @@ export default function HotelAnsweringServicePage() {
             {
               step: "03",
               title: "Routing and go-live",
-              body: "We test forwarding, greeting, transfers and escalation paths. Coverage starts once your brief, system access and escalation contacts are agreed.",
+              body: "We test call forwarding, greetings, transfers and escalation procedures before coverage begins. Live agent availability, service-level expectations and operational reporting requirements are agreed with your property before go-live.",
             },
           ].map((s) => (
             <div key={s.step} className="rounded-lg border border-line bg-paper p-6">
@@ -531,11 +538,14 @@ export default function HotelAnsweringServicePage() {
       <Section surface>
         <SectionHeading
           eyebrow="Reporting"
-          title="Calls logged. Your team briefed before the next shift."
+          title="Operational Performance Reporting and Shift Handovers."
         />
         <div className="mt-8 max-w-2xl">
           <p className="text-sm leading-relaxed text-ink-soft">
-            Each call is answered from your brief, then logged with its purpose, action taken, escalation contact notified and next steps. Shift notes reach your incoming front desk at the agreed time, and call volume, outcomes and escalations are shared in your agreed activity reports.
+            Every guest interaction is documented, including the purpose of the call, action taken, outcome and required follow-up. Our operational reporting provides visibility into call volumes, reservation inquiries, guest requests, escalations and outstanding actions. Additional performance metrics, including call answer rates, average speed to answer, call abandonment rates and reservation conversion, can be included based on your telephone system and agreed reporting requirements.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+            Structured shift handovers keep your hotel team informed and ensure continuity of guest support.
           </p>
         </div>
       </Section>

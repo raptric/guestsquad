@@ -108,12 +108,14 @@ export function organizationSchema() {
         "@id": `${SITE.url}/about#usman-khalid`,
         name: "Usman Khalid",
         jobTitle: "Founder",
+        sameAs: ["https://www.linkedin.com/in/u-k"],
       },
       {
         "@type": "Person",
         "@id": `${SITE.url}/about#khadija-khalid`,
         name: "Khadija Khalid",
-        jobTitle: "Co-founder",
+        jobTitle: "Co-Founder",
+        sameAs: ["https://www.linkedin.com/in/khadija-khalid-69b851237/"],
       },
     ],
     knowsAbout: [

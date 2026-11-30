@@ -65,11 +65,22 @@ export default function AboutPage() {
           {
             "@context": "https://schema.org",
             "@type": "Person",
-            "@id": `${SITE.url}/#founder`,
+            "@id": `${SITE.url}/about#usman-khalid`,
             name: "Usman Khalid",
             jobTitle: "Founder",
             worksFor: { "@id": `${SITE.url}/#organization` },
             url: `${SITE.url}/about`,
+            sameAs: ["https://www.linkedin.com/in/u-k"],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": `${SITE.url}/about#khadija-khalid`,
+            name: "Khadija Khalid",
+            jobTitle: "Co-Founder",
+            worksFor: { "@id": `${SITE.url}/#organization` },
+            url: `${SITE.url}/about`,
+            sameAs: ["https://www.linkedin.com/in/khadija-khalid-69b851237/"],
           },
         ]}
       />

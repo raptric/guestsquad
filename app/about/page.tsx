@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { buildMetadata, breadcrumbSchema, webPageSchema, organizationSchema, aboutPageSchema } from "@/lib/seo";
+import { TestimonialsBlock } from "@/components/site/testimonials-block";
 import { SITE } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,14 +19,14 @@ const TEAM = [
   {
     name: "Usman Khalid",
     title: "Founder",
-    bio: "Leads service standards and client relationships.",
+    bio: "Leads Guest Squad's service standards, client relationships and business direction. Built the company on the belief that hospitality support requires people who understand the industry.",
     photo: "/team/usman-khalid.jpg",
   },
-  { name: "Khadija Khalid", title: "Co-Founder", bio: "Shapes operational direction and growth.", photo: "/team/khadija-khalid.jpg" },
-  { name: "Mary", title: "Operations Lead", bio: "Oversees day-to-day delivery across client accounts.", photo: "/team/mary-avatar.jpg" },
-  { name: "Imran Khalid", title: "Guest Service Officer", bio: "Handles guest calls and reservation communication.", photo: "/team/imran-khalid.jpg" },
-  { name: "Azadar", title: "Business Development & Sales", bio: "Helps prospective clients find the right coverage model.", photo: "/team/azadar.jpg" },
-  { name: "Maaz", title: "Hospitality Specialist", bio: "Supports guest communication and service delivery.", photo: null },
+  { name: "Khadija Khalid", title: "Co-Founder", bio: "Shapes Guest Squad's operational direction and growth, overseeing how service arrangements are developed and delivered for each client.", photo: "/team/khadija-khalid.jpg" },
+  { name: "Mary", title: "Operations Lead", bio: "Oversees day-to-day service delivery across client accounts.", photo: "/team/mary-avatar.jpg" },
+  { name: "Imran Khalid", title: "Guest Service Officer", bio: "Handles guest calls and reservation communication, working from property-specific briefs to answer inquiries and support guests across agreed channels.", photo: "/team/imran-khalid.jpg" },
+  { name: "Azadar", title: "Business Development & Sales", bio: "Works with prospective clients to understand their operational gaps and identify the coverage arrangement that fits their property or portfolio.", photo: "/team/azadar.jpg" },
+  { name: "Maaz", title: "Hospitality Specialist", bio: "Supports guest communication and service delivery, following agreed property instructions across each account.", photo: null },
 ];
 
 const HOW_WE_WORK = [
@@ -102,9 +103,7 @@ export default function AboutPage() {
             About Guest Squad.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Guest Squad provides remote hospitality support for independent hotels, boutique
-            properties, serviced apartments, and vacation rental operators — covering calls,
-            reservations, guest messages, and agreed coordination.
+            We built Guest Squad because hospitality deserves better than a generic answering service. A guest calling at midnight with an access problem is not a customer service ticket. It is a person who needs help right now. That difference is what Guest Squad was built around.
           </p>
         </div>
       </section>
@@ -120,16 +119,13 @@ export default function AboutPage() {
               Helping operators keep guest communication covered.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              Independent hotels and rental operators are expected to respond to guests around the
-              clock, while their teams manage the property itself. The gap between when a guest
-              needs an answer and when a trained person is available to give one — overnight,
-              during peak check-in, across a weekend — is where bookings are lost and reviews are
-              shaped.
+              Independent hotels and rental operators run lean. The same team manages reservations, handles arriving guests, responds to OTA messages, coordinates with housekeeping and covers the front desk, often at the same time.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Guest Squad was built to close that gap with trained people working inside your
-              systems, following your procedures. Not scripts. Not software pretending to be
-              hospitality.
+              Guest Squad is a full guest operations team that works alongside yours. Trained in hospitality, working across your calls, reservations, guest messages and OTA inboxes, inside your systems and following your procedures. We take ownership of every guest interaction you hand to us, not as a support function, but as an extension of your operation that holds itself to the same standard you do.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Your guests are your reputation. We treat them accordingly.
             </p>
             <div className="mt-7 flex flex-wrap gap-4 text-sm">
               <Link
@@ -163,7 +159,7 @@ export default function AboutPage() {
           </p>
           <h2 className="text-2xl font-medium text-ink">Meet the team.</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
-            Guest Squad is operated by Raptric LLC.
+            Guest Squad is operated by Raptric LLC. Our team includes certified hospitality platform specialists.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TEAM.map((member) => (
@@ -202,7 +198,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. HOW WE WORK */}
+      {/* 4. TESTIMONIALS */}
+      <TestimonialsBlock />
+
+      {/* 5. HOW WE WORK */}
       <section className="border-b border-line bg-surface">
         <div className="container py-14">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">

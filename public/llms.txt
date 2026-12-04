@@ -67,6 +67,7 @@ The property retains authority over rates, compensation exceptions, security and
 - [OTA Inbox Management](https://guestsquad.com/services/ota-inbox-management): Guest correspondence across agreed online travel agency accounts.
 - [After-Hours Hotel Front Desk Support](https://guestsquad.com/services/after-hours-support): Overnight and weekend remote guest assistance, including arrival questions and urgent escalation.
 - [Hotel Back-Office Operations](https://guestsquad.com/services/back-office-operations): Support for night audit, OTA reconciliation and guest billing tasks.
+- [Airbnb Guest Support](https://guestsquad.com/services/airbnb-guest-support): Human-powered guest communication, arrival assistance, reservation inquiries and operational coordination for Airbnb hosts and professional property managers.
 
 ## Pricing, comparisons and buyer resources
 

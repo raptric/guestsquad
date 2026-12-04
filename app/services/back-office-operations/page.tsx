@@ -80,7 +80,8 @@ export default function BackOfficeOperationsPage() {
             name: "Hotel Night Audit Support and Back Office Operations",
             serviceType: "Hotel Back Office Operations",
             description:
-              "Hotel night audit support and back office operations: billing errors caught, PMS reconciled, OTA payouts matched and rate parity checked overnight.",
+              "Guest Squad provides hotel night audit support and back office operations including PMS reconciliation, OTA payout matching, billing error identification, rate parity checks, end-of-day reporting and reservation balance reviews. Work is completed overnight to your property's audit standards.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

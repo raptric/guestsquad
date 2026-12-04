@@ -52,7 +52,8 @@ export default function GuestMessagingPage() {
             name: "Hotel Guest Messaging",
             serviceType: "Hotel Guest Messaging Service",
             description:
-              "Hotel guest messaging by trained people: pre-arrival, in-stay and late-night guest texts, WhatsApp and email answered from your property brief and rules.",
+              "Guest Squad provides hotel guest messaging including pre-arrival communication, in-stay support, late-night message handling and post-stay follow-up across SMS, WhatsApp, email and OTA channels. Agents respond from your property brief, escalating issues requiring on-site action to your designated contact.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

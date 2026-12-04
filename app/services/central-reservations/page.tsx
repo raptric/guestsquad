@@ -127,7 +127,8 @@ export default function CentralReservationsPage() {
             serviceType: "Hotel reservation call center",
             alternateName: "Central reservations",
             description:
-              "Hotel reservation call center for hotel groups: one team handles quotes, bookings and changes across all properties, scoped to your inquiry volume.",
+              "Guest Squad provides a hotel reservation call center for hotel groups and multi-property operators including inbound reservation calls, rate quotes, availability checks, booking modifications, cancellations and group inquiry handling across all properties. Agents work within your PMS and central reservations procedures.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

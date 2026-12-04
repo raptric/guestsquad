@@ -84,7 +84,8 @@ export default function AfterHoursSupportPage() {
             name: "After-Hours Hotel Front Desk Support",
             serviceType: "After-Hours Hotel Answering Service",
             description:
-              "After-hours hotel front desk support: overnight and weekend calls and messages answered live, emergencies escalated to your on-call manager. Coverage scoped to your overnight hours and volume.",
+              "Guest Squad provides after-hours hotel front desk support including overnight and weekend call answering, guest messaging, late check-in assistance, emergency escalation and maintenance coordination. Hospitality-trained agents work from your property brief, handling routine inquiries and routing urgent situations to your on-call contact.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

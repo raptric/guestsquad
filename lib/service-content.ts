@@ -5,9 +5,8 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
   eyebrow: "Hotel Answering Service",
   title: "Hotel Answering Service for Independent Hotels and Boutique Properties",
   description:
-    "Hotel answering service: a hotel call center answering 24/7, after hours or on overflow, in your hotel's name. Coverage priced to your hours, channels and call volume.",
+    "Guest Squad provides human-powered hotel answering services including live guest calls, reservation support, guest messaging, OTA inbox management, late check-in assistance, maintenance escalation and operational reporting. Hospitality-trained agents work within your property's existing systems and approved procedures, with after-hours, overflow or 24/7 coverage.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Front Desk Call Coverage" },
-  schemaServiceOutput: "Inbound hotel calls answered by a hospitality-trained agent using the property's greeting, approved procedures and escalation contacts",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-cost#article" },
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-vs-call-center#article" },

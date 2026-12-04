@@ -121,7 +121,8 @@ export default function VacationRentalAnsweringServicePage() {
             name: "Vacation Rental Answering Service",
             serviceType: "Vacation Rental Answering Service",
             description:
-              "Vacation rental answering service: trained agents cover guest calls, Airbnb and Vrbo messages, late check-ins and lockouts, scoped to your listings.",
+              "Guest Squad provides a vacation rental answering service including guest call handling, Airbnb and Vrbo message management, pre-arrival communication, late check-in assistance, lockout support and in-stay issue resolution. Agents work from listing-specific briefs across your portfolio.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

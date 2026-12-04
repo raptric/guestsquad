@@ -212,7 +212,6 @@ export function serviceSchema({
   serviceType?: string;
   description: string;
   path: string;
-  serviceOutput?: string;
   audienceTypes?: string[];
   subjectOf?: { "@id": string }[];
   isRelatedTo?: { "@id": string }[];
@@ -228,7 +227,6 @@ export function serviceSchema({
     url: `${SITE.url}${path}`,
     provider: { "@id": `${SITE.url}/#organization` },
     brand: { "@id": `${SITE.url}/#organization` },
-    ...(serviceOutput && { serviceOutput }),
     hoursAvailable: ALWAYS_AVAILABLE,
     areaServed: "Worldwide",
     audience: audienceTypes

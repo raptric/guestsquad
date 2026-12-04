@@ -145,7 +145,6 @@ export default function HotelAnsweringServicePage() {
             name: d.eyebrow,
             description: d.description,
             path: PATH,
-            serviceOutput: d.schemaServiceOutput,
             audienceTypes: d.schemaAudienceTypes,
             subjectOf: d.schemaSubjectOf,
           }),

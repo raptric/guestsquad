@@ -68,7 +68,8 @@ export default function AirbnbGuestSupportPage() {
             name: "Airbnb Guest Services",
             serviceType: "Airbnb Guest Support Service",
             description:
-              "Airbnb guest support for hosts and STR operators: messages answered day and night, check-in help, in-stay issues and your response rate protected.",
+              "Guest Squad provides Airbnb guest support for hosts and short-term rental operators including message handling across Airbnb and Vrbo, pre-arrival communication, check-in assistance, in-stay issue resolution, lockout support and response rate protection. Agents work from listing-specific briefs within your approved procedures.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

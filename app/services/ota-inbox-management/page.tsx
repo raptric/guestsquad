@@ -60,7 +60,8 @@ export default function OtaInboxManagementPage() {
             name: "OTA Inbox Management",
             serviceType: "OTA Inbox Management Service",
             description:
-              "OTA inbox management for hotels and vacation rentals: Booking.com, Expedia, Airbnb and Vrbo messages answered to your property brief and policies.",
+              "Guest Squad provides OTA inbox management for hotels and vacation rentals including pre-booking inquiry responses, reservation modification handling, review responses and complaint escalation across Booking.com, Expedia, Airbnb and Vrbo. Agents respond within your brand voice and agreed response time targets.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

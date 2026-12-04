@@ -64,7 +64,8 @@ export default function ReservationSupportPage() {
             name: "Hotel Reservation Support",
             serviceType: "Hotel Reservation Support Service",
             description:
-              "Hotel reservation support for one property: availability checks, quotes, bookings and changes handled live, scoped to your rates, policies and PMS access.",
+              "Guest Squad provides hotel reservation support for independent properties including inbound availability checks, rate quotes, direct booking completion, modification and cancellation handling and inquiry follow-up. Agents work within your PMS using your rates, policies and approved booking procedures.",
+            dateModified: "2026-12-04",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",

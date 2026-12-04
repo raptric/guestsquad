@@ -18,6 +18,8 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Hotel answering service: live calls answered in your hotel's name, 24/7, after hours or on overflow. Priced to your hours, channels and call volume.",
   path: "/services/hotel-answering-service",
+  ogImage: `${SITE.url}/brand-assets/hotel-answering-service-og.jpg`,
+  ogImageAlt: "Guest Squad hotel answering service — live agents answering calls for hotels 24/7.",
 });
 
 const PATH = "/services/hotel-answering-service";
@@ -163,7 +165,7 @@ export default function HotelAnsweringServicePage() {
             "primaryImageOfPage": {
               "@type": "ImageObject",
               "@id": `${SITE.url}${PATH}#primaryimage`,
-              "url": `${SITE.url}/brand-assets/og-image.jpg`,
+              "url": `${SITE.url}/brand-assets/hotel-answering-service-og.jpg`,
               "width": 1200,
               "height": 630,
             },

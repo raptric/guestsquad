@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     description:
       "Vacation rental answering service: trained agents cover guest calls, Airbnb and Vrbo messages, late check-ins and lockouts, scoped to your listings.",
     path: "/services/vacation-rental-answering-service",
+    ogImage: `${SITE.url}/brand-assets/vacation-rental-answering-service-og.jpg`,
+    ogImageAlt: "Guest Squad vacation rental answering service — 24/7 live guest support for short-term rentals.",
   }),
   title: { absolute: PAGE_TITLE },
 };
@@ -152,7 +154,7 @@ export default function VacationRentalAnsweringServicePage() {
             primaryImageOfPage: {
               "@type": "ImageObject",
               "@id": `${SITE.url}${PATH}#primaryimage`,
-              url: `${SITE.url}/brand-assets/og-image.jpg`,
+              url: `${SITE.url}/brand-assets/vacation-rental-answering-service-og.jpg`,
               width: 1200,
               height: 630,
             },

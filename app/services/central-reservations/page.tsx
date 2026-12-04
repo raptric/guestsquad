@@ -16,6 +16,8 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Hotel reservation call center for hotel groups: one team handles quotes, bookings and changes across all properties, scoped to your inquiry volume.",
   path: "/services/central-reservations",
+  ogImage: `${SITE.url}/brand-assets/central-reservations-desk-og.jpg`,
+  ogImageAlt: "Guest Squad central reservations desk — hotel group reservation call center.",
 });
 
 const PATH = "/services/central-reservations";
@@ -159,7 +161,7 @@ export default function CentralReservationsPage() {
             primaryImageOfPage: {
               "@type": "ImageObject",
               "@id": `${SITE.url}${PATH}#primaryimage`,
-              url: `${SITE.url}/brand-assets/og-image.jpg`,
+              url: `${SITE.url}/brand-assets/central-reservations-desk-og.jpg`,
               width: 1200,
               height: 630,
             },

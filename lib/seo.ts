@@ -11,18 +11,22 @@ export function buildMetadata({
   description,
   path = "",
   noindex = false,
+  ogImage: ogImageOverride,
+  ogImageAlt,
 }: {
   title: string;
   description: string;
   path?: string;
   noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
 }): Metadata {
   const url = `${SITE.url}${path}`;
   const ogImage = {
-    url: `${SITE.url}/brand-assets/og-image.jpg`,
+    url: ogImageOverride ?? `${SITE.url}/brand-assets/og-image.jpg`,
     width: 1200,
     height: 630,
-    alt: "Guest Squad — 24/7 human hotel guest support for calls, messages, OTA inboxes, and after-hours coverage.",
+    alt: ogImageAlt ?? "Guest Squad — 24/7 human hotel guest support for calls, messages, OTA inboxes, and after-hours coverage.",
   };
 
   return {

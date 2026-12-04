@@ -162,7 +162,6 @@ export const reservationSupportData: ServiceDetailData = {
   description:
     "Inbound and outbound reservation calls handled with your rates, availability, and policies, during the hours you choose.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Reservation Management" },
-  schemaServiceOutput: "Confirmed hotel bookings, rate quotes, and reservation modifications handled by trained agents working inside the property's PMS",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/missed-booking-calculator#webapp" },
     { "@id": "https://guestsquad.com/resources/hotel-front-desk-overflow-support#article" },
@@ -275,7 +274,6 @@ export const guestMessagingData: ServiceDetailData = {
   description:
     "Guest Squad answers SMS, WhatsApp, and email messages for hotels and short-term rentals, from pre-arrival to post-stay, by a trained person.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Guest Messaging" },
-  schemaServiceOutput: "Monitored and answered guest messages across SMS, WhatsApp, email, and in-app channels throughout the full stay journey",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/hotel-guest-messaging-sop-template#article" },
     { "@id": "https://guestsquad.com/resources/booking-com-message-support#article" },
@@ -381,7 +379,6 @@ export const otaInboxData: ServiceDetailData = {
   description:
     "We monitor and answer your Booking.com, Expedia and Airbnb inboxes around the clock, so pre-booking questions convert and your response score stays strong.",
   schemaAbout: { "@type": "Thing", "name": "OTA Message Response Management" },
-  schemaServiceOutput: "Monitored and answered OTA message threads on Booking.com, Expedia, and Airbnb to improve response time, conversion, and platform ranking",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/booking-com-message-support#article" },
     { "@id": "https://guestsquad.com/resources/hotel-guest-messaging-sop-template#article" },
@@ -490,7 +487,6 @@ export const afterHoursData: ServiceDetailData = {
   description:
     "Overnight and after-hours coverage for hotel front desks: reservation calls, guest questions and OTA messages answered by a trained person, 24/7.",
   schemaAbout: { "@type": "Thing", "name": "Hotel After-Hours Front Desk Coverage" },
-  schemaServiceOutput: "Overnight and weekend call and message coverage for hotels, handling late check-ins, guest inquiries, and emergency escalations outside front desk hours",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/after-hours-hotel-support-checklist#article" },
     { "@id": "https://guestsquad.com/resources/hotel-front-desk-overflow-support#article" },
@@ -606,7 +602,6 @@ export const backOfficeData: ServiceDetailData = {
   description:
     "Daily night audit, OTA reconciliation, and guest-billing support, so revenue leakage from missed payouts, fee discrepancies, and unposted charges gets caught the day it happens, not in next month's close.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Night Audit and Revenue Reconciliation" },
-  schemaServiceOutput: "Daily night audit reports, OTA payout reconciliation, and guest billing exception reports delivered to the property's finance team",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/after-hours-hotel-support-checklist#article" },
   ],
@@ -713,7 +708,6 @@ export const airbnbSupportData: ServiceDetailData = {
   description:
     "Round-the-clock Airbnb guest services and message handling for hosts and serviced apartment operators: check-in help, in-stay issues and review management.",
   schemaAbout: { "@type": "Thing", "name": "Airbnb Guest Communication Management" },
-  schemaServiceOutput: "Monitored and answered Airbnb, Vrbo, and direct-booking guest messages around the clock, protecting host response rate and Superhost status",
   schemaAudienceTypes: [
     "Airbnb Host",
     "Vrbo Host",
@@ -814,7 +808,6 @@ export const vacationRentalAnsweringData: ServiceDetailData = {
   description:
     "24/7 live call answering for Airbnb, Vrbo and short-term rental hosts, including after-hours and overnight. Every guest call answered by a trained person.",
   schemaAbout: { "@type": "Thing", "name": "Vacation Rental Phone Answering" },
-  schemaServiceOutput: "Live call answering and guest message handling for short-term rental operators, covering check-in support, access issues, and after-hours guest inquiries",
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-vs-ai-voice#article" },
   ],

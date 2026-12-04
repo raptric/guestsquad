@@ -24,7 +24,6 @@ export type ServiceDetailData = {
   title: string;
   description: string;
   schemaAbout?: { "@type": string; name: string };
-  schemaServiceOutput?: string;
   schemaAudienceTypes?: string[];
   schemaMentions?: { "@type": string; name: string; sameAs?: string }[];
   schemaSubjectOf?: { "@id": string }[];
@@ -77,7 +76,6 @@ export function ServiceDetail({ data }: { data: ServiceDetailData }) {
             name: data.eyebrow,
             description: data.description,
             path,
-            serviceOutput: data.schemaServiceOutput,
             audienceTypes: data.schemaAudienceTypes,
             subjectOf: data.schemaSubjectOf,
           }),

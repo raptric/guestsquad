@@ -149,6 +149,13 @@ export default function VacationRentalAnsweringServicePage() {
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
             mainEntity: { "@id": `${SITE.url}${PATH}#service` },
+            primaryImageOfPage: {
+              "@type": "ImageObject",
+              "@id": `${SITE.url}${PATH}#primaryimage`,
+              url: `${SITE.url}/brand-assets/og-image.jpg`,
+              width: 1200,
+              height: 630,
+            },
           },
           breadcrumbSchema([
             { name: "Home", path: "/" },

@@ -144,6 +144,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE.url}/#website`,
     name: SITE.brand,
+    url: `${SITE.url}/`,
     inLanguage: "en",
     publisher: { "@id": `${SITE.url}/#organization` },
   };

@@ -145,6 +145,7 @@ export function websiteSchema() {
     "@id": `${SITE.url}/#website`,
     name: SITE.brand,
     url: `${SITE.url}/`,
+    description: "Human-powered hospitality call center and guest support operations for hotels, hotel groups and vacation rental operators.",
     inLanguage: "en",
     publisher: { "@id": `${SITE.url}/#organization` },
   };
@@ -255,6 +256,7 @@ export function webPageSchema({
   audienceTypes,
   mainEntityId,
   pageType = "WebPage",
+  inLanguage,
 }: {
   name: string;
   description: string;
@@ -266,6 +268,7 @@ export function webPageSchema({
   audienceTypes?: string[];
   mainEntityId?: string;
   pageType?: string;
+  inLanguage?: string;
 }) {
   const url = `${SITE.url}${path}`;
   return {
@@ -275,6 +278,7 @@ export function webPageSchema({
     url,
     name,
     description,
+    ...(inLanguage && { inLanguage }),
     isPartOf: { "@id": `${SITE.url}/#website` },
     ...(path !== "/" && path !== "" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     about: about ?? { "@type": "Service", "@id": `${url}#service` },

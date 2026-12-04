@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       { rel: "icon", url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
     ],
   },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {

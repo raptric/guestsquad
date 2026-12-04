@@ -9,11 +9,11 @@ const ASSET_ROUTES = [
 // Update these dates whenever meaningful content changes are made to a page
 const LAST_MODIFIED: Record<string, string> = {
   // Static pages
-  "": "2026-11-26",
+  "": "2026-12-04",
   "/services": "2026-11-26",
   "/contact": "2026-11-14",
   "/resources": "2026-11-14",
-  "/about": "2026-11-14",
+  "/about": "2026-12-03",
   "/privacy-policy": "2026-11-17",
   "/terms-of-service": "2026-11-17",
   // Service pages

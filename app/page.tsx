@@ -48,6 +48,7 @@ export default function HomePage() {
             description: "Hospitality call center for hotels, hotel groups and vacation rentals. Guest support operations: calls, reservations, messages and OTA inboxes, 24/7.",
             path: "/",
             inLanguage: "en",
+            dateModified: "2026-12-04",
             primaryImageUrl: "https://guestsquad.com/brand-assets/og-image.jpg",
             primaryImageAlt: "Guest Squad — hospitality call center",
             about: { "@id": "https://guestsquad.com/#organization" },

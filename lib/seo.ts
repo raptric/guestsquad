@@ -160,6 +160,7 @@ export function aboutPageSchema() {
     url: `${SITE.url}/about`,
     name: "About Guest Squad",
     inLanguage: "en",
+    dateModified: "2026-12-03",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${SITE.url}/#organization` },
     mainEntity: { "@id": `${SITE.url}/#organization` },
@@ -257,6 +258,7 @@ export function webPageSchema({
   mainEntityId,
   pageType = "WebPage",
   inLanguage,
+  dateModified,
 }: {
   name: string;
   description: string;
@@ -269,6 +271,7 @@ export function webPageSchema({
   mainEntityId?: string;
   pageType?: string;
   inLanguage?: string;
+  dateModified?: string;
 }) {
   const url = `${SITE.url}${path}`;
   return {
@@ -279,6 +282,7 @@ export function webPageSchema({
     name,
     description,
     ...(inLanguage && { inLanguage }),
+    ...(dateModified && { dateModified }),
     isPartOf: { "@id": `${SITE.url}/#website` },
     ...(path !== "/" && path !== "" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     about: about ?? { "@type": "Service", "@id": `${url}#service` },

@@ -203,7 +203,6 @@ export function serviceSchema({
   serviceType,
   description,
   path,
-  serviceOutput,
   audienceTypes,
   subjectOf,
   isRelatedTo,

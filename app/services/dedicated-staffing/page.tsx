@@ -32,7 +32,7 @@ import { SITE } from "@/lib/site-data";
 export const metadata: Metadata = buildMetadata({
   title: "Remote Hospitality Staffing | Dedicated Staff | Guest Squad",
   description:
-    "Hire dedicated remote hospitality staff for hotels and vacation rentals. Guest Squad manages recruitment, payroll and HR while you manage your team.",
+    "Dedicated remote hospitality staff for hotels and vacation rentals. Guest Squad places its own trained professionals with your business — you direct the work, we manage everything behind them.",
   path: "/services/dedicated-staffing",
 });
 
@@ -143,15 +143,15 @@ const ROLES = [
 ];
 
 const GS_HANDLES = [
-  "Candidate sourcing and hospitality-specific recruitment",
-  "Shortlisting, interviews and candidate selection support",
+  "Matching you with the right professional from our in-house team",
   "Employment contracts and legal administration",
   "Payroll processing and employment compliance",
   "Remote working infrastructure and equipment",
   "Attendance and workforce management",
-  "Initial hospitality systems training",
+  "Hospitality systems training and onboarding support",
   "IT support and remote access security",
-  "Replacement arrangements if needed",
+  "Staff replacement if your circumstances change",
+  "Ongoing workforce administration and HR support",
   "Optional performance management support",
 ];
 
@@ -159,12 +159,12 @@ const HOW_IT_WORKS = [
   {
     step: "01",
     title: "Tell us what you need",
-    description: "Share the role, hours, systems access and experience you require. We confirm fit, timeline and cost before anything is agreed.",
+    description: "Share the role, hours, systems access and experience required. We confirm fit and cost before anything is agreed.",
   },
   {
     step: "02",
-    title: "We source and shortlist",
-    description: "Guest Squad recruits and screens hospitality-qualified candidates. You meet the shortlist and make the final selection.",
+    title: "We match you with the right person",
+    description: "We identify the best fit from our in-house hospitality team. You meet them, ask questions and confirm you're happy before they start.",
   },
   {
     step: "03",
@@ -182,12 +182,12 @@ const WHY_GS = [
   {
     icon: Headphones,
     title: "Hospitality specialists",
-    description: "We understand the industry, not just recruitment. Our candidates are assessed on hospitality knowledge, not generic office skills.",
+    description: "We understand the industry, not just staffing. Our in-house team is assessed on hospitality knowledge and guest operations — not generic office skills.",
   },
   {
     icon: UserCheck,
-    title: "You choose the person",
-    description: "We present a shortlist. You interview and make the final selection. No one joins your team without your approval.",
+    title: "You meet the person first",
+    description: "We match from our in-house team and you meet them before anything is confirmed. No one joins your business without your approval.",
   },
   {
     icon: ShieldCheck,
@@ -206,8 +206,8 @@ const WHY_GS = [
   },
   {
     icon: Star,
-    title: "Beyond recruitment",
-    description: "Guest Squad stays involved after placement. We manage attendance, HR matters and replacement if circumstances change.",
+    title: "We stay involved",
+    description: "Guest Squad stays involved after your team member starts. We manage attendance, HR matters and find a replacement if circumstances change.",
   },
 ];
 
@@ -265,15 +265,15 @@ const TECH_OTA = ["Booking.com", "Airbnb", "Expedia", "SiteMinder", "Vrbo", "Ago
 const FAQS = [
   {
     q: "What is dedicated remote hospitality staffing?",
-    a: "Dedicated remote hospitality staffing enables hotels, hotel groups and vacation rental operators to hire remote professionals who work exclusively for their business. Guest Squad manages recruitment, employment, payroll and workforce infrastructure, while customers direct their team's daily activities.",
+    a: "Dedicated remote hospitality staffing enables hotels, hotel groups and vacation rental operators to place a trained professional from the Guest Squad team into their own business. That person works exclusively for the client. Guest Squad manages employment, payroll and workforce infrastructure, while clients direct their team member's daily activities.",
   },
   {
     q: "How is dedicated staffing different from Guest Squad's managed services?",
     a: "With managed services, Guest Squad owns and operates the function — you get outcomes (calls answered, inboxes managed) but no direct control over individual staff. With dedicated staffing, you select the person, set their schedule and direct their daily responsibilities. Guest Squad handles employment, payroll and infrastructure.",
   },
   {
-    q: "Can we interview candidates before making a decision?",
-    a: "Yes. We present a shortlist of screened, hospitality-qualified candidates and you conduct your own interviews before making a selection. You choose the person who joins your team.",
+    q: "Can we meet the person before they start?",
+    a: "Yes. We identify the right match from our in-house hospitality team and you meet them before anything is confirmed. You choose the person who joins your business.",
   },
   {
     q: "What systems can a dedicated staff member access?",
@@ -288,12 +288,12 @@ const FAQS = [
     a: "Yes. Guest Squad offers both part-time and full-time staffing arrangements. Part-time placements suit businesses that need additional capacity without a full-time commitment. Full-time placements are for businesses that need a dedicated professional working exclusively within their operation.",
   },
   {
-    q: "How long does it take to hire a dedicated team member?",
-    a: "Timelines vary depending on the role, experience level and shift requirements. We discuss expected timelines during your initial consultation and keep you informed throughout the recruitment process.",
+    q: "How long does it take to place a dedicated team member?",
+    a: "Timelines vary depending on the role, experience level and shift requirements. We discuss expected timelines during your initial consultation and keep you informed throughout the matching and onboarding process.",
   },
   {
     q: "What happens if the staff member doesn't work out?",
-    a: "Guest Squad manages replacement arrangements. If a placed staff member leaves or needs to be replaced, we begin a new recruitment process and aim to minimize disruption to your operations.",
+    a: "Guest Squad manages replacement arrangements. If a placed team member leaves or needs to be replaced, we identify another match from our team and aim to minimize disruption to your operations.",
   },
   {
     q: "Can I combine dedicated staffing with Guest Squad's managed guest services?",
@@ -358,9 +358,9 @@ export default function DedicatedStaffingPage() {
               Your team. Your processes. Our people.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Build your hospitality team with dedicated remote professionals across
-              reservations, guest services, revenue and back-office operations. Guest Squad
-              handles recruitment, employment, payroll and workplace infrastructure while you
+              Build your hospitality team with dedicated remote professionals from the Guest
+              Squad team — across reservations, guest services, revenue and back-office
+              operations. We handle employment, payroll and workplace infrastructure while you
               retain full control over your team&apos;s daily responsibilities.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -415,9 +415,10 @@ export default function DedicatedStaffingPage() {
           </p>
           <p className="text-base leading-relaxed text-ink-soft">
             Dedicated remote hospitality staffing enables hotels, hotel groups and vacation
-            rental operators to hire remote professionals who work exclusively for their
-            business. Guest Squad manages recruitment, employment, payroll and workforce
-            infrastructure, while you direct your team&apos;s daily activities.
+            rental operators to place a trained professional from the Guest Squad team into
+            their own business. That person works exclusively for you. Guest Squad manages
+            employment, payroll and workforce infrastructure, while you direct their daily
+            activities.
           </p>
         </div>
       </Section>
@@ -613,8 +614,8 @@ export default function DedicatedStaffingPage() {
       <Section surface>
         <SectionHeading
           eyebrow="Why Guest Squad"
-          title="Hospitality expertise, not just recruitment"
-          description="Most remote staffing providers supply general virtual assistants. Guest Squad places hospitality professionals who understand the industry from the inside."
+          title="Hospitality expertise, not just staffing"
+          description="Most remote staffing providers supply general virtual assistants. Guest Squad places its own trained hospitality professionals — people who understand the industry from the inside."
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WHY_GS.map(({ icon: Icon, title, description }) => (

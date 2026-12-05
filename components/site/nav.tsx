@@ -26,6 +26,11 @@ const FLAGSHIP_LINKS = [
     href: "/services/vacation-rental-answering-service",
     description: "Guest communication and coordination for STR portfolios",
   },
+  {
+    label: "AI Human Escalation Desk",
+    href: "/services/ai-human-escalation",
+    description: "24/7 human fallback for hospitality AI systems",
+  },
 ];
 
 const CAMPAIGN_PATHS = ["/pilot"];

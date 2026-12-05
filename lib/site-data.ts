@@ -95,6 +95,13 @@ export const SERVICES: ServiceSummary[] = [
     description:
       "Daily night audit, OTA reconciliation and guest billing support to catch revenue leakage before month-end.",
   },
+  {
+    slug: "ai-human-escalation",
+    title: "AI Human Escalation Desk",
+    shortTitle: "AI Human Escalation",
+    description:
+      "Managed human fallback for hospitality AI systems. Trained agents handle escalations from AI receptionists, chatbots and voice agents, 24/7.",
+  },
 ];
 
 export const PROPERTY_TYPES = [

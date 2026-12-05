@@ -26,6 +26,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/back-office-operations": "2026-12-04",
   "/services/airbnb-guest-support": "2026-12-04",
   "/services/vacation-rental-answering-service": "2026-12-04",
+  "/services/ai-human-escalation": "2026-12-05",
   // Resource articles
   "/resources/hotel-answering-service-vs-ai-voice": "2026-11-18",
   "/resources/hotel-answering-service-vs-call-center": "2026-11-18",

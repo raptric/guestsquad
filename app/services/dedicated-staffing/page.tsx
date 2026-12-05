@@ -221,7 +221,7 @@ export default function DedicatedStaffingPage() {
   return (
     <>
       <JsonLd data={schema} />
-      <ServicePageViewTracker path={PATH} />
+      <ServicePageViewTracker serviceName="dedicated-staffing" />
 
       {/* Breadcrumbs */}
       <div className="container pt-4">

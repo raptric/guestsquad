@@ -275,15 +275,15 @@ export default function AiHumanEscalationPage() {
               </a>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
             <Image
-              src="/agent-on-call.webp"
-              alt="Hospitality-trained agent handling an AI escalation call for a hotel guest"
+              src="/brand-assets/ai-human-escalation-hero.svg"
+              alt="Diagram showing AI receptionist escalating to a human agent at Guest Squad"
               fill
               unoptimized
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain p-4"
             />
           </div>
         </div>
@@ -320,6 +320,54 @@ export default function AiHumanEscalationPage() {
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
+          </div>
+        </div>
+      </Section>
+
+      {/* AI Handoff vs Human Resolution */}
+      <Section>
+        <div className="grid gap-10 md:grid-cols-2">
+          <div className="rounded-lg border border-line bg-paper p-8">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">What most AI platforms offer</p>
+            <h3 className="text-xl font-medium text-ink">AI Handoff</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Many hospitality AI platforms can identify an unresolved guest request and transfer it to a human. The conversation moves. But transferring a conversation does not guarantee anyone is there to resolve it.
+            </p>
+            <ul className="mt-5 flex flex-col gap-2.5">
+              {[
+                "Conversation is flagged and transferred",
+                "Relies on hotel staff being available",
+                "No coverage overnight or at peak demand",
+                "Escalation outcome is not tracked",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <span className="mt-0.5 h-4 w-4 flex-shrink-0 rounded-full border border-line flex items-center justify-center">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ink-muted" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-gold/40 bg-paper p-8">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">What Guest Squad provides</p>
+            <h3 className="text-xl font-medium text-ink">Managed Human Resolution</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Guest Squad is the managed operations layer behind your hospitality AI. Trained agents receive escalations, resolve guest requests within approved policies, coordinate with property teams and document every outcome — 24/7, without requiring you to build your own support operation.
+            </p>
+            <ul className="mt-5 flex flex-col gap-2.5">
+              {[
+                "Trained agents ready to receive every escalation",
+                "24/7 coverage — overnight, weekends, peak periods",
+                "Issues resolved, not just transferred",
+                "Every interaction documented and reported",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>

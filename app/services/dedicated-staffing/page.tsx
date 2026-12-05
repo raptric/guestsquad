@@ -422,7 +422,7 @@ export default function DedicatedStaffingPage() {
                 Ready to build your remote team?
               </h3>
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-                Tell us the role you need and we'll confirm whether we can place the right
+                Tell us the role you need and we&apos;ll confirm whether we can place the right
                 person — with no commitment required.
               </p>
               <Link

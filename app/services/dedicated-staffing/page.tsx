@@ -211,8 +211,7 @@ export default function DedicatedStaffingPage() {
         name: "Dedicated Hospitality Staffing",
         description:
           "Remote hospitality staff placed exclusively with your property. Guest Squad handles sourcing, employment and infrastructure. You direct the work.",
-        url: `${SITE.url}${PATH}`,
-        provider: SITE.name,
+        path: PATH,
       }),
       breadcrumbSchema(breadcrumbs),
       faqSchema(FAQS),

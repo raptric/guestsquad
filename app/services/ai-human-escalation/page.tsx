@@ -87,23 +87,21 @@ const FAQS = [
 ];
 
 const SERVICES_INCLUDED = [
-  { icon: Zap, title: "AI-to-Human Handover", description: "Take ownership of conversations escalated by AI receptionists, voice agents and chatbots across all channels." },
-  { icon: Users, title: "Complex Guest Support", description: "Resolve guest complaints, sensitive inquiries and requests requiring human judgment or emotional intelligence." },
-  { icon: FileText, title: "Reservation Exceptions", description: "Handle booking changes, cancellations, special requests and reservation discrepancies within approved policies." },
-  { icon: Phone, title: "Check-in and Access Support", description: "Assist guests experiencing digital check-in, smart lock, access code or arrival-related issues." },
-  { icon: AlertCircle, title: "Maintenance and Emergency Coordination", description: "Follow property-specific escalation procedures and coordinate with authorized local contacts." },
-  { icon: CreditCard, title: "Payment and Refund Escalation", description: "Handle payment-related inquiries and coordinate approved actions with property management." },
-  { icon: Settings, title: "Automation Exception Handling", description: "Intervene when automated hospitality workflows fail, loop or require manual assistance." },
-  { icon: MessageSquare, title: "AI Escalation Reporting", description: "Visibility into escalated conversations, recurring issues, resolution outcomes and operational improvement opportunities." },
+  { icon: Zap, title: "Live AI-to-Human Handover", description: "Trained agents take ownership of every escalated conversation — calls, messages and chat — across all agreed channels." },
+  { icon: Users, title: "Guest Relations and Complaints", description: "Handle sensitive complaints, service recovery and situations that require empathy, judgment and human presence." },
+  { icon: FileText, title: "Reservation Support", description: "Assist with complex bookings, changes, cancellations and special requests using your approved rates and PMS access." },
+  { icon: Phone, title: "Check-in and Access Assistance", description: "Help guests through self-check-in difficulties, digital keys, access codes and late arrivals." },
+  { icon: AlertCircle, title: "Maintenance and Property Coordination", description: "Act on reported property issues and coordinate with on-site or maintenance contacts according to your procedures." },
+  { icon: CreditCard, title: "Payment and Billing Queries", description: "Handle payment questions and billing disputes, coordinating with your team where authorization is required." },
+  { icon: Settings, title: "Automation Exception Handling", description: "Step in when automated workflows stall, loop or produce responses that require a human to take over." },
+  { icon: MessageSquare, title: "Escalation Reporting", description: "Every handled interaction is logged. Reports surface recurring issues, resolution outcomes and areas for AI improvement." },
 ];
 
 const PROCESS_STEPS = [
-  { step: "01", title: "Guest contacts AI", description: "Your guest reaches your existing AI receptionist, chatbot or voice agent." },
-  { step: "02", title: "AI attempts resolution", description: "The AI handles the request within its configured capabilities and approved scope." },
-  { step: "03", title: "Exception is escalated", description: "Unresolved or predefined exceptions are transferred to Guest Squad through your agreed escalation method." },
-  { step: "04", title: "Human agent takes over", description: "A hospitality-trained agent receives the escalation with full context and takes ownership." },
-  { step: "05", title: "Issue is resolved", description: "Guest Squad resolves the issue or coordinates with your designated property team." },
-  { step: "06", title: "Outcome is documented", description: "The interaction is logged and included in your escalation report for review and AI improvement." },
+  { step: "01", title: "Connect your existing AI", description: "We work alongside your current AI receptionist, chatbot or voice agent using your agreed handoff methods — no replacement required." },
+  { step: "02", title: "Receive human escalations", description: "When a guest needs more than the AI can offer, the interaction is transferred to our hospitality support team with full context." },
+  { step: "03", title: "Assist and resolve", description: "Our trained agents handle the guest request using your approved policies, systems and service standards — 24/7." },
+  { step: "04", title: "Keep your team informed", description: "Every interaction is documented. Your team is notified when their involvement is needed, with a full escalation record on hand." },
 ];
 
 const WHO_HOSPITALITY = [
@@ -125,15 +123,6 @@ const ESCALATION_SCENARIOS = [
   { situation: "AI unable to complete a booking", aiLimit: "Reservation exception outside AI scope", resolution: "Agent assists using approved rates and PMS access" },
   { situation: "Maintenance issue reported", aiLimit: "Requires operational coordination", resolution: "Agent contacts authorized local maintenance team and logs outcome" },
   { situation: "AI conversation loops repeatedly", aiLimit: "Automated resolution fails", resolution: "Agent takes over the conversation and resolves directly" },
-];
-
-const ONBOARDING_STEPS = [
-  { step: "01", title: "Operational discovery", description: "Review your AI platform, properties, channels and escalation volumes." },
-  { step: "02", title: "Escalation rule configuration", description: "Define triggers, permissions and operational boundaries for handoffs." },
-  { step: "03", title: "Property knowledge and agent training", description: "Prepare property-specific procedures, rates and escalation contacts." },
-  { step: "04", title: "Integration and routing", description: "Configure agreed voice, messaging, ticket or API-based handoff methods." },
-  { step: "05", title: "Testing and pilot", description: "Test representative guest scenarios before production coverage begins." },
-  { step: "06", title: "Go-live and continuous improvement", description: "Activate coverage and review escalation performance at agreed intervals." },
 ];
 
 const INTEGRATION_METHODS = [
@@ -449,31 +438,14 @@ export default function AiHumanEscalationPage() {
       <Section surface>
         <SectionHeading
           title="How It Works"
-          description="Your AI handles what it can. Guest Squad handles the rest."
+          description="Your AI handles what it can. Guest Squad handles the rest — from first escalation through to resolution."
         />
-        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((s) => (
             <div key={s.step} className="bg-paper p-7">
               <span className="text-xs font-semibold uppercase tracking-wide text-gold-dark">
                 {s.step}
               </span>
-              <h3 className="mt-3 text-base font-medium text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Onboarding Process */}
-      <Section>
-        <SectionHeading
-          title="Getting Started"
-          description="From first conversation to live coverage, typically one to three weeks."
-        />
-        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {ONBOARDING_STEPS.map((s) => (
-            <div key={s.step} className="bg-paper p-7">
-              <span className="text-xs font-semibold uppercase tracking-wide text-gold-dark">{s.step}</span>
               <h3 className="mt-3 text-base font-medium text-ink">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
             </div>
@@ -625,60 +597,6 @@ export default function AiHumanEscalationPage() {
                 <span className="text-sm leading-snug text-ink-soft">{item.label}</span>
               </div>
             ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* SLA, Reporting and Security */}
-      <Section>
-        <div className="grid gap-10 md:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Performance and reporting"
-              title="SLA and Operational Reporting"
-            />
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Service levels and reporting requirements are established during onboarding based on your coverage hours, escalation volumes and operational needs. Specific metrics depend on your channels, integrations and agreed scope.
-            </p>
-            <div className="mt-6 flex flex-col divide-y divide-line rounded-lg border border-line overflow-hidden">
-              {[
-                { metric: "Escalation acknowledgment", detail: "Agreed time to accept each handoff" },
-                { metric: "Voice and messaging response", detail: "Response targets by channel and plan" },
-                { metric: "Resolution rate", detail: "Issues resolved without further escalation" },
-                { metric: "Escalation compliance", detail: "Adherence to agreed procedures and boundaries" },
-                { metric: "Interaction logs", detail: "Full records of every escalated guest contact" },
-                { metric: "Escalation reports", detail: "Volume, outcomes and recurring issues at agreed cadence" },
-              ].map((item) => (
-                <div key={item.metric} className="flex items-start justify-between gap-4 bg-paper px-5 py-3.5">
-                  <span className="text-sm font-medium text-ink">{item.metric}</span>
-                  <span className="text-sm text-ink-soft text-right">{item.detail}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <SectionHeading
-              eyebrow="Data and access"
-              title="Security and Data Handling"
-            />
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Guest Squad operates under agreed access controls and confidentiality terms. The following principles apply to all arrangements.
-            </p>
-            <ul className="mt-6 flex flex-col gap-3">
-              {[
-                "Role-based system access — agents access only the systems and data required for the agreed scope",
-                "Guest verification procedures followed before taking any account or booking action",
-                "Payment card data is not handled or stored by agents — payment actions are routed to authorized property contacts",
-                "All interactions are logged with timestamps, agent identifiers and outcome records",
-                "Confidentiality terms covering guest data and property information are included in the service agreement",
-                "Data retention and deletion practices are confirmed in the written agreement",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
-                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Section>

@@ -55,15 +55,15 @@ const WHAT_WE_HANDLE = [
 
 const COVERAGE_OPTIONS = [
   {
-    label: "Programme Coverage",
+    name: "Programme Coverage",
     description: "Coverage during active programme delivery — arrival days, event days, and high-contact periods.",
   },
   {
-    label: "After Hours",
+    name: "After Hours",
     description: "Cover the hours your operations team is off. Supplier follow-ups, client calls, and emergencies answered.",
   },
   {
-    label: "24/7",
+    name: "24/7",
     description: "Full around-the-clock operations support for DMCs running continuous or multi-time-zone programmes.",
   },
 ];
@@ -123,9 +123,9 @@ export default function DestinationManagementPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Destination Management", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Destination Management", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -209,7 +209,7 @@ export default function DestinationManagementPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

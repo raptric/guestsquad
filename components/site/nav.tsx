@@ -32,6 +32,7 @@ const CAMPAIGN_PATHS = ["/pilot"];
 
 export function Nav() {
   const pathname = usePathname();
+  if (pathname.startsWith("/travel")) return null;
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);

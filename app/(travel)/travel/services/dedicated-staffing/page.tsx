@@ -44,17 +44,17 @@ const YOU_DIRECT = [
 
 const ARRANGEMENTS = [
   {
-    label: "Part-Time",
+    name: "Part-Time",
     hours: "20 hrs/week",
     body: "Ideal for businesses that need consistent support but not a full-time headcount.",
   },
   {
-    label: "Full-Time",
+    name: "Full-Time",
     hours: "40 hrs/week",
     body: "A dedicated professional embedded in your operation, working your hours and your schedule.",
   },
   {
-    label: "Dedicated Teams",
+    name: "Dedicated Teams",
     hours: "Custom",
     body: "Multiple team members placed across different functions — reservations, ops, guest comms — as a complete outsourced department.",
   },
@@ -115,9 +115,9 @@ export default function TravelDedicatedStaffingPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Dedicated Staffing", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Dedicated Staffing", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -226,7 +226,7 @@ export default function TravelDedicatedStaffingPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

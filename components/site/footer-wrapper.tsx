@@ -8,6 +8,7 @@ const CAMPAIGN_PATHS = ["/pilot"];
 
 export function FooterWrapper() {
   const pathname = usePathname();
+  if (pathname.startsWith("/travel")) return null;
   if (CAMPAIGN_PATHS.includes(pathname)) {
     return <CampaignFooter />;
   }

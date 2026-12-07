@@ -259,7 +259,7 @@ export default function TravelHomePage() {
             eyebrow="FAQ"
             title="Common questions."
           />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

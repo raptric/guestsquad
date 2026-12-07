@@ -55,15 +55,15 @@ const WHAT_WE_HANDLE = [
 
 const COVERAGE_OPTIONS = [
   {
-    label: "After Hours",
+    name: "After Hours",
     description: "Cover the hours your team is off. Evening calls, early morning bookings, and weekend inquiries — all answered.",
   },
   {
-    label: "Overflow",
+    name: "Overflow",
     description: "Your team handles normal volume. We pick up when call queues grow during peak season or promotional pushes.",
   },
   {
-    label: "24/7",
+    name: "24/7",
     description: "Full around-the-clock coverage for guest communication, bookings, and operations support.",
   },
 ];
@@ -123,9 +123,9 @@ export default function ToursActivitiesPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Tours & Activities", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Tours & Activities", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -217,7 +217,7 @@ export default function ToursActivitiesPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

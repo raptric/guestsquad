@@ -55,15 +55,15 @@ const WHAT_WE_HANDLE = [
 
 const COVERAGE_OPTIONS = [
   {
-    label: "After Hours",
+    name: "After Hours",
     description: "Cover the hours your locations are unstaffed. Access issues, booking queries, and lost-item reports answered around the clock.",
   },
   {
-    label: "Overflow",
+    name: "Overflow",
     description: "Your team handles normal volume. We step in during peak periods, promotional campaigns, or high-traffic events.",
   },
   {
-    label: "24/7",
+    name: "24/7",
     description: "Full around-the-clock guest support, locker access assistance, and booking management across your network.",
   },
 ];
@@ -130,9 +130,9 @@ export default function LuggageStoragePage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Luggage Storage", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Luggage Storage", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -240,7 +240,7 @@ export default function LuggageStoragePage() {
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

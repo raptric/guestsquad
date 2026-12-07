@@ -55,15 +55,15 @@ const WHAT_WE_HANDLE = [
 
 const COVERAGE_OPTIONS = [
   {
-    label: "After Hours",
+    name: "After Hours",
     description: "Cover the hours your ground operations team is off. Passenger inquiries, charter calls, and disruption questions answered.",
   },
   {
-    label: "Overflow",
+    name: "Overflow",
     description: "Your team handles normal volume. We step in during disruptions, peak travel periods, or promotional pushes.",
   },
   {
-    label: "24/7",
+    name: "24/7",
     description: "Full around-the-clock passenger communication, inquiry handling, and operations support.",
   },
 ];
@@ -123,9 +123,9 @@ export default function AirlineOperationsPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Airline Operations", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Airline Operations", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -209,7 +209,7 @@ export default function AirlineOperationsPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

@@ -55,15 +55,15 @@ const WHAT_WE_HANDLE = [
 
 const COVERAGE_OPTIONS = [
   {
-    label: "After Hours",
+    name: "After Hours",
     description: "Cover the hours your dispatch team is off. Late night bookings, early morning inquiries, and weekend requests answered.",
   },
   {
-    label: "Overflow",
+    name: "Overflow",
     description: "Your team handles normal volume. We pick up when call queues grow during peak demand or large events.",
   },
   {
-    label: "24/7",
+    name: "24/7",
     description: "Full around-the-clock dispatch support, booking management, and passenger communication.",
   },
 ];
@@ -123,9 +123,9 @@ export default function GroundTransportationPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "Ground Transportation", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "Ground Transportation", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -216,7 +216,7 @@ export default function GroundTransportationPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

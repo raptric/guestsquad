@@ -131,9 +131,9 @@ export default function TravelAiHumanEscalationPage() {
         <div className="container">
           <Breadcrumbs
             items={[
-              { label: "Home", href: "/" },
-              { label: "Travel", href: "/travel" },
-              { label: "AI Human Escalation", href: PATH },
+              { name: "Home", path: "/" },
+              { name: "Travel", path: "/travel" },
+              { name: "AI Human Escalation", path: PATH },
             ]}
             className="mb-6 text-paper/50"
           />
@@ -219,7 +219,7 @@ export default function TravelAiHumanEscalationPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion faqs={FAQS} />
+          <FaqAccordion items={FAQS} />
         </div>
       </Section>
 

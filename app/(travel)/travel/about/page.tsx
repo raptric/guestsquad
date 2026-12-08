@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -156,9 +157,11 @@ export default function TravelAboutPage() {
             {TEAM.map((member) => (
               <div key={member.name} className="rounded-xl border border-line bg-paper p-6">
                 {member.photo && (
-                  <img
+                  <Image
                     src={member.photo}
                     alt={member.name}
+                    width={64}
+                    height={64}
                     className="mb-4 h-16 w-16 rounded-full object-cover"
                   />
                 )}

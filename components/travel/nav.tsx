@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
@@ -99,9 +100,11 @@ export function TravelNav() {
 
         {/* Logo */}
         <Link href="/travel" className="flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
-          <img
+          <Image
             src="/brand-assets/guestsquad-logo-horizontal.svg"
             alt="Guest Squad"
+            width={160}
+            height={40}
             className="h-9 w-auto sm:h-10"
           />
           <span className="hidden text-xs font-semibold uppercase tracking-widest text-gold-dark sm:block">

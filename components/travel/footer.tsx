@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Linkedin } from "lucide-react";
 import { TRAVEL_SERVICES, TRAVEL_SITE } from "@/lib/travel-data";
@@ -10,9 +11,11 @@ export function TravelFooter() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
-              <img
+              <Image
                 src="/brand-assets/guestsquad-logo-horizontal.svg"
                 alt="Guest Squad"
+                width={140}
+                height={28}
                 className="h-7 w-auto"
               />
               <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">

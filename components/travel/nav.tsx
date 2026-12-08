@@ -4,19 +4,76 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { TRAVEL_NAV_CATEGORIES, TRAVEL_SITE } from "@/lib/travel-data";
+import { TRAVEL_SERVICES, TRAVEL_SITE } from "@/lib/travel-data";
 import { cn } from "@/lib/utils";
+
+const SERVICE_CATEGORIES = [
+  {
+    label: "Marine",
+    links: TRAVEL_SERVICES.filter((s) => s.category === "marine").map((s) => ({
+      label: s.shortTitle,
+      href: `/travel/services/${s.slug}`,
+      description: s.tagline,
+    })),
+  },
+  {
+    label: "Land",
+    links: TRAVEL_SERVICES.filter((s) => s.category === "land").map((s) => ({
+      label: s.shortTitle,
+      href: `/travel/services/${s.slug}`,
+      description: s.tagline,
+    })),
+  },
+  {
+    label: "Air",
+    links: TRAVEL_SERVICES.filter((s) => s.category === "air").map((s) => ({
+      label: s.shortTitle,
+      href: `/travel/services/${s.slug}`,
+      description: s.tagline,
+    })),
+  },
+  {
+    label: "Additional Services",
+    links: TRAVEL_SERVICES.filter((s) => s.category === "additional").map((s) => ({
+      label: s.shortTitle,
+      href: `/travel/services/${s.slug}`,
+      description: s.tagline,
+    })),
+  },
+];
+
+const INDUSTRIES_LINKS = [
+  { label: "Cruise Lines", href: "/travel/services/marine-cruise", description: "24/7 passenger communication for cruise and marine operators" },
+  { label: "Tour Operators", href: "/travel/services/tours-activities", description: "Booking support and guest communication for tours and activities" },
+  { label: "Ground Transport", href: "/travel/services/ground-transportation", description: "Dispatch and passenger support for transport fleets" },
+  { label: "Travel Agencies & DMCs", href: "/travel/services/travel-agencies", description: "Client services and itinerary support for agencies and DMCs" },
+  { label: "Airlines & Aviation", href: "/travel/services/airline-operations", description: "Passenger operations support for regional and charter airlines" },
+];
+
+const NAV_LINKS = [
+  { label: "Home", href: "/travel" },
+  { label: "Services", href: "/travel/services" },
+  { label: "Industries", href: null },
+  { label: "Insights", href: "/travel/insights" },
+  { label: "About", href: "/travel/about" },
+  { label: "Contact", href: "/travel/contact" },
+];
 
 export function TravelNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const industriesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setServicesOpen(false);
+      const target = e.target as Node;
+      if (
+        servicesRef.current && !servicesRef.current.contains(target) &&
+        industriesRef.current && !industriesRef.current.contains(target)
+      ) {
+        setActiveDropdown(null);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -25,20 +82,27 @@ export function TravelNav() {
 
   useEffect(() => {
     setMenuOpen(false);
-    setServicesOpen(false);
+    setActiveDropdown(null);
   }, [pathname]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) =>
+    href === "/travel"
+      ? pathname === "/travel"
+      : pathname.startsWith(href);
+
+  const toggle = (key: string) =>
+    setActiveDropdown((v) => (v === key ? null : key));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm">
-      <div className="container flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+      <div className="container flex h-16 items-center justify-between md:h-20">
+
         {/* Logo */}
-        <Link href="/travel" className="flex items-center gap-2.5">
+        <Link href="/travel" className="flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
           <img
             src="/brand-assets/guestsquad-logo-horizontal.svg"
             alt="Guest Squad"
-            className="h-7 w-auto"
+            className="h-9 w-auto sm:h-10"
           />
           <span className="hidden text-xs font-semibold uppercase tracking-widest text-gold-dark sm:block">
             Travel
@@ -46,56 +110,52 @@ export function TravelNav() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
+
+          {/* Home */}
           <Link
             href="/travel"
             className={cn(
-              "rounded-md px-3 py-2 text-sm transition-colors",
-              isActive("/travel") && pathname === "/travel"
-                ? "font-medium text-ink"
-                : "text-ink-soft hover:text-ink"
+              "text-sm font-medium transition-colors hover:text-ink",
+              isActive("/travel") ? "text-ink" : "text-ink-soft"
             )}
           >
             Home
           </Link>
 
-          {/* Services mega-dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          {/* Services dropdown */}
+          <div className="relative" ref={servicesRef}>
             <button
-              onClick={() => setServicesOpen((v) => !v)}
+              onClick={() => toggle("services")}
+              aria-expanded={activeDropdown === "services"}
               className={cn(
-                "flex items-center gap-1 rounded-md px-3 py-2 text-sm transition-colors",
-                isActive("/travel/services") ? "font-medium text-ink" : "text-ink-soft hover:text-ink"
+                "flex items-center gap-1 text-sm font-medium transition-colors hover:text-ink",
+                isActive("/travel/services") ? "text-ink" : "text-ink-soft"
               )}
             >
-              Services <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", servicesOpen && "rotate-180")} />
+              Services
+              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", activeDropdown === "services" && "rotate-180")} />
             </button>
 
-            {servicesOpen && (
-              <div className="absolute left-1/2 top-full mt-2 w-[720px] -translate-x-1/2 rounded-xl border border-line bg-paper shadow-lg">
-                <div className="grid grid-cols-2 gap-6 p-6">
-                  {TRAVEL_NAV_CATEGORIES.map((cat) => (
-                    <div key={cat.label}>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+            {activeDropdown === "services" && (
+              <div className="absolute left-1/2 top-full mt-3 w-[680px] -translate-x-1/2 rounded-xl border border-line bg-paper shadow-lg">
+                <div className="grid grid-cols-2 gap-x-6 p-5">
+                  {SERVICE_CATEGORIES.map((cat) => (
+                    <div key={cat.label} className="mb-4">
+                      <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                         {cat.label}
                       </p>
-                      <ul className="flex flex-col gap-1">
-                        {cat.services.map((s) => (
-                          <li key={s.slug}>
-                            <Link
-                              href={`/travel/services/${s.slug}`}
-                              className={cn(
-                                "block rounded-md px-2.5 py-1.5 text-sm transition-colors",
-                                isActive(`/travel/services/${s.slug}`)
-                                  ? "bg-surface font-medium text-ink"
-                                  : "text-ink-soft hover:bg-surface hover:text-ink"
-                              )}
-                            >
-                              {s.shortTitle}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      {cat.links.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setActiveDropdown(null)}
+                          className="block rounded-lg px-3 py-2 hover:bg-surface"
+                        >
+                          <p className="text-sm font-medium text-ink">{link.label}</p>
+                          <p className="mt-0.5 text-xs leading-snug text-ink-muted line-clamp-1">{link.description}</p>
+                        </Link>
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -103,11 +163,67 @@ export function TravelNav() {
             )}
           </div>
 
+          {/* Industries dropdown */}
+          <div className="relative" ref={industriesRef}>
+            <button
+              onClick={() => toggle("industries")}
+              aria-expanded={activeDropdown === "industries"}
+              className="flex items-center gap-1 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+            >
+              Industries
+              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", activeDropdown === "industries" && "rotate-180")} />
+            </button>
+
+            {activeDropdown === "industries" && (
+              <div className="absolute left-1/2 top-full mt-3 w-72 -translate-x-1/2 rounded-xl border border-line bg-paper shadow-lg">
+                <div className="p-2">
+                  <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+                    Industries we serve
+                  </p>
+                  {INDUSTRIES_LINKS.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setActiveDropdown(null)}
+                      className="block rounded-lg px-3 py-2.5 hover:bg-surface"
+                    >
+                      <p className="text-sm font-medium text-ink">{link.label}</p>
+                      <p className="mt-0.5 text-xs text-ink-muted">{link.description}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Insights */}
+          <Link
+            href="/travel/insights"
+            className={cn(
+              "text-sm font-medium transition-colors hover:text-ink",
+              isActive("/travel/insights") ? "text-ink" : "text-ink-soft"
+            )}
+          >
+            Insights
+          </Link>
+
+          {/* About */}
+          <Link
+            href="/travel/about"
+            className={cn(
+              "text-sm font-medium transition-colors hover:text-ink",
+              isActive("/travel/about") ? "text-ink" : "text-ink-soft"
+            )}
+          >
+            About
+          </Link>
+
+          {/* Contact */}
           <Link
             href="/travel/contact"
             className={cn(
-              "rounded-md px-3 py-2 text-sm transition-colors",
-              isActive("/travel/contact") ? "font-medium text-ink" : "text-ink-soft hover:text-ink"
+              "text-sm font-medium transition-colors hover:text-ink",
+              isActive("/travel/contact") ? "text-ink" : "text-ink-soft"
             )}
           >
             Contact
@@ -115,7 +231,7 @@ export function TravelNav() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden md:block">
           <a
             href={TRAVEL_SITE.calendlyUrl}
             target="_blank"
@@ -124,61 +240,71 @@ export function TravelNav() {
           >
             Book a Call
           </a>
-          <Link
-            href="/"
-            className="text-xs text-ink-muted hover:text-ink-soft"
-          >
-            ← Hospitality
-          </Link>
         </div>
 
         {/* Mobile hamburger */}
         <button
-          className="rounded-md p-2 md:hidden"
-          onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
+          className="text-ink md:hidden"
+          onClick={() => setMenuOpen((v) => !v)}
         >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
         <div className="border-t border-line bg-paper md:hidden">
-          <div className="container py-4">
-            <nav className="flex flex-col gap-1">
-              <Link href="/travel" className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-surface">
-                Home
-              </Link>
-              <div className="mt-2 mb-1 px-3 text-xs font-semibold uppercase tracking-widest text-ink-muted">
-                Services
-              </div>
-              {TRAVEL_SERVICES_FLAT.map((s) => (
+          <nav className="container flex flex-col gap-1 py-4">
+            <Link href="/travel" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">
+              Home
+            </Link>
+
+            <div>
+              <p className="px-2 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">Services</p>
+              {TRAVEL_SERVICES.map((s) => (
                 <Link
                   key={s.slug}
                   href={`/travel/services/${s.slug}`}
-                  className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-surface hover:text-ink"
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded px-3 py-2 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink"
                 >
                   {s.shortTitle}
                 </Link>
               ))}
-              <div className="mt-3 border-t border-line pt-3">
-                <a
-                  href={TRAVEL_SITE.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-9 w-full items-center justify-center rounded-md bg-gold-dark px-4 text-sm font-medium text-paper"
+            </div>
+
+            <div>
+              <p className="px-2 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">Industries</p>
+              {INDUSTRIES_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded px-3 py-2 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink"
                 >
-                  Book a Call
-                </a>
-              </div>
-            </nav>
-          </div>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <Link href="/travel/insights" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">Insights</Link>
+            <Link href="/travel/about" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">About</Link>
+            <Link href="/travel/contact" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">Contact</Link>
+
+            <div className="mt-2 px-2">
+              <a
+                href={TRAVEL_SITE.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 w-full items-center justify-center rounded-md bg-gold-dark text-sm font-medium text-paper"
+              >
+                Book a Call
+              </a>
+            </div>
+          </nav>
         </div>
       )}
     </header>
   );
 }
-
-import { TRAVEL_SERVICES } from "@/lib/travel-data";
-const TRAVEL_SERVICES_FLAT = TRAVEL_SERVICES;

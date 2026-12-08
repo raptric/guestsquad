@@ -26,67 +26,27 @@ export const metadata: Metadata = buildMetadata({
 const PATH = "/services/storage-operations";
 
 const SERVICES = [
-  {
-    name: "24/7 Customer Support",
-    description: "Professional customer assistance across calls, email, live chat, SMS and WhatsApp.",
-    icon: PhoneCall,
-  },
-  {
-    name: "Reservations & Sales",
-    description: "Rental enquiries, availability checks, quotations, bookings and lead follow-ups.",
-    icon: CalendarCheck,
-  },
-  {
-    name: "Remote Reception",
-    description: "Customer onboarding, move-in and move-out assistance, and facility information.",
-    icon: ConciergeBell,
-  },
-  {
-    name: "Digital Access & Locker Support",
-    description: "Authorised access assistance, locker troubleshooting and technical issue escalation.",
-    icon: Lock,
-  },
-  {
-    name: "Billing & Payment Assistance",
-    description: "Payment enquiries, reminders, invoices and authorised refund coordination.",
-    icon: CreditCard,
-  },
-  {
-    name: "Customer & Tenant Administration",
-    description: "Rental agreements, account updates, extensions, cancellations and records management.",
-    icon: FileText,
-  },
-  {
-    name: "Facility & Maintenance Coordination",
-    description: "Maintenance requests, contractor communication, incident reporting and escalation.",
-    icon: Wrench,
-  },
-  {
-    name: "Multi-Location Operations",
-    description: "Centralised customer support and operational coordination across multiple facilities.",
-    icon: LayoutGrid,
-  },
-  {
-    name: "AI Human Escalation",
-    description: "Human intervention when AI agents, automated lockers or self-service systems require assistance.",
-    icon: Bot,
-  },
-  {
-    name: "Dedicated Remote Staffing",
-    description: "Dedicated storage administrators, sales representatives and customer support professionals.",
-    icon: Users,
-  },
+  { name: "24/7 Customer Support", description: "Professional customer assistance across calls, email, live chat, SMS and WhatsApp.", icon: PhoneCall },
+  { name: "Reservations & Sales", description: "Rental enquiries, availability checks, quotations, bookings and lead follow-ups.", icon: CalendarCheck },
+  { name: "Remote Reception", description: "Customer onboarding, move-in and move-out assistance, and facility information.", icon: ConciergeBell },
+  { name: "Digital Access & Locker Support", description: "Authorised access assistance, locker troubleshooting and technical issue escalation.", icon: Lock },
+  { name: "Billing & Payment Assistance", description: "Payment enquiries, reminders, invoices and authorised refund coordination.", icon: CreditCard },
+  { name: "Customer & Tenant Administration", description: "Rental agreements, account updates, extensions, cancellations and records management.", icon: FileText },
+  { name: "Facility & Maintenance Coordination", description: "Maintenance requests, contractor communication, incident reporting and escalation.", icon: Wrench },
+  { name: "Multi-Location Operations", description: "Centralised customer support and operational coordination across multiple facilities.", icon: LayoutGrid },
+  { name: "AI Human Escalation", description: "Human intervention when AI agents, automated lockers or self-service systems require assistance.", icon: Bot },
+  { name: "Dedicated Remote Staffing", description: "Dedicated storage administrators, sales representatives and customer support professionals.", icon: Users },
 ];
 
 const INDUSTRIES = [
-  { name: "Self-Storage Facilities", description: "Independent operators, storage chains and climate-controlled facilities.", icon: Warehouse },
-  { name: "Container Storage", description: "Container-based storage businesses and remotely managed sites.", icon: Container },
-  { name: "Unmanned & Automated Storage", description: "Contactless facilities with automated bookings and digital access.", icon: Zap },
-  { name: "Luggage Storage Businesses", description: "Tourist luggage storage providers, luggage drop-off points and booking networks.", icon: Luggage },
-  { name: "Airport & Railway Lockers", description: "Short-term luggage storage and automated lockers at transport hubs.", icon: PlaneTakeoff },
-  { name: "Smart Locker Networks", description: "Connected lockers and unattended self-service storage networks.", icon: Network },
-  { name: "Vehicle, RV & Boat Storage", description: "Specialised vehicle storage facilities and long-term parking operators.", icon: Car },
-  { name: "Commercial & Business Storage", description: "Business inventory, document and commercial equipment storage providers.", icon: Briefcase },
+  { name: "Self-Storage Facilities", description: "Independent operators, storage chains and climate-controlled facilities.", icon: Warehouse, image: "/images/storage/self-storage-teal.jpg" },
+  { name: "Container Storage", description: "Container-based storage businesses and remotely managed sites.", icon: Container, image: "/images/storage/container-storage.jpg" },
+  { name: "Unmanned & Automated Storage", description: "Contactless facilities with automated bookings and digital access.", icon: Zap, image: "/images/storage/self-service-kiosk.jpg" },
+  { name: "Luggage Storage Businesses", description: "Tourist luggage storage providers, luggage drop-off points and booking networks.", icon: Luggage, image: "/images/storage/luggage-storage-shop.jpg" },
+  { name: "Airport & Railway Lockers", description: "Short-term luggage storage and automated lockers at transport hubs.", icon: PlaneTakeoff, image: "/images/storage/luggage-storage-airport.jpg" },
+  { name: "Smart Locker Networks", description: "Connected lockers and unattended self-service storage networks.", icon: Network, image: "/images/storage/smart-locker-kiosk.jpg" },
+  { name: "Vehicle, RV & Boat Storage", description: "Specialised vehicle storage facilities and long-term parking operators.", icon: Car, image: "/images/storage/rv-vehicle-storage.jpg" },
+  { name: "Commercial & Business Storage", description: "Business inventory, document and commercial equipment storage providers.", icon: Briefcase, image: "/images/storage/self-storage-orange.jpg" },
 ];
 
 const VALUE_PROPS = [
@@ -141,46 +101,16 @@ const STEPS = [
 ];
 
 const FAQS = [
-  {
-    q: "What types of storage businesses do you support?",
-    a: "We support self-storage facilities, container storage, automated facilities, luggage storage, airport and railway lockers, smart locker networks, commercial storage and vehicle storage operators.",
-  },
-  {
-    q: "Can you provide 24/7 support for unmanned storage facilities?",
-    a: "Yes. Our team can provide round-the-clock customer support for fully automated and unmanned facilities, covering phone, email, chat and digital access enquiries at any hour.",
-  },
-  {
-    q: "Can your team handle reservations and rental sales?",
-    a: "Yes. We handle rental enquiries, availability checks, quotations, bookings and lead follow-ups. Access to your storage management platform and agreed booking permissions are established during onboarding.",
-  },
-  {
-    q: "Can you work with our existing storage management software?",
-    a: "Yes. Our teams are trained on your platforms during onboarding. We work with Stora, SiteLink, Storeganise, Storable Edge, 6Storage, Hummingbird, Kinnovis and others. System access and permissions are agreed before coverage begins.",
-  },
-  {
-    q: "Can you support multiple storage locations?",
-    a: "Yes. We provide centralised customer support and operational coordination across multiple facilities, including different locations, brands or facility types within the same portfolio.",
-  },
-  {
-    q: "Do you offer after-hours support only?",
-    a: "No. We offer flexible coverage options — after-hours, overflow, business hours or complete 24/7 operations. The arrangement is tailored to your facilities, customer volumes and growth plans.",
-  },
-  {
-    q: "Can you provide dedicated remote staff?",
-    a: "Yes. Through our dedicated staffing arrangement, you get professionals working exclusively for your storage business — including customer support agents, facility administrators and sales specialists.",
-  },
-  {
-    q: "Do you handle physical maintenance and security?",
-    a: "No. Guest Squad provides remote customer support and operational coordination. Physical maintenance, security and on-site responsibilities remain with your team and designated contractors.",
-  },
-  {
-    q: "How much does storage outsourcing cost?",
-    a: "Pricing is based on your coverage requirements, customer volumes, facility count and the services included. Book a discovery call to discuss your operation and we will scope the arrangement and confirm a fee.",
-  },
-  {
-    q: "Can we start with a pilot?",
-    a: "Yes. We recommend starting with a two-week pilot to evaluate service quality and compatibility with your operation before committing to ongoing coverage.",
-  },
+  { q: "What types of storage businesses do you support?", a: "We support self-storage facilities, container storage, automated facilities, luggage storage, airport and railway lockers, smart locker networks, commercial storage and vehicle storage operators." },
+  { q: "Can you provide 24/7 support for unmanned storage facilities?", a: "Yes. Our team can provide round-the-clock customer support for fully automated and unmanned facilities, covering phone, email, chat and digital access enquiries at any hour." },
+  { q: "Can your team handle reservations and rental sales?", a: "Yes. We handle rental enquiries, availability checks, quotations, bookings and lead follow-ups. Access to your storage management platform and agreed booking permissions are established during onboarding." },
+  { q: "Can you work with our existing storage management software?", a: "Yes. Our teams are trained on your platforms during onboarding. We work with Stora, SiteLink, Storeganise, Storable Edge, 6Storage, Hummingbird, Kinnovis and others. System access and permissions are agreed before coverage begins." },
+  { q: "Can you support multiple storage locations?", a: "Yes. We provide centralised customer support and operational coordination across multiple facilities, including different locations, brands or facility types within the same portfolio." },
+  { q: "Do you offer after-hours support only?", a: "No. We offer flexible coverage options — after-hours, overflow, business hours or complete 24/7 operations. The arrangement is tailored to your facilities, customer volumes and growth plans." },
+  { q: "Can you provide dedicated remote staff?", a: "Yes. Through our dedicated staffing arrangement, you get professionals working exclusively for your storage business — including customer support agents, facility administrators and sales specialists." },
+  { q: "Do you handle physical maintenance and security?", a: "No. Guest Squad provides remote customer support and operational coordination. Physical maintenance, security and on-site responsibilities remain with your team and designated contractors." },
+  { q: "How much does storage outsourcing cost?", a: "Pricing is based on your coverage requirements, customer volumes, facility count and the services included. Book a discovery call to discuss your operation and we will scope the arrangement and confirm a fee." },
+  { q: "Can we start with a pilot?", a: "Yes. We recommend starting with a two-week pilot to evaluate service quality and compatibility with your operation before committing to ongoing coverage." },
 ];
 
 export default function StorageOperationsPage() {
@@ -191,48 +121,29 @@ export default function StorageOperationsPage() {
         data={[
           serviceSchema({
             name: "Storage & Locker Operations Outsourcing",
-            description:
-              "24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.",
+            description: "24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.",
             path: PATH,
-            audienceTypes: [
-              "Self-storage facility operators",
-              "Luggage storage businesses",
-              "Automated locker network operators",
-              "Container storage businesses",
-              "Airport and railway locker operators",
-            ],
+            audienceTypes: ["Self-storage facility operators", "Luggage storage businesses", "Automated locker network operators", "Container storage businesses", "Airport and railway locker operators"],
           }),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-            { name: "Storage & Locker Operations", path: PATH },
-          ]),
+          breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Storage & Locker Operations", path: PATH }]),
           faqSchema(FAQS),
         ]}
       />
 
-      <Breadcrumbs
-        items={[
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: "Storage & Locker Operations", path: PATH },
-        ]}
-      />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Storage & Locker Operations", path: PATH }]} />
 
-      {/* HERO */}
+      {/* ── HERO ───────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-line bg-ink">
-        {/* Background image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80"
-            alt="Storage facility interior with rows of units"
+            src="/images/storage/self-storage-corridor.jpg"
+            alt="Self-storage facility corridor with units"
             fill
-            className="object-cover opacity-20"
+            className="object-cover opacity-25"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/50" />
         </div>
-
         <div className="relative z-10 container py-20 md:py-28">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
             Storage & Locker Operations Outsourcing
@@ -243,7 +154,7 @@ export default function StorageOperationsPage() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/75">
             Fully managed 24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.
           </p>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-paper/60">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-paper/55">
             From independent facilities to global storage portfolios, we provide the people, processes and operational support to keep your business running around the clock.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -258,8 +169,6 @@ export default function StorageOperationsPage() {
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
-
-          {/* Stats */}
           <div className="mt-12 flex flex-wrap gap-8 border-t border-paper/15 pt-10">
             {[
               { stat: "24/7", label: "Customer coverage" },
@@ -276,32 +185,45 @@ export default function StorageOperationsPage() {
         </div>
       </section>
 
-      {/* VALUE PROPS */}
+      {/* ── VALUE PROPS ────────────────────────────────────── */}
       <Section surface>
-        <SectionHeading
-          eyebrow="Your Remote Operations Partner"
-          title="Keep Your Facilities Running. Without the Overhead."
-          description="Running a storage business requires more than providing space. Customers need timely assistance, seamless reservations, reliable access and support whenever issues arise. Guest Squad acts as an extension of your business, managing customer-facing and remote operational responsibilities while your team focuses on occupancy, expansion and profitability."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {VALUE_PROPS.map((v) => {
-            const Icon = v.icon;
-            return (
-              <div key={v.title} className="flex items-start gap-4 rounded-xl border border-line bg-paper p-6">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10">
-                  <Icon className="h-5 w-5 text-gold-dark" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">{v.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{v.body}</p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Your Remote Operations Partner"
+              title="Keep Your Facilities Running. Without the Overhead."
+              description="Running a storage business requires more than providing space. Customers need timely assistance, seamless reservations, reliable access and support whenever issues arise. Guest Squad acts as an extension of your business, managing customer-facing and remote operational responsibilities while your team focuses on occupancy, expansion and profitability."
+            />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {VALUE_PROPS.map((v) => {
+                const Icon = v.icon;
+                return (
+                  <div key={v.title} className="flex items-start gap-3 rounded-xl border border-line bg-paper p-5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10">
+                      <Icon className="h-4 w-4 text-gold-dark" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{v.title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-soft">{v.body}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          {/* Support team image */}
+          <div className="relative hidden h-[420px] overflow-hidden rounded-2xl lg:block">
+            <Image
+              src="/images/storage/support-team.jpg"
+              alt="Guest Squad customer support team handling storage facility calls"
+              fill
+              className="object-cover object-top"
+            />
+          </div>
         </div>
       </Section>
 
-      {/* SERVICES */}
+      {/* ── SERVICES ───────────────────────────────────────── */}
       <Section id="our-services">
         <SectionHeading
           eyebrow="Our Services"
@@ -326,22 +248,32 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* INDUSTRIES */}
+      {/* ── INDUSTRIES ─────────────────────────────────────── */}
       <Section surface>
         <SectionHeading
           eyebrow="Industries We Serve"
           title="Built for Every Type of Storage Business"
           description="Whether your customers rent space for a few hours or several years, we adapt our operations to your business model."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {INDUSTRIES.map((ind) => {
             const Icon = ind.icon;
             return (
-              <div key={ind.name} className="flex flex-col gap-3 rounded-xl border border-line bg-paper p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
-                  <Icon className="h-5 w-5 text-gold-dark" />
+              <div key={ind.name} className="group overflow-hidden rounded-xl border border-line bg-paper">
+                {/* Photo */}
+                <div className="relative h-40 w-full overflow-hidden">
+                  <Image
+                    src={ind.image}
+                    alt={ind.name}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  {/* icon badge over photo */}
+                  <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-paper/90 shadow-sm">
+                    <Icon className="h-4 w-4 text-gold-dark" />
+                  </div>
                 </div>
-                <div>
+                <div className="p-5">
                   <p className="text-sm font-semibold text-ink">{ind.name}</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{ind.description}</p>
                 </div>
@@ -351,7 +283,7 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* SERVICE DELIVERY */}
+      {/* ── SERVICE DELIVERY ───────────────────────────────── */}
       <Section>
         <SectionHeading
           eyebrow="Flexible Service Delivery"
@@ -359,7 +291,6 @@ export default function StorageOperationsPage() {
           description="Choose the operational model that works best for your facilities, customer volumes and growth plans."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {/* Managed */}
           <div className="rounded-xl border border-line bg-surface p-7">
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
               <LayoutGrid className="h-5 w-5 text-gold-dark" />
@@ -382,8 +313,6 @@ export default function StorageOperationsPage() {
               </CoverageReviewButton>
             </div>
           </div>
-
-          {/* Dedicated */}
           <div className="rounded-xl border border-line bg-surface p-7">
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
               <Users className="h-5 w-5 text-gold-dark" />
@@ -401,10 +330,7 @@ export default function StorageOperationsPage() {
               ))}
             </ul>
             <div className="mt-6">
-              <Link
-                href="/services/dedicated-staffing"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-paper"
-              >
+              <Link href="/services/dedicated-staffing" className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-paper">
                 Explore Dedicated Staffing
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -413,16 +339,14 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* AI HUMAN ESCALATION */}
+      {/* ── AI HUMAN ESCALATION ────────────────────────────── */}
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
               <Bot className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Automation with a Human Touch
-            </p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Automation with a Human Touch</p>
             <h2 className="text-3xl font-medium leading-snug text-ink">
               Automated Facilities Still Need Human Support.
             </h2>
@@ -440,41 +364,43 @@ export default function StorageOperationsPage() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/services/ai-human-escalation"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold"
-            >
+            <Link href="/services/ai-human-escalation" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark underline underline-offset-2 hover:text-gold">
               Explore AI Human Escalation
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="rounded-xl border border-line bg-paper p-7">
-            <div className="mb-4 flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded bg-gold-dark/10">
-                <Zap className="h-3.5 w-3.5 text-gold-dark" />
+
+          {/* Two stacked images */}
+          <div className="flex flex-col gap-4">
+            <div className="relative h-52 overflow-hidden rounded-2xl">
+              <Image
+                src="/images/storage/self-service-kiosk.jpg"
+                alt="Customer using automated self-service storage kiosk"
+                fill
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-ink/10" />
+              <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
+                <p className="text-xs font-semibold text-ink">Self-service kiosk</p>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Common escalation triggers</p>
             </div>
-            <div className="flex flex-col gap-2.5">
-              {[
-                "Smart locker malfunction or failed access code",
-                "Payment declined during self-service checkout",
-                "AI chatbot unable to process booking amendment",
-                "Customer locked out of automated facility",
-                "Digital access credentials not working on arrival",
-                "Automated onboarding incomplete — customer stuck mid-process",
-              ].map((trigger) => (
-                <div key={trigger} className="flex items-start gap-3 rounded-lg border border-line bg-surface px-4 py-3">
-                  <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-dark" />
-                  <p className="text-sm text-ink-soft">{trigger}</p>
-                </div>
-              ))}
+            <div className="relative h-52 overflow-hidden rounded-2xl">
+              <Image
+                src="/images/storage/digital-access.jpg"
+                alt="Customer using digital access control at storage facility"
+                fill
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-ink/10" />
+              <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
+                <p className="text-xs font-semibold text-ink">Digital access control</p>
+              </div>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* PLATFORMS */}
+      {/* ── PLATFORMS ──────────────────────────────────────── */}
       <Section>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
@@ -494,18 +420,18 @@ export default function StorageOperationsPage() {
               Examples of industry platforms. System compatibility and training requirements are established during onboarding.
             </p>
           </div>
-          <div className="relative hidden h-72 overflow-hidden rounded-2xl lg:block">
+          <div className="relative hidden h-[380px] overflow-hidden rounded-2xl lg:block">
             <Image
-              src="https://images.unsplash.com/photo-1573164574511-73c773193279?w=900&q=80"
-              alt="Person working remotely at a computer managing operations"
+              src="/images/storage/smart-locker-kiosk.jpg"
+              alt="Person using smart locker kiosk at airport"
               fill
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
         </div>
       </Section>
 
-      {/* WHY GUEST SQUAD */}
+      {/* ── WHY GUEST SQUAD ────────────────────────────────── */}
       <Section surface>
         <SectionHeading
           eyebrow="Why Guest Squad"
@@ -529,15 +455,12 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* GETTING STARTED */}
+      {/* ── GETTING STARTED ────────────────────────────────── */}
       <Section>
-        <SectionHeading
-          eyebrow="Getting Started"
-          title="A Simple Path to Better Operations"
-        />
+        <SectionHeading eyebrow="Getting Started" title="A Simple Path to Better Operations" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s) => (
-            <div key={s.n} className="relative rounded-xl border border-line bg-paper p-6">
+            <div key={s.n} className="rounded-xl border border-line bg-paper p-6">
               <p className="text-3xl font-light text-gold-dark/40">{s.n}</p>
               <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
@@ -546,7 +469,7 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* FAQ */}
+      {/* ── FAQ ────────────────────────────────────────────── */}
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
           <div className="rounded-xl border border-line bg-paper p-7">
@@ -556,13 +479,9 @@ export default function StorageOperationsPage() {
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>
           </div>
-
-          {/* Sticky card */}
           <div className="rounded-xl border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
-              Discuss your storage operation
-            </h3>
+            <h3 className="text-xl font-medium text-ink mb-3">Discuss your storage operation</h3>
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your facilities, customer volumes, coverage hours and operational challenges. We&apos;ll scope the arrangement and confirm a fee.
             </p>
@@ -574,16 +493,13 @@ export default function StorageOperationsPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
                 <Link href="/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  <ArrowRight className="h-3 w-3" />
-                  Dedicated Remote Staffing
+                  <ArrowRight className="h-3 w-3" />Dedicated Remote Staffing
                 </Link>
                 <Link href="/services/ai-human-escalation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  <ArrowRight className="h-3 w-3" />
-                  AI Human Escalation
+                  <ArrowRight className="h-3 w-3" />AI Human Escalation
                 </Link>
                 <Link href="/services/after-hours-support" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  <ArrowRight className="h-3 w-3" />
-                  After-Hours Support
+                  <ArrowRight className="h-3 w-3" />After-Hours Support
                 </Link>
               </div>
             </div>
@@ -591,7 +507,7 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
-      {/* FINAL CTA */}
+      {/* ── FINAL CTA ──────────────────────────────────────── */}
       <CtaSection
         title="More Bookings. Lower Overhead. Seamless Customer Operations."
         description="Let Guest Squad manage your customer support and remote operations while you focus on growing your storage business."

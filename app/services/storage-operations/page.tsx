@@ -142,7 +142,7 @@ export default function StorageOperationsPage() {
             className="object-cover opacity-25"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent" />
         </div>
         <div className="relative z-10 container py-20 md:py-28">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">

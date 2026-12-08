@@ -27,6 +27,11 @@ const FLAGSHIP_LINKS = [
     href: "/services/vacation-rental-answering-service",
     description: "Guest communication and coordination for STR portfolios",
   },
+  {
+    label: "Storage & Locker Operations",
+    href: "/services/storage-operations",
+    description: "24/7 remote operations for self-storage and locker networks",
+  },
 ];
 
 const CAMPAIGN_PATHS = ["/pilot"];

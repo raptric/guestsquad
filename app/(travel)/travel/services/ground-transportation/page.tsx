@@ -121,14 +121,15 @@ export default function GroundTransportationPage() {
       {/* Hero */}
       <section className="bg-ink py-20 md:py-28">
         <div className="container">
-          <Breadcrumbs
-            items={[
+          <div className="mb-6 text-paper/50">
+            <Breadcrumbs
+              items={[
               { name: "Home", path: "/" },
               { name: "Travel", path: "/travel" },
               { name: "Ground Transportation", path: PATH },
             ]}
-            className="mb-6 text-paper/50"
-          />
+            />
+            </div>
           <div className="max-w-3xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Ground Transportation
@@ -204,8 +205,8 @@ export default function GroundTransportationPage() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {COVERAGE_OPTIONS.map((opt) => (
-            <div key={opt.label} className="rounded-xl border border-line bg-paper p-6 text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{opt.label}</p>
+            <div key={opt.name} className="rounded-xl border border-line bg-paper p-6 text-center">
+              <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{opt.name}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{opt.description}</p>
             </div>
           ))}

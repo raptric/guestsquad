@@ -113,14 +113,15 @@ export default function TravelDedicatedStaffingPage() {
       {/* Hero */}
       <section className="bg-ink py-20 md:py-28">
         <div className="container">
-          <Breadcrumbs
-            items={[
+          <div className="mb-6 text-paper/50">
+            <Breadcrumbs
+              items={[
               { name: "Home", path: "/" },
               { name: "Travel", path: "/travel" },
               { name: "Dedicated Staffing", path: PATH },
             ]}
-            className="mb-6 text-paper/50"
-          />
+            />
+            </div>
           <div className="max-w-3xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Dedicated Staffing
@@ -213,8 +214,8 @@ export default function TravelDedicatedStaffingPage() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {ARRANGEMENTS.map((a) => (
-            <div key={a.label} className="rounded-xl border border-line bg-paper p-6 text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{a.label}</p>
+            <div key={a.name} className="rounded-xl border border-line bg-paper p-6 text-center">
+              <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{a.name}</p>
               <p className="mt-1 text-xs text-ink-muted">{a.hours}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{a.body}</p>
             </div>

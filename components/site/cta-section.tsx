@@ -4,10 +4,12 @@ export function CtaSection({
   title = "Close the coverage gap.",
   description = "Book a coverage review and see how Guest Squad would cover your reservations, guest messages, OTA inboxes, and after-hours calls.",
   primaryCta = "Book a Coverage Review",
+  ctaElement,
 }: {
   title?: string;
   description?: string;
   primaryCta?: string;
+  ctaElement?: React.ReactNode;
 }) {
   return (
     <section className="bg-ink py-16 md:py-22">
@@ -19,9 +21,11 @@ export function CtaSection({
           {description}
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <CoverageReviewButton variant="gold" size="lg" ctaLocation="cta_section">
-            {primaryCta}
-          </CoverageReviewButton>
+          {ctaElement ?? (
+            <CoverageReviewButton variant="gold" size="lg" ctaLocation="cta_section">
+              {primaryCta}
+            </CoverageReviewButton>
+          )}
         </div>
       </div>
     </section>

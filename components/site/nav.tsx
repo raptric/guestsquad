@@ -7,6 +7,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/site-data";
 import { ButtonLink } from "@/components/site/button-link";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
+import { StorageDiscoveryButton } from "@/components/site/storage-discovery-button";
 import { PilotFormButton } from "@/components/site/pilot-form-button";
 import { cn } from "@/lib/utils";
 
@@ -131,9 +132,15 @@ export function Nav() {
         </nav>
 
         <div className="hidden md:block">
-          <CoverageReviewButton variant="gold" size="sm" ctaLocation="nav">
-            Book a Coverage Review
-          </CoverageReviewButton>
+          {pathname === "/services/storage-operations" ? (
+            <StorageDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
+              Book a Discovery Call
+            </StorageDiscoveryButton>
+          ) : (
+            <CoverageReviewButton variant="gold" size="sm" ctaLocation="nav">
+              Book a Coverage Review
+            </CoverageReviewButton>
+          )}
         </div>
 
         <button
@@ -177,9 +184,15 @@ export function Nav() {
               )
             )}
             <div className="mt-2 px-2">
-              <CoverageReviewButton variant="gold" className="w-full" ctaLocation="nav_mobile">
-                Book a Coverage Review
-              </CoverageReviewButton>
+              {pathname === "/services/storage-operations" ? (
+                <StorageDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
+                  Book a Discovery Call
+                </StorageDiscoveryButton>
+              ) : (
+                <CoverageReviewButton variant="gold" className="w-full" ctaLocation="nav_mobile">
+                  Book a Coverage Review
+                </CoverageReviewButton>
+              )}
             </div>
           </nav>
         </div>

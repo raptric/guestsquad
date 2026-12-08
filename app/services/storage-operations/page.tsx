@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
 import { CtaSection } from "@/components/site/cta-section";
-import { CoverageReviewButton } from "@/components/site/coverage-review-button";
+import { StorageDiscoveryButton } from "@/components/site/storage-discovery-button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -158,9 +158,9 @@ export default function StorageOperationsPage() {
             From independent facilities to global storage portfolios, we provide the people, processes and operational support to keep your business running around the clock.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CoverageReviewButton variant="gold" size="lg" ctaLocation="storage_hero">
+            <StorageDiscoveryButton variant="gold" size="lg" ctaLocation="storage_hero">
               Book a Discovery Call
-            </CoverageReviewButton>
+            </StorageDiscoveryButton>
             <a
               href="#our-services"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-paper/30 px-6 py-3 text-sm font-medium text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
@@ -308,9 +308,9 @@ export default function StorageOperationsPage() {
               ))}
             </ul>
             <div className="mt-6">
-              <CoverageReviewButton variant="outline" size="sm" ctaLocation="storage_managed_cta">
+              <StorageDiscoveryButton variant="outline" size="sm" ctaLocation="storage_managed_cta">
                 Discuss Managed Operations
-              </CoverageReviewButton>
+              </StorageDiscoveryButton>
             </div>
           </div>
           <div className="rounded-xl border border-line bg-surface p-7">
@@ -485,9 +485,9 @@ export default function StorageOperationsPage() {
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your facilities, customer volumes, coverage hours and operational challenges. We&apos;ll scope the arrangement and confirm a fee.
             </p>
-            <CoverageReviewButton variant="gold" ctaLocation="storage_faq_cta" className="w-full justify-center">
+            <StorageDiscoveryButton variant="gold" ctaLocation="storage_faq_cta" className="w-full justify-center">
               Book a Discovery Call
-            </CoverageReviewButton>
+            </StorageDiscoveryButton>
             <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ No automatic continuation · ✓ Flexible coverage</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
@@ -511,6 +511,11 @@ export default function StorageOperationsPage() {
       <CtaSection
         title="More Bookings. Lower Overhead. Seamless Customer Operations."
         description="Let Guest Squad manage your customer support and remote operations while you focus on growing your storage business."
+        ctaElement={
+          <StorageDiscoveryButton variant="gold" size="lg" ctaLocation="cta_section">
+            Book a Discovery Call
+          </StorageDiscoveryButton>
+        }
       />
     </>
   );

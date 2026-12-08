@@ -32,7 +32,6 @@ const CAMPAIGN_PATHS = ["/pilot"];
 
 export function Nav() {
   const pathname = usePathname();
-  if (pathname.startsWith("/travel")) return null;
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
@@ -46,6 +45,8 @@ export function Nav() {
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
+
+  if (pathname.startsWith("/travel")) return null;
 
   if (CAMPAIGN_PATHS.includes(pathname)) {
     return (

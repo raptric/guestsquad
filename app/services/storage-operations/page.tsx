@@ -106,6 +106,7 @@ const AI_ESCALATION = [
 const PLATFORMS = [
   "Stora", "SiteLink", "Storeganise", "Storable Edge",
   "6Storage", "Hummingbird", "Kinnovis", "OpenTech", "PTI Security",
+  "storEDGE", "Tenant Inc.", "Storage Commander", "Smart Locker Systems",
 ];
 
 const WHY_GS = [
@@ -469,7 +470,7 @@ export default function StorageOperationsPage() {
             <SectionHeading
               eyebrow="Your Systems. Our People."
               title="Support for Your Existing Storage Management Software"
-              description="No need to replace your existing software or disrupt your operations. Our teams are trained on your storage management systems, booking platforms, communication tools and access-control procedures during onboarding."
+              description="Our teams can be trained on your existing storage management software, customer communication platforms, access control systems and operational workflows during onboarding. You do not need to replace your existing technology to work with Guest Squad."
             />
             <div className="mt-8 grid grid-cols-3 gap-3">
               {PLATFORMS.map((p) => (

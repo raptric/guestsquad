@@ -251,24 +251,44 @@ const FAQS = [
 
 export default function RestaurantOperationsPage() {
   const jsonLd = [
-    serviceSchema({
-      name: "Restaurant Answering & Reservations Service",
-      description:
-        "Fully managed restaurant answering service, reservations management and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups.",
-      path: PATH,
-      serviceType: "Restaurant Operations Outsourcing",
-      audienceTypes: [
-        "Independent Restaurants",
-        "Fine Dining Venues",
-        "Multi-Location Restaurant Groups",
-        "Hotel and Resort Restaurants",
-        "Private Dining and Event Venues",
-        "Bars, Lounges and Rooftop Venues",
-        "Beach Clubs and Lifestyle Venues",
-        "Quick-Service and Takeaway Restaurants",
-        "Catering and Banqueting Businesses",
-      ],
-    }),
+    {
+      ...serviceSchema({
+        name: "Restaurant Answering & Reservations Service",
+        description:
+          "Fully managed restaurant answering service, reservations management and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups. Plans from $29.99/mo.",
+        path: PATH,
+        serviceType: "Restaurant Operations Outsourcing",
+        audienceTypes: [
+          "Independent Restaurants",
+          "Fine Dining Venues",
+          "Multi-Location Restaurant Groups",
+          "Hotel and Resort Restaurants",
+          "Private Dining and Event Venues",
+          "Bars, Lounges and Rooftop Venues",
+          "Beach Clubs and Lifestyle Venues",
+          "Quick-Service and Takeaway Restaurants",
+          "Catering and Banqueting Businesses",
+        ],
+      }),
+      availableChannel: {
+        "@type": "ServiceChannel",
+        name: "Book a Restaurant Discovery Call",
+        serviceUrl: `https://guestsquad.com${PATH}`,
+      },
+      offers: {
+        "@type": "Offer",
+        price: "29.99",
+        priceCurrency: "USD",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "29.99",
+          priceCurrency: "USD",
+          unitText: "MON",
+        },
+        description: "Entry-level restaurant answering plan. Pricing depends on coverage hours, call volumes and operational complexity.",
+        availability: "https://schema.org/InStock",
+      },
+    },
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },

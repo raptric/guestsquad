@@ -102,6 +102,13 @@ export const SERVICES: ServiceSummary[] = [
     description:
       "24/7 customer support, rental sales and remote operations for self-storage facilities, automated locker networks and unattended storage businesses.",
   },
+  {
+    slug: "restaurant-operations",
+    title: "Restaurant Answering & Reservations Service",
+    shortTitle: "Restaurant Operations",
+    description:
+      "24/7 restaurant call answering, reservations management and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups.",
+  },
 ];
 
 export const PROPERTY_TYPES = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { TRAVEL_SITE } from "@/lib/travel-data";
 import { JsonLd } from "@/components/site/json-ld";
@@ -133,10 +134,12 @@ export default function AirlineOperationsPage() {
           </div>
         </div>
         <div className="relative min-h-[300px] lg:min-h-0">
-          <ImagePlaceholder
-            id="AV-01"
-            label="Premium cinematic commercial or business aircraft on airport apron or at terminal"
-            className="absolute inset-0"
+          <Image
+            src="/images/travel/av-hero.jpg"
+            alt="Premium private jet at dawn outside executive aviation terminal"
+            fill
+            className="object-cover"
+            priority
           />
         </div>
       </section>
@@ -145,10 +148,12 @@ export default function AirlineOperationsPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="overflow-hidden rounded-sm">
-            <ImagePlaceholder
-              id="AV-02"
-              label="Executive aviation environment, premium terminal or corporate office overlooking aircraft"
-              className="h-[480px] w-full"
+            <Image
+              src="/images/travel/av-fbo-interior.jpg"
+              alt="Luxury FBO terminal interior overlooking aircraft on the apron"
+              width={700}
+              height={480}
+              className="h-[480px] w-full object-cover"
             />
           </div>
           <div>
@@ -194,37 +199,17 @@ export default function AirlineOperationsPage() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {[
-            {
-              id: "AV-03",
-              label: "Commercial passenger aircraft at international or regional airport",
-              title: "Commercial & Regional Airlines",
-              body: "Support passenger communication, reservation administration, customer experience operations and service continuity across commercial, regional and low-cost airline operations.",
-            },
-            {
-              id: "AV-04",
-              label: "Premium private jet positioned outside executive aviation terminal",
-              title: "Private Jet & Charter Operators",
-              body: "Extend your client service and commercial capabilities with charter inquiry handling, reservation coordination, VIP passenger assistance and after-hours operational support. Includes private jet and helicopter charter operators.",
-            },
-            {
-              id: "AV-05",
-              label: "Professional charter brokerage environment or executive aviation office",
-              title: "Air Charter Brokerages",
-              body: "Support charter sales teams with inquiry qualification, quotation administration, prospect follow-ups, customer communication and CRM workflows.",
-            },
-            {
-              id: "AV-06",
-              label: "Business aviation fleet or sophisticated aircraft hangar environment",
-              title: "Aircraft Management Companies",
-              body: "Provide dedicated remote personnel for client communications, administrative coordination, customer records and non-regulated commercial support workflows. Includes corporate flight departments.",
-            },
+            { img: null, placeholderId: "AV-03", alt: "Commercial passenger aircraft at international airport", title: "Commercial & Regional Airlines", body: "Support passenger communication, reservation administration, customer experience operations and service continuity across commercial, regional and low-cost airline operations." },
+            { img: null, placeholderId: "AV-04", alt: "Premium private jet positioned outside executive aviation terminal", title: "Private Jet & Charter Operators", body: "Extend your client service and commercial capabilities with charter inquiry handling, reservation coordination, VIP passenger assistance and after-hours operational support. Includes private jet and helicopter charter operators." },
+            { img: "/images/travel/av-charter-lounge.jpg", placeholderId: null, alt: "Aviation executives in private terminal lounge discussing charter operations", title: "Air Charter Brokerages", body: "Support charter sales teams with inquiry qualification, quotation administration, prospect follow-ups, customer communication and CRM workflows." },
+            { img: "/images/travel/av-hangar.jpg", placeholderId: null, alt: "Business aviation fleet inside a modern aircraft hangar", title: "Aircraft Management Companies", body: "Provide dedicated remote personnel for client communications, administrative coordination, customer records and non-regulated commercial support workflows. Includes corporate flight departments." },
           ].map((sector) => (
             <div key={sector.title} className="overflow-hidden rounded-sm border border-line bg-paper">
-              <ImagePlaceholder
-                id={sector.id}
-                label={sector.label}
-                className="aspect-video w-full"
-              />
+              {sector.img ? (
+                <Image src={sector.img} alt={sector.alt} width={800} height={450} className="aspect-video w-full object-cover" />
+              ) : (
+                <ImagePlaceholder id={sector.placeholderId!} label={sector.alt} className="aspect-video w-full" />
+              )}
               <div className="p-6">
                 <h3 className="text-base font-semibold text-ink">{sector.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{sector.body}</p>
@@ -298,10 +283,11 @@ export default function AirlineOperationsPage() {
       <section className="border-y border-line/30 bg-ink">
         <div className="container grid gap-0 lg:grid-cols-2">
           <div className="relative min-h-[400px] lg:min-h-0">
-            <ImagePlaceholder
-              id="AV-07"
-              label="Premium private jet interior featuring understated luxury and executive travel environment"
-              className="absolute inset-0"
+            <Image
+              src="/images/travel/av-private-dusk.jpg"
+              alt="Premium private jet at dusk on illuminated apron"
+              fill
+              className="object-cover"
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-16 md:px-10 lg:py-20 xl:px-14">

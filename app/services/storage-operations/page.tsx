@@ -5,7 +5,7 @@ import {
   PhoneCall, CalendarCheck, ConciergeBell, Lock, CreditCard, FileText,
   Wrench, LayoutGrid, Bot, Users, Warehouse, Container, Zap, Luggage,
   PlaneTakeoff, Network, Car, Briefcase, TrendingUp, Clock, Building2,
-  ArrowRight, CheckCircle2, ShieldCheck, Layers, Settings2, BarChart3,
+  ArrowRight, CheckCircle2, ShieldCheck, Layers, Settings2, BarChart3, Globe,
 } from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
 import { CtaSection } from "@/components/site/cta-section";
@@ -56,6 +56,7 @@ const SERVICES = [
   { name: "Multi-Location Operations", description: "Centralised customer support and operational coordination across multiple facilities.", icon: LayoutGrid },
   { name: "AI Human Escalation", description: "Human intervention when AI agents, automated lockers or self-service systems require assistance.", icon: Bot },
   { name: "Dedicated Remote Staffing", description: "Dedicated storage administrators, sales representatives and customer support professionals.", icon: Users },
+  { name: "White-Label Customer Support", description: "Deliver customer support under your brand for storage operators, locker networks and technology providers, with flexible coverage across multiple locations and markets.", icon: Globe },
 ];
 
 const INDUSTRIES = [

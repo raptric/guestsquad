@@ -60,6 +60,10 @@ The property retains authority over rates, compensation exceptions, security and
 - [Vacation Rental Answering Service](https://guestsquad.com/services/vacation-rental-answering-service): Remote guest support for short-term rental portfolios, including arrival assistance, calls, booking-channel messages and local team coordination.
 - [All Hospitality Services](https://guestsquad.com/services): Overview of the three core service arrangements and specialist options.
 
+## Restaurant Operations
+
+- [Restaurant Answering & Reservations Service](https://guestsquad.com/services/restaurant-operations): 24/7 restaurant call answering, reservations management, omnichannel guest communications and remote operational staffing for independent restaurants, fine dining venues, multi-location restaurant groups, hotel restaurants, private dining venues, bars, beach clubs and catering businesses. Covers reservation enquiries, table bookings, after-hours answering, private dining and event enquiries, guest relations and AI human escalation support. Compatible with OpenTable, Resy, SevenRooms, Tock, TheFork, Eat App, Quandoo, ResDiary, TableCheck, Zenchef and other reservation platforms. Works alongside Toast, Square for Restaurants, Lightspeed Restaurant and Oracle MICROS. White-label support available for restaurant technology providers. Two-week trial available.
+
 ## Storage & Locker Operations
 
 - [Self-Storage & Locker Operations Outsourcing](https://guestsquad.com/services/storage-operations): 24/7 customer support, rental sales, remote facility operations and dedicated staffing for self-storage operators, automated storage facilities and smart locker networks. Covers unmanned facilities, smart locker networks, container storage, vehicle storage and luggage storage businesses. White-label support available for locker technology providers. Compatible with Stora, SiteLink, Storeganise, storEDGE, 6Storage, Kinnovis, Tenant Inc., Storage Commander and other storage management platforms. Two-week trial available.

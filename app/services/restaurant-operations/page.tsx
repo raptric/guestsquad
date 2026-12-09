@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     description:
       "Outsource restaurant answering, reservations and guest communications with Guest Squad. Live human support, 24/7 coverage and dedicated remote staffing.",
     path: PATH,
-    ogImageAlt: "Guest Squad — 24/7 restaurant answering service and reservations management for restaurants and dining venues.",
+    ogImageAlt: "Guest Squad — 24/7 restaurant answering service, reservations management and remote guest operations for restaurants and dining venues.",
   }),
   openGraph: {
     ...buildMetadata({
@@ -40,19 +40,19 @@ export const metadata: Metadata = {
     title: "Restaurant Answering & Reservations Service | Guest Squad",
     description: "Fully managed guest communications, reservations and remote staffing for restaurants, dining venues and multi-location restaurant groups.",
   },
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 const SERVICES = [
   {
     icon: PhoneCall,
-    title: "Restaurant Call Answering",
+    title: "Restaurant Phone Answering Service",
     description:
       "Live human answering for incoming calls, general enquiries, opening hours, menu questions and guest requests using your restaurant's approved information and brand voice.",
   },
   {
     icon: CalendarCheck,
-    title: "Reservations & Table Booking Management",
+    title: "Outsourced Restaurant Reservations & Table Bookings",
     description:
       "Manage reservation enquiries, availability checks, new bookings, amendments, cancellations, confirmations and waitlist communications within your approved reservation workflows.",
   },
@@ -314,13 +314,6 @@ export default function RestaurantOperationsPage() {
             <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_hero">
               Book a Discovery Call
             </RestaurantDiscoveryButton>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-paper/30 px-6 py-3 text-sm font-medium text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
-            >
-              Explore Our Services
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
           <div className="mt-12 flex flex-wrap gap-8 border-t border-paper/15 pt-10">
             {[
@@ -373,7 +366,7 @@ export default function RestaurantOperationsPage() {
       <Section id="our-services">
         <SectionHeading
           eyebrow="Our Services"
-          title="End-to-End Restaurant Guest Operations"
+          title="Restaurant Call Center & Guest Operations Services"
           description="From the first reservation enquiry to post-visit guest communications, our remote teams support the customer-facing operations that keep your restaurant running smoothly."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -423,6 +416,7 @@ export default function RestaurantOperationsPage() {
                     src={ind.image}
                     alt={ind.name}
                     fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-paper/90 shadow-sm">
@@ -438,6 +432,66 @@ export default function RestaurantOperationsPage() {
           })}
         </div>
       </Section>
+
+      {/* ── MULTI-LOCATION ── */}
+      <section className="bg-ink py-16 md:py-20">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                For Restaurant Groups
+              </p>
+              <h2 className="text-3xl font-medium leading-snug text-paper lg:text-4xl">
+                One Reservations Desk. Every Location.
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-paper/70">
+                Centralize guest communications and reservations across your restaurant portfolio without maintaining a separate reservations team at every location. Guest Squad provides consistent service standards while respecting the individual policies, menus and booking requirements of each venue.
+              </p>
+              <ul className="mt-6 flex flex-col gap-3">
+                {[
+                  "Centralized call handling across all venues",
+                  "Location-specific reservation workflows and policies",
+                  "Private dining and group enquiry management",
+                  "Cross-location availability enquiries where authorized",
+                  "Consistent guest communication standards",
+                  "Consolidated reporting and performance oversight",
+                  "Flexible coverage as new locations are added",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-paper/75">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <RestaurantDiscoveryButton variant="gold" ctaLocation="restaurant_multilocation_cta">
+                  Book a Discovery Call
+                </RestaurantDiscoveryButton>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-paper/10 bg-paper/5 p-8">
+              <div className="mb-6 flex justify-center">
+                <div className="rounded-xl border border-gold/30 bg-gold/10 px-6 py-4 text-center">
+                  <Network className="mx-auto mb-2 h-8 w-8 text-gold" />
+                  <p className="text-sm font-semibold text-paper">Guest Squad Operations Desk</p>
+                  <p className="mt-1 text-xs text-paper/60">Centralized guest communications</p>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="h-6 w-px bg-paper/20" />
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-3">
+                {["Location 1", "Location 2", "Location 3", "Location 4", "Location 5", "Location 6"].map((loc) => (
+                  <div key={loc} className="rounded-lg border border-paper/10 bg-paper/5 px-3 py-3 text-center">
+                    <Utensils className="mx-auto mb-1.5 h-4 w-4 text-paper/40" />
+                    <p className="text-xs text-paper/60">{loc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ── SERVICE DELIVERY ── */}
       <Section>

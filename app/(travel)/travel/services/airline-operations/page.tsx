@@ -164,13 +164,13 @@ export default function AirlineOperationsPage() {
             <h2 className="text-3xl font-medium leading-tight text-ink md:text-4xl">
               Precision in Every Interaction. Confidence in Every Operation.
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
               Aviation businesses operate in an environment where responsiveness, discretion and operational consistency are essential. Every passenger interaction and commercial inquiry contributes to the reputation of your organization.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
               Guest Squad provides managed customer operations and dedicated remote professionals to support passenger-facing, commercial and administrative workflows across commercial and private aviation.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
               Our delivery model is structured around your brand standards, authorized systems, service requirements and operational procedures, allowing your internal teams to focus on their core aviation responsibilities.
             </p>
             <ul className="mt-7 flex flex-col gap-3 border-t border-line pt-6">
@@ -612,10 +612,10 @@ export default function AirlineOperationsPage() {
             <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
               Your Standards. Our Commitment.
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-paper/65">
+            <p className="mt-5 text-base leading-relaxed text-paper/65">
               Explore a tailored operational partnership designed around your organization, your passengers and your commercial objectives.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-paper/65">
+            <p className="mt-3 text-base leading-relaxed text-paper/65">
               Whether you require additional passenger service capacity, dedicated charter sales support or a managed customer operations workstream, we can work with you to define the appropriate service model.
             </p>
             <div className="mt-8">

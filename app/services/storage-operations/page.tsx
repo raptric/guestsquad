@@ -459,31 +459,17 @@ export default function StorageOperationsPage() {
             </Link>
           </div>
 
-          {/* Two stacked images */}
-          <div className="flex flex-col gap-4">
-            <div className="relative h-52 overflow-hidden rounded-2xl">
-              <Image
-                src="/images/storage/self-service-kiosk.jpg"
-                alt="Customer using automated self-service storage kiosk"
-                fill
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-ink/10" />
-              <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
-                <p className="text-xs font-semibold text-ink">Self-service kiosk</p>
-              </div>
-            </div>
-            <div className="relative h-52 overflow-hidden rounded-2xl">
-              <Image
-                src="/images/storage/digital-access.jpg"
-                alt="Customer using digital access control at storage facility"
-                fill
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-ink/10" />
-              <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
-                <p className="text-xs font-semibold text-ink">Digital access control</p>
-              </div>
+          {/* Single image */}
+          <div className="relative h-[420px] overflow-hidden rounded-2xl">
+            <Image
+              src="/images/storage/storage-kiosk-couple.jpg"
+              alt="Customers using a self-service storage kiosk at an automated storage facility"
+              fill
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-ink/10" />
+            <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
+              <p className="text-xs font-semibold text-ink">Self-service storage kiosk</p>
             </div>
           </div>
         </div>

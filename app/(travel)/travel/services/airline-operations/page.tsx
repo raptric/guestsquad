@@ -96,10 +96,10 @@ export default function AirlineOperationsPage() {
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">
             Commercial &amp; Private Aviation
           </p>
-          <h1 className="text-4xl font-medium leading-tight text-paper md:text-5xl xl:text-[3.25rem]">
+          <h1 className="text-lg font-semibold text-paper/60 md:text-xl">
             Airline &amp; Aviation Operations Outsourcing
           </h1>
-          <p className="mt-5 text-2xl font-light leading-snug text-paper/80 md:text-3xl">
+          <p className="mt-2 text-4xl font-medium leading-tight text-paper md:text-5xl">
             Operational excellence. Beyond the flight.
           </p>
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-paper/65">

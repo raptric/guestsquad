@@ -312,7 +312,7 @@ export default function MarineCruisePage() {
                 "Customer experience specialists",
                 "Back-office operations staff",
               ],
-              link: null,
+              link: { href: TRAVEL_SITE.calendlyUrl, label: "Discuss Dedicated Staffing" },
             },
           ].map((model) => (
             <div key={model.title} className="rounded-xl border border-line bg-paper p-7">

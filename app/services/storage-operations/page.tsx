@@ -273,6 +273,41 @@ export default function StorageOperationsPage() {
         </div>
       </Section>
 
+      {/* ── DIFFERENTIATORS ────────────────────────────────── */}
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Why Guest Squad"
+              title="More Than a Storage Answering Service"
+              description="Guest Squad combines dedicated remote staffing and fully managed customer operations to support modern storage businesses. Unlike traditional answering services, our teams can work directly within your approved systems and workflows, assisting customers throughout their storage journey."
+            />
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {[
+              { text: "24/7 human customer support", icon: PhoneCall },
+              { text: "Technology-independent service delivery", icon: Settings2 },
+              { text: "Fully managed and dedicated staffing models", icon: Users },
+              { text: "Property-specific and operator-specific training", icon: FileText },
+              { text: "Multi-location operational coverage", icon: LayoutGrid },
+              { text: "Human fallback for automated systems", icon: Bot },
+              { text: "White-label service delivery", icon: Globe },
+              { text: "Flexible engagement and trial options", icon: Zap },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.text} className="flex items-start gap-3 rounded-xl border border-line bg-surface p-4">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10">
+                    <Icon className="h-4 w-4 text-gold-dark" />
+                  </div>
+                  <p className="text-sm font-medium text-ink leading-snug pt-1">{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+
       {/* ── INDUSTRIES ─────────────────────────────────────── */}
       <Section surface>
         <SectionHeading

@@ -147,10 +147,25 @@ export default function StorageOperationsPage() {
       <JsonLd
         data={[
           serviceSchema({
-            name: "Storage & Locker Operations Outsourcing",
-            description: "24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.",
+            name: "Self-Storage & Locker Operations Outsourcing",
+            serviceType: "Storage Customer Support and Remote Operations",
+            description: "Guest Squad provides 24/7 customer support, rental sales, remote facility operations and dedicated staffing for self-storage operators, automated storage facilities and smart locker networks. Services include inbound customer support, reservations, tenant administration, digital access assistance, AI human escalation and white-label support for locker technology providers.",
             path: PATH,
-            audienceTypes: ["Self-storage facility operators", "Luggage storage businesses", "Automated locker network operators", "Container storage businesses", "Airport and railway locker operators"],
+            audienceTypes: [
+              "Self-storage facility operators",
+              "Automated and unmanned storage facility operators",
+              "Smart locker network operators",
+              "Container storage businesses",
+              "Airport and railway locker operators",
+              "Luggage storage businesses",
+              "Vehicle, RV and boat storage operators",
+              "Commercial and business storage providers",
+              "Storage technology and locker solution providers",
+            ],
+            isRelatedTo: [
+              { "@id": "https://guestsquad.com/services/ai-human-escalation#service" },
+              { "@id": "https://guestsquad.com/services/dedicated-staffing#service" },
+            ],
           }),
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: "Storage & Locker Operations", path: PATH }]),
           faqSchema(FAQS),

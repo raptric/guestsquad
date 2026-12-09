@@ -206,7 +206,7 @@ export default function AirlineOperationsPage() {
           ].map((sector) => (
             <div key={sector.title} className="overflow-hidden rounded-sm border border-line bg-paper">
               {sector.img ? (
-                <Image src={sector.img} alt={sector.alt} width={800} height={450} className="aspect-video w-full object-cover" />
+                <Image src={sector.img} alt={sector.alt} width={800} height={450} className="h-48 w-full object-cover" />
               ) : (
                 <ImagePlaceholder id={sector.placeholderId!} label={sector.alt} className="aspect-video w-full" />
               )}

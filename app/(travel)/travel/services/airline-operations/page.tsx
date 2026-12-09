@@ -199,8 +199,8 @@ export default function AirlineOperationsPage() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {[
-            { img: null, placeholderId: "AV-03", alt: "Commercial passenger aircraft at international airport", title: "Commercial & Regional Airlines", body: "Support passenger communication, reservation administration, customer experience operations and service continuity across commercial, regional and low-cost airline operations." },
-            { img: null, placeholderId: "AV-04", alt: "Premium private jet positioned outside executive aviation terminal", title: "Private Jet & Charter Operators", body: "Extend your client service and commercial capabilities with charter inquiry handling, reservation coordination, VIP passenger assistance and after-hours operational support. Includes private jet and helicopter charter operators." },
+            { img: "/images/travel/av-commercial.jpg", placeholderId: null, alt: "Commercial aircraft at international airport terminal at sunset", title: "Commercial & Regional Airlines", body: "Support passenger communication, reservation administration, customer experience operations and service continuity across commercial, regional and low-cost airline operations." },
+            { img: "/images/travel/av-private-dusk.jpg", placeholderId: null, alt: "Premium private jet at dusk on illuminated airport apron", title: "Private Jet & Charter Operators", body: "Extend your client service and commercial capabilities with charter inquiry handling, reservation coordination, VIP passenger assistance and after-hours operational support. Includes private jet and helicopter charter operators." },
             { img: "/images/travel/av-charter-lounge.jpg", placeholderId: null, alt: "Aviation executives in private terminal lounge discussing charter operations", title: "Air Charter Brokerages", body: "Support charter sales teams with inquiry qualification, quotation administration, prospect follow-ups, customer communication and CRM workflows." },
             { img: "/images/travel/av-hangar.jpg", placeholderId: null, alt: "Business aviation fleet inside a modern aircraft hangar", title: "Aircraft Management Companies", body: "Provide dedicated remote personnel for client communications, administrative coordination, customer records and non-regulated commercial support workflows. Includes corporate flight departments." },
           ].map((sector) => (
@@ -275,7 +275,7 @@ export default function AirlineOperationsPage() {
           ))}
         </div>
         <p className="mt-6 text-xs text-ink-muted border-t border-line pt-5">
-          All specialist booking, ticketing and passenger workflows operate within the client's authorized systems and agreed procedures. Guest Squad does not provide flight dispatch, aircraft operational control, flight planning, crew scheduling decisions, airworthiness determinations or independent regulated ticketing activities.
+          All specialist booking, ticketing and passenger workflows operate within the client&apos;s authorized systems and agreed procedures. Guest Squad does not provide flight dispatch, aircraft operational control, flight planning, crew scheduling decisions, airworthiness determinations or independent regulated ticketing activities.
         </p>
       </Section>
 
@@ -284,8 +284,8 @@ export default function AirlineOperationsPage() {
         <div className="container grid gap-0 lg:grid-cols-2">
           <div className="relative min-h-[400px] lg:min-h-0">
             <Image
-              src="/images/travel/av-private-dusk.jpg"
-              alt="Premium private jet at dusk on illuminated apron"
+              src="/images/travel/av-interior.jpg"
+              alt="Premium private jet interior with luxury leather seating and bespoke cabinetry"
               fill
               className="object-cover"
             />
@@ -301,7 +301,7 @@ export default function AirlineOperationsPage() {
               In private aviation, every interaction reflects the quality and reputation of your brand. Clients expect responsiveness, discretion and professional attention throughout their journey.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-paper/65">
-              Guest Squad supports private aviation businesses with commercial assistance, charter inquiry management and client service operations designed around your organization's standards.
+              Guest Squad supports private aviation businesses with commercial assistance, charter inquiry management and client service operations designed around your organization&apos;s standards.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-paper/65">
               From after-hours charter inquiries to dedicated client service personnel, our delivery models provide additional operational capacity while preserving your brand identity and customer relationships.
@@ -598,10 +598,11 @@ export default function AirlineOperationsPage() {
             <p className="mt-5 text-xs text-paper/35 tracking-wide">Confidential. Tailored. Professionally Managed.</p>
           </div>
           <div className="relative min-h-[300px] lg:min-h-0">
-            <ImagePlaceholder
-              id="AV-08"
-              label="Cinematic aviation landscape, executive aircraft wing or premium aircraft exterior at dusk"
-              className="absolute inset-0"
+            <Image
+              src="/images/travel/av-cta.jpg"
+              alt="Premium private jet on reflective apron at golden hour"
+              fill
+              className="object-cover"
             />
           </div>
         </div>

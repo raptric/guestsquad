@@ -113,7 +113,7 @@ export default function AirlineOperationsPage() {
               href={TRAVEL_SITE.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center rounded bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
             >
               Discuss Your Requirements
             </a>
@@ -335,7 +335,7 @@ export default function AirlineOperationsPage() {
                 href={TRAVEL_SITE.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center rounded border border-gold-dark/60 px-7 text-sm font-medium text-gold-dark transition-colors hover:border-gold-dark hover:bg-gold-dark/10"
+                className="inline-flex h-11 items-center justify-center rounded-md border border-gold-dark/60 px-7 text-sm font-medium text-gold-dark transition-colors hover:border-gold-dark hover:bg-gold-dark/10"
               >
                 Discuss Private Aviation Support
               </a>
@@ -561,7 +561,7 @@ export default function AirlineOperationsPage() {
             href={TRAVEL_SITE.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center rounded bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
           >
             Discuss Your Operational Requirements
           </a>
@@ -590,10 +590,10 @@ export default function AirlineOperationsPage() {
               <p className="text-sm font-medium text-ink">Ready to get started?</p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Schedule a consultation to discuss your aviation operations requirements.</p>
               <a
-                href="TRAVEL_CALENDLY_URL"
+                href={TRAVEL_SITE.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex h-9 w-full items-center justify-center rounded bg-gold-dark text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-md bg-gold-dark text-sm font-medium text-paper transition-opacity hover:opacity-90"
               >
                 Book a Consultation
               </a>
@@ -623,7 +623,7 @@ export default function AirlineOperationsPage() {
                 href={TRAVEL_SITE.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center rounded bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
               >
                 Schedule a Consultation
               </a>

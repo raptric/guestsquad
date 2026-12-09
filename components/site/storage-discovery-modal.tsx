@@ -135,6 +135,7 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
       });
       setPrefill({ name, email });
       setStatus("done");
+      trackEvent("storage_discovery_calendly_shown", { cta_location: ctaLocation || "unknown", page_path: window.location.pathname });
     } catch {
       setStatus("error");
       trackEvent("storage_discovery_form_error", {
@@ -192,6 +193,7 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
                   <a
                     href="mailto:info@guestsquad.com"
                     className="text-gold-dark underline underline-offset-2 hover:text-gold"
+                    onClick={() => trackEvent("storage_discovery_email_click", { cta_location: ctaLocation || "unknown" })}
                   >
                     Email us directly
                   </a>{" "}

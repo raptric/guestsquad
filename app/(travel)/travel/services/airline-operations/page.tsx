@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
+import { ShieldCheck, BadgeCheck, GitBranch, GraduationCap, BarChart2, RefreshCw, Users, CalendarCheck, TrendingUp, AlertTriangle, Star, FolderOpen } from "lucide-react";
 
 const PATH = "/travel/services/airline-operations";
 
@@ -147,7 +148,7 @@ export default function AirlineOperationsPage() {
       {/* Section 02 — Corporate Introduction */}
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="overflow-hidden rounded-sm">
+          <div className="overflow-hidden rounded-xl">
             <Image
               src="/images/travel/av-fbo-interior.jpg"
               alt="Luxury FBO terminal interior overlooking aircraft on the apron"
@@ -204,7 +205,7 @@ export default function AirlineOperationsPage() {
             { img: "/images/travel/av-charter-lounge.jpg", placeholderId: null, alt: "Aviation executives in private terminal lounge discussing charter operations", title: "Air Charter Brokerages", body: "Support charter sales teams with inquiry qualification, quotation administration, prospect follow-ups, customer communication and CRM workflows." },
             { img: "/images/travel/av-hangar.jpg", placeholderId: null, alt: "Business aviation fleet inside a modern aircraft hangar", title: "Aircraft Management Companies", body: "Provide dedicated remote personnel for client communications, administrative coordination, customer records and non-regulated commercial support workflows. Includes corporate flight departments." },
           ].map((sector) => (
-            <div key={sector.title} className="overflow-hidden rounded-sm border border-line bg-paper">
+            <div key={sector.title} className="overflow-hidden rounded-xl border border-line bg-paper">
               {sector.img ? (
                 <Image src={sector.img} alt={sector.alt} width={800} height={450} className="h-48 w-full object-cover" />
               ) : (
@@ -230,42 +231,51 @@ export default function AirlineOperationsPage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
+              icon: <Users className="h-4 w-4 text-gold-dark" />,
               title: "Passenger Experience Operations",
               body: "Support passengers before, during and after their journey with professional communication across approved customer service channels.",
               items: ["Passenger inquiry handling", "Pre-departure assistance", "Baggage policy information", "Special service request intake", "Post-flight customer communication"],
             },
             {
+              icon: <CalendarCheck className="h-4 w-4 text-gold-dark" />,
               title: "Reservations & Booking Administration",
               body: "Support authorized reservation workflows, booking records and passenger requests within your existing systems and procedures.",
               items: ["Flight reservation assistance", "Booking record administration", "Approved amendments and cancellations", "Corporate and group reservations", "Reservation confirmation follow-ups"],
             },
             {
+              icon: <TrendingUp className="h-4 w-4 text-gold-dark" />,
               title: "Charter Sales Support",
               body: "Extend the capacity of your charter sales team through professional inquiry handling and structured commercial support.",
               items: ["Charter lead qualification", "Availability inquiry coordination", "Quotation preparation assistance", "Sales follow-ups", "CRM and prospect administration"],
             },
             {
+              icon: <AlertTriangle className="h-4 w-4 text-gold-dark" />,
               title: "Disruption & Passenger Communication",
               body: "Provide additional customer communication capacity during irregular operations, helping passengers remain informed while your authorized operational teams manage the disruption.",
               items: ["Passenger notification support", "Schedule change communication", "Approved rebooking assistance", "Customer case administration", "Escalation to designated airline personnel"],
             },
             {
+              icon: <Star className="h-4 w-4 text-gold-dark" />,
               title: "VIP & Executive Client Services",
               body: "Support premium passenger experiences through discreet, professional and personalized communication aligned with your organization's service standards.",
               items: ["VIP client communication", "Passenger preference administration", "Itinerary assistance", "Approved concierge coordination", "After-hours executive client support"],
             },
             {
+              icon: <FolderOpen className="h-4 w-4 text-gold-dark" />,
               title: "Aviation Back-Office Operations",
               body: "Reduce administrative workloads through structured support for routine commercial and customer operations workflows.",
               items: ["Customer and reservation records", "Documentation administration", "Claims and refund request intake", "Customer case management", "Commercial workflow coordination"],
             },
           ].map((cap) => (
-            <div key={cap.title} className="rounded-sm border border-line bg-surface p-6">
+            <div key={cap.title} className="rounded-xl border border-line bg-surface p-6">
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-gold-dark/10">
+                {cap.icon}
+              </div>
               <h3 className="text-sm font-semibold text-ink">{cap.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft">{cap.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
               <ul className="mt-4 flex flex-col gap-1.5">
                 {cap.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-xs text-ink-soft">
+                  <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-dark/70" />
                     {item}
                   </li>
@@ -345,32 +355,40 @@ export default function AirlineOperationsPage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
+              icon: <ShieldCheck className="h-4 w-4 text-gold-dark" />,
               title: "Confidentiality & Data Protection",
               body: "Service arrangements can incorporate confidentiality agreements, agreed data-handling procedures and client-defined access requirements appropriate to the contracted scope.",
             },
             {
+              icon: <BadgeCheck className="h-4 w-4 text-gold-dark" />,
               title: "Quality Assurance",
               body: "Documented procedures, interaction reviews, performance feedback and agreed quality assessment processes support consistent service delivery.",
             },
             {
+              icon: <GitBranch className="h-4 w-4 text-gold-dark" />,
               title: "Defined Escalation Frameworks",
               body: "Establish clear authorization boundaries, escalation ownership and decision-making procedures for customer and operational exceptions.",
             },
             {
+              icon: <GraduationCap className="h-4 w-4 text-gold-dark" />,
               title: "Role-Specific Training",
               body: "Personnel are recruited, qualified and trained according to your aviation products, systems, customer policies, brand standards and assigned responsibilities.",
             },
             {
+              icon: <BarChart2 className="h-4 w-4 text-gold-dark" />,
               title: "Performance Governance",
               body: "Agree on service levels, operational reporting requirements, performance indicators and structured service review arrangements.",
             },
             {
+              icon: <RefreshCw className="h-4 w-4 text-gold-dark" />,
               title: "Operational Continuity",
               body: "Define coverage requirements, backup arrangements and service continuity procedures according to the contracted operational scope.",
             },
           ].map((gov) => (
-            <div key={gov.title} className="rounded-sm border border-line bg-paper p-6">
-              <div className="mb-3 h-px w-6 bg-gold-dark/50" />
+            <div key={gov.title} className="rounded-xl border border-line bg-paper p-6">
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-gold-dark/10">
+                {gov.icon}
+              </div>
               <h3 className="text-sm font-semibold text-ink">{gov.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{gov.body}</p>
             </div>
@@ -458,7 +476,7 @@ export default function AirlineOperationsPage() {
               cta: "Discuss Dedicated Staffing",
             },
           ].map((model) => (
-            <div key={model.title} className="rounded-sm border border-line bg-paper p-7">
+            <div key={model.title} className="rounded-xl border border-line bg-paper p-7">
               <h3 className="text-base font-semibold text-gold-dark">{model.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{model.body}</p>
               <ul className="mt-4 flex flex-col gap-2">
@@ -486,7 +504,7 @@ export default function AirlineOperationsPage() {
             { title: "Overflow & Surge Support", body: "Provide additional capacity during demand spikes, seasonal peaks and passenger communication surges." },
             { title: "24/7 Operations", body: "Maintain continuous coverage for agreed commercial and customer operations workflows." },
           ].map((opt) => (
-            <div key={opt.title} className="rounded-sm border border-line bg-surface p-5">
+            <div key={opt.title} className="rounded-xl border border-line bg-surface p-5">
               <p className="text-xs font-semibold text-ink">{opt.title}</p>
               <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{opt.body}</p>
             </div>
@@ -531,10 +549,10 @@ export default function AirlineOperationsPage() {
               body: "Monitor agreed performance indicators, review service quality, conduct governance discussions and refine workflows as operational requirements evolve.",
             },
           ].map((s, i) => (
-            <div key={s.step} className={`relative flex flex-col border-line bg-paper p-6 ${i > 0 ? "border-t lg:border-l lg:border-t-0" : "border"} ${i === 0 ? "rounded-l-sm border" : i === 4 ? "border border-l-0 rounded-r-sm lg:rounded-l-none" : "border border-l-0"}`}>
+            <div key={s.step} className={`relative flex flex-col border-line bg-paper p-6 ${i > 0 ? "border-t lg:border-l lg:border-t-0" : "border"} ${i === 0 ? "rounded-l-xl border" : i === 4 ? "border border-l-0 rounded-r-xl lg:rounded-l-none" : "border border-l-0"}`}>
               <span className="mb-3 text-2xl font-light text-gold-dark/50">{s.step}</span>
               <h3 className="text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft">{s.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
             </div>
           ))}
         </div>
@@ -551,21 +569,36 @@ export default function AirlineOperationsPage() {
       </Section>
 
       {/* Section 10 — FAQ */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <div>
-            <SectionHeading eyebrow="FAQ" title="Frequently Asked Questions" />
-            <div className="mt-8 border-t border-line pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
-              <div className="flex flex-col gap-2">
-                <a href="/travel/services/travel-agencies" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Travel Agencies &amp; Air Ticketing</a>
-                <a href="/travel/services/ground-transportation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Ground Transportation</a>
-                <a href="/travel/services/marine-cruise" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Marine &amp; Cruise</a>
-                <a href="/travel/services" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">All Travel Services</a>
-              </div>
+      <Section surface>
+        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
+          <div className="rounded-xl border border-line bg-paper p-7">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Frequently Asked Questions</p>
+            <h2 className="text-2xl font-medium text-ink">Airline &amp; Aviation Operations FAQs</h2>
+            <div className="mt-6">
+              <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>
           </div>
-          <FaqAccordion items={FAQS} defaultOpenCount={1} />
+          <div className="rounded-xl border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Related Services</p>
+            <div className="flex flex-col gap-2.5">
+              <a href="/travel/services/travel-agencies" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Travel Agencies &amp; Air Ticketing</a>
+              <a href="/travel/services/ground-transportation" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Ground Transportation</a>
+              <a href="/travel/services/marine-cruise" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Marine &amp; Cruise</a>
+              <a href="/travel/services" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">All Travel Services</a>
+            </div>
+            <div className="mt-6 border-t border-line pt-6">
+              <p className="text-sm font-medium text-ink">Ready to get started?</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">Schedule a consultation to discuss your aviation operations requirements.</p>
+              <a
+                href="TRAVEL_CALENDLY_URL"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex h-9 w-full items-center justify-center rounded bg-gold-dark text-sm font-medium text-paper transition-opacity hover:opacity-90"
+              >
+                Book a Consultation
+              </a>
+            </div>
+          </div>
         </div>
       </Section>
 

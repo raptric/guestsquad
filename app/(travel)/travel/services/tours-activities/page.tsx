@@ -396,9 +396,9 @@ export default function ToursActivitiesPage() {
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
-                <a href="/travel/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Travel Staffing</a>
-                <a href="/travel/services/ai-human-escalation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">AI Human Escalation</a>
-                <a href="/travel/services/destination-management" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Destination Management</a>
+                <a href="/travel/services/marine-cruise" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Marine &amp; Cruise</a>
+                <a href="/travel/services/ground-transportation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Ground Transportation</a>
+                <a href="/travel/services/travel-agencies" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Travel Agencies &amp; Air Ticketing</a>
                 <a href="/travel/contact" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Discuss your operations requirements</a>
               </div>
             </div>

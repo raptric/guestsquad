@@ -287,12 +287,6 @@ export default function TravelAgenciesPage() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-ink-soft">
-          Managing destination logistics, local suppliers or group arrivals?{" "}
-          <a href="/travel/services/destination-management" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-            Explore our Destination Management Operations services.
-          </a>
-        </p>
       </Section>
 
       {/* Operational scenarios */}
@@ -401,7 +395,7 @@ export default function TravelAgenciesPage() {
                 "Back-office coordinators",
                 "Corporate travel support agents",
               ],
-              link: "/travel/services/dedicated-staffing",
+              link: null,
               cta: "Explore Dedicated Staffing",
             },
           ].map((model) => (
@@ -498,9 +492,9 @@ export default function TravelAgenciesPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
                 <a href="/travel/services/airline-operations" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Airline Operations</a>
-                <a href="/travel/services/destination-management" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Destination Management</a>
-                <a href="/travel/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Travel Staffing</a>
                 <a href="/travel/services/tours-activities" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Tours &amp; Activities</a>
+                <a href="/travel/services/marine-cruise" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Marine &amp; Cruise</a>
+                <a href="/travel/services/ground-transportation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Ground Transportation</a>
               </div>
             </div>
           </div>

@@ -54,33 +54,6 @@ export const TRAVEL_SERVICES: TravelService[] = [
       "Client-facing support, itinerary inquiries, booking changes, and destination information for travel agencies, destination management companies, and inbound tour operators.",
   },
   {
-    slug: "dedicated-staffing",
-    title: "Dedicated Travel Staffing",
-    shortTitle: "Dedicated Staffing",
-    category: "additional",
-    tagline: "Dedicated Guest Squad team members embedded in your travel operation.",
-    description:
-      "Guest Squad places trained travel professionals directly with your business — handling reservations, guest communication, and operations support as a dedicated extension of your team.",
-  },
-  {
-    slug: "destination-management",
-    title: "Destination Management Support",
-    shortTitle: "Destination Management",
-    category: "additional",
-    tagline: "On-ground support, supplier coordination, and guest communication for destination management operations.",
-    description:
-      "Operational support for destination management companies: supplier coordination, group arrival communication, itinerary management, and real-time guest assistance.",
-  },
-  {
-    slug: "ai-human-escalation",
-    title: "AI Human Escalation — Travel",
-    shortTitle: "AI Escalation",
-    category: "additional",
-    tagline: "Human backup for AI chatbots and virtual assistants in travel operations.",
-    description:
-      "When your AI assistant or chatbot can't resolve a guest situation, Guest Squad agents step in. Live escalation coverage so automated systems never leave a traveller stranded.",
-  },
-  {
     slug: "airline-operations",
     title: "Airline & Aviation Operations",
     shortTitle: "Airline Operations",

@@ -362,8 +362,8 @@ export default function GroundTransportationPage() {
                 "Flexible shift arrangements",
                 "Scalable staffing capacity",
               ],
-              link: "/travel/services/dedicated-staffing",
-              cta: "Explore Dedicated Staffing",
+              link: null,
+              cta: "Discuss Dedicated Staffing",
             },
           ].map((model) => (
             <div key={model.title} className="rounded-xl border border-line bg-paper p-7">
@@ -461,7 +461,7 @@ export default function GroundTransportationPage() {
               <div className="flex flex-col gap-2">
                 <a href="/travel/services/tours-activities" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Tours &amp; Activities</a>
                 <a href="/travel/services/travel-agencies" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Travel Agencies &amp; Air Ticketing</a>
-                <a href="/travel/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Travel Staffing</a>
+                <a href="/travel/services/airline-operations" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Airline Operations</a>
               </div>
             </div>
           </div>

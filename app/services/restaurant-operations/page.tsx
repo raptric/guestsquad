@@ -581,12 +581,12 @@ export default function RestaurantOperationsPage() {
           </div>
           <div className="relative h-[420px] overflow-hidden rounded-2xl">
             <Image
-              src="/images/restaurant/fine-dining.jpg"
-              alt="Elegant fine dining restaurant interior with premium table setting"
+              src="/images/restaurant/restaurant-agent.jpg"
+              alt="Guest Squad hospitality agent handling restaurant guest calls and reservations"
               fill
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-ink/15" />
+            <div className="absolute inset-0 bg-ink/10" />
             <div className="absolute bottom-3 left-4 rounded-lg bg-paper/90 px-3 py-1.5">
               <p className="text-xs font-semibold text-ink">Human escalation desk support</p>
             </div>
@@ -625,8 +625,8 @@ export default function RestaurantOperationsPage() {
           </div>
           <div className="relative hidden h-[400px] overflow-hidden rounded-2xl lg:block">
             <Image
-              src="/images/restaurant/hotel-restaurant.jpg"
-              alt="Elegant hotel restaurant dining room with chandelier"
+              src="/images/restaurant/restaurant-reservation-tablet.jpg"
+              alt="Restaurant manager viewing table plan and reservation system on tablet"
               fill
               className="object-cover object-center"
             />

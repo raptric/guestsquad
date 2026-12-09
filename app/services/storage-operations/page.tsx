@@ -68,6 +68,7 @@ const INDUSTRIES = [
   { name: "Smart Locker Networks", description: "Connected lockers and unattended self-service storage networks.", icon: Network, image: "/images/storage/smart-locker-kiosk.jpg" },
   { name: "Vehicle, RV & Boat Storage", description: "Specialised vehicle storage facilities and long-term parking operators.", icon: Car, image: "/images/storage/rv-vehicle-storage.jpg" },
   { name: "Commercial & Business Storage", description: "Business inventory, document and commercial equipment storage providers.", icon: Briefcase, image: "/images/storage/self-storage-orange.jpg" },
+  { name: "Storage Technology & Locker Solution Providers", description: "Extend your technology offering with reliable human customer support. Guest Squad provides white-label operational assistance for storage software companies, automated locker manufacturers and access technology providers.", icon: Network, image: "/images/storage/digital-access.jpg" },
 ];
 
 const VALUE_PROPS = [

@@ -93,7 +93,7 @@ export default function AirlineOperationsPage() {
       {/* Section 01 — Premium Aviation Hero */}
       <section className="relative grid min-h-[600px] bg-ink lg:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-20 md:px-12 lg:py-28 xl:px-16">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
             Commercial &amp; Private Aviation
           </p>
           <h1 className="text-lg font-semibold text-paper/60 md:text-xl">
@@ -102,10 +102,10 @@ export default function AirlineOperationsPage() {
           <p className="mt-2 text-4xl font-medium leading-tight text-paper md:text-5xl">
             Operational excellence. Beyond the flight.
           </p>
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-paper/65">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-paper/70">
             Managed passenger operations, charter sales support and dedicated aviation professionals for commercial airlines and private aviation businesses.
           </p>
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-paper/65">
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/70">
             Guest Squad supports your customer-facing, commercial and administrative workflows through structured service delivery aligned with your brand, systems and operational standards.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -301,7 +301,7 @@ export default function AirlineOperationsPage() {
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-16 md:px-10 lg:py-20 xl:px-14">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.20em] text-gold-dark">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Private &amp; Business Aviation
             </p>
             <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
@@ -606,7 +606,7 @@ export default function AirlineOperationsPage() {
       <section className="border-t border-line/30 bg-ink">
         <div className="container grid gap-0 lg:grid-cols-2">
           <div className="flex flex-col justify-center px-0 py-16 pr-0 lg:py-20 lg:pr-12">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.20em] text-gold-dark">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Let&apos;s Discuss Your Aviation Operations
             </p>
             <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">

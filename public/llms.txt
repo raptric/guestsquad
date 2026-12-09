@@ -60,6 +60,10 @@ The property retains authority over rates, compensation exceptions, security and
 - [Vacation Rental Answering Service](https://guestsquad.com/services/vacation-rental-answering-service): Remote guest support for short-term rental portfolios, including arrival assistance, calls, booking-channel messages and local team coordination.
 - [All Hospitality Services](https://guestsquad.com/services): Overview of the three core service arrangements and specialist options.
 
+## Storage & Locker Operations
+
+- [Self-Storage & Locker Operations Outsourcing](https://guestsquad.com/services/storage-operations): 24/7 customer support, rental sales, remote facility operations and dedicated staffing for self-storage operators, automated storage facilities and smart locker networks. Covers unmanned facilities, smart locker networks, container storage, vehicle storage and luggage storage businesses. White-label support available for locker technology providers. Compatible with Stora, SiteLink, Storeganise, storEDGE, 6Storage, Kinnovis, Tenant Inc., Storage Commander and other storage management platforms. Two-week trial available.
+
 ## Specialist services
 
 - [Hotel Reservation Support](https://guestsquad.com/services/reservation-support): Assistance with reservation inquiries, quotes and permitted booking actions.

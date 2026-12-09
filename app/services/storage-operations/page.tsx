@@ -215,6 +215,15 @@ export default function StorageOperationsPage() {
         </div>
       </section>
 
+      {/* ── AEO DEFINITION ─────────────────────────────────── */}
+      <div className="border-b border-line bg-paper py-5">
+        <div className="container">
+          <p className="text-sm leading-relaxed text-ink-soft">
+            <strong className="font-semibold text-ink">Guest Squad</strong> is a specialised outsourcing provider offering 24/7 customer support, rental assistance, remote facility operations and dedicated staffing for self-storage operators, automated storage facilities and smart locker networks.
+          </p>
+        </div>
+      </div>
+
       {/* ── VALUE PROPS ────────────────────────────────────── */}
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">

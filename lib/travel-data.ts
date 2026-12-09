@@ -47,7 +47,7 @@ export const TRAVEL_SERVICES: TravelService[] = [
   {
     slug: "travel-agencies",
     title: "Travel Agency & DMC Support",
-    shortTitle: "Travel Agencies & DMC",
+    shortTitle: "Travel Agencies & Air Ticketing",
     category: "land",
     tagline: "Client services, itinerary support, and booking operations for travel agencies and destination management companies.",
     description:

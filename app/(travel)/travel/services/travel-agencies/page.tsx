@@ -168,7 +168,7 @@ export default function TravelAgenciesPage() {
             </div>
             <div className="flex flex-col items-center gap-1 px-6 text-center">
               <p className="text-lg font-semibold text-ink">Human-led</p>
-              <p className="text-xs text-ink-soft">Trained reservations &amp; ticketing</p>
+              <p className="text-xs text-ink-soft">Human-led reservations &amp; traveler support</p>
             </div>
             <div className="flex flex-col items-center gap-1 px-6 text-center">
               <p className="text-lg font-semibold text-ink">Flexible</p>
@@ -234,7 +234,7 @@ export default function TravelAgenciesPage() {
             { img: "/images/travel/ta-reservations.jpg", alt: "Travel reservations and sales consultant", title: "Reservations & Travel Sales", body: "Turn incoming travel inquiries into booking opportunities. Our teams assist with lead qualification, approved quotations, availability checks, holiday package reservations and sales follow-ups." },
             { img: "/images/travel/ta-air-ticketing.jpg", alt: "Air ticketing operations professional", title: "Air Ticketing & Flight Reservations", body: "Support flight searches, availability checks, fare inquiries, reservation administration and ticket servicing workflows according to your agency's approved procedures." },
             { img: "/images/travel/ta-itinerary.jpg", alt: "Travel itinerary planning and booking management", title: "Itinerary & Booking Management", body: "Assist with reservation confirmations, itinerary updates, hotel bookings, activity amendments and cancellations, keeping travel arrangements accurate and customers informed." },
-            { img: "/images/travel/ta-traveler.jpg", alt: "Traveler at airport departures board with phone", title: "24/7 Traveler Support", body: "Provide responsive traveler assistance before departure, throughout the journey and after returning. Handle inquiries, travel disruptions and urgent escalations according to your agency's procedures." },
+            { img: "/images/travel/ta-traveler.jpg", alt: "Traveler at airport departures board with phone", title: "24/7 Traveler Support", body: "Provide responsive traveler assistance before departure, throughout the journey and after returning. Handle inquiries, travel disruptions and urgent escalations according to your agency's procedures. Phone, email, live chat and WhatsApp support under your agency's brand." },
             { img: "/images/travel/ta-corporate.jpg", alt: "Corporate business traveler in premium lounge", title: "Corporate Travel Support", body: "Support travel management companies and corporate travel accounts with policy-based reservations, recurring travel requests, itinerary changes and account-specific operational requirements." },
             { img: "/images/travel/ta-back-office.jpg", alt: "Travel back-office operations team", title: "Travel Back-Office Operations", body: "Reduce administrative pressure on your travel consultants by outsourcing booking administration, supplier confirmations, customer records, documentation and post-booking workflows." },
           ].map((card) => (
@@ -387,7 +387,7 @@ export default function TravelAgenciesPage() {
                 "Customized procedures and escalation workflows",
                 "Flexible coverage arrangements",
               ],
-              link: null,
+              link: TRAVEL_SITE.calendlyUrl,
               cta: "Discuss Managed Operations",
             },
             {

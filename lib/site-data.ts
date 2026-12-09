@@ -95,6 +95,13 @@ export const SERVICES: ServiceSummary[] = [
     description:
       "Daily night audit, OTA reconciliation and guest billing support to catch revenue leakage before month-end.",
   },
+  {
+    slug: "storage-operations",
+    title: "Storage & Locker Operations Outsourcing",
+    shortTitle: "Storage & Locker Operations",
+    description:
+      "24/7 customer support, rental sales and remote operations for self-storage facilities, automated locker networks and unattended storage businesses.",
+  },
 ];
 
 export const PROPERTY_TYPES = [

@@ -39,7 +39,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/missed-booking-calculator": "2026-11-14",
 };
 
-const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service", "/services/storage-operations"];
+const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = STATIC_ROUTES;

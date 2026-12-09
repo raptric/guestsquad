@@ -588,7 +588,7 @@ export default function AirlineOperationsPage() {
             </div>
             <div className="mt-6 border-t border-line pt-6">
               <p className="text-sm font-medium text-ink">Ready to get started?</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">Schedule a consultation to discuss your aviation operations requirements.</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Schedule a consultation to discuss your aviation operations requirements.</p>
               <a
                 href="TRAVEL_CALENDLY_URL"
                 target="_blank"

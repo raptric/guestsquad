@@ -86,7 +86,7 @@ export default function MarineCruisePage() {
               Marine &amp; Cruise Outsourcing
             </p>
             <h1 className="text-lg font-semibold text-paper/60 md:text-xl">
-              Reservations &amp; Customer Support for Marine and Cruise Operators
+              Marine &amp; Cruise Reservations and Customer Support Outsourcing
             </h1>
             <p className="mt-2 text-4xl font-medium leading-tight text-paper md:text-5xl">
               You deliver exceptional voyages. We handle the operations behind them.
@@ -192,8 +192,8 @@ export default function MarineCruisePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { img: "marine-reservations.jpg", alt: "Marine reservations specialist reviewing booking availability on a computer", title: "Reservations & Booking Management", body: "Availability checks, pricing inquiries, reservations, booking confirmations and amendments across your fleet or sailing schedule." },
-            { img: "marine-charter-sales.jpg", alt: "Yacht charter representative discussing charter options with prospective customers", title: "Charter Sales & Lead Management", body: "Respond to charter inquiries, qualify leads, prepare approved quotations and follow up with prospective customers to support booking conversion." },
-            { img: "marine-customer-support.jpg", alt: "Professional customer support specialist working in a premium office environment", title: "24/7 Passenger & Guest Support", body: "Professional phone, email, live chat and WhatsApp support for passenger inquiries, special requests, cabin questions and general assistance." },
+            { img: "marine-charter-sales.jpg", alt: "Yacht charter representative discussing charter options with prospective customers", title: "Charter Sales & Lead Management", body: "Respond to private, group and corporate charter inquiries, qualify leads, prepare approved quotations and follow up with prospective customers to support booking conversion." },
+            { img: "marine-customer-support.jpg", alt: "Professional customer support specialist working in a premium office environment", title: "24/7 Passenger & Guest Support", body: "Professional phone, email, live chat and WhatsApp support for passenger inquiries, cabin preferences, dietary requirements, accessibility requests and special arrangements." },
             { img: "marine-embarkation.jpg", alt: "Passengers preparing to board a cruise ship or passenger vessel", title: "Pre-Departure & Embarkation Support", body: "Departure reminders, boarding information, transfer coordination, documentation guidance and arrival instructions." },
             { img: "marine-excursions.jpg", alt: "Cruise passengers enjoying a coastal shore excursion", title: "Excursions, Upgrades & Add-On Sales", body: "Support shore excursion reservations, cabin upgrades, onboard packages and supplementary services according to your approved sales procedures." },
             { img: "marine-back-office.jpg", alt: "Marine operations coordinator working with a computer and telephone", title: "Disruptions & Back-Office Operations", body: "Handle operator-approved weather updates, itinerary changes, cancellation requests, rebooking assistance, CRM administration and operational escalations." },
@@ -260,6 +260,9 @@ export default function MarineCruisePage() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-paper/65">
               We adapt to your operational environment without requiring unnecessary technology migration.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-paper/65">
+              For larger cruise and passenger transport operators, our teams can be trained on proprietary reservation systems and enterprise customer service platforms.
             </p>
             <p className="mt-6 text-xs text-paper/35">Platform support is subject to onboarding, training and access requirements.</p>
           </div>
@@ -376,7 +379,7 @@ export default function MarineCruisePage() {
             >
               Book a Discovery Call
             </a>
-            <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ No lock-in</p>
+            <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ Month-to-month service</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">

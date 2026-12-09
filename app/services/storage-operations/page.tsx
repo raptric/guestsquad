@@ -563,6 +563,9 @@ export default function StorageOperationsPage() {
                 <Link href="/services/ai-human-escalation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
                   <ArrowRight className="h-3 w-3" />AI Human Escalation
                 </Link>
+                <Link href="/contact" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
+                  <ArrowRight className="h-3 w-3" />Discuss your storage operations requirements
+                </Link>
               </div>
             </div>
           </div>

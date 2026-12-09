@@ -56,7 +56,7 @@ export const TRAVEL_SERVICES: TravelService[] = [
   {
     slug: "airline-operations",
     title: "Airline & Aviation Operations",
-    shortTitle: "Airline Operations",
+    shortTitle: "Airline & Aviation",
     category: "air",
     tagline: "Passenger communication, flight inquiry support, and operations assistance for airlines and aviation businesses.",
     description:

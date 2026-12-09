@@ -48,7 +48,7 @@ const INDUSTRIES_LINKS = [
   { label: "Tour Operators", href: "/travel/services/tours-activities", description: "Booking support and guest communication for tours and activities" },
   { label: "Ground Transport", href: "/travel/services/ground-transportation", description: "Dispatch and passenger support for transport fleets" },
   { label: "Travel Agencies & Air Ticketing", href: "/travel/services/travel-agencies", description: "Reservations, air ticketing and traveler support for travel agencies" },
-  { label: "Airlines & Aviation", href: "/travel/services/airline-operations", description: "Passenger operations support for regional and charter airlines" },
+  { label: "Airline & Aviation", href: "/travel/services/airline-operations", description: "Managed passenger operations and charter sales support for airlines and private aviation" },
 ];
 
 const NAV_LINKS = [

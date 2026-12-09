@@ -88,11 +88,11 @@ const FAQS = [
   },
   {
     q: "Can Guest Squad handle both phone calls and email inquiries?",
-    a: "Yes. Most tour and activity clients use Guest Squad for both phone and email channel coverage, depending on their setup.",
+    a: "Yes. We cover both phone and email channels depending on your setup and guest communication preferences.",
   },
   {
     q: "What does this cost for a tour operator?",
-    a: "Pricing depends on call volume, coverage hours, and the complexity of your product range. Book a discovery call and we can provide a figure within 24 hours.",
+    a: "Pricing depends on call volume, messaging volume, staffing size, and coverage hours. Book a discovery call and we can provide a tailored figure within 24 hours.",
   },
 ];
 
@@ -173,7 +173,7 @@ export default function ToursActivitiesPage() {
             </div>
             <div className="flex flex-col items-center gap-1 px-6 text-center">
               <p className="text-lg font-semibold text-ink">Human-led</p>
-              <p className="text-xs text-ink-soft">Professional travel agents</p>
+              <p className="text-xs text-ink-soft">Trained travel support specialists</p>
             </div>
             <div className="flex flex-col items-center gap-1 px-6 text-center">
               <p className="text-lg font-semibold text-ink">Scalable</p>
@@ -392,12 +392,13 @@ export default function ToursActivitiesPage() {
             >
               Book a Discovery Call
             </a>
-            <p className="mt-4 text-xs text-ink-muted">✓ Two-week trial available · ✓ Flexible coverage · ✓ No lock-in</p>
+            <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ No lock-in</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
                 <a href="/travel/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Travel Staffing</a>
                 <a href="/travel/services/ai-human-escalation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">AI Human Escalation</a>
+                <a href="/travel/services/destination-management" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Destination Management</a>
                 <a href="/travel/contact" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Discuss your operations requirements</a>
               </div>
             </div>

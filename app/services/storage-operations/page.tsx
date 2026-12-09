@@ -95,10 +95,12 @@ const STAFFING_FEATURES = [
 ];
 
 const AI_ESCALATION = [
-  "Human fallback for AI receptionists and chatbots",
-  "Support for digital access and self-service issues",
-  "Booking and payment exception handling",
-  "Escalation to local facility teams and technical providers",
+  "Digital access issues and code assistance",
+  "Booking and reservation assistance",
+  "Locker or kiosk troubleshooting",
+  "Payment-related enquiries",
+  "AI escalation handling",
+  "Coordination with authorised local teams",
 ];
 
 const PLATFORMS = [
@@ -411,10 +413,10 @@ export default function StorageOperationsPage() {
               Human Support for Automated & Unmanned Storage Facilities
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              Digital access, AI receptionists and automated booking platforms make storage businesses more efficient. But when customers encounter an issue that automation cannot resolve, they need someone who can help.
+              Automation allows storage operators to reduce on-site staffing and provide customers with convenient self-service access. However, customers still need reliable human assistance when technology cannot resolve their issues.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Guest Squad provides a reliable human support layer for automated storage facilities and locker networks.
+              Guest Squad provides the human support layer behind automated storage operations, helping operators maintain customer satisfaction and operational continuity without establishing their own round-the-clock support teams.
             </p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {AI_ESCALATION.map((item) => (

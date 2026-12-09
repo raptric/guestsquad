@@ -214,7 +214,7 @@ export default function StorageOperationsPage() {
           <div>
             <SectionHeading
               eyebrow="Your Remote Operations Partner"
-              title="Keep Your Facilities Running. Without the Overhead."
+              title="Remote Storage Operations Without the Overhead"
               description="Running a storage business requires more than providing space. Customers need timely assistance, seamless reservations, reliable access and support whenever issues arise. Guest Squad acts as an extension of your business, managing customer-facing and remote operational responsibilities while your team focuses on occupancy, expansion and profitability."
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -250,7 +250,7 @@ export default function StorageOperationsPage() {
       <Section id="our-services">
         <SectionHeading
           eyebrow="Our Services"
-          title="End-to-End Storage & Locker Operations"
+          title="Self-Storage Call Center & Remote Operations Services"
           description="One operational partner for your customer support, reservations, remote reception and back-office requirements."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -275,7 +275,7 @@ export default function StorageOperationsPage() {
       <Section surface>
         <SectionHeading
           eyebrow="Industries We Serve"
-          title="Built for Every Type of Storage Business"
+          title="Customer Support for Storage & Locker Operators"
           description="Whether your customers rent space for a few hours or several years, we adapt our operations to your business model."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -371,7 +371,7 @@ export default function StorageOperationsPage() {
             </div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Automation with a Human Touch</p>
             <h2 className="text-3xl font-medium leading-snug text-ink">
-              Automated Facilities Still Need Human Support.
+              Human Support for Automated & Unmanned Storage Facilities
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
               Digital access, AI receptionists and automated booking platforms make storage businesses more efficient. But when customers encounter an issue that automation cannot resolve, they need someone who can help.
@@ -429,7 +429,7 @@ export default function StorageOperationsPage() {
           <div>
             <SectionHeading
               eyebrow="Your Systems. Our People."
-              title="Work With Your Existing Technology"
+              title="Support for Your Existing Storage Management Software"
               description="No need to replace your existing software or disrupt your operations. Our teams are trained on your storage management systems, booking platforms, communication tools and access-control procedures during onboarding."
             />
             <div className="mt-8 grid grid-cols-3 gap-3">
@@ -497,7 +497,7 @@ export default function StorageOperationsPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
           <div className="rounded-xl border border-line bg-paper p-7">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Frequently Asked Questions</p>
-            <h2 className="text-2xl font-medium text-ink">Storage operations questions, answered.</h2>
+            <h2 className="text-2xl font-medium text-ink">Storage Customer Support & Outsourcing FAQs</h2>
             <div className="mt-6">
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>

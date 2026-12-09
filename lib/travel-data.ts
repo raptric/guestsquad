@@ -89,15 +89,6 @@ export const TRAVEL_SERVICES: TravelService[] = [
     description:
       "Passenger support, flight inquiry handling, rebooking assistance, and operations communication for regional airlines, charter operators, and aviation businesses.",
   },
-  {
-    slug: "luggage-storage",
-    title: "Luggage Storage & Smart Locker Operations",
-    shortTitle: "Luggage Storage",
-    category: "additional",
-    tagline: "Guest support, booking assistance, and locker access coordination for luggage storage and smart locker operators.",
-    description:
-      "Customer support, booking management, locker access assistance, and lost-item coordination for luggage storage networks, smart locker operators, and left-luggage services at transit hubs.",
-  },
 ];
 
 export const TRAVEL_NAV_CATEGORIES = [

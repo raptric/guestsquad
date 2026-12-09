@@ -110,18 +110,11 @@ export default function TravelDedicatedStaffingPage() {
         ]}
       />
 
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Dedicated Staffing", path: PATH }]} />
+
       {/* Hero */}
       <section className="bg-ink py-20 md:py-28">
         <div className="container">
-          <div className="mb-6 text-paper/50">
-            <Breadcrumbs
-              items={[
-              { name: "Home", path: "/" },
-              { name: "Travel", path: "/travel" },
-              { name: "Dedicated Staffing", path: PATH },
-            ]}
-            />
-            </div>
           <div className="max-w-3xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Dedicated Staffing

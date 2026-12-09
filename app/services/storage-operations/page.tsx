@@ -16,12 +16,32 @@ import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { serviceSchema, breadcrumbSchema, faqSchema, buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Self Storage Call Center & Locker Support | Guest Squad",
-  description:
-    "24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.",
-  path: "/services/storage-operations",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Self Storage Call Center & Locker Support | Guest Squad",
+    description:
+      "Outsource 24/7 self-storage customer support, rental sales, remote reception and smart locker operations with Guest Squad. Two-week trial available.",
+    path: "/services/storage-operations",
+    ogImageAlt: "Guest Squad — 24/7 customer support and remote operations for self-storage facilities and smart locker networks.",
+  }),
+  openGraph: {
+    ...buildMetadata({
+      title: "Self Storage Call Center & Locker Support | Guest Squad",
+      description:
+        "Outsource 24/7 self-storage customer support, rental sales, remote reception and smart locker operations with Guest Squad. Two-week trial available.",
+      path: "/services/storage-operations",
+    }).openGraph,
+    title: "24/7 Self-Storage & Locker Customer Support | Guest Squad",
+    description:
+      "Fully managed storage operations, customer support and dedicated remote staffing for storage facilities and automated locker networks.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "24/7 Self-Storage & Locker Customer Support | Guest Squad",
+    description:
+      "Fully managed storage operations, customer support and dedicated remote staffing for storage facilities and automated locker networks.",
+  },
+};
 
 const PATH = "/services/storage-operations";
 

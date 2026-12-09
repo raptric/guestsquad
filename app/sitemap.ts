@@ -9,8 +9,8 @@ const ASSET_ROUTES = [
 // Update these dates whenever meaningful content changes are made to a page
 const LAST_MODIFIED: Record<string, string> = {
   // Static pages
-  "": "2026-12-04",
-  "/services": "2026-11-26",
+  "": "2026-12-09",
+  "/services": "2026-12-09",
   "/contact": "2026-11-14",
   "/resources": "2026-11-14",
   "/about": "2026-12-03",
@@ -27,6 +27,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/airbnb-guest-support": "2026-12-04",
   "/services/vacation-rental-answering-service": "2026-12-04",
   "/services/ai-human-escalation": "2026-12-05",
+  "/services/storage-operations": "2026-12-09",
   // Resource articles
   "/resources/hotel-answering-service-vs-ai-voice": "2026-11-18",
   "/resources/hotel-answering-service-vs-call-center": "2026-11-18",
@@ -38,7 +39,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/missed-booking-calculator": "2026-11-14",
 };
 
-const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];
+const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service", "/services/storage-operations"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = STATIC_ROUTES;

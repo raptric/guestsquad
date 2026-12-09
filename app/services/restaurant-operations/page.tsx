@@ -315,6 +315,7 @@ export default function RestaurantOperationsPage() {
               Book a Discovery Call
             </RestaurantDiscoveryButton>
           </div>
+          <p className="mt-3 text-xs text-paper/40">Plans from $29.99/mo · Two-week trial available · No lock-in</p>
           <div className="mt-12 flex flex-wrap gap-8 border-t border-paper/15 pt-10">
             {[
               { stat: "24/7", label: "Live Human Support" },
@@ -720,7 +721,7 @@ export default function RestaurantOperationsPage() {
             <RestaurantDiscoveryButton variant="gold" ctaLocation="restaurant_faq_cta" className="w-full justify-center">
               Book a Discovery Call
             </RestaurantDiscoveryButton>
-            <p className="mt-4 text-xs text-ink-muted">✓ Two-week trial available · ✓ Flexible coverage · ✓ Your existing technology</p>
+            <p className="mt-4 text-xs text-ink-muted">✓ Plans from $29.99/mo · ✓ Two-week trial available · ✓ No lock-in</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
@@ -742,7 +743,7 @@ export default function RestaurantOperationsPage() {
       {/* ── FINAL CTA ── */}
       <CtaSection
         title="Great Dining Experiences Start Before Guests Arrive."
-        description="Give your guests a reliable point of contact while allowing your restaurant team to focus on delivering exceptional service. Whether you need after-hours answering, dedicated reservations support or centralized guest operations across multiple locations, Guest Squad can help."
+        description="Give your guests a reliable point of contact while allowing your restaurant team to focus on delivering exceptional service. Plans from $29.99/mo. Whether you need after-hours answering, dedicated reservations support or centralized guest operations across multiple locations, Guest Squad can help."
         ctaElement={
           <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_cta_section">
             Book a Discovery Call

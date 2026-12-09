@@ -8,6 +8,7 @@ import { NAV_LINKS, SITE } from "@/lib/site-data";
 import { ButtonLink } from "@/components/site/button-link";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { StorageDiscoveryButton } from "@/components/site/storage-discovery-button";
+import { RestaurantDiscoveryButton } from "@/components/site/restaurant-discovery-button";
 import { PilotFormButton } from "@/components/site/pilot-form-button";
 import { cn } from "@/lib/utils";
 
@@ -141,6 +142,10 @@ export function Nav() {
             <StorageDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
               Book a Discovery Call
             </StorageDiscoveryButton>
+          ) : pathname === "/services/restaurant-operations" ? (
+            <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
+              Book a Discovery Call
+            </RestaurantDiscoveryButton>
           ) : (
             <CoverageReviewButton variant="gold" size="sm" ctaLocation="nav">
               Book a Coverage Review
@@ -193,6 +198,10 @@ export function Nav() {
                 <StorageDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
                   Book a Discovery Call
                 </StorageDiscoveryButton>
+              ) : pathname === "/services/restaurant-operations" ? (
+                <RestaurantDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
+                  Book a Discovery Call
+                </RestaurantDiscoveryButton>
               ) : (
                 <CoverageReviewButton variant="gold" className="w-full" ctaLocation="nav_mobile">
                   Book a Coverage Review

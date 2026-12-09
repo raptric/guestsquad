@@ -149,13 +149,16 @@ export default function StorageOperationsPage() {
             Storage & Locker Operations Outsourcing
           </p>
           <h1 className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-tight text-paper md:text-5xl lg:text-6xl">
-            Your Storage Facilities.<br />Our Operations Team.
+            24/7 Customer Support for Self-Storage & Locker Operators
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/75">
-            Fully managed 24/7 customer support, reservations and remote operations for self-storage facilities, luggage storage businesses and automated locker networks.
+            Fully managed customer support, rental sales and remote operations for self-storage facilities, automated locker networks and unattended storage businesses.
           </p>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-paper/55">
-            From independent facilities to global storage portfolios, we provide the people, processes and operational support to keep your business running around the clock.
+            Scale your operations, support your customers and keep your facilities running without expanding your internal team.
+          </p>
+          <p className="mt-4 max-w-xl text-sm font-medium tracking-wide text-paper/40 uppercase">
+            Your facilities. Your technology. Our operations team.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <StorageDiscoveryButton variant="gold" size="lg" ctaLocation="storage_hero">
@@ -171,10 +174,10 @@ export default function StorageOperationsPage() {
           </div>
           <div className="mt-12 flex flex-wrap gap-8 border-t border-paper/15 pt-10">
             {[
-              { stat: "24/7", label: "Customer coverage" },
-              { stat: "Multi-site", label: "Centralised operations" },
-              { stat: "Flexible", label: "Service delivery" },
-              { stat: "Pilot", label: "Two-week trial option" },
+              { stat: "24/7", label: "Human Support" },
+              { stat: "Multi-Location", label: "Coverage" },
+              { stat: "Managed & Dedicated", label: "Team Options" },
+              { stat: "Trial", label: "Two-week trial available" },
             ].map((item) => (
               <div key={item.stat}>
                 <p className="text-2xl font-semibold text-paper">{item.stat}</p>

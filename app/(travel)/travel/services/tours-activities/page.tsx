@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { TRAVEL_SITE } from "@/lib/travel-data";
 import { JsonLd } from "@/components/site/json-ld";
@@ -121,8 +122,18 @@ export default function ToursActivitiesPage() {
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Tours & Activities", path: PATH }]} />
 
       {/* Hero */}
-      <section className="bg-ink py-20 md:py-28">
-        <div className="container">
+      <section className="relative overflow-hidden border-b border-line bg-ink">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/travel/tours-hero.jpg"
+            alt="Tour guide leading a group through a historic Mediterranean village"
+            fill
+            className="object-cover opacity-30"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-transparent" />
+        </div>
+        <div className="relative z-10 container py-20 md:py-28">
           <div className="max-w-3xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Tours &amp; Activities
@@ -159,19 +170,34 @@ export default function ToursActivitiesPage() {
 
       {/* Situations */}
       <Section surface>
-        <SectionHeading
-          eyebrow="When this helps"
-          title="The moments this service fills."
-          description="Tour operators and activity providers often have more guest contact demand than staffing. These are the gaps Guest Squad covers."
-        />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SITUATIONS.map((s) => (
-            <li key={s} className="flex items-start gap-3 rounded-lg border border-line bg-paper p-4">
-              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-              <span className="text-sm leading-relaxed text-ink-soft">{s}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
+          <div>
+            <SectionHeading
+              eyebrow="When this helps"
+              title="The moments this service fills."
+              description="Tour operators and activity providers often have more guest contact demand than staffing. These are the gaps Guest Squad covers."
+            />
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {SITUATIONS.map((s) => (
+                <li key={s} className="flex items-start gap-3 rounded-lg border border-line bg-paper p-4">
+                  <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                  <span className="text-sm leading-relaxed text-ink-soft">{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative hidden lg:block">
+            <div className="overflow-hidden rounded-xl">
+              <Image
+                src="/images/travel/tours-city-guide-italy.jpg"
+                alt="Tour guide leading guests through a historic Italian village street"
+                width={420}
+                height={520}
+                className="h-[520px] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
       </Section>
 
       {/* What we handle */}
@@ -190,39 +216,127 @@ export default function ToursActivitiesPage() {
         </div>
       </Section>
 
+      {/* Tour types image row */}
+      <Section>
+        <SectionHeading
+          eyebrow="Every type of experience"
+          title="From street food tours to adventure activities."
+          description="Guest Squad serves operators across the full spectrum — cultural experiences, adventure activities, and everything in between."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="overflow-hidden rounded-xl">
+            <Image
+              src="/images/travel/tours-street-guide.jpg"
+              alt="Tour guide with group at a Yogyakarta street food market"
+              width={400}
+              height={280}
+              className="h-52 w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <div className="border border-t-0 border-line rounded-b-xl bg-surface px-4 py-3">
+              <p className="text-sm font-medium text-ink">Cultural &amp; Food Tours</p>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-xl">
+            <Image
+              src="/images/travel/activities-rafting.jpg"
+              alt="Group white water rafting on a mountain river"
+              width={400}
+              height={280}
+              className="h-52 w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <div className="border border-t-0 border-line rounded-b-xl bg-surface px-4 py-3">
+              <p className="text-sm font-medium text-ink">Adventure Activities</p>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-xl">
+            <Image
+              src="/images/travel/activities-aquarium.jpg"
+              alt="Visitors exploring a large aquarium exhibit"
+              width={400}
+              height={280}
+              className="h-52 w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+            <div className="border border-t-0 border-line rounded-b-xl bg-surface px-4 py-3">
+              <p className="text-sm font-medium text-ink">Attractions &amp; Experiences</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       {/* Coverage options */}
       <Section surface>
-        <SectionHeading
-          eyebrow="Coverage options"
-          title="Coverage that fits your season."
-          align="center"
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {COVERAGE_OPTIONS.map((opt) => (
-            <div key={opt.name} className="rounded-xl border border-line bg-paper p-6 text-center">
-              <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{opt.name}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{opt.description}</p>
+        <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Coverage options"
+              title="Coverage that fits your season."
+            />
+            <div className="mt-8 grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
+              {COVERAGE_OPTIONS.map((opt) => (
+                <div key={opt.name} className="rounded-xl border border-line bg-paper p-5">
+                  <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">{opt.name}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.description}</p>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div className="overflow-hidden rounded-xl">
+            <Image
+              src="/images/travel/tours-booking-system.jpg"
+              alt="Tour operator managing bookings at desk with dual screens and marina view"
+              width={380}
+              height={440}
+              className="h-[440px] w-full object-cover"
+            />
+          </div>
         </div>
       </Section>
 
       {/* FAQ */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHeading eyebrow="FAQ" title="Common questions." />
-          <FaqAccordion items={FAQS} />
+      <Section surface>
+        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
+          <div className="rounded-xl border border-line bg-paper p-7">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Frequently Asked Questions</p>
+            <h2 className="text-2xl font-medium text-ink">Tours &amp; Activities Operations FAQs</h2>
+            <div className="mt-6">
+              <FaqAccordion items={FAQS} defaultOpenCount={1} />
+            </div>
+          </div>
+          <div className="rounded-xl border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
+            <h3 className="text-xl font-medium text-ink mb-3">Discuss your operations</h3>
+            <p className="text-sm leading-relaxed text-ink-soft mb-5">
+              Tell us about your tours, booking volumes, peak seasons and coverage requirements. We&rsquo;ll scope the right arrangement.
+            </p>
+            <a
+              href={TRAVEL_SITE.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+            >
+              Book a Discovery Call
+            </a>
+            <p className="mt-4 text-xs text-ink-muted">✓ Two-week trial available · ✓ Flexible coverage · ✓ No lock-in</p>
+            <div className="mt-6 border-t border-line pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
+              <div className="flex flex-col gap-2">
+                <a href="/travel/services/dedicated-staffing" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Travel Staffing</a>
+                <a href="/travel/services/ai-human-escalation" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">AI Human Escalation</a>
+                <a href="/travel/contact" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Discuss your operations requirements</a>
+              </div>
+            </div>
+          </div>
         </div>
       </Section>
 
       {/* CTA */}
-      <section className="bg-ink py-16 md:py-22">
+      <section className="bg-ink py-16 md:py-20">
         <div className="container text-center">
           <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
-            Never miss a booking call.
+            Never let a missed call become a missed booking.
           </h2>
           <p className="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-paper/65">
-            Book a discovery call and see how Guest Squad would handle your bookings and guest communication while your team runs the experiences.
+            Focus on delivering exceptional experiences while Guest Squad handles the operations behind them. Book a no-obligation discovery call.
           </p>
           <div className="mt-6">
             <a

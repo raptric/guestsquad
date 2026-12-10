@@ -86,7 +86,7 @@ export default function GroundTransportationPage() {
             audienceTypes: ["Limousine companies", "Airport transfer operators", "Shuttle operators", "Corporate transportation providers", "Taxi and private hire businesses"],
           }),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Ground Transportation", path: PATH },
           ]),
@@ -94,7 +94,7 @@ export default function GroundTransportationPage() {
         ]}
       />
 
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Ground Transportation", path: PATH }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/", noLink: true }, { name: "Travel", path: "/travel" }, { name: "Ground Transportation", path: PATH }]} />
 
       {/* Hero */}
       <section className="border-b border-line bg-ink">

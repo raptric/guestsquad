@@ -1,43 +1,48 @@
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LegalPage } from "@/components/site/legal-page";
+import { buildMetadata, breadcrumbSchema, webPageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
+import { LEGAL_EFFECTIVE_DATE, PRIVACY_INTRO, PRIVACY_SECTIONS } from "@/lib/legal-content";
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy | Guest Squad Travel",
-  description: "Privacy Policy for Guest Squad Travel — how we collect, use, and protect your information.",
+  description:
+    "How Guest Squad collects, uses, and protects personal data for travel and tourism services. Covers data subject rights, our role as controller and processor, and GDPR compliance.",
   path: "/travel/privacy-policy",
-  noindex: true,
 });
 
 export default function TravelPrivacyPolicyPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            name: "Privacy Policy | Guest Squad Travel",
+            description: "How Guest Squad collects, uses, and protects personal data for travel and tourism services.",
+            path: "/travel/privacy-policy",
+            primaryImageUrl: "https://guestsquad.com/brand-assets/guestsquad-favicon-official.svg",
+            primaryImageAlt: "Guest Squad logo",
+            about: { "@id": "https://guestsquad.com/#organization" },
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/travel", noLink: true },
+            { name: "Privacy Policy", path: "/travel/privacy-policy" },
+          ]),
+        ]}
+      />
       <Breadcrumbs
         items={[
-          { name: "Home", path: "/" },
-          { name: "Travel", path: "/travel" },
+          { name: "Home", path: "/travel", noLink: true },
           { name: "Privacy Policy", path: "/travel/privacy-policy" },
         ]}
       />
-      <div className="container max-w-3xl py-14">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Legal</p>
-        <h1 className="mb-8 text-3xl font-medium text-ink md:text-4xl">Privacy Policy</h1>
-        <p className="mb-6 text-sm text-ink-soft">
-          This Privacy Policy applies to the Guest Squad Travel website at guestsquad.com/travel and is operated by Raptric LLC. It explains how we collect, use, and protect information when you use our site or contact us.
-        </p>
-        <p className="mb-4 text-sm font-medium text-ink">Our full privacy policy governs all Guest Squad services. Please refer to our main privacy policy for complete details:</p>
-        <a href="/privacy-policy" className="text-sm text-gold-dark underline underline-offset-4 hover:opacity-80">
-          View Guest Squad Privacy Policy →
-        </a>
-        <div className="mt-10 rounded-xl border border-line bg-surface p-6">
-          <p className="text-sm text-ink-soft">
-            For privacy-related inquiries, contact us at{" "}
-            <a href="mailto:info@guestsquad.com" className="text-gold-dark underline underline-offset-4">
-              info@guestsquad.com
-            </a>.
-          </p>
-        </div>
-      </div>
+      <LegalPage
+        title="Privacy Policy"
+        effectiveDate={LEGAL_EFFECTIVE_DATE}
+        intro={PRIVACY_INTRO}
+        sections={PRIVACY_SECTIONS}
+      />
     </>
   );
 }

@@ -214,7 +214,7 @@ export default function TravelHomePage() {
         data={[
           compactOrganizationSchema(),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: PATH },
           ]),
           serviceSchema({
@@ -260,12 +260,6 @@ export default function TravelHomePage() {
               >
                 Discuss Your Operations
               </a>
-              <a
-                href="#industries"
-                className="inline-flex h-11 items-center justify-center rounded border border-paper/25 px-7 text-sm font-medium text-paper/80 transition-colors hover:border-paper/50 hover:text-paper"
-              >
-                Explore Industries
-              </a>
             </div>
           </div>
         </div>
@@ -282,7 +276,7 @@ export default function TravelHomePage() {
               { stat: "Flexible Coverage", label: "Seasonal or year-round" },
             ].map((item) => (
               <div key={item.stat} className="px-6 py-6 text-center md:py-7">
-                <p className="text-base font-semibold text-ink">{item.stat}</p>
+                <p className="text-lg font-semibold text-ink">{item.stat}</p>
                 <p className="mt-1 text-xs leading-snug text-ink-soft">{item.label}</p>
               </div>
             ))}
@@ -370,7 +364,7 @@ export default function TravelHomePage() {
             <div key={stage.n} className="p-6">
               <p className="text-2xl font-light text-gold-dark">{stage.n}</p>
               <h3 className="mt-3 text-sm font-semibold text-ink">{stage.stage}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft">{stage.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{stage.body}</p>
             </div>
           ))}
         </div>
@@ -532,17 +526,60 @@ export default function TravelHomePage() {
 
       {/* ── Section 11 — FAQ ── */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-start">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">FAQ</p>
-            <h2 className="text-3xl font-medium leading-tight text-ink md:text-4xl">
-              Common questions.
+        <div className="grid gap-8 lg:grid-cols-[1fr_320px] lg:items-start">
+          {/* Left: FAQ accordion in card */}
+          <div className="rounded-xl border border-line bg-paper p-7">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Frequently Asked Questions</p>
+            <h2 className="text-2xl font-medium text-ink">
+              Travel Operations FAQs
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               Answers to what most travel businesses ask us before getting started.
             </p>
+            <div className="mt-6">
+              <FaqAccordion items={FAQS} />
+            </div>
           </div>
-          <FaqAccordion items={FAQS} />
+          {/* Right: sidebar */}
+          <div className="flex flex-col gap-5">
+            <div className="rounded-xl border border-line bg-paper p-7">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Get Started</p>
+              <h3 className="text-lg font-medium text-ink">Discuss your operations</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                Tell us about your travel business, coverage requirements and existing systems. We&rsquo;ll scope the right arrangement.
+              </p>
+              <div className="mt-5">
+                <a
+                  href={TRAVEL_SITE.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                >
+                  Book a Discovery Call
+                </a>
+              </div>
+              <ul className="mt-4 flex flex-col gap-1.5">
+                {["Two-week pilot available", "Flexible coverage", "No lock-in"].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-xs text-ink-soft">
+                    <span className="text-gold-dark">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-line bg-paper p-7">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">Our Industries</p>
+              <ul className="flex flex-col gap-2">
+                {INDUSTRIES.map((ind) => (
+                  <li key={ind.href}>
+                    <Link href={ind.href} className="text-sm text-ink-soft transition-colors hover:text-gold-dark">
+                      {ind.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </Section>
 

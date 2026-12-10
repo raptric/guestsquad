@@ -111,7 +111,7 @@ export default function ToursActivitiesPage() {
             audienceTypes: ["Tour operators", "Activity providers", "Experience companies", "Adventure tourism businesses"],
           }),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Tours & Activities", path: PATH },
           ]),
@@ -119,7 +119,7 @@ export default function ToursActivitiesPage() {
         ]}
       />
 
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Tours & Activities", path: PATH }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/", noLink: true }, { name: "Travel", path: "/travel" }, { name: "Tours & Activities", path: PATH }]} />
 
       {/* Hero */}
       <section className="border-b border-line bg-ink">

@@ -26,7 +26,7 @@ export default function TravelServicesPage() {
       <JsonLd
         data={[
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Services", path: "/travel/services" },
           ]),
@@ -35,7 +35,7 @@ export default function TravelServicesPage() {
 
       <Breadcrumbs
         items={[
-          { name: "Home", path: "/" },
+          { name: "Home", path: "/", noLink: true },
           { name: "Travel", path: "/travel" },
           { name: "Services", path: "/travel/services" },
         ]}

@@ -80,7 +80,7 @@ export default function AirlineOperationsPage() {
             audienceTypes: ["Commercial airlines", "Private jet operators", "Charter brokerages", "Aircraft management companies", "Business aviation organizations"],
           }),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Airline & Aviation", path: PATH },
           ]),
@@ -88,7 +88,7 @@ export default function AirlineOperationsPage() {
         ]}
       />
 
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Airline & Aviation", path: PATH }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/", noLink: true }, { name: "Travel", path: "/travel" }, { name: "Airline & Aviation", path: PATH }]} />
 
       {/* Section 01 — Premium Aviation Hero */}
       <section className="relative grid min-h-[600px] bg-ink lg:grid-cols-2">

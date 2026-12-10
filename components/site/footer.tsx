@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="no-print border-t border-line bg-surface">
       <div className="container py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div>
             <img
               src="/brand-assets/guestsquad-logo-horizontal.svg"
@@ -31,18 +31,45 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Flagship Offers */}
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+              Flagship Offers
+            </p>
+            <ul className="flex flex-col gap-2.5">
+              {[
+                { slug: "hotel-answering-service", label: "Hotel Answering Service" },
+                { slug: "central-reservations", label: "Central Reservations Desk" },
+                { slug: "vacation-rental-answering-service", label: "Vacation Rental Answering Service" },
+                { slug: "storage-operations", label: "Storage & Locker Operations" },
+                { slug: "restaurant-operations", label: "Restaurant Operations" },
+              ].map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="text-sm text-ink-soft hover:text-ink">
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
               Services
             </p>
             <ul className="flex flex-col gap-2.5">
-              {SERVICES.map((s) => (
+              {[
+                { slug: "reservation-support", label: "Reservation Support" },
+                { slug: "guest-messaging", label: "Guest Messaging" },
+                { slug: "ota-inbox-management", label: "OTA Inbox Management" },
+                { slug: "after-hours-support", label: "After-Hours Support" },
+                { slug: "airbnb-guest-support", label: "Airbnb Guest Support" },
+                { slug: "back-office-operations", label: "Back Office Operations" },
+              ].map((s) => (
                 <li key={s.slug}>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="text-sm text-ink-soft hover:text-ink"
-                  >
-                    {s.shortTitle}
+                  <Link href={`/services/${s.slug}`} className="text-sm text-ink-soft hover:text-ink">
+                    {s.label}
                   </Link>
                 </li>
               ))}
@@ -57,6 +84,7 @@ export function Footer() {
               <li><Link href="/about" className="text-sm text-ink-soft hover:text-ink">About</Link></li>
               <li><Link href="/resources" className="text-sm text-ink-soft hover:text-ink">Resources</Link></li>
               <li><Link href="/contact" className="text-sm text-ink-soft hover:text-ink">Contact</Link></li>
+              <li><Link href="/travel" className="text-sm text-ink-soft hover:text-ink">Travel Solutions</Link></li>
             </ul>
           </div>
 

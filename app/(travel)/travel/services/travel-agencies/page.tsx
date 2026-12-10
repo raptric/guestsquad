@@ -90,7 +90,7 @@ export default function TravelAgenciesPage() {
             audienceTypes: ["Travel agencies", "Online travel agencies", "Travel management companies", "Luxury travel advisors", "Air ticketing agencies"],
           }),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Travel Agencies & Air Ticketing", path: PATH },
           ]),
@@ -98,7 +98,7 @@ export default function TravelAgenciesPage() {
         ]}
       />
 
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Travel Agencies & Air Ticketing", path: PATH }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/", noLink: true }, { name: "Travel", path: "/travel" }, { name: "Travel Agencies & Air Ticketing", path: PATH }]} />
 
       {/* Hero */}
       <section className="border-b border-line bg-ink">

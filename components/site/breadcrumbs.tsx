@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
-export type Crumb = { name: string; path: string };
+export type Crumb = { name: string; path: string; noLink?: boolean };
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
@@ -12,7 +12,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           return (
             <span key={item.path} className="flex items-center gap-2">
               {i > 0 && <ChevronRight className="h-3 w-3" />}
-              {isLast ? (
+              {isLast || item.noLink ? (
                 <span className="text-ink-soft">{item.name}</span>
               ) : (
                 <Link href={item.path} className="hover:text-ink">

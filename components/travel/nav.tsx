@@ -8,72 +8,17 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { TRAVEL_SERVICES, TRAVEL_SITE } from "@/lib/travel-data";
 import { cn } from "@/lib/utils";
 
-const SERVICE_CATEGORIES = [
-  {
-    label: "Marine",
-    links: TRAVEL_SERVICES.filter((s) => s.category === "marine").map((s) => ({
-      label: s.shortTitle,
-      href: `/travel/services/${s.slug}`,
-      description: s.tagline,
-    })),
-  },
-  {
-    label: "Land",
-    links: TRAVEL_SERVICES.filter((s) => s.category === "land").map((s) => ({
-      label: s.shortTitle,
-      href: `/travel/services/${s.slug}`,
-      description: s.tagline,
-    })),
-  },
-  {
-    label: "Air",
-    links: TRAVEL_SERVICES.filter((s) => s.category === "air").map((s) => ({
-      label: s.shortTitle,
-      href: `/travel/services/${s.slug}`,
-      description: s.tagline,
-    })),
-  },
-  {
-    label: "Additional Services",
-    links: TRAVEL_SERVICES.filter((s) => s.category === "additional").map((s) => ({
-      label: s.shortTitle,
-      href: `/travel/services/${s.slug}`,
-      description: s.tagline,
-    })),
-  },
-];
-
-const INDUSTRIES_LINKS = [
-  { label: "Cruise Lines", href: "/travel/services/marine-cruise", description: "24/7 passenger communication for cruise and marine operators" },
-  { label: "Tour Operators", href: "/travel/services/tours-activities", description: "Booking support and guest communication for tours and activities" },
-  { label: "Ground Transport", href: "/travel/services/ground-transportation", description: "Dispatch and passenger support for transport fleets" },
-  { label: "Travel Agencies & Air Ticketing", href: "/travel/services/travel-agencies", description: "Reservations, air ticketing and traveler support for travel agencies" },
-  { label: "Airline & Aviation", href: "/travel/services/airline-operations", description: "Managed passenger operations and charter sales support for airlines and private aviation" },
-];
-
-const NAV_LINKS = [
-  { label: "Home", href: "/travel" },
-  { label: "Services", href: "/travel/services" },
-  { label: "Industries", href: null },
-  { label: "Insights", href: "/travel/insights" },
-  { label: "About", href: "/travel/about" },
-  { label: "Contact", href: "/travel/contact" },
-];
 
 export function TravelNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
-  const industriesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       const target = e.target as Node;
-      if (
-        servicesRef.current && !servicesRef.current.contains(target) &&
-        industriesRef.current && !industriesRef.current.contains(target)
-      ) {
+      if (servicesRef.current && !servicesRef.current.contains(target)) {
         setActiveDropdown(null);
       }
     }
@@ -107,9 +52,6 @@ export function TravelNav() {
             height={40}
             className="h-9 w-auto sm:h-10"
           />
-          <span className="hidden text-xs font-semibold uppercase tracking-widest text-gold-dark sm:block">
-            Travel
-          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -141,74 +83,26 @@ export function TravelNav() {
             </button>
 
             {activeDropdown === "services" && (
-              <div className="absolute left-1/2 top-full mt-3 w-[680px] -translate-x-1/2 rounded-xl border border-line bg-paper shadow-lg">
-                <div className="grid grid-cols-2 gap-x-6 p-5">
-                  {SERVICE_CATEGORIES.map((cat) => (
-                    <div key={cat.label} className="mb-4">
-                      <p className="mb-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
-                        {cat.label}
-                      </p>
-                      {cat.links.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          onClick={() => setActiveDropdown(null)}
-                          className="block rounded-lg px-3 py-2 hover:bg-surface"
-                        >
-                          <p className="text-sm font-medium text-ink">{link.label}</p>
-                          <p className="mt-0.5 text-xs leading-snug text-ink-muted line-clamp-1">{link.description}</p>
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Industries dropdown */}
-          <div className="relative" ref={industriesRef}>
-            <button
-              onClick={() => toggle("industries")}
-              aria-expanded={activeDropdown === "industries"}
-              className="flex items-center gap-1 text-sm font-medium text-ink-soft transition-colors hover:text-ink"
-            >
-              Industries
-              <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", activeDropdown === "industries" && "rotate-180")} />
-            </button>
-
-            {activeDropdown === "industries" && (
               <div className="absolute left-1/2 top-full mt-3 w-72 -translate-x-1/2 rounded-xl border border-line bg-paper shadow-lg">
                 <div className="p-2">
                   <p className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                     Industries we serve
                   </p>
-                  {INDUSTRIES_LINKS.map((link) => (
+                  {TRAVEL_SERVICES.map((s) => (
                     <Link
-                      key={link.href}
-                      href={link.href}
+                      key={s.slug}
+                      href={`/travel/services/${s.slug}`}
                       onClick={() => setActiveDropdown(null)}
                       className="block rounded-lg px-3 py-2.5 hover:bg-surface"
                     >
-                      <p className="text-sm font-medium text-ink">{link.label}</p>
-                      <p className="mt-0.5 text-xs text-ink-muted">{link.description}</p>
+                      <p className="text-sm font-medium text-ink">{s.shortTitle}</p>
+                      <p className="mt-0.5 text-xs text-ink-muted line-clamp-1">{s.tagline}</p>
                     </Link>
                   ))}
                 </div>
               </div>
             )}
           </div>
-
-          {/* Insights */}
-          <Link
-            href="/travel/insights"
-            className={cn(
-              "text-sm font-medium transition-colors hover:text-ink",
-              isActive("/travel/insights") ? "text-ink" : "text-ink-soft"
-            )}
-          >
-            Insights
-          </Link>
 
           {/* About */}
           <Link
@@ -277,21 +171,6 @@ export function TravelNav() {
               ))}
             </div>
 
-            <div>
-              <p className="px-2 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">Industries</p>
-              {INDUSTRIES_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded px-3 py-2 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-
-            <Link href="/travel/insights" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">Insights</Link>
             <Link href="/travel/about" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">About</Link>
             <Link href="/travel/contact" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">Contact</Link>
 

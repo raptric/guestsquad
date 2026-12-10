@@ -68,7 +68,7 @@ export default function MarineCruisePage() {
             audienceTypes: ["Yacht charter companies", "Cruise lines", "Boat rental operators", "Ferry operators"],
           }),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
+            { name: "Home", path: "/", noLink: true },
             { name: "Travel", path: "/travel" },
             { name: "Marine & Cruise", path: PATH },
           ]),
@@ -76,7 +76,7 @@ export default function MarineCruisePage() {
         ]}
       />
 
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Travel", path: "/travel" }, { name: "Marine & Cruise", path: PATH }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/", noLink: true }, { name: "Travel", path: "/travel" }, { name: "Marine & Cruise", path: PATH }]} />
 
       {/* Hero */}
       <section className="border-b border-line bg-ink">

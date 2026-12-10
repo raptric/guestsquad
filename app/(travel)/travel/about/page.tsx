@@ -34,6 +34,12 @@ const TEAM = [
     bio: "Oversees day-to-day service delivery across client accounts.",
     photo: "/team/mary-avatar.jpg",
   },
+  {
+    name: "Azadar",
+    title: "Business Development & Sales",
+    bio: "Works with prospective clients to understand their operational gaps and identify the coverage arrangement that fits their operation or portfolio.",
+    photo: "/team/azadar.jpg",
+  },
 ];
 
 const HOW_WE_WORK = [
@@ -66,8 +72,7 @@ export default function TravelAboutPage() {
         data={[
           compactOrganizationSchema(),
           breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Travel", path: "/travel" },
+            { name: "Home", path: "/travel", noLink: true },
             { name: "About", path: "/travel/about" },
           ]),
         ]}
@@ -75,8 +80,7 @@ export default function TravelAboutPage() {
 
       <Breadcrumbs
         items={[
-          { name: "Home", path: "/" },
-          { name: "Travel", path: "/travel" },
+          { name: "Home", path: "/travel", noLink: true },
           { name: "About", path: "/travel/about" },
         ]}
       />

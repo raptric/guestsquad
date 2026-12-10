@@ -16,7 +16,7 @@ export default function TravelInsightsPage() {
     <>
       <Breadcrumbs
         items={[
-          { name: "Home", path: "/" },
+          { name: "Home", path: "/", noLink: true },
           { name: "Travel", path: "/travel" },
           { name: "Insights", path: "/travel/insights" },
         ]}

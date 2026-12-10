@@ -303,7 +303,7 @@ export function webPageSchema({
 }
 
 /** BreadcrumbList schema — pairs with the visible Breadcrumbs component. */
-export function breadcrumbSchema(items: { name: string; path: string }[]) {
+export function breadcrumbSchema(items: { name: string; path: string; noLink?: boolean }[]) {
   const pagePath = items[items.length - 1]?.path ?? "";
   return {
     "@context": "https://schema.org",

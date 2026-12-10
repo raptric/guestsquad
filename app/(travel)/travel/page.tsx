@@ -1,118 +1,209 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
-import { TRAVEL_SERVICES, TRAVEL_SITE } from "@/lib/travel-data";
+import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { TRAVEL_SITE } from "@/lib/travel-data";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Guest Squad Travel — Guest Operations Support for Travel & Tourism",
+  title: "Travel & Tourism BPO & Outsourcing Services | Guest Squad",
   description:
-    "Human-powered guest support for cruise lines, tour operators, ground transport, travel agencies, airlines, and destination management companies. Bookings, inquiries, and guest communication — 24/7.",
+    "Travel and tourism outsourcing services for airlines, cruise lines, tour operators and travel businesses. 24/7 reservations, customer and operations support.",
   path: "/travel",
-  noindex: true,
 });
 
 const PATH = "/travel";
 
-const PAIN_POINTS = [
+const INDUSTRIES = [
   {
-    icon: "📞",
-    title: "Missed booking calls",
-    body: "Calls that come in after hours, during peak season, or when staff are occupied go unanswered. Every missed call is a lost booking.",
+    title: "Marine & Cruise",
+    description: "Reservations, charter inquiries, passenger assistance and marine guest operations.",
+    href: "/travel/services/marine-cruise",
+    image: "/images/travel/marine-hero.jpg",
+    alt: "Cruise ship at port with blue ocean in the background",
   },
   {
-    icon: "✉️",
-    title: "Slow guest responses",
-    body: "Passengers and guests expect fast answers. Delayed responses to inquiries lose confidence and push travellers to book with competitors.",
+    title: "Tours & Activities",
+    description: "Booking inquiries, availability, customer communication and tour coordination.",
+    href: "/travel/services/tours-activities",
+    image: "/images/travel/tours-hero.jpg",
+    alt: "Tour guide leading a group through a historic Mediterranean village",
   },
   {
-    icon: "🌍",
-    title: "24/7 demand, 9–5 staffing",
-    body: "Travel never stops. Your guests may be in different time zones, with questions and emergencies that arrive at any hour.",
+    title: "Ground Transportation",
+    description: "Transfer reservations, dispatch assistance and passenger communication.",
+    href: "/travel/services/ground-transportation",
+    image: "/images/travel/gt-hero.jpg",
+    alt: "Professional chauffeur standing beside a luxury transfer vehicle",
   },
   {
-    icon: "📋",
-    title: "Operations overload",
-    body: "Your team is good at running tours, managing vessels, or coordinating transfers — not managing a contact centre at the same time.",
+    title: "Travel Agencies",
+    description: "Reservation assistance, itinerary support, customer service and booking administration.",
+    href: "/travel/services/travel-agencies",
+    image: "/images/travel/ta-hero.jpg",
+    alt: "Travel consultant at desk reviewing itinerary with a client",
+  },
+  {
+    title: "Airline & Aviation",
+    description: "Passenger services, reservation support and non-safety-critical operational assistance.",
+    href: "/travel/services/airline-operations",
+    image: "/images/travel/av-hero.jpg",
+    alt: "Commercial aircraft on tarmac at golden hour",
   },
 ];
 
-const WHY_GS = [
+const CAPABILITIES = [
   {
-    title: "Hospitality-trained agents",
-    body: "Every agent is trained in guest communication, travel terminology, and calm escalation. We understand your guests as much as your operations.",
+    title: "Reservations & Booking Management",
+    body: "Handling inbound reservation inquiries, booking confirmations, amendments, cancellations and availability requests across your chosen channels.",
   },
   {
-    title: "Coverage without overhead",
-    body: "No recruitment, no training cycles, no shift cover. Guest Squad extends your team on demand — from overflow to full 24/7 coverage.",
+    title: "Passenger & Guest Support",
+    body: "Direct communication with passengers, travellers and guests — inquiries, complaints, special requests and real-time assistance.",
   },
   {
-    title: "Works with your systems",
-    body: "We work inside your booking platform, CRM, or communication tools. No new software required on your side.",
+    title: "After-Hours & 24/7 Coverage",
+    body: "Continuous coverage beyond your in-house operating hours, including overnight, weekends and peak seasonal demand.",
   },
   {
-    title: "Sector-specific briefing",
-    body: "We brief our agents on your specific operation — your routes, departure points, policies, and guest profile — before they handle a single call.",
+    title: "Back-Office Operations",
+    body: "Administrative processing, booking entry, itinerary management, documentation and coordination support behind the scenes.",
   },
   {
-    title: "Transparent handovers",
-    body: "Every interaction is logged and handed over. Your team starts each day knowing exactly what happened overnight.",
+    title: "Charter & Group Sales Support",
+    body: "Handling group inquiries, charter requests, multi-passenger bookings and commercial coordination for capacity-based operators.",
   },
   {
-    title: "Scales with your season",
-    body: "Shoulder season or peak, your coverage scales automatically. No staffing anxiety when demand spikes.",
+    title: "Overflow & Seasonal Scaling",
+    body: "Additional capacity during high-demand periods — without recruiting, training or committing to permanent headcount.",
+  },
+];
+
+const JOURNEY_STAGES = [
+  {
+    n: "01",
+    stage: "Discovery",
+    body: "Handling initial inquiries, availability questions and pre-booking communication before a reservation is made.",
+  },
+  {
+    n: "02",
+    stage: "Booking",
+    body: "Confirming reservations, processing booking requests, communicating terms and managing payment queries.",
+  },
+  {
+    n: "03",
+    stage: "Pre-Travel",
+    body: "Itinerary queries, documentation support, special requests and traveller communication before departure.",
+  },
+  {
+    n: "04",
+    stage: "In-Travel",
+    body: "Real-time passenger support, operational communication, escalation handling and issue resolution.",
+  },
+  {
+    n: "05",
+    stage: "Post-Travel",
+    body: "Follow-up communication, complaint resolution, feedback handling and booking administration after the journey.",
+  },
+];
+
+const DIFFERENTIATORS = [
+  {
+    title: "Industry-focused training",
+    body: "Teams trained on your specific products, customers, policies and operational procedures — before handling a single interaction.",
+    image: "/images/travel/travel-agency-consultation.jpg",
+    alt: "Travel operations team in consultation",
+  },
+  {
+    title: "Operational continuity",
+    body: "Documented workflows and internal knowledge retention reduce dependency on individual agents and protect your service quality.",
+    image: "/images/travel/tours-booking-system.jpg",
+    alt: "Booking management system in a travel operations environment",
+  },
+  {
+    title: "Brand-aligned service",
+    body: "Communication follows your brand voice, customer service standards and escalation protocols — your business, our people.",
+    image: "/images/travel/travel-agent-headset.jpg",
+    alt: "Guest Squad travel support agent on headset",
+  },
+];
+
+const DELIVERY_MODELS = [
+  {
+    label: "Managed Operations Desk",
+    sub: "Flexible, shared coverage",
+    body: "A professionally managed team supporting your agreed operational workflows. Ideal for after-hours coverage, overflow handling and seasonal demand.",
+    bullets: [
+      "After-hours and overnight coverage",
+      "Overflow support during peak periods",
+      "Seasonal demand scaling",
+      "Multi-channel communication",
+      "24/7 availability options",
+    ],
+  },
+  {
+    label: "Dedicated Travel Teams",
+    sub: "Exclusive operational resources",
+    body: "Dedicated professionals working exclusively within your business processes and systems. Designed for businesses requiring consistent daily operational support.",
+    bullets: [
+      "Dedicated reservations agents",
+      "Passenger service specialists",
+      "Back-office professionals",
+      "Customised working hours",
+      "Managed quality and training",
+    ],
   },
 ];
 
 const HOW_IT_WORKS = [
   {
-    step: "01",
-    title: "Discovery call",
-    body: "We spend time understanding your operation — your booking process, guest profile, communication channels, and coverage needs.",
+    n: "01",
+    title: "Discovery Call",
+    body: "We discuss your operation, coverage requirements, customer profile and existing systems. No commitments — just a structured conversation.",
   },
   {
-    step: "02",
-    title: "Operation brief",
-    body: "We build a detailed operations brief: how agents identify your brand, how they handle bookings, what they escalate, and what they resolve independently.",
+    n: "02",
+    title: "Operations Brief",
+    body: "We build a detailed brief covering how agents represent your brand, what they resolve independently and what they escalate.",
   },
   {
-    step: "03",
-    title: "Pilot period",
-    body: "We start with a contained coverage window so you can see the quality of our responses before expanding.",
+    n: "03",
+    title: "Pilot Period",
+    body: "We begin with a contained coverage window so you can evaluate quality before expanding. Most businesses are operational within two to four weeks.",
   },
   {
-    step: "04",
-    title: "Full coverage",
-    body: "Once you're satisfied, coverage expands to your chosen hours. You receive daily handover reports and can reach us at any time.",
+    n: "04",
+    title: "Full Deployment",
+    body: "Coverage expands to your agreed model. You receive regular reporting, quality monitoring and direct access to your account team.",
   },
 ];
 
 const FAQS = [
   {
     q: "What types of travel businesses does Guest Squad serve?",
-    a: "Guest Squad serves cruise lines, ferry operators, yacht charter companies, tour operators, activity providers, ground transportation fleets, travel agencies, destination management companies, regional airlines, and charter operators. If your business involves guests, passengers, or travellers — we can support it.",
+    a: "Guest Squad serves cruise lines, yacht charter companies, ferry operators, tour operators, activity providers, ground transportation fleets, travel agencies, destination management companies, regional airlines, charter operators and private aviation businesses.",
   },
   {
-    q: "How quickly can Guest Squad start covering my operation?",
-    a: "Most clients are live within two to four weeks. The timeline depends on how complex your operation is and how much briefing material you have ready. Simpler operations can go live faster.",
+    q: "How quickly can Guest Squad start supporting our operation?",
+    a: "Most clients are operationally ready within two to four weeks from their initial discovery call. The timeline depends on the complexity of your operation, the channels we are covering and how much briefing material you have available. Simpler operations can go live faster.",
   },
   {
-    q: "Will agents know my brand and operations, or just generic scripts?",
-    a: "Every engagement starts with a detailed operations brief. Agents are briefed on your specific product — routes, policies, departure points, booking rules, and guest expectations — before handling any contact.",
+    q: "Will agents know our brand and procedures, or work from generic scripts?",
+    a: "Every engagement begins with a detailed operations brief. Agents are trained on your specific product — your routes, policies, booking rules and customer expectations — before handling any contact. Generic scripts are not how we work.",
   },
   {
-    q: "Can Guest Squad handle both inbound calls and messages?",
-    a: "Yes. We handle phone calls, email, live chat, and messaging platforms depending on your setup. Most clients use us for multi-channel coverage.",
+    q: "Can Guest Squad handle both inbound calls and digital communication?",
+    a: "Yes. We handle phone calls, email, live chat and messaging platforms depending on your existing setup. Most clients use us for multi-channel coverage.",
   },
   {
-    q: "What happens when an agent can't resolve something?",
-    a: "Agents work from a clear escalation map defined during setup. Anything outside their resolution scope is escalated immediately — to your team, an emergency contact, or held with a flag for the next available decision-maker.",
+    q: "How are escalations handled?",
+    a: "Agents work from a clear escalation framework defined during onboarding. Anything outside their agreed resolution scope is escalated immediately — to your team, an emergency contact, or held with a priority flag for the next available decision-maker.",
   },
   {
     q: "Is pricing published for travel services?",
-    a: "Travel operations vary significantly in complexity, volume, and coverage needs. We build pricing based on your specific setup. Book a call and we can give you a figure within 24 hours.",
+    a: "Travel operations vary significantly in complexity, volume and coverage requirements. We build pricing based on your specific setup. Book a discovery call and we can provide a commercial proposal within 24 hours.",
   },
 ];
 
@@ -126,162 +217,369 @@ export default function TravelHomePage() {
             { name: "Home", path: "/" },
             { name: "Travel", path: PATH },
           ]),
+          serviceSchema({
+            name: "Travel & Tourism Operations Outsourcing",
+            description:
+              "Managed reservations, passenger support and travel operations outsourcing for airlines, cruise lines, tour operators and travel businesses worldwide.",
+            path: "/travel",
+          }),
           faqSchema(FAQS),
         ]}
       />
 
-      {/* Hero */}
-      <section className="bg-ink py-20 md:py-28">
-        <div className="container">
-          <div className="max-w-3xl">
+      {/* ── Section 02 — Hero ── */}
+      <section className="relative min-h-[600px] bg-ink md:min-h-[680px]">
+        <Image
+          src="/images/travel/travel-agent-world-map.jpg"
+          alt="Travel operations professional reviewing a world map at a planning desk"
+          fill
+          priority
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/20" />
+        <div className="relative container flex min-h-[600px] items-center py-24 md:min-h-[680px]">
+          <div className="max-w-2xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Guest Squad Travel
+              Your Global Travel Operations Partner
             </p>
-            <h1 className="text-4xl font-medium leading-tight text-paper md:text-5xl lg:text-6xl">
-              Guest operations support for travel &amp; tourism.
+            <h1 className="text-lg font-semibold text-paper/60 md:text-xl">
+              Travel &amp; Tourism Operations Outsourcing
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/70">
-              Bookings, passenger inquiries, guest communication, and operations support — handled by trained people who understand travel. For cruise lines, tour operators, ground transport, airlines, and everything in between.
+            <p className="mt-2 text-4xl font-medium leading-tight text-paper md:text-5xl">
+              Travel never stops.<br className="hidden sm:block" /> Neither do we.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/70">
+              Guest Squad provides managed reservations, passenger support, customer service and back-office operations for travel and tourism businesses worldwide. Our trained teams work directly within your existing systems, supporting your customers and operations around the clock.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={TRAVEL_SITE.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+                className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
               >
-                Book a Discovery Call
+                Discuss Your Operations
               </a>
-              <Link
-                href="/travel/services/marine-cruise"
-                className="inline-flex h-11 items-center justify-center rounded-md border border-paper/30 px-6 text-sm font-medium text-paper/80 transition-colors hover:border-paper/60 hover:text-paper"
+              <a
+                href="#industries"
+                className="inline-flex h-11 items-center justify-center rounded border border-paper/25 px-7 text-sm font-medium text-paper/80 transition-colors hover:border-paper/50 hover:text-paper"
               >
-                See all services
-              </Link>
+                Explore Industries
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services grid */}
-      <Section>
+      {/* ── Section 03 — Assurance strip ── */}
+      <div className="border-b border-line bg-paper">
+        <div className="container">
+          <div className="grid grid-cols-2 divide-x divide-line md:grid-cols-4">
+            {[
+              { stat: "24/7/365", label: "Coverage available" },
+              { stat: "Managed Teams", label: "Trained human professionals" },
+              { stat: "System Agnostic", label: "Your existing technology" },
+              { stat: "Flexible Coverage", label: "Seasonal or year-round" },
+            ].map((item) => (
+              <div key={item.stat} className="px-6 py-6 text-center md:py-7">
+                <p className="text-base font-semibold text-ink">{item.stat}</p>
+                <p className="mt-1 text-xs leading-snug text-ink-soft">{item.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── Section 04 — Industries ── */}
+      <Section id="industries">
         <SectionHeading
-          eyebrow="Services"
-          title="Coverage for every corner of travel."
-          description="From the moment a passenger enquires to the moment they arrive, Guest Squad keeps your guest communication running."
+          eyebrow="Industry Expertise"
+          title="Specialised Operations Across Air, Land &amp; Sea"
+          description="Every travel business operates differently. Our solutions are designed around the booking journeys, customer expectations and operational workflows of your industry."
+          align="center"
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {TRAVEL_SERVICES.map((s) => (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map((industry) => (
             <Link
-              key={s.slug}
-              href={`/travel/services/${s.slug}`}
-              className="group rounded-xl border border-line bg-surface p-5 transition-all hover:border-gold-dark/40 hover:shadow-sm"
+              key={industry.href}
+              href={industry.href}
+              className="group relative overflow-hidden rounded-xl bg-ink"
             >
-              <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">
-                {s.category === "marine"
-                  ? "Marine"
-                  : s.category === "land"
-                  ? "Land"
-                  : s.category === "air"
-                  ? "Air"
-                  : "Additional"}
-              </p>
-              <h3 className="mt-2 text-base font-medium text-ink group-hover:text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">
-                {s.tagline}
-              </p>
-              <p className="mt-3 text-xs font-medium text-gold-dark">
-                Learn more →
-              </p>
+              <div className="relative h-56">
+                <Image
+                  src={industry.image}
+                  alt={industry.alt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
+              </div>
+              <div className="p-5">
+                <h3 className="text-base font-semibold text-paper">{industry.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-paper/65">{industry.description}</p>
+                <p className="mt-4 text-xs font-medium text-gold-dark">
+                  Explore solutions →
+                </p>
+              </div>
             </Link>
           ))}
         </div>
       </Section>
 
-      {/* Pain points */}
+      {/* ── Section 05 — Operational capabilities ── */}
       <Section surface>
-        <SectionHeading
-          eyebrow="Why travel businesses use us"
-          title="The coverage gaps that cost bookings."
-          align="center"
-        />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PAIN_POINTS.map((p) => (
-            <div key={p.title} className="rounded-xl border border-line bg-paper p-6">
-              <span className="text-2xl">{p.icon}</span>
-              <h3 className="mt-3 text-base font-medium text-ink">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-start">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">What We Do</p>
+            <h2 className="text-3xl font-medium leading-tight text-ink md:text-4xl">
+              Beyond Customer Support. Built Around Your Operations.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Guest Squad is not a generic contact centre. We provide operationally integrated support — trained, briefed and working within the processes that run your travel business.
+            </p>
+            <div className="mt-6">
+              <Link
+                href="/travel/services"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark hover:text-gold"
+              >
+                View all industry solutions →
+              </Link>
             </div>
-          ))}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {CAPABILITIES.map((cap) => (
+              <div key={cap.title} className="rounded-xl border border-line bg-paper p-5">
+                <h3 className="text-sm font-semibold text-ink">{cap.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 
-      {/* How it works */}
+      {/* ── Section 06 — Traveller journey ── */}
       <Section>
         <SectionHeading
-          eyebrow="How it works"
-          title="Up and running in weeks, not months."
+          eyebrow="End-to-End Coverage"
+          title="Supporting Every Stage of the Traveller Journey"
+          description="From the first inquiry to post-travel follow-up, Guest Squad can support your operations at every point of the customer relationship."
+          align="center"
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW_IT_WORKS.map((step) => (
-            <div key={step.step}>
-              <p className="text-3xl font-light text-gold-dark">{step.step}</p>
-              <h3 className="mt-3 text-base font-medium text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+        <div className="mt-10 grid gap-0 divide-y divide-line rounded-xl border border-line bg-paper overflow-hidden sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+          {JOURNEY_STAGES.map((stage) => (
+            <div key={stage.n} className="p-6">
+              <p className="text-2xl font-light text-gold-dark">{stage.n}</p>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{stage.stage}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-soft">{stage.body}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* Why Guest Squad */}
+      {/* ── Section 07 — Technology integration ── */}
+      <section className="bg-ink py-16 md:py-20">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Seamless Integration</p>
+              <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
+                We work where you already work.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-paper/70">
+                Guest Squad operates directly within your existing reservation systems, CRM, communication channels and operational workflows. No forced software migration. No additional platform to manage.
+              </p>
+              <ul className="mt-6 flex flex-col gap-3">
+                {[
+                  "Your existing booking and reservation systems",
+                  "Your brand voice and communication procedures",
+                  "Your communication channels and messaging tools",
+                  "Your escalation protocols and operational workflows",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-paper/70">
+                    <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full border border-gold-dark/40 flex items-center justify-center">
+                      <span className="h-1.5 w-1.5 rounded-full bg-gold-dark" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-xl lg:h-80">
+              <Image
+                src="/images/travel/tours-booking-system.jpg"
+                alt="Reservation management system interface used by travel operations team"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Section 08 — Delivery models ── */}
       <Section surface>
         <SectionHeading
-          eyebrow="Why Guest Squad"
-          title="Built for travel. Operated by people."
-          description="Most outsourced contact centres know call handling. Guest Squad knows guest communication — and the difference matters when a passenger is frustrated, a booking is about to cancel, or an emergency needs an immediate response."
+          eyebrow="How We Work"
+          title="The Right Coverage for Your Operation"
+          description="Choose a fully managed operations service or dedicated remote professionals — depending on your business model, volume and operational requirements."
+          align="center"
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_GS.map((item) => (
-            <div key={item.title} className="rounded-xl border border-line bg-paper p-6">
-              <h3 className="text-base font-medium text-ink">{item.title}</h3>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {DELIVERY_MODELS.map((model) => (
+            <div key={model.label} className="rounded-xl border border-line bg-paper p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">{model.sub}</p>
+              <h3 className="mt-3 text-xl font-medium text-ink">{model.label}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">{model.body}</p>
+              <ul className="mt-5 flex flex-col gap-2.5">
+                {model.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-sm text-ink-soft">
+                    <span className="mt-1 text-gold-dark">✓</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6">
+                <a
+                  href={TRAVEL_SITE.calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark hover:text-gold"
+                >
+                  Discuss this model →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ── Section 09 — Why Guest Squad ── */}
+      <Section>
+        <SectionHeading
+          eyebrow="Why Guest Squad"
+          title="Operational Reliability. Without the Staffing Complexity."
+          description="We handle the recruitment, training, supervision and workforce management — so you get operational capacity without building another internal department."
+        />
+        <div className="mt-10 flex flex-col gap-12">
+          {DIFFERENTIATORS.map((item, i) => (
+            <div
+              key={item.title}
+              className={`grid gap-8 lg:grid-cols-2 lg:items-center ${i % 2 === 1 ? "lg:[&>*:first-child]:order-last" : ""}`}
+            >
+              <div className="relative h-64 overflow-hidden rounded-xl lg:h-72">
+                <Image src={item.image} alt={item.alt} fill className="object-cover" />
+              </div>
+              <div>
+                <h3 className="text-xl font-medium text-ink">{item.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">{item.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {[
+            {
+              title: "Quality & accountability",
+              body: "Defined service levels, quality monitoring, reporting and escalation procedures built into every engagement.",
+            },
+            {
+              title: "Flexible scalability",
+              body: "Adjust coverage according to agreed requirements and seasonal demand — without committing to permanent headcount.",
+            },
+            {
+              title: "Managed delivery",
+              body: "Recruitment, training, supervision and workforce management handled by Guest Squad from day one.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="rounded-xl border border-line bg-surface p-6">
+              <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* FAQ */}
+      {/* ── Section 10 — How we get started ── */}
+      <Section surface>
+        <SectionHeading
+          eyebrow="Getting Started"
+          title="From Discovery to Operational Readiness"
+          description="Our onboarding process is structured to protect your brand, your customers and your operations from the first day of coverage."
+          align="center"
+        />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {HOW_IT_WORKS.map((step) => (
+            <div key={step.n} className="relative pl-5">
+              <div className="absolute left-0 top-0 h-full w-px bg-line" />
+              <div className="absolute -left-[3px] top-[3px] h-1.5 w-1.5 rounded-full bg-gold-dark" />
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">{step.n}</p>
+              <h3 className="mt-2 text-base font-medium text-ink">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <a
+            href={TRAVEL_SITE.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+          >
+            Start the Conversation
+          </a>
+        </div>
+      </Section>
+
+      {/* ── Section 11 — FAQ ── */}
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Common questions."
-          />
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-start">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">FAQ</p>
+            <h2 className="text-3xl font-medium leading-tight text-ink md:text-4xl">
+              Common questions.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Answers to what most travel businesses ask us before getting started.
+            </p>
+          </div>
           <FaqAccordion items={FAQS} />
         </div>
       </Section>
 
-      {/* CTA */}
-      <section className="bg-ink py-16 md:py-22">
-        <div className="container text-center">
-          <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
-            Ready to close the coverage gap?
-          </h2>
-          <p className="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-paper/65">
-            Book a discovery call and we&apos;ll show you how Guest Squad would cover your travel operation — calls, messages, and operations support.
+      {/* ── Section 12 — Final CTA ── */}
+      <section className="relative overflow-hidden bg-ink py-20 md:py-24">
+        <div className="absolute inset-0 opacity-10">
+          <Image
+            src="/images/travel/travel-agent-headset.jpg"
+            alt=""
+            fill
+            aria-hidden="true"
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="relative container text-center">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+            Your Next Operations Partner
           </p>
-          <div className="mt-6">
+          <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl lg:text-5xl">
+            Keep Your Business Moving.<br className="hidden md:block" /> We&rsquo;ll Keep Your Customers Supported.
+          </h2>
+          <p className="mt-5 mx-auto max-w-2xl text-base leading-relaxed text-paper/65">
+            Whether you need additional coverage, a managed reservations desk or a dedicated operations team, Guest Squad can build a solution around your business.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a
               href={TRAVEL_SITE.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
             >
-              Book a Discovery Call
+              Discuss Your Operational Requirements
             </a>
           </div>
+          <p className="mt-5 text-xs text-paper/35 tracking-wide">
+            Flexible coverage · Managed delivery · Global support
+          </p>
         </div>
       </section>
     </>

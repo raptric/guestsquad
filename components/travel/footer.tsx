@@ -23,7 +23,7 @@ export function TravelFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Guest operations support for travel and tourism businesses. Bookings, guest communication, and operations support — human, 24/7.
+              Managed operations and customer support for the global travel and tourism industry.
             </p>
             <div className="mt-4">
               <a
@@ -40,7 +40,7 @@ export function TravelFooter() {
 
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
-              Services
+              Industries
             </p>
             <ul className="flex flex-col gap-2.5">
               {TRAVEL_SERVICES.map((s) => (
@@ -58,47 +58,50 @@ export function TravelFooter() {
 
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+              Solutions
+            </p>
+            <ul className="flex flex-col gap-2.5">
+              {[
+                { label: "Reservations Support", href: "/travel/services" },
+                { label: "Passenger Services", href: "/travel/services" },
+                { label: "Managed Operations", href: "/travel/services" },
+                { label: "Dedicated Staffing", href: "/travel/services" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-sm text-ink-soft hover:text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
               Company
             </p>
             <ul className="flex flex-col gap-2.5">
-              <li>
-                <Link href="/travel" className="text-sm text-ink-soft hover:text-ink">
-                  Travel Home
-                </Link>
-              </li>
               <li>
                 <Link href="/about" className="text-sm text-ink-soft hover:text-ink">
                   About Guest Squad
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-ink-soft hover:text-ink">
-                  Contact
+                <Link href="/" className="text-sm text-ink-soft hover:text-ink">
+                  Hospitality Solutions
                 </Link>
               </li>
               <li>
-                <Link href="/" className="text-sm text-ink-soft hover:text-ink">
-                  Hospitality Site
+                <Link href="/contact" className="text-sm text-ink-soft hover:text-ink">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="text-sm text-ink-soft hover:text-ink">
+                  Privacy Policy
                 </Link>
               </li>
             </ul>
-          </div>
-
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-ink-muted">
-              Get Started
-            </p>
-            <p className="mb-4 text-sm leading-relaxed text-ink-soft">
-              Book a discovery call to see how Guest Squad can support your travel operation.
-            </p>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-gold-dark px-4 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Call
-            </a>
           </div>
         </div>
 

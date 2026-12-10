@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
-import { TRAVEL_SITE } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -95,14 +95,12 @@ export default function MarineCruisePage() {
               Professional reservations, charter sales support and 24/7 customer communication for yacht charter companies, boat operators and cruise businesses.
             </p>
             <div className="mt-8">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="marine-cruise"
+                label="Book a Discovery Call"
                 className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Book a Discovery Call
-              </a>
+                ctaLocation="hero"
+              />
             </div>
             <p className="mt-4 text-xs text-paper/40">24/7 coverage · Flexible staffing · Your brand</p>
           </div>
@@ -312,7 +310,7 @@ export default function MarineCruisePage() {
                 "Customer experience specialists",
                 "Back-office operations staff",
               ],
-              link: { href: TRAVEL_SITE.calendlyUrl, label: "Discuss Dedicated Staffing" },
+              link: "Discuss Dedicated Staffing",
             },
           ].map((model) => (
             <div key={model.title} className="rounded-xl border border-line bg-paper p-7">
@@ -324,9 +322,12 @@ export default function MarineCruisePage() {
                 ))}
               </ul>
               {model.link && (
-                <a href={model.link.href} className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {model.link.label}
-                </a>
+                <TravelDiscoveryCta
+                  service="marine-cruise"
+                  label={model.link}
+                  className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold"
+                  ctaLocation="engagement-models"
+                />
               )}
             </div>
           ))}
@@ -371,14 +372,12 @@ export default function MarineCruisePage() {
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your fleet, reservation volumes, peak seasons and coverage requirements. We&rsquo;ll scope the right arrangement for your business.
             </p>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="marine-cruise"
+              label="Book a Discovery Call"
               className="flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="sidebar"
+            />
             <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ Month-to-month service</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
@@ -403,14 +402,12 @@ export default function MarineCruisePage() {
             Focus on your fleet and passenger experience while Guest Squad manages the customer operations behind every voyage.
           </p>
           <div className="mt-8">
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="marine-cruise"
+              label="Book a Discovery Call"
               className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="cta-section"
+            />
           </div>
           <p className="mt-3 text-xs text-paper/40">Ask about our two-week pilot program.</p>
         </div>

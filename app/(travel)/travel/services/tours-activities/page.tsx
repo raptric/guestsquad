@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
-import { TRAVEL_SITE } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -139,14 +139,12 @@ export default function ToursActivitiesPage() {
               Professional reservations, customer support and booking operations for tour operators, activity providers and experience businesses.
             </p>
             <div className="mt-8">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="tours-activities"
+                label="Book a Discovery Call"
                 className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Book a Discovery Call
-              </a>
+                ctaLocation="hero"
+              />
             </div>
             <p className="mt-4 text-xs text-paper/40">24/7 coverage · Trained agents · Flexible staffing</p>
           </div>
@@ -384,14 +382,12 @@ export default function ToursActivitiesPage() {
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your tours, booking volumes, peak seasons and coverage requirements. We&rsquo;ll scope the right arrangement.
             </p>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="tours-activities"
+              label="Book a Discovery Call"
               className="flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="sidebar"
+            />
             <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ No lock-in</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
@@ -417,14 +413,12 @@ export default function ToursActivitiesPage() {
             Focus on delivering exceptional experiences while Guest Squad handles the operations behind them.
           </p>
           <div className="mt-8">
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="tours-activities"
+              label="Book a Discovery Call"
               className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="cta-section"
+            />
           </div>
           <p className="mt-3 text-xs text-paper/40">Ask about our two-week pilot program.</p>
         </div>

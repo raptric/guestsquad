@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
-import { TRAVEL_SITE } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -120,22 +120,18 @@ export default function TravelAgenciesPage() {
               Our teams work under your brand and within your existing systems, helping you capture more bookings and support travelers around the clock.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="travel-agencies"
+                label="Book a Discovery Call"
                 className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Book a Discovery Call
-              </a>
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                ctaLocation="hero-primary"
+              />
+              <TravelDiscoveryCta
+                service="travel-agencies"
+                label="Explore a Two-Week Pilot"
                 className="inline-flex h-11 items-center justify-center rounded-md border border-paper/20 px-6 text-sm font-medium text-paper/80 transition-opacity hover:opacity-90"
-              >
-                Explore a Two-Week Pilot
-              </a>
+                ctaLocation="hero-secondary"
+              />
             </div>
             <div className="mt-6 flex flex-wrap gap-4">
               {["24/7 Live Operations", "Your Brand & Systems", "Flexible Coverage Models"].map((item) => (
@@ -381,7 +377,7 @@ export default function TravelAgenciesPage() {
                 "Customized procedures and escalation workflows",
                 "Flexible coverage arrangements",
               ],
-              link: TRAVEL_SITE.calendlyUrl,
+              link: true,
               cta: "Discuss Managed Operations",
             },
             {
@@ -408,9 +404,12 @@ export default function TravelAgenciesPage() {
                 ))}
               </ul>
               {model.link && (
-                <a href={model.link} className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {model.cta}
-                </a>
+                <TravelDiscoveryCta
+                  service="travel-agencies"
+                  label={model.cta}
+                  className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold"
+                  ctaLocation="engagement-models"
+                />
               )}
             </div>
           ))}
@@ -452,14 +451,12 @@ export default function TravelAgenciesPage() {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <a
-            href={TRAVEL_SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <TravelDiscoveryCta
+            service="travel-agencies"
+            label="Discuss Your Two-Week Pilot"
             className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-          >
-            Discuss Your Two-Week Pilot
-          </a>
+            ctaLocation="onboarding-steps"
+          />
         </div>
       </Section>
 
@@ -479,14 +476,12 @@ export default function TravelAgenciesPage() {
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your travel products, reservation volumes, operating hours and coverage requirements. We&rsquo;ll scope the right arrangement.
             </p>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="travel-agencies"
+              label="Book a Discovery Call"
               className="flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="sidebar"
+            />
             <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ Month-to-month service</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
@@ -513,22 +508,18 @@ export default function TravelAgenciesPage() {
           </p>
           <p className="mt-2 text-xs text-paper/35">Your brand. Your systems. Your operations.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="travel-agencies"
+              label="Book a Discovery Call"
               className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              ctaLocation="cta-section-primary"
+            />
+            <TravelDiscoveryCta
+              service="travel-agencies"
+              label="Explore a Two-Week Pilot"
               className="inline-flex h-11 items-center justify-center rounded-md border border-paper/20 px-6 text-sm font-medium text-paper/80 transition-opacity hover:opacity-90"
-            >
-              Explore a Two-Week Pilot
-            </a>
+              ctaLocation="cta-section-secondary"
+            />
           </div>
         </div>
       </section>

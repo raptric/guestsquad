@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
-import { TRAVEL_SITE } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -109,14 +109,12 @@ export default function AirlineOperationsPage() {
             Guest Squad supports your customer-facing, commercial and administrative workflows through structured service delivery aligned with your brand, systems and operational standards.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="airline-operations"
+              label="Discuss Your Requirements"
               className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Discuss Your Requirements
-            </a>
+              ctaLocation="hero"
+            />
             <a
               href="#aviation-capabilities"
               className="inline-flex h-11 items-center justify-center rounded border border-paper/25 px-7 text-sm font-medium text-paper/80 transition-colors hover:border-paper/50 hover:text-paper"
@@ -331,14 +329,12 @@ export default function AirlineOperationsPage() {
               ))}
             </ul>
             <div className="mt-8">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="airline-operations"
+                label="Discuss Private Aviation Support"
                 className="inline-flex h-11 items-center justify-center rounded-md border border-gold-dark/60 px-7 text-sm font-medium text-gold-dark transition-colors hover:border-gold-dark hover:bg-gold-dark/10"
-              >
-                Discuss Private Aviation Support
-              </a>
+                ctaLocation="private-aviation-section"
+              />
             </div>
           </div>
         </div>
@@ -487,14 +483,12 @@ export default function AirlineOperationsPage() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="airline-operations"
+                label={model.cta}
                 className="mt-6 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold"
-              >
-                {model.cta}
-              </a>
+                ctaLocation="engagement-models"
+              />
             </div>
           ))}
         </div>
@@ -557,14 +551,12 @@ export default function AirlineOperationsPage() {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <a
-            href={TRAVEL_SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <TravelDiscoveryCta
+            service="airline-operations"
+            label="Discuss Your Operational Requirements"
             className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-          >
-            Discuss Your Operational Requirements
-          </a>
+            ctaLocation="transition-framework"
+          />
         </div>
       </Section>
 
@@ -589,14 +581,12 @@ export default function AirlineOperationsPage() {
             <div className="mt-6 border-t border-line pt-6">
               <p className="text-sm font-medium text-ink">Ready to get started?</p>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Schedule a consultation to discuss your aviation operations requirements.</p>
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="airline-operations"
+                label="Book a Consultation"
                 className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-md bg-gold-dark text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Book a Consultation
-              </a>
+                ctaLocation="faq-sidebar"
+              />
             </div>
           </div>
         </div>
@@ -619,14 +609,12 @@ export default function AirlineOperationsPage() {
               Whether you require additional passenger service capacity, dedicated charter sales support or a managed customer operations workstream, we can work with you to define the appropriate service model.
             </p>
             <div className="mt-8">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="airline-operations"
+                label="Schedule a Consultation"
                 className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-8 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Schedule a Consultation
-              </a>
+                ctaLocation="cta-section"
+              />
             </div>
             <p className="mt-5 text-xs text-paper/35 tracking-wide">Confidential. Tailored. Professionally Managed.</p>
           </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema, serviceSchema } from "@/lib/seo";
-import { TRAVEL_SITE } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FaqAccordion } from "@/components/site/faq-accordion";
@@ -113,22 +113,18 @@ export default function GroundTransportationPage() {
               Guest Squad provides outsourced reservation management, dispatch coordination and passenger support for chauffeur companies, airport transfer operators and ground transportation businesses.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service="ground-transportation"
+                label="Book a Discovery Call"
                 className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              >
-                Book a Discovery Call
-              </a>
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                ctaLocation="hero-primary"
+              />
+              <TravelDiscoveryCta
+                service="ground-transportation"
+                label="Explore a Two-Week Pilot"
                 className="inline-flex h-11 items-center justify-center rounded-md border border-paper/20 px-6 text-sm font-medium text-paper/80 transition-opacity hover:opacity-90"
-              >
-                Explore a Two-Week Pilot
-              </a>
+                ctaLocation="hero-secondary"
+              />
             </div>
             <div className="mt-6 flex flex-wrap gap-4">
               {["24/7 Live Operations", "Your Brand & Systems", "Flexible Coverage Models"].map((item) => (
@@ -420,14 +416,12 @@ export default function GroundTransportationPage() {
           ))}
         </div>
         <div className="mt-8 text-center">
-          <a
-            href={TRAVEL_SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <TravelDiscoveryCta
+            service="ground-transportation"
+            label="Discuss Your Two-Week Pilot"
             className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-          >
-            Discuss Your Two-Week Pilot
-          </a>
+            ctaLocation="onboarding-steps"
+          />
         </div>
       </Section>
 
@@ -447,14 +441,12 @@ export default function GroundTransportationPage() {
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
               Tell us about your fleet, reservation volumes, operating hours and dispatch requirements. We&rsquo;ll scope the right arrangement.
             </p>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="ground-transportation"
+              label="Book a Discovery Call"
               className="flex w-full items-center justify-center rounded-md bg-gold-dark px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
+              ctaLocation="sidebar"
+            />
             <p className="mt-4 text-xs text-ink-muted">✓ Two-week pilot available · ✓ Flexible coverage · ✓ Month-to-month service</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
@@ -479,22 +471,18 @@ export default function GroundTransportationPage() {
             Discover how Guest Squad can support your reservations, dispatch and passenger operations without the overhead of building another team.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <TravelDiscoveryCta
+              service="ground-transportation"
+              label="Book a Discovery Call"
               className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-6 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-            >
-              Book a Discovery Call
-            </a>
-            <a
-              href={TRAVEL_SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              ctaLocation="cta-section-primary"
+            />
+            <TravelDiscoveryCta
+              service="ground-transportation"
+              label="Explore a Two-Week Pilot"
               className="inline-flex h-11 items-center justify-center rounded-md border border-paper/20 px-6 text-sm font-medium text-paper/80 transition-opacity hover:opacity-90"
-            >
-              Explore a Two-Week Pilot
-            </a>
+              ctaLocation="cta-section-secondary"
+            />
           </div>
           <p className="mt-4 text-xs text-paper/40">Your brand. Your systems. Your operations.</p>
         </div>

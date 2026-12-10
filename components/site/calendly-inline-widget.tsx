@@ -6,8 +6,10 @@ import { trackEvent } from "@/lib/analytics";
 
 export function CalendlyInlineWidget({
   prefill,
+  url,
 }: {
   prefill?: { name?: string; email?: string };
+  url?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -87,7 +89,7 @@ export function CalendlyInlineWidget({
           const params = new URLSearchParams({ hide_event_type_details: "1", hide_gdpr_banner: "1" });
           if (prefill?.name) params.set("name", prefill.name);
           if (prefill?.email) params.set("email", prefill.email);
-          return `${SITE.calendlyUrl}?${params.toString()}`;
+          return `${url ?? SITE.calendlyUrl}?${params.toString()}`;
         })()}
         style={{ minWidth: "280px", height: "700px" }}
       />

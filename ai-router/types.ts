@@ -73,6 +73,7 @@ export interface LogStats {
   byCrawler: Record<string, number>;
   byPath: Record<string, number>;
   byHour: { hour: string; count: number }[];
+  byDay: { date: string; semantic: number; browser: number }[];
   fallbacks: number;
   simulated: number;
 }

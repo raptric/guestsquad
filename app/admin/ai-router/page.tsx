@@ -54,6 +54,105 @@ function StatCard({ label, value, sub }: { label: string; value: string | number
   );
 }
 
+function TrafficChart({ days }: { days: { date: string; semantic: number; browser: number }[] }) {
+  if (!days.length || days.every(d => d.semantic === 0 && d.browser === 0)) {
+    return (
+      <div className="rounded-xl border border-line bg-paper p-6 text-center text-sm text-ink-muted">
+        No traffic data yet — run some tests or visit a monitored page to see your chart.
+      </div>
+    );
+  }
+
+  const W = 700, H = 180, PX = 48, PY = 16, PB = 32;
+  const innerW = W - PX * 2;
+  const innerH = H - PY - PB;
+  const maxVal = Math.max(1, ...days.map(d => Math.max(d.semantic, d.browser)));
+  const step = innerW / (days.length - 1);
+
+  const pts = (key: "semantic" | "browser") =>
+    days.map((d, i) => [PX + i * step, PY + innerH - (d[key] / maxVal) * innerH] as [number, number]);
+
+  const polyline = (points: [number, number][]) =>
+    points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+  const area = (points: [number, number][]) => {
+    const baseline = PY + innerH;
+    return `M${points[0][0].toFixed(1)},${baseline} ` +
+      points.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join(" ") +
+      ` L${points[points.length - 1][0].toFixed(1)},${baseline} Z`;
+  };
+
+  const semPts = pts("semantic");
+  const brwPts = pts("browser");
+
+  // Y axis labels
+  const yTicks = [0, Math.round(maxVal / 2), maxVal];
+
+  // X axis: show first, middle, last dates formatted as "Dec 11"
+  const fmt = (d: string) => {
+    const dt = new Date(d + "T12:00:00Z");
+    return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  };
+  const xLabels = [0, Math.floor(days.length / 2), days.length - 1].map(i => ({
+    x: PX + i * step, label: fmt(days[i].date),
+  }));
+
+  return (
+    <div>
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-ink">Traffic — last 30 days</h3>
+        <div className="flex items-center gap-4 text-xs text-ink-muted">
+          <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-4 rounded bg-gold-dark" />AI Crawlers</span>
+          <span className="flex items-center gap-1.5"><span className="inline-block h-2 w-4 rounded bg-ink-soft opacity-40" />Browser Views</span>
+        </div>
+      </div>
+      <div className="rounded-xl border border-line bg-paper p-4 overflow-x-auto">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ minWidth: 320 }}>
+          <defs>
+            <linearGradient id="semGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#b08d2a" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#b08d2a" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="brwGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#6b7280" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#6b7280" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Grid lines */}
+          {yTicks.map((tick) => {
+            const y = PY + innerH - (tick / maxVal) * innerH;
+            return (
+              <g key={tick}>
+                <line x1={PX} y1={y} x2={W - PX} y2={y} stroke="#e5e7eb" strokeWidth="1" />
+                <text x={PX - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#9ca3af">{tick}</text>
+              </g>
+            );
+          })}
+
+          {/* Area fills */}
+          <path d={area(brwPts)} fill="url(#brwGrad)" />
+          <path d={area(semPts)} fill="url(#semGrad)" />
+
+          {/* Lines */}
+          <polyline points={polyline(brwPts)} fill="none" stroke="#9ca3af" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polyline points={polyline(semPts)} fill="none" stroke="#b08d2a" strokeWidth="2" />
+
+          {/* Dots on semantic line */}
+          {semPts.map(([x, y], i) => days[i].semantic > 0 && (
+            <circle key={i} cx={x} cy={y} r="3" fill="#b08d2a" />
+          ))}
+
+          {/* X axis labels */}
+          {xLabels.map(({ x, label }) => (
+            <text key={label} x={x} y={H - 6} textAnchor="middle" fontSize="10" fill="#9ca3af">{label}</text>
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 function Badge({ value, variant = "default" }: { value: string; variant?: "default" | "green" | "amber" | "red" }) {
   const colors = {
     default: "bg-surface text-ink-muted border-line",
@@ -108,25 +207,7 @@ function TabOverview({ stats }: { stats: StatsResponse | null }) {
           </div>
         </div>
       )}
-      {s.byHour.length > 0 && (
-        <div>
-          <h3 className="mb-3 text-sm font-semibold text-ink">Activity Timeline</h3>
-          <div className="rounded-xl border border-line bg-paper p-4 space-y-1.5">
-            {s.byHour.slice(-10).map(({ hour, count }) => (
-              <div key={hour} className="flex items-center gap-3 text-xs">
-                <span className="w-36 font-mono text-ink-muted">{hour}</span>
-                <div className="flex-1 bg-surface rounded-full h-2">
-                  <div
-                    className="bg-gold-dark h-2 rounded-full"
-                    style={{ width: `${Math.min(100, (count / Math.max(...s.byHour.map(h => h.count))) * 100)}%` }}
-                  />
-                </div>
-                <span className="w-6 text-right text-ink">{count}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <TrafficChart days={s.byDay ?? []} />
     </div>
   );
 }

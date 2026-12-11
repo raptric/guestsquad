@@ -85,6 +85,7 @@ export async function getStats(): Promise<LogStats> {
   const byCrawler: Record<string, number> = {};
   const byPath: Record<string, number> = {};
   const byHourMap: Record<string, number> = {};
+  const byDayMap: Record<string, { semantic: number; browser: number }> = {};
   let fallbacks = 0;
   let simulated = 0;
 
@@ -97,16 +98,29 @@ export async function getStats(): Promise<LogStats> {
     if (r.routingAction === "fallback") fallbacks++;
     if (r.verification === "simulation") simulated++;
 
-    // Timeline: last 24h by hour
     const ts = new Date(r.timestamp);
     const hourKey = `${ts.toISOString().slice(0, 13)}:00`;
     byHourMap[hourKey] = (byHourMap[hourKey] ?? 0) + 1;
+
+    // Daily breakdown: semantic vs browser — last 30 days
+    const dayKey = ts.toISOString().slice(0, 10);
+    if (!byDayMap[dayKey]) byDayMap[dayKey] = { semantic: 0, browser: 0 };
+    if (r.selectedVariant === "semantic") byDayMap[dayKey].semantic++;
+    else if (r.crawlerCategory === "browser") byDayMap[dayKey].browser++;
   }
 
   const byHour = Object.entries(byHourMap)
     .sort(([a], [b]) => a.localeCompare(b))
     .slice(-24)
     .map(([hour, count]) => ({ hour, count }));
+
+  // Fill in every day for last 30 days so chart has no gaps
+  const byDay = Array.from({ length: 30 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (29 - i));
+    const date = d.toISOString().slice(0, 10);
+    return { date, ...(byDayMap[date] ?? { semantic: 0, browser: 0 }) };
+  });
 
   return {
     total: records.length,
@@ -115,6 +129,7 @@ export async function getStats(): Promise<LogStats> {
     byCrawler,
     byPath,
     byHour,
+    byDay,
     fallbacks,
     simulated,
   };

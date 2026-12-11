@@ -83,19 +83,13 @@ function TabOverview({ stats }: { stats: StatsResponse | null }) {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <StatCard label="Total Requests" value={s.total} />
         <StatCard label="Semantic" value={s.byVariant["semantic"] ?? 0} />
-        <StatCard label="Original" value={s.byVariant["original"] ?? 0} />
         <StatCard label="Fallbacks" value={s.fallbacks} />
-      </div>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Browser" value={s.byCategory["browser"] ?? 0} />
-        <StatCard label="AI Search" value={s.byCategory["ai-search"] ?? 0} />
-        <StatCard label="AI Retrieval" value={s.byCategory["ai-retrieval"] ?? 0} />
         <StatCard label="Simulated" value={s.simulated} />
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <StatCard label="AI Search" value={s.byCategory["ai-search"] ?? 0} />
+        <StatCard label="AI Retrieval" value={s.byCategory["ai-retrieval"] ?? 0} />
         <StatCard label="AI Training" value={s.byCategory["ai-training"] ?? 0} />
-        <StatCard label="Traditional Search" value={s.byCategory["traditional-search"] ?? 0} />
-        <StatCard label="Unknown" value={s.byCategory["unknown"] ?? 0} />
       </div>
       {Object.keys(s.byCrawler).length > 0 && (
         <div>

@@ -4,41 +4,40 @@ import { NextRequest, NextResponse } from "next/server";
 import { loadSemanticContent } from "@/ai-router/renderer";
 import { logRequest } from "@/ai-router/logger";
 import { aiRouterConfig } from "@/ai-router/config";
-import type { RouterDecision, RequestLog } from "@/ai-router/types";
+import { evaluateRequest } from "@/ai-router/router";
+import type { RequestLog } from "@/ai-router/types";
 
 export async function GET(request: NextRequest) {
-  const pathname = request.nextUrl.searchParams.get("path") ?? "";
+  // These headers are set by middleware via NextResponse.rewrite({ request: { headers } })
+  // which correctly forwards them to the route handler (unlike response headers or URL params).
+  const pathname = request.headers.get("x-ai-router-path") ?? "";
   const ua = request.headers.get("x-ai-router-ua") ?? request.headers.get("user-agent") ?? "";
   const accept = request.headers.get("x-ai-router-accept") ?? request.headers.get("accept") ?? "";
-  const decisionHeader = request.headers.get("x-ai-router-decision");
   const testRunId = request.headers.get("x-ai-router-test-run") ?? undefined;
 
-  let decision: RouterDecision | null = null;
-  let latencyMs = 0;
-  try {
-    if (decisionHeader) {
-      const parsed = JSON.parse(decisionHeader) as RouterDecision & { routingLatencyMs?: number };
-      latencyMs = parsed.routingLatencyMs ?? 0;
-      decision = parsed;
-    }
-  } catch {
-    // ignore malformed header
+  if (!pathname) {
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
-  if (!pathname || !decision) {
-    return NextResponse.redirect(new URL(pathname || "/", request.url));
-  }
-
+  // Re-evaluate routing decision using the original path/UA passed from middleware
   const start = Date.now();
+  const decision = evaluateRequest(pathname, ua, accept, aiRouterConfig.mode);
+  const latencyMs = Date.now() - start;
+
+  if (decision.selectedVariant !== "semantic" || decision.routingAction !== "render") {
+    // Shouldn't normally reach here, but fall back gracefully
+    return NextResponse.redirect(new URL(pathname, request.url));
+  }
+
+  const contentStart = Date.now();
   const content = await loadSemanticContent(decision.contentFile ?? "");
 
   if (!content) {
-    // Fallback: redirect to original page
     void logFallback(pathname, ua, accept, decision, testRunId, latencyMs);
     return NextResponse.redirect(new URL(pathname, request.url));
   }
 
-  const totalLatency = latencyMs + (Date.now() - start);
+  const totalLatency = latencyMs + (Date.now() - contentStart);
 
   // Log non-blocking
   const route = aiRouterConfig.routes.find((r) => r.path === pathname);

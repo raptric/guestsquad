@@ -1,5 +1,6 @@
 export const runtime = "nodejs";
 
+import http from "node:http";
 import { NextRequest, NextResponse } from "next/server";
 import { aiRouterConfig } from "@/ai-router/config";
 
@@ -59,33 +60,60 @@ export async function POST(request: NextRequest) {
     "x-ai-router-test-run": runId,
   };
 
+  // Use raw Node http to guarantee the request hits the full Next.js pipeline (including middleware).
+  // Next.js's patched fetch() can short-circuit self-requests and bypass middleware in dev mode.
+  function rawHttpGet(hostname: string, port: number, path: string, hdrs: Record<string, string>, redirectsLeft = 5): Promise<{
+    status: number; headers: Record<string, string>; body: string; redirected: boolean;
+  }> {
+    return new Promise((resolve, reject) => {
+      const req = http.request({ hostname, port, path, method: "GET", headers: hdrs }, (res) => {
+        const loc = res.headers.location;
+        if (loc && res.statusCode && res.statusCode >= 300 && res.statusCode < 400 && redirectsLeft > 0) {
+          res.resume();
+          const next = new URL(loc, `http://${hostname}:${port}${path}`);
+          rawHttpGet(next.hostname, parseInt(next.port) || port, next.pathname + next.search, hdrs, redirectsLeft - 1)
+            .then((r) => resolve({ ...r, redirected: true }))
+            .catch(reject);
+          return;
+        }
+        const resHeaders: Record<string, string> = {};
+        for (const [k, v] of Object.entries(res.headers)) {
+          if (typeof v === "string") resHeaders[k] = v;
+          else if (Array.isArray(v)) resHeaders[k] = v[0] ?? "";
+        }
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (chunk) => { body += chunk; });
+        res.on("end", () => resolve({ status: res.statusCode ?? 200, headers: resHeaders, body, redirected: false }));
+        res.on("error", reject);
+      });
+      req.on("error", reject);
+      req.end();
+    });
+  }
+
+  const parsed = new URL(targetUrl);
   const start = Date.now();
-  let response: Response;
-  let redirected = false;
-  let finalUrl = targetUrl;
+  let httpResult: Awaited<ReturnType<typeof rawHttpGet>>;
 
   try {
-    response = await fetch(targetUrl, {
-      headers: requestHeaders,
-      redirect: "follow",
-    });
-    redirected = response.redirected;
-    finalUrl = response.url;
+    httpResult = await rawHttpGet(parsed.hostname, parseInt(parsed.port) || 80, parsed.pathname, requestHeaders);
   } catch (err) {
     return NextResponse.json({ error: `Request failed: ${String(err)}` }, { status: 502 });
   }
 
   const duration = Date.now() - start;
-  const responseBody = await response.text();
+  const responseBody = httpResult.body;
   const bodySize = Buffer.byteLength(responseBody, "utf-8");
-
-  const responseHeaders: Record<string, string> = {};
-  response.headers.forEach((value, key) => { responseHeaders[key] = value; });
+  const responseHeaders = httpResult.headers;
+  const redirected = httpResult.redirected;
+  const finalUrl = targetUrl;
 
   const meta = extractMetadata(responseBody);
   const selectedVariant = responseHeaders["x-ai-router"] === "semantic" ? "semantic" : "original";
   const routerReason = responseHeaders["x-ai-router-reason"] ?? null;
-  const contentType = response.headers.get("content-type") ?? null;
+  const contentType = responseHeaders["content-type"] ?? null;
+  const httpStatus = httpResult.status;
 
   return NextResponse.json({
     testRunId: runId,
@@ -93,7 +121,7 @@ export async function POST(request: NextRequest) {
     requestHeaders,
     requestedUrl: targetUrl,
     finalUrl,
-    httpStatus: response.status,
+    httpStatus,
     responseHeaders,
     contentType,
     selectedVariant,

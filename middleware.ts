@@ -25,30 +25,26 @@ export function middleware(request: NextRequest) {
   const accept = request.headers.get("accept") ?? "";
   const mode = aiRouterConfig.mode;
 
-  const startTime = Date.now();
   const decision = evaluateRequest(pathname, ua, accept, mode);
-  const latencyMs = Date.now() - startTime;
-
-  // Attach decision metadata to all matched requests (for logging in serve route)
-  const decisionWithLatency = { ...decision, routingLatencyMs: latencyMs };
 
   if (decision.selectedVariant === "semantic" && decision.routingAction === "render") {
+    // Pass path/UA via request headers using NextResponse.rewrite's { request: { headers } } option.
+    // This is the correct Next.js way to forward data to route handlers through internal rewrites.
+    // (Headers set on the response object of rewrite() go to the client, not the target handler.)
+    // Pass path/UA via request headers — NextResponse.rewrite({ request: { headers } })
+    // forwards them to the route handler. This is the correct Next.js pattern; headers set
+    // on the rewrite response object itself go to the client, not the internal handler.
+    const reqHeaders = new Headers(request.headers);
+    reqHeaders.set("x-ai-router-path", pathname);
+    reqHeaders.set("x-ai-router-ua", ua.slice(0, 500));
+    reqHeaders.set("x-ai-router-accept", accept.slice(0, 200));
+
     const url = request.nextUrl.clone();
     url.pathname = "/api/ai-router/serve";
-    url.searchParams.set("path", pathname);
-
-    const rewritten = NextResponse.rewrite(url);
-    rewritten.headers.set("x-ai-router-ua", ua.slice(0, 500));
-    rewritten.headers.set("x-ai-router-accept", accept.slice(0, 200));
-    rewritten.headers.set("x-ai-router-decision", JSON.stringify(decisionWithLatency));
-    return rewritten;
+    return NextResponse.rewrite(url, { request: { headers: reqHeaders } });
   }
 
-  // Pass through — but attach headers so the serve route (if hit directly) can still log
-  const response = NextResponse.next();
-  response.headers.set("x-ai-router-decision", JSON.stringify(decisionWithLatency));
-  response.headers.set("x-ai-router-ua", ua.slice(0, 500));
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {

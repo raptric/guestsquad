@@ -5,7 +5,7 @@ import { loadSemanticContent } from "@/ai-router/renderer";
 import { logRequest } from "@/ai-router/logger";
 import { aiRouterConfig } from "@/ai-router/config";
 import { evaluateRequest } from "@/ai-router/router";
-import type { RequestLog } from "@/ai-router/types";
+import type { RequestLog, RouterDecision } from "@/ai-router/types";
 
 export async function GET(request: NextRequest) {
   // Headers set by middleware via NextResponse.rewrite({ request: { headers } }).

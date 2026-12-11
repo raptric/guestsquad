@@ -833,11 +833,13 @@ export default function AiRouterAdminPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Admin</p>
           <h1 className="text-3xl font-medium text-ink">AI Content Router</h1>
           <p className="mt-2 text-sm text-ink-soft">
-            Mode: <span className="font-medium text-ink">{stats?.mode ?? "…"}</span>
-            {" · "}
-            Enabled: <span className="font-medium text-ink">{stats?.enabled !== undefined ? (stats.enabled ? "Yes" : "No") : "…"}</span>
-            {" · "}
-            <span className="text-ink-muted">Local development only — not indexed</span>
+            {stats && <>
+              Mode: <span className="font-medium text-ink">{(stats.mode ?? "").toUpperCase()}</span>
+              {" · "}
+              Enabled: <span className="font-medium text-ink">{stats.enabled ? "Yes" : "No"}</span>
+              {" · "}
+            </>}
+            <span className="text-ink-muted">Not indexed</span>
           </p>
         </div>
 

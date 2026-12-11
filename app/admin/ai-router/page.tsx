@@ -169,12 +169,17 @@ function Badge({ value, variant = "default" }: { value: string; variant?: "defau
 
 // ---- Tab A: Overview ----
 function TabOverview({ stats }: { stats: StatsResponse | null }) {
-  if (!stats) return <p className="text-sm text-ink-muted">Loading…</p>;
+  if (!stats) return (
+    <div className="rounded-xl border border-line bg-paper p-6 text-sm text-ink-muted">
+      Stats are only available in local development — JSONL logging requires filesystem access.<br />
+      On production, AI crawler requests are logged to Vercel console logs.
+    </div>
+  );
   const s = stats.stats;
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Mode" value={stats.mode.toUpperCase()} />
+        <StatCard label="Mode" value={(stats.mode ?? "").toUpperCase()} />
         <StatCard label="Enabled" value={stats.enabled ? "Yes" : "No"} />
         <StatCard label="Registered URLs" value={stats.totalRoutes} />
         <StatCard label="Active Mappings" value={stats.enabledRoutes} />
@@ -804,9 +809,9 @@ export default function AiRouterAdminPage() {
 
   useEffect(() => {
     fetch("/api/ai-router/stats")
-      .then((r) => r.json())
+      .then((r) => { if (!r.ok) throw new Error("unavailable"); return r.json(); })
       .then((d) => setStats(d as StatsResponse))
-      .catch(() => {});
+      .catch(() => setStats(null));
   }, []);
 
   const openLab = (path: string) => {

@@ -2,15 +2,31 @@
 import type { RequestLog, LogStats } from "./types";
 import path from "path";
 
-// On Vercel: use /tmp (writable, persists within warm instances, up to ~512MB)
-// Locally: use .ai-router/ in project root
-const LOG_DIR = process.env.VERCEL
-  ? "/tmp/ai-router"
-  : path.join(process.cwd(), ".ai-router");
+const LOG_DIR = path.join(process.cwd(), ".ai-router");
 const LOG_FILE = path.join(LOG_DIR, "requests.jsonl");
+const REDIS_KEY = "ai-router:logs";
+const MAX_REDIS_LOGS = 5000;
+
+function hasRedis() {
+  return !!(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+}
+
+async function getRedis() {
+  const { Redis } = await import("@upstash/redis");
+  return new Redis({
+    url: process.env.UPSTASH_REDIS_REST_URL!,
+    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+  });
+}
 
 export async function logRequest(record: RequestLog): Promise<void> {
   try {
+    if (hasRedis()) {
+      const redis = await getRedis();
+      await redis.lpush(REDIS_KEY, JSON.stringify(record));
+      await redis.ltrim(REDIS_KEY, 0, MAX_REDIS_LOGS - 1);
+      return;
+    }
     const fs = await import("fs/promises");
     await fs.mkdir(LOG_DIR, { recursive: true });
     await fs.appendFile(LOG_FILE, JSON.stringify(record) + "\n", "utf-8");
@@ -31,23 +47,36 @@ export async function readLogs(options?: {
   dateTo?: string;
 }): Promise<{ records: RequestLog[]; total: number }> {
   try {
-    const fs = await import("fs/promises");
-    let raw: string;
-    try {
-      raw = await fs.readFile(LOG_FILE, "utf-8");
-    } catch {
-      return { records: [], total: 0 };
-    }
+    let records: RequestLog[] = [];
 
-    let records: RequestLog[] = raw
-      .trim()
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => {
-        try { return JSON.parse(line) as RequestLog; } catch { return null; }
-      })
-      .filter((r): r is RequestLog => r !== null)
-      .reverse(); // newest first
+    if (hasRedis()) {
+      const redis = await getRedis();
+      const raw = await redis.lrange<string>(REDIS_KEY, 0, MAX_REDIS_LOGS - 1);
+      records = raw
+        .map((item) => {
+          try {
+            return (typeof item === "string" ? JSON.parse(item) : item) as RequestLog;
+          } catch { return null; }
+        })
+        .filter((r): r is RequestLog => r !== null);
+    } else {
+      const fs = await import("fs/promises");
+      let raw: string;
+      try {
+        raw = await fs.readFile(LOG_FILE, "utf-8");
+      } catch {
+        return { records: [], total: 0 };
+      }
+      records = raw
+        .trim()
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => {
+          try { return JSON.parse(line) as RequestLog; } catch { return null; }
+        })
+        .filter((r): r is RequestLog => r !== null)
+        .reverse();
+    }
 
     // Filters
     if (options?.path) records = records.filter((r) => r.path === options.path);
@@ -101,7 +130,6 @@ export async function getStats(): Promise<LogStats> {
     const hourKey = `${ts.toISOString().slice(0, 13)}:00`;
     byHourMap[hourKey] = (byHourMap[hourKey] ?? 0) + 1;
 
-    // Daily breakdown: semantic vs browser — last 30 days
     const dayKey = ts.toISOString().slice(0, 10);
     if (!byDayMap[dayKey]) byDayMap[dayKey] = { semantic: 0, browser: 0 };
     if (r.selectedVariant === "semantic") byDayMap[dayKey].semantic++;
@@ -113,7 +141,6 @@ export async function getStats(): Promise<LogStats> {
     .slice(-24)
     .map(([hour, count]) => ({ hour, count }));
 
-  // Fill in every day for last 30 days so chart has no gaps
   const byDay = Array.from({ length: 30 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (29 - i));

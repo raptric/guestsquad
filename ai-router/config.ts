@@ -5,8 +5,10 @@ function getMode(): RouterMode {
   if (envMode && ["off", "monitor", "test", "active"].includes(envMode)) {
     return envMode;
   }
-  // Default: test on localhost, active on Vercel
-  if (process.env.VERCEL) return "active";
+  // process.env.VERCEL is a system env var set by Vercel at build & runtime.
+  // NODE_ENV is "production" on Vercel deployments (and also in local `next build`).
+  // Use VERCEL first, fall back to NODE_ENV to be safe.
+  if (process.env.VERCEL || process.env.NODE_ENV === "production") return "active";
   return "test";
 }
 

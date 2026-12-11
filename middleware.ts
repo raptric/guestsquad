@@ -27,6 +27,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
 
   const decision = evaluateRequest(pathname, ua, accept, mode);
 
+  // Debug header — always added so we can confirm middleware ran and see the decision
+  const debugInfo = `variant=${decision.selectedVariant};action=${decision.routingAction};category=${decision.crawlerCategory};mode=${mode}`;
+
   if (decision.selectedVariant === "semantic" && decision.routingAction === "render") {
     // Pass path/UA via request headers using NextResponse.rewrite's { request: { headers } } option.
     // This is the correct Next.js way to forward data to route handlers through internal rewrites.
@@ -59,7 +62,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
     }).catch(() => {})
   );
 
-  return NextResponse.next();
+  const res = NextResponse.next();
+  res.headers.set("X-AI-Router-Debug", debugInfo);
+  return res;
 }
 
 export const config = {

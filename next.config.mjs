@@ -63,6 +63,12 @@ const nextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  // Include AI router content files in Vercel serverless bundles (accessed via fs.readFile)
+  experimental: {
+    outputFileTracingIncludes: {
+      "/api/ai-router/serve": ["./ai-router/content/**"],
+    },
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

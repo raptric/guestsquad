@@ -5,8 +5,8 @@ function getMode(): RouterMode {
   if (envMode && ["off", "monitor", "test", "active"].includes(envMode)) {
     return envMode;
   }
-  // Default: test on localhost, monitor on Vercel
-  if (process.env.VERCEL) return "monitor";
+  // Default: test on localhost, active on Vercel
+  if (process.env.VERCEL) return "active";
   return "test";
 }
 

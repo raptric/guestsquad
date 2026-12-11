@@ -2,15 +2,15 @@
 import type { RequestLog, LogStats } from "./types";
 import path from "path";
 
-const LOG_DIR = path.join(process.cwd(), ".ai-router");
+// On Vercel: use /tmp (writable, persists within warm instances, up to ~512MB)
+// Locally: use .ai-router/ in project root
+const LOG_DIR = process.env.VERCEL
+  ? "/tmp/ai-router"
+  : path.join(process.cwd(), ".ai-router");
 const LOG_FILE = path.join(LOG_DIR, "requests.jsonl");
 
 export async function logRequest(record: RequestLog): Promise<void> {
   try {
-    if (process.env.VERCEL) {
-      console.log(JSON.stringify(record));
-      return;
-    }
     const fs = await import("fs/promises");
     await fs.mkdir(LOG_DIR, { recursive: true });
     await fs.appendFile(LOG_FILE, JSON.stringify(record) + "\n", "utf-8");
@@ -30,7 +30,6 @@ export async function readLogs(options?: {
   dateFrom?: string;
   dateTo?: string;
 }): Promise<{ records: RequestLog[]; total: number }> {
-  if (process.env.VERCEL) return { records: [], total: 0 };
   try {
     const fs = await import("fs/promises");
     let raw: string;

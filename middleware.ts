@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import type { NextRequest, NextFetchEvent } from "next/server";
 import { aiRouterConfig } from "./ai-router/config";
 import { evaluateRequest } from "./ai-router/router";
 
-export function middleware(request: NextRequest) {
+export function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
   // --- Existing 410 routes (unchanged) ---
@@ -43,6 +43,21 @@ export function middleware(request: NextRequest) {
     url.pathname = "/api/ai-router/serve";
     return NextResponse.rewrite(url, { request: { headers: reqHeaders } });
   }
+
+  // Log browser/passthrough hits in the background so the Overview counter shows real page views
+  const origin = request.nextUrl.origin;
+  event.waitUntil(
+    fetch(`${origin}/api/ai-router/log-passthrough`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        path: pathname,
+        ua: ua.slice(0, 500),
+        category: decision.crawlerCategory ?? "browser",
+        reason: decision.routingReason,
+      }),
+    }).catch(() => {})
+  );
 
   return NextResponse.next();
 }

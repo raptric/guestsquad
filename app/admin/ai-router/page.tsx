@@ -83,8 +83,8 @@ function TabOverview({ stats }: { stats: StatsResponse | null }) {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <StatCard label="Total Requests" value={s.total} />
         <StatCard label="Semantic" value={s.byVariant["semantic"] ?? 0} />
+        <StatCard label="Browser Views" value={s.byCategory["browser"] ?? 0} />
         <StatCard label="Fallbacks" value={s.fallbacks} />
-        <StatCard label="Simulated" value={s.simulated} />
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <StatCard label="AI Search" value={s.byCategory["ai-search"] ?? 0} />

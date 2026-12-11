@@ -120,7 +120,7 @@ export async function getStats(): Promise<LogStats> {
   for (const r of records) {
     byCategory[r.crawlerCategory] = (byCategory[r.crawlerCategory] ?? 0) + 1;
     byVariant[r.selectedVariant] = (byVariant[r.selectedVariant] ?? 0) + 1;
-    const crawlerKey = r.crawlerName ?? "Unknown";
+    const crawlerKey = r.crawlerName ?? (r.crawlerCategory === "browser" ? "Browser" : "Unknown");
     byCrawler[crawlerKey] = (byCrawler[crawlerKey] ?? 0) + 1;
     byPath[r.path] = (byPath[r.path] ?? 0) + 1;
     if (r.routingAction === "fallback") fallbacks++;

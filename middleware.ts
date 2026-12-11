@@ -70,5 +70,6 @@ export const config = {
     "/pilot",
     "/ai-render-test",
     "/services/hotel-answering-service",
+    "/",
   ],
 };

@@ -14,9 +14,9 @@ import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Guest Squad | Hospitality Call Center & Guest Support Operations",
+  title: "24/7 Hospitality Call Center & Guest Support | Guest Squad",
   description:
-    "Hospitality call center for hotels, hotel groups and vacation rentals. Guest support operations: calls, reservations, messages and OTA inboxes, 24/7.",
+    "24/7 hospitality call center for hotels and vacation rentals. Live agents handle guest calls, reservations, OTA inboxes and guest messaging in your systems.",
   path: "",
 });
 
@@ -47,11 +47,11 @@ export default function HomePage() {
           organizationSchema(),
           websiteSchema(),
           webPageSchema({
-            name: "Guest Squad | Hospitality Call Center & Guest Support Operations",
-            description: "Hospitality call center for hotels, hotel groups and vacation rentals. Guest support operations: calls, reservations, messages and OTA inboxes, 24/7.",
+            name: "24/7 Hospitality Call Center & Guest Support | Guest Squad",
+            description: "24/7 hospitality call center for hotels and vacation rentals. Live agents handle guest calls, reservations, OTA inboxes and guest messaging in your systems.",
             path: "/",
             inLanguage: "en",
-            dateModified: "2026-12-04",
+            dateModified: "2026-12-12",
             primaryImageUrl: "https://guestsquad.com/brand-assets/og-image.jpg",
             primaryImageAlt: "Guest Squad — hospitality call center",
             about: { "@id": "https://guestsquad.com/#organization" },
@@ -72,13 +72,13 @@ export default function HomePage() {
         <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-22">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Premium hospitality call center
+              Human-Powered Hospitality Support
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              Guest Support Operations for Hotels and Vacation Rentals
+              24/7 Hospitality Call Center for Hotels and Vacation Rentals
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-              Trained people answer guest calls, handle reservation inquiries and manage agreed inboxes using your property&apos;s systems and procedures.
+              Outsource guest calls, reservations, guest messaging and OTA inbox management to hospitality-trained professionals. We work within your existing systems, follow your procedures and support your guests around the clock.
             </p>
             <div className="mt-7 flex flex-col gap-4 sm:flex-row">
               <CoverageReviewButton variant="gold" size="lg" ctaLocation="homepage_hero">

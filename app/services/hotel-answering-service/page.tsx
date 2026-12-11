@@ -16,9 +16,9 @@ import { ServicePageViewTracker } from "@/components/site/service-page-view-trac
 import { hotelAnsweringServiceData as d } from "@/lib/service-content";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hotel Answering Service | 24/7 Live Hotel Support",
+  title: "24/7 Hotel Answering Service & Live Agents | Guest Squad",
   description:
-    "Hotel answering service: live calls answered in your hotel's name, 24/7, after hours or on overflow. Priced to your hours, channels and call volume.",
+    "24/7 hotel answering service with live agents for reservation calls, after-hours support, front desk overflow, guest messaging and OTA inbox management.",
   path: "/services/hotel-answering-service",
   ogImage: `${SITE.url}/brand-assets/hotel-answering-service-og.jpg`,
   ogImageAlt: "Guest Squad hotel answering service — live agents answering calls for hotels 24/7.",
@@ -200,13 +200,13 @@ export default function HotelAnsweringServicePage() {
               Live Hotel Phone Coverage
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              Hotel Answering Service
+              24/7 Hotel Answering Service with Live Front Desk Support
             </h1>
             <p className="mt-5 max-w-lg text-base font-medium leading-snug text-ink">
-              Guest Support Operations: your calls answered live, after hours, on overflow or 24/7, in your hotel&apos;s name, by people trained on your property.
+              Never leave guest calls or reservation inquiries to voicemail during your agreed coverage hours.
             </p>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-              Hospitality-trained people answer your guest and booking calls using your approved property information, and pass anything that needs your team to the right contact. Coverage runs on your existing number.
+              Our hospitality-trained agents answer in your hotel&apos;s name, handle after-hours calls, assist with bookings and manage guest communications using your existing systems.
             </p>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
               Guest messaging and OTA inbox support are included, keeping your hotel&apos;s guest communications covered beyond the phone.

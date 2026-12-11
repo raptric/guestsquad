@@ -80,6 +80,20 @@ const nextConfig = {
         source: "/downloads/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // AI-router monitored paths must not be cached at the CDN edge,
+      // otherwise Vercel serves a stale HTML response before middleware can evaluate the UA.
+      {
+        source: "/",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
+        source: "/services/hotel-answering-service",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
+        source: "/ai-render-test",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
       {
         source: "/(.*)",
         headers: [

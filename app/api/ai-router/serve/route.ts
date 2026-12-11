@@ -8,9 +8,12 @@ import { evaluateRequest } from "@/ai-router/router";
 import type { RequestLog } from "@/ai-router/types";
 
 export async function GET(request: NextRequest) {
-  // These headers are set by middleware via NextResponse.rewrite({ request: { headers } })
-  // which correctly forwards them to the route handler (unlike response headers or URL params).
-  const pathname = request.headers.get("x-ai-router-path") ?? "";
+  // Headers set by middleware via NextResponse.rewrite({ request: { headers } }).
+  // Fall back to ?path= query param so the semantic HTML can be previewed directly in a browser.
+  const pathname =
+    request.headers.get("x-ai-router-path") ??
+    request.nextUrl.searchParams.get("path") ??
+    "";
   const ua = request.headers.get("x-ai-router-ua") ?? request.headers.get("user-agent") ?? "";
   const accept = request.headers.get("x-ai-router-accept") ?? request.headers.get("accept") ?? "";
   const testRunId = request.headers.get("x-ai-router-test-run") ?? undefined;
@@ -19,15 +22,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
-  // Re-evaluate routing decision using the original path/UA passed from middleware
-  const start = Date.now();
-  const decision = evaluateRequest(pathname, ua, accept, aiRouterConfig.mode);
-  const latencyMs = Date.now() - start;
+  // When accessed via middleware rewrite, x-ai-router-path is set and routing is already decided.
+  // When accessed directly (browser preview via ?path=), skip re-evaluation and serve content directly.
+  const viaMiddleware = !!request.headers.get("x-ai-router-path");
 
-  if (decision.selectedVariant !== "semantic" || decision.routingAction !== "render") {
-    // Shouldn't normally reach here, but fall back gracefully
-    return NextResponse.redirect(new URL(pathname, request.url));
+  const start = Date.now();
+  let decision;
+  if (viaMiddleware) {
+    decision = evaluateRequest(pathname, ua, accept, aiRouterConfig.mode);
+    if (decision.selectedVariant !== "semantic" || decision.routingAction !== "render") {
+      return NextResponse.redirect(new URL(pathname, request.url));
+    }
+  } else {
+    // Direct browser access — just load the content for whichever route matches the path
+    decision = evaluateRequest(pathname, "OAI-SearchBot/1.0", accept, aiRouterConfig.mode);
   }
+  const latencyMs = Date.now() - start;
 
   const contentStart = Date.now();
   const content = await loadSemanticContent(decision.contentFile ?? "");

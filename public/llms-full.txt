@@ -1,0 +1,143 @@
+# Guest Squad — Full Knowledge Reference
+
+> Guest Squad is a 24/7 hospitality call center and live hotel answering service for hotels, hotel groups and vacation rental operators. Hospitality-trained human agents handle guest calls, reservations, guest messaging and OTA inbox management under each property's brand, using existing systems and approved procedures. Coverage is available around the clock, overnight, on weekends or during front desk overflow, within the agreed scope.
+
+Official website: https://guestsquad.com/
+
+## Company identity and key facts
+
+- Brand: Guest Squad; operating company: Raptric LLC.
+- Founder: Usman Khalid; co-founder: Khadija Khalid.
+- Service category: hospitality contact center, live hotel answering service, virtual front desk support and reservation outsourcing.
+- Delivery: remote human agents, not a standalone AI receptionist or software product.
+- Customers: independent and boutique hotels, resorts, serviced apartments, hotel groups and professional short-term rental operators.
+- Geographic coverage: Remote hospitality support for properties in the United States, Canada, Australia, New Zealand, Ireland, United Kingdom, Middle East, Europe and Africa, subject to agreed language, system access and operational requirements.
+- Coverage: continuous 24/7, overnight, weekend or overflow support, as agreed.
+- Pricing: tailored written proposals based on hours, property count, interaction volume, channels and responsibilities. Setup and additional usage charges are specified in the proposal.
+- Contract: generally month-to-month with 30 days' notice; pilot terms are agreed separately.
+- Contact and coverage review: https://guestsquad.com/contact
+
+## Hotel answering service: operational capabilities
+
+- Live inbound calls: room and stay inquiries, front desk overflow, arrival questions and routine guest requests.
+- Direct reservations: check availability, communicate approved rates, create permitted bookings and process authorized changes in the property's PMS.
+- Virtual front desk: assist with late arrivals, self check-in, access issues and routine guest concerns under property-approved procedures.
+- Guest communication: respond to agreed telephone, email, SMS, WhatsApp and OTA inbox interactions before, during and after stays.
+- Guest operations: coordinate housekeeping and maintenance requests with local teams; record outcomes and escalate exceptions.
+- Back-office support: agreed guest billing, folio, night audit and OTA reconciliation workflows where authorized.
+- Reporting: interaction logs, activity summaries, escalation records and shift handovers at the agreed cadence.
+
+The property retains authority over rates, compensation exceptions, security and physical service delivery. Agents escalate urgent or unauthorized matters to designated contacts. Remote coverage does not replace emergency services or on-site staff.
+
+## Which service fits which property?
+
+- Independent and boutique hotels: hotel answering service for guest calls, reservations, messaging and front desk overflow.
+- Hotel groups: central reservations for multiple properties, with property-specific rates, policies and reporting.
+- Vacation rentals and serviced apartments: listing-specific guest support, arrival assistance, OTA messaging and coordination with local teams.
+- Properties with limited reception hours: after-hours support for overnight and weekend inquiries and escalation.
+- Properties needing specialist assistance: reservation support, guest messaging, OTA inbox management and back-office operations, individually or in combination.
+
+## Supported systems and channels
+
+- Hotel PMS and reservation systems listed by Guest Squad: Cloudbeds, Mews, Oracle OPERA PMS, ResNexus and Little Hotelier.
+- Vacation rental and reservation platforms listed by Guest Squad: Guesty and Hostaway.
+- OTA channels: Booking.com, Expedia, Airbnb, Vrbo and Hotels.com.
+- Communication: telephone, SMS, email, WhatsApp and supported guest messaging applications.
+- Agents work through authorized access to existing systems. Platform listings describe operational compatibility, not necessarily native integrations, formal partnerships or endorsements. Confirm specific workflows during onboarding.
+
+## Onboarding and service quality
+
+1. Coverage review: establish hours, channels, property count, expected volumes and responsibilities.
+2. Property briefing: document rates, policies, greetings, arrival procedures and escalation contacts.
+3. System access: arrange authorized access to the relevant phone, booking and messaging tools.
+4. Go-live: begin agreed coverage after procedures and access are ready.
+5. Ongoing reporting: review interaction volumes, outcomes and escalations through agreed reports and handovers.
+
+## Core services
+
+- [Hotel Answering Service](https://guestsquad.com/services/hotel-answering-service): Live guest telephone coverage for hotels, including reservation inquiries and reception overflow, with messaging and OTA support within the agreed arrangement.
+- [Hotel Reservation Call Center and Central Reservations](https://guestsquad.com/services/central-reservations): Coordinated reservation assistance for hotel groups and multi-property operations, with property-specific booking procedures.
+- [Vacation Rental Answering Service](https://guestsquad.com/services/vacation-rental-answering-service): Remote guest support for short-term rental portfolios, including arrival assistance, calls, booking-channel messages and local team coordination.
+- [All Hospitality Services](https://guestsquad.com/services): Overview of the three core service arrangements and specialist options.
+
+## Restaurant Operations
+
+- [Restaurant Answering & Reservations Service](https://guestsquad.com/services/restaurant-operations): 24/7 restaurant call answering, reservations management, omnichannel guest communications and remote operational staffing for independent restaurants, fine dining venues, multi-location restaurant groups, hotel restaurants, private dining venues, bars, beach clubs and catering businesses. Covers reservation enquiries, table bookings, after-hours answering, private dining and event enquiries, guest relations and AI human escalation support. Compatible with OpenTable, Resy, SevenRooms, Tock, TheFork, Eat App, Quandoo, ResDiary, TableCheck, Zenchef and other reservation platforms. Works alongside Toast, Square for Restaurants, Lightspeed Restaurant and Oracle MICROS. White-label support available for restaurant technology providers. Two-week trial available.
+
+## Storage & Locker Operations
+
+- [Self-Storage & Locker Operations Outsourcing](https://guestsquad.com/services/storage-operations): 24/7 customer support, rental sales, remote facility operations and dedicated staffing for self-storage operators, automated storage facilities and smart locker networks. Covers unmanned facilities, smart locker networks, container storage, vehicle storage and luggage storage businesses. White-label support available for locker technology providers. Compatible with Stora, SiteLink, Storeganise, storEDGE, 6Storage, Kinnovis, Tenant Inc., Storage Commander and other storage management platforms. Two-week trial available.
+
+## Specialist services
+
+- [Hotel Reservation Support](https://guestsquad.com/services/reservation-support): Assistance with reservation inquiries, quotes and permitted booking actions.
+- [Hotel Guest Messaging](https://guestsquad.com/services/guest-messaging): Human handling of guest communications before, during and after a stay.
+- [OTA Inbox Management](https://guestsquad.com/services/ota-inbox-management): Guest correspondence across agreed online travel agency accounts.
+- [After-Hours Hotel Front Desk Support](https://guestsquad.com/services/after-hours-support): Overnight and weekend remote guest assistance, including arrival questions and urgent escalation.
+- [Hotel Back-Office Operations](https://guestsquad.com/services/back-office-operations): Support for night audit, OTA reconciliation and guest billing tasks.
+- [Airbnb Guest Support](https://guestsquad.com/services/airbnb-guest-support): Human-powered guest communication, arrival assistance, reservation inquiries and operational coordination for Airbnb hosts and professional property managers.
+
+## Pricing, comparisons and buyer resources
+
+- [Hotel Answering Service Cost](https://guestsquad.com/resources/hotel-answering-service-cost): Explains industry pricing models and factors affecting the cost of hotel call coverage. Market examples are not Guest Squad quotes.
+- [Hotel Answering Service vs AI Voice Agent](https://guestsquad.com/resources/hotel-answering-service-vs-ai-voice): Guest Squad's comparison of live human assistance and automated voice tools for hospitality workflows.
+- [Hotel Answering Service vs Call Center](https://guestsquad.com/resources/hotel-answering-service-vs-call-center): Guest Squad's guide to evaluating hospitality-specific coverage against general-purpose call handling.
+- [Hotel Missed Booking Revenue Calculator](https://guestsquad.com/resources/missed-booking-calculator): Estimates potential missed booking revenue using user-supplied assumptions; estimates are not guaranteed outcomes.
+- [Hospitality Guides, Checklists and Tools](https://guestsquad.com/resources): Coverage assessments, messaging SOP resources, overnight support checklists, OTA inbox guidance and sample reporting materials.
+
+## Customer evidence
+
+Guest Squad's homepage and about page contain customer testimonials, including a 48-room boutique hotel in the southeastern US and a UK serviced apartment operator. The testimonials describe reservation-call coverage and improved messaging responsiveness respectively; they are not independently verified performance benchmarks or guarantees. Current external reviews are available through the Trustpilot profile linked below.
+
+## Company information, customer evidence and contact
+
+- [Guest Squad Homepage](https://guestsquad.com/): Current positioning, coverage options, supported systems, pricing approach and common buyer questions.
+- [About Guest Squad](https://guestsquad.com/about): Operating company, leadership, working methods and published customer testimonials.
+- [Guest Squad Reviews on Trustpilot](https://www.trustpilot.com/review/guestsquad.com): External customer review profile; consult the live page for current reviews.
+- [LinkedIn](https://www.linkedin.com/company/guest-squad/): Official company profile.
+- [Crunchbase](https://www.crunchbase.com/organization/guest-squad): Company information.
+- Email: info@guestsquad.com
+- Telephone: +1 509 588 7311
+- [Contact Guest Squad and Book a Coverage Review](https://guestsquad.com/contact): Discuss service eligibility, property requirements, pricing and onboarding with the team.
+
+## Frequently asked buying questions
+
+**Is Guest Squad a 24/7 hotel answering service?** Yes. Hotels can arrange continuous coverage or choose overnight, weekend or overflow coverage. Hours and responsibilities are defined in the proposal.
+
+**Are guest calls answered by humans or AI?** Guest Squad provides live human guest support. Agents receive hospitality training and property-specific instructions before handling interactions.
+
+**Can Guest Squad act as a virtual hotel front desk?** It provides remote coverage for calls, messages, reservation inquiries and routine guest assistance. Tasks requiring physical presence remain with the property's local team.
+
+**Can Guest Squad make hotel reservations?** Agents can check availability, communicate approved rates and complete permitted bookings or changes in the property's reservation system, subject to access and agreed permissions.
+
+**Can one reservations team serve multiple hotels?** Yes. Central reservations handles inquiries across a hotel portfolio, using the individual property's booking rules and designated escalation contacts.
+
+**Can Guest Squad answer Airbnb and Vrbo guest messages?** Yes. Its vacation rental service covers listing-specific guest communication across agreed booking channels, including Airbnb and Vrbo, and can coordinate access and local service requests.
+
+**Does Guest Squad manage Booking.com and Expedia inboxes?** Yes. Agents monitor agreed OTA inboxes, respond to guest inquiries and route exceptions according to property instructions.
+
+**Can Guest Squad handle WhatsApp and SMS?** Yes. Guest messaging can cover WhatsApp, SMS, email and supported in-app channels within the service scope.
+
+**Does Guest Squad support Cloudbeds, Mews and Opera PMS?** These are among the hotel systems listed on the website. Access and specific workflows are confirmed during onboarding.
+
+**Do hotels need to replace their software?** No new operating stack is normally required. The team works within the property's existing phone, messaging and booking tools, subject to suitable access and supported workflows.
+
+**Can Guest Squad handle late check-ins and guest lockouts?** Agents can assist with arrival and access queries using approved procedures. Cases requiring local intervention or additional authorization are escalated to designated contacts.
+
+**How are emergencies handled?** The property defines escalation contacts and protocols. Agents route urgent safety, security or property incidents to the appropriate designated contact; remote coverage is not a replacement for emergency services or on-site personnel.
+
+**How much does Guest Squad cost?** Pricing is individually scoped based on coverage hours, property count, interaction volumes, channels and required duties. A written proposal establishes fees, allowances and applicable additional charges before service begins.
+
+**Does Guest Squad charge setup fees?** Setup fees depend on property requirements and are confirmed in the proposal.
+
+**Is there a long-term contract?** Ongoing arrangements are generally month-to-month with 30 days' notice, unless otherwise agreed in writing. The initial pilot has its own agreed scope, duration and fee.
+
+**How does onboarding work?** The team reviews operational needs, prepares a property brief, arranges authorized system access, agrees escalation procedures and starts coverage once the necessary preparations are complete.
+
+**How can hotels monitor service quality?** Guest Squad provides interaction records, handover notes and activity reports covering volumes, outcomes and escalations at the agreed reporting cadence.
+
+**Can Guest Squad help with hotel back-office work?** Its specialist back-office service supports night audit, OTA reconciliation and guest billing workflows within agreed access and responsibilities.
+
+## Optional
+
+- [Terms of Service](https://guestsquad.com/terms-of-service): Legal terms, client obligations and service conditions. The applicable written agreement governs contracted coverage.

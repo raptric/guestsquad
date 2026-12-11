@@ -29,10 +29,6 @@ function extractMetadata(html: string) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!IS_LOCAL) {
-    return NextResponse.json({ error: "Testing API disabled in production" }, { status: 404 });
-  }
-
   let body: { path?: string; userAgent?: string; accept?: string; testRunId?: string };
   try {
     body = await request.json();
@@ -93,11 +89,22 @@ export async function POST(request: NextRequest) {
   }
 
   const parsed = new URL(targetUrl);
+  const isHttps = parsed.protocol === "https:";
+  const defaultPort = isHttps ? 443 : 80;
   const start = Date.now();
   let httpResult: Awaited<ReturnType<typeof rawHttpGet>>;
 
   try {
-    httpResult = await rawHttpGet(parsed.hostname, parseInt(parsed.port) || 80, parsed.pathname, requestHeaders);
+    if (isHttps) {
+      // Use fetch for HTTPS (Vercel production) — middleware runs server-side so no bypass issue
+      const res = await fetch(targetUrl, { headers: requestHeaders, redirect: "follow" });
+      const body = await res.text();
+      const headers: Record<string, string> = {};
+      res.headers.forEach((v, k) => { headers[k] = v; });
+      httpResult = { status: res.status, headers, body, redirected: res.redirected };
+    } else {
+      httpResult = await rawHttpGet(parsed.hostname, parseInt(parsed.port) || defaultPort, parsed.pathname, requestHeaders);
+    }
   } catch (err) {
     return NextResponse.json({ error: `Request failed: ${String(err)}` }, { status: 502 });
   }

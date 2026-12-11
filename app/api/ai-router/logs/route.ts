@@ -6,10 +6,6 @@ import { readLogs } from "@/ai-router/logger";
 const IS_LOCAL = !process.env.VERCEL && process.env.NODE_ENV !== "production";
 
 export async function GET(request: NextRequest) {
-  if (!IS_LOCAL) {
-    return NextResponse.json({ error: "Logs API disabled in production" }, { status: 404 });
-  }
-
   const sp = request.nextUrl.searchParams;
   const limit = Math.min(parseInt(sp.get("limit") ?? "100", 10), 500);
   const offset = parseInt(sp.get("offset") ?? "0", 10);

@@ -19,14 +19,17 @@ export async function POST(request: NextRequest) {
       method: "GET",
       path,
       userAgent: ua,
+      accept: "",
       crawlerName: null,
       crawlerCategory: category as CrawlerCategory,
+      verification: "unknown",
+      mappingId: null,
+      mappingEnabled: false,
+      routerMode: "active",
       selectedVariant: "original",
       routingAction: "passthrough",
       routingReason: reason,
-      httpStatus: 200,
-      latencyMs: 0,
-      isSimulated: false,
+      routingLatencyMs: 0,
     });
 
     return NextResponse.json({ ok: true });

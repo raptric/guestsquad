@@ -182,26 +182,26 @@ export default function OtaInboxManagementPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              logo: { src: "https://cf2.bstatic.com/static/img/favicon/9ca83ba2a5a3293ff07452cb24949a5843af4592.svg", name: "Booking.com" },
+              logo: { src: "/images/platforms/booking-com.svg", name: "Booking.com" },
               label: "Booking.com Inbox Management",
               body: "Guest inquiries, arrival instructions, reservation modifications and cancellation questions.",
               href: null,
             },
             {
-              logo: { src: "https://www.expedia.com/favicon.ico", name: "Expedia" },
+              logo: { src: "/images/platforms/expedia.ico", name: "Expedia" },
               label: "Expedia Guest Messaging",
               body: "Partner Central access for reservation inquiries, booking changes and arrival coordination.",
               href: null,
             },
             {
-              logo: { src: "https://a0.muscache.com/airbnb/static/icons/apple-touch-icon-152x152-7b7c6444b63d8b6ebad9dae7169e5ed6.png", name: "Airbnb" },
+              logo: { src: "/images/platforms/airbnb.png", name: "Airbnb" },
               label: "Airbnb Inbox Management",
               body: "House rules, arrival instructions, in-stay requests and agreed review responses.",
               href: "/services/airbnb-guest-support",
               linkLabel: "Airbnb guest support",
             },
             {
-              logo: { src: "https://www.vrbo.com/favicon.ico", name: "Vrbo" },
+              logo: { src: "/images/platforms/vrbo.ico", name: "Vrbo" },
               label: "Vrbo Inbox Management",
               body: "Property inquiries, arrival coordination, cancellation explanations and in-stay requests.",
               href: null,
@@ -513,11 +513,13 @@ export default function OtaInboxManagementPage() {
           </p>
         </div>
 
-        {/* Illustrative handover panel */}
+        {/* Handover table */}
         <div className="mt-6" id="handover">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">OTA inbox handover summary</p>
           <div className="overflow-hidden rounded-lg border border-line">
-            <table className="w-full text-sm">
+            <table className="w-full text-sm" aria-label="Illustrative OTA Inbox Handover">
+              <caption className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted border-b border-line bg-paper">
+                Illustrative OTA Inbox Handover
+              </caption>
               <thead>
                 <tr className="border-b border-line bg-surface">
                   <th scope="col" className="w-24 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">Platform</th>

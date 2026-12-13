@@ -27,19 +27,19 @@ function IconLogo({ src, name, iconSize = 20 }: { src: string; name: string; ico
 }
 
 const OTA = [
-  { src: "https://cf2.bstatic.com/static/img/favicon/9ca83ba2a5a3293ff07452cb24949a5843af4592.svg", name: "Booking.com" },
-  { src: "https://www.expedia.com/favicon.ico",                                                     name: "Expedia" },
-  { src: "https://a0.muscache.com/airbnb/static/icons/apple-touch-icon-152x152-7b7c6444b63d8b6ebad9dae7169e5ed6.png", name: "Airbnb" },
-  { src: "https://www.vrbo.com/favicon.ico",                                                        name: "Vrbo" },
-  { src: "https://www.hotels.com/favicon.ico",                                                      name: "Hotels.com" },
+  { src: "/images/platforms/booking-com.svg", name: "Booking.com" },
+  { src: "/images/platforms/expedia.ico",     name: "Expedia" },
+  { src: "/images/platforms/airbnb.png",      name: "Airbnb" },
+  { src: "/images/platforms/vrbo.ico",        name: "Vrbo" },
+  { src: "/images/platforms/hotels-com.ico",  name: "Hotels.com" },
 ];
 
 const PMS = [
-  { src: "https://www.cloudbeds.com/wp-content/themes/cloudbeds-rebrand/assets/images/favicon.svg", name: "Cloudbeds" },
-  { src: "https://www.mews.com/favicon.ico",                                     name: "Mews" },
-  { src: "https://www.oracle.com/favicon.ico",                                   name: "Opera PMS" },
-  { src: "https://www.guesty.com/favicon.ico",                                    name: "Guesty" },
-  { src: "https://www.resnexus.com/favicon.ico",                                 name: "ResNexus" },
+  { src: "/images/platforms/cloudbeds.svg",   name: "Cloudbeds" },
+  { src: "/images/platforms/mews.ico",        name: "Mews" },
+  { src: "/images/platforms/oracle.ico",      name: "Opera PMS" },
+  { src: "/images/platforms/guesty.ico",      name: "Guesty" },
+  { src: "https://www.resnexus.com/favicon.ico", name: "ResNexus" },
 ];
 
 const CHANNELS = [

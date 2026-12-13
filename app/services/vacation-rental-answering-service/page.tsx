@@ -212,7 +212,7 @@ export default function VacationRentalAnsweringServicePage() {
               Vacation Rental Answering Service: 24/7 Guest Support
             </h1>
             <p className="mt-5 max-w-lg text-base font-medium leading-snug text-ink">
-              Guest Squad provides a managed vacation rental call center and live guest support service for vacation rental management companies, short-term rental operators and hosts.
+              Guest Squad provides a 24/7 vacation rental answering service and managed vacation rental call center for vacation rental management companies, short-term rental operators and hosts.
             </p>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
               Our hospitality-trained agents handle guest calls, reservation inquiries, Airbnb and Vrbo messages, access assistance and operational coordination across your listings, using your existing systems and property-specific procedures.
@@ -317,13 +317,19 @@ export default function VacationRentalAnsweringServicePage() {
                     { name: "Vrbo", ico: "/images/platforms/vrbo.ico" },
                     { name: "Booking.com", ico: "/images/platforms/booking-com.svg" },
                     { name: "Expedia", ico: "/images/platforms/expedia.ico" },
-                    { name: "Turno", ico: null },
                   ].map((p) => (
                     <span key={p.name} className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
                       {p.ico && <img src={p.ico} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />}
                       {p.name}
                     </span>
                   ))}
+                </div>
+              </div>
+              <div className="border-t border-line/40" />
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Operational coordination</p>
+                <div className="flex flex-wrap gap-2">
+                  <span className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">Turno</span>
                 </div>
               </div>
               <div className="border-t border-line/40" />
@@ -372,7 +378,7 @@ export default function VacationRentalAnsweringServicePage() {
             },
             {
               label: "Maintenance and Safety Emergencies",
-              body: "Water leaks, no heat, smoke alarms and safety concerns are escalated without delay. Urgent safety concerns follow appropriate emergency procedures and are not held for routine troubleshooting. The guest is updated through the agreed process.",
+              body: "Water leaks, heating failures, smoke alarms and safety concerns are escalated without delay to your designated contacts and emergency services where appropriate. Urgent safety concerns are not delayed by routine troubleshooting. Guests receive updates through the agreed escalation process.",
             },
             {
               label: "Turnover Coordination",
@@ -577,7 +583,7 @@ export default function VacationRentalAnsweringServicePage() {
                 { title: "Scalable Portfolio Coverage", body: "Start with selected listings, channels or coverage periods and expand as your portfolio and guest communication requirements evolve." },
               ].map((item) => (
                 <div key={item.title}>
-                  <p className="text-sm font-semibold text-ink">{item.title}</p>
+                  <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
                 </div>
               ))}
@@ -719,7 +725,7 @@ export default function VacationRentalAnsweringServicePage() {
               ].map((s) => (
                 <div key={s.n} className="rounded-lg border border-line bg-paper p-5">
                   <p className="text-2xl font-light text-ink-muted">{s.n}</p>
-                  <p className="mt-3 text-sm font-semibold text-ink">{s.title}</p>
+                  <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
                 </div>
               ))}

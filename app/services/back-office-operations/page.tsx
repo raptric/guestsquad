@@ -300,14 +300,6 @@ export default function BackOfficeOperationsPage() {
           </p>
         </div>
         <p className="mt-4 max-w-2xl text-xs text-ink-muted">Guest Squad identifies and documents discrepancies. Actual recovery, OTA disputes and financial decisions remain with the authorized hotel team.</p>
-        <div className="mt-6 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
-          <p>
-            Our managed back office services help hotel owners and finance teams identify potential revenue leakage earlier, reduce repetitive reconciliation work and maintain consistent financial visibility across individual properties or hotel portfolios. We work alongside your existing accountant or controller, rather than replacing them.
-          </p>
-          <p className="text-xs text-ink-muted">
-            Agreed operational indicators — including audit completion, reconciliation completion, reporting timeliness and outstanding exceptions — are established based on your property&apos;s coverage requirements and actual service capability.
-          </p>
-        </div>
       </Section>
 
       {/* MID-PAGE CTA */}
@@ -364,6 +356,22 @@ export default function BackOfficeOperationsPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="mt-8 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
+          <p>
+            Our managed back office services help hotel owners and finance teams identify potential revenue leakage earlier, reduce repetitive reconciliation work and maintain consistent financial visibility across individual properties or hotel portfolios. We work alongside your existing accountant or controller, rather than replacing them.
+          </p>
+        </div>
+        <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-5 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Operational performance indicators</p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+            {["Night audit completion", "Reconciliation completion", "Reporting timeliness", "Outstanding exceptions"].map((item) => (
+              <div key={item} className="flex items-center gap-2 text-sm text-ink-soft">
+                <span className="text-green-600">⊙</span> {item}
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-ink-muted">Performance indicators are agreed during onboarding based on your service scope.</p>
         </div>
       </Section>
 

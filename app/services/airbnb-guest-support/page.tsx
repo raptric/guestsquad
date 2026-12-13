@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   }),
   title: { absolute: PAGE_TITLE },
   openGraph: {
-    images: [{ url: `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`, width: 1731, height: 909 }],
   },
 };
 
@@ -99,8 +99,8 @@ export default function AirbnbGuestSupportPage() {
               "@type": "ImageObject",
               "@id": `${SITE.url}${PATH}#primaryimage`,
               url: `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`,
-              width: 1200,
-              height: 630,
+              width: 1731,
+              height: 909,
             },
           },
           breadcrumbSchema([

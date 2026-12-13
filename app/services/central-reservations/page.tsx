@@ -822,7 +822,7 @@ export default function CentralReservationsPage() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="rounded-lg border border-line bg-surface p-7">
+            <div className="rounded-lg border border-line bg-paper p-7">
               <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
               <ul className="flex flex-col gap-2.5">
                 {[

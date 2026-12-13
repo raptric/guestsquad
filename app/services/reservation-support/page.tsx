@@ -50,7 +50,7 @@ export default function ReservationSupportPage() {
             description:
               "Hotel reservation support for availability checks, rate quotes, direct bookings and reservation changes. Human agents working within your existing systems.",
             inLanguage: "en",
-            dateModified: "2026-12-15",
+            dateModified: "2026-12-14",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },

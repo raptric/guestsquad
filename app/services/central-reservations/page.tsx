@@ -843,29 +843,20 @@ export default function CentralReservationsPage() {
             </div>
 
             <div className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink mb-4">Related Hospitality Services and Resources</h3>
-              <div className="flex flex-col gap-2 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">Getting Started</p>
+              <div className="flex flex-col divide-y divide-line">
                 {[
-                  { label: "Missed Booking Calculator", href: "/resources/missed-booking-calculator" },
-                  { label: "Hotel Answering Service Cost", href: "/resources/hotel-answering-service-cost" },
-                  { label: "Hotel Answering Service vs Call Center", href: "/resources/hotel-answering-service-vs-call-center" },
-                ].map((r) => (
-                  <Link key={r.href} href={r.href} className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                    {r.label} →
-                  </Link>
-                ))}
-              </div>
-              <div className="border-t border-line pt-4 flex flex-wrap gap-x-4 gap-y-2">
-                {[
-                  { label: "Reservation Support", href: "/services/reservation-support" },
-                  { label: "OTA Inbox Management", href: "/services/ota-inbox-management" },
-                  { label: "Guest Messaging", href: "/services/guest-messaging" },
-                  { label: "Back Office Operations", href: "/services/back-office-operations" },
-                  { label: "Dedicated Staffing", href: "/services/dedicated-staffing" },
+                  { step: "01", title: "Portfolio review", note: "Tell us your participating properties, existing systems, reservation channels and coverage requirements. We scope the arrangement and confirm everything in writing." },
+                  { step: "02", title: "Property documentation and system access", note: "We document property information, approved rates, booking policies and escalation procedures. System access and permissions are confirmed before coverage begins." },
+                  { step: "03", title: "Routing, training and go-live", note: "We test reservation routing, property identification and permitted booking actions, train agents on agreed workflows and begin coverage according to your confirmed scope." },
                 ].map((s) => (
-                  <Link key={s.href} href={s.href} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                    {s.label}
-                  </Link>
+                  <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{s.step}</p>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{s.title}</p>
+                      <p className="text-xs text-ink-soft mt-0.5">{s.note}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>

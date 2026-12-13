@@ -61,12 +61,17 @@ export default function CentralReservationsPage() {
               opens: "00:00",
               closes: "23:59",
             },
-            availableChannel: [
-              { "@type": "ServiceChannel", serviceType: "Phone" },
-              { "@type": "ServiceChannel", serviceType: "Email" },
-              { "@type": "ServiceChannel", serviceType: "SMS" },
-              { "@type": "ServiceChannel", serviceType: "Live Chat" },
-            ],
+            availableChannel: {
+              "@type": "ServiceChannel",
+              serviceUrl: `${SITE.url}/contact`,
+              availableLanguage: { "@type": "Language", name: "English" },
+              hoursAvailable: {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+                opens: "00:00",
+                closes: "23:59",
+              },
+            },
             mainEntityOfPage: { "@id": `${SITE.url}${PATH}#webpage` },
             subjectOf: [
               { "@id": `${SITE.url}/resources/hotel-answering-service-vs-call-center#article` },

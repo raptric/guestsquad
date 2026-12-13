@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What property management systems do you work in?",
-    a: "Guesty, Hostaway, Lodgify, Hostfully, Hospitable, OwnerRez and iGMS. For other systems, we review access and workflow options during setup.",
+    a: "Guesty, Hostaway, Breezeway, Lodgify, Hostfully, Hospitable, OwnerRez and iGMS. For other systems, we review access and workflow options during setup.",
   },
   {
     q: "Can you coordinate with our cleaner or turnover team?",
@@ -296,6 +296,7 @@ export default function VacationRentalAnsweringServicePage() {
                     { name: "Hostaway", ico: "/images/platforms/hostaway.ico" },
                     { name: "OwnerRez", ico: "/images/platforms/ownerrez.ico" },
                     { name: "iGMS", ico: "/images/platforms/igms.ico" },
+                    { name: "Breezeway", ico: "/images/platforms/breezeway.png" },
                     { name: "Hospitable", ico: null },
                     { name: "Lodgify", ico: null },
                     { name: "Hostfully", ico: null },

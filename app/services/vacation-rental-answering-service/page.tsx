@@ -233,12 +233,6 @@ export default function VacationRentalAnsweringServicePage() {
               <CoverageReviewButton variant="gold" size="lg" ctaLocation="vras_hero">
                 Get a Coverage Quote
               </CoverageReviewButton>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center rounded-lg border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
-              >
-                See How It Works
-              </a>
             </div>
             <p className="mt-5 text-sm text-ink-muted">Your properties. Your brand. Your dedicated guest team.</p>
           </div>
@@ -687,42 +681,6 @@ export default function VacationRentalAnsweringServicePage() {
             </div>
           </div>
         </div>
-      </Section>
-
-      {/* 10. HOW IT WORKS */}
-      <Section id="how-it-works">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="From listing review to live coverage."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              step: "01",
-              title: "Listing Review",
-              body: "Document each participating property's check-in method, house rules, access procedures, local contacts, cleaner details and communication channels.",
-            },
-            {
-              step: "02",
-              title: "Channel Access and Permissions",
-              body: "Configure agreed telephone routing, inbox access and system permissions. Confirm approved actions, escalation boundaries and property-specific operating procedures.",
-            },
-            {
-              step: "03",
-              title: "Go-Live",
-              body: "Train agents, test communication routing, validate access procedures and confirm escalation and handover workflows before live coverage begins.",
-            },
-          ].map((s) => (
-            <div key={s.step} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-2xl font-light text-ink-muted">{s.step}</p>
-              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-ink-soft">
-          Coverage can begin with selected listings or operating periods before expanding to additional properties and workflows.
-        </p>
       </Section>
 
       {/* 11. REPORTING */}

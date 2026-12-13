@@ -35,11 +35,13 @@ const OTA = [
 ];
 
 const PMS = [
-  { src: "/images/platforms/cloudbeds.svg",   name: "Cloudbeds" },
-  { src: "/images/platforms/mews.ico",        name: "Mews" },
-  { src: "/images/platforms/oracle.ico",      name: "Opera PMS" },
-  { src: "/images/platforms/guesty.ico",      name: "Guesty" },
-  { src: "/images/platforms/resnexus.ico",        name: "ResNexus" },
+  { src: "/images/platforms/cloudbeds.svg",        name: "Cloudbeds" },
+  { src: "/images/platforms/mews.ico",             name: "Mews" },
+  { src: "/images/platforms/oracle.ico",           name: "Opera PMS" },
+  { src: "/images/platforms/little-hotelier.ico",  name: "Little Hotelier" },
+  { src: "/images/platforms/guesty.ico",           name: "Guesty" },
+  { src: "/images/platforms/hostaway.ico",         name: "Hostaway" },
+  { src: "/images/platforms/resnexus.ico",         name: "ResNexus" },
 ];
 
 const CHANNELS = [
@@ -88,7 +90,27 @@ const CHANNELS = [
   },
 ];
 
-export function PlatformLogos({ channelsLabel = "Additional guest communication channels" }: { channelsLabel?: string } = {}) {
+export function PlatformLogos({
+  channelsLabel = "Additional guest communication channels",
+  heading = "Works inside the systems your team already uses",
+  description = "OTA inboxes, PMS tools, and guest communication channels — without forcing your team into a new operating stack.",
+  pmsFirst = false,
+}: {
+  channelsLabel?: string;
+  heading?: string;
+  description?: string;
+  pmsFirst?: boolean;
+} = {}) {
+  const logoGroups = pmsFirst
+    ? [
+        { label: "PMS / hotel systems", items: PMS },
+        { label: "OTA inboxes", items: OTA },
+      ]
+    : [
+        { label: "OTA inboxes", items: OTA },
+        { label: "PMS / hotel systems", items: PMS },
+      ];
+
   return (
     <div className="border-b border-line bg-paper">
       <div className="container py-9">
@@ -100,41 +122,31 @@ export function PlatformLogos({ channelsLabel = "Additional guest communication 
               Channels and platforms we cover
             </p>
             <h2 className="text-base font-semibold leading-snug text-ink">
-              Works inside the systems your team already uses
+              {heading}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              OTA inboxes, PMS tools, and guest communication channels — without forcing your team into a new operating stack.
+              {description}
             </p>
           </div>
 
           {/* Right — grouped logos */}
           <div className="flex flex-col gap-4">
 
-            {/* OTA inboxes */}
-            <div>
-              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>OTA inboxes</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                {OTA.map((l) => (
-                  <div key={l.name} className="opacity-70 transition-opacity hover:opacity-100">
-                    <IconLogo src={l.src} name={l.name} iconSize={20} />
+            {logoGroups.map((group, i) => (
+              <>
+                {i > 0 && <div key={`div-${i}`} className="border-t border-line/40" />}
+                <div key={group.label}>
+                  <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{group.label}</p>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                    {group.items.map((l) => (
+                      <div key={l.name} className="opacity-70 transition-opacity hover:opacity-100">
+                        <IconLogo src={l.src} name={l.name} iconSize={20} />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-line/40" />
-
-            {/* PMS */}
-            <div>
-              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>PMS / hotel systems</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                {PMS.map((l) => (
-                  <div key={l.name} className="opacity-70 transition-opacity hover:opacity-100">
-                    <IconLogo src={l.src} name={l.name} iconSize={20} />
-                  </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              </>
+            ))}
 
             <div className="border-t border-line/40" />
 

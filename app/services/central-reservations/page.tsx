@@ -55,6 +55,19 @@ export default function CentralReservationsPage() {
               { "@type": "BusinessAudience", audienceType: "Resort Portfolios" },
               { "@type": "BusinessAudience", audienceType: "Serviced Apartment Groups" },
             ],
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+              opens: "00:00",
+              closes: "23:59",
+            },
+            availableChannel: [
+              { "@type": "ServiceChannel", serviceType: "Phone" },
+              { "@type": "ServiceChannel", serviceType: "Email" },
+              { "@type": "ServiceChannel", serviceType: "SMS" },
+              { "@type": "ServiceChannel", serviceType: "Live Chat" },
+            ],
+            mainEntityOfPage: { "@id": `${SITE.url}${PATH}#webpage` },
             subjectOf: [
               { "@id": `${SITE.url}/resources/hotel-answering-service-vs-call-center#article` },
               { "@id": `${SITE.url}/resources/hotel-answering-service-cost#article` },
@@ -189,7 +202,12 @@ export default function CentralReservationsPage() {
       </section>
 
       {/* SECTION 03 — PLATFORM LOGOS */}
-      <PlatformLogos channelsLabel="Reservation communication channels" />
+      <PlatformLogos
+        channelsLabel="Reservation communication channels"
+        heading="Supported Reservation Systems and Channels"
+        description="Our reservations teams work within compatible hotel reservation systems, booking platforms and communication channels without requiring you to replace your existing technology."
+        pmsFirst
+      />
 
       {/* SECTION 04 — CORE RESERVATION CAPABILITIES */}
       <Section surface id="what-we-handle">
@@ -249,6 +267,7 @@ export default function CentralReservationsPage() {
               title: "OTA and Guest Communications",
               body: "Manage reservation-related OTA messages and direct guest communications across supported channels.",
               link: { href: "/services/ota-inbox-management", label: "OTA Inbox Management →" },
+              link2: { href: "/services/guest-messaging", label: "Guest Messaging →" },
             },
             {
               icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
@@ -266,8 +285,13 @@ export default function CentralReservationsPage() {
               <h3 className="mt-3 text-sm font-semibold text-ink">{cap.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
               {cap.link && (
-                <Link href={cap.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                <Link href={cap.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold mr-3">
                   {cap.link.label}
+                </Link>
+              )}
+              {"link2" in cap && cap.link2 && (
+                <Link href={cap.link2.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {cap.link2.label}
                 </Link>
               )}
             </div>
@@ -362,7 +386,7 @@ export default function CentralReservationsPage() {
             },
             {
               title: "Booking Inquiry Follow-Up",
-              body: "Follow up on outstanding quotes and pending inquiries according to agreed contact procedures and timelines.",
+              body: "Follow up on outstanding quotes and pending inquiries according to agreed contact procedures and timelines. Where available, record why qualified inquiries did not convert — including unavailable dates, rate objections and accommodation requirements — to support your reservations and revenue management teams.",
             },
           ].map((card) => (
             <div key={card.title} className="rounded-lg border border-line bg-paper p-5">
@@ -501,7 +525,10 @@ export default function CentralReservationsPage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-xs text-ink-muted">
+        <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+          Guest Squad can operate as your outsourced Central Reservations Office (CRO), managing agreed reservation operations across your portfolio or working alongside your existing reservations department.
+        </p>
+        <p className="mt-3 text-xs text-ink-muted">
           Shared or dedicated staffing, extended operating hours and 24/7 coverage can be scoped according to your portfolio's workload and operational requirements.
         </p>
       </Section>
@@ -510,7 +537,7 @@ export default function CentralReservationsPage() {
       <Section id="governance">
         <SectionHeading
           eyebrow="Operational Control and Accountability"
-          title="Managed Reservations. Your Commercial Control."
+          title="Operational Governance and Quality Assurance"
           description="Guest Squad operates within an agreed framework of property-specific procedures, booking permissions, escalation requirements and quality expectations. Your organization retains control of commercial decisions and exceptions."
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -564,7 +591,7 @@ export default function CentralReservationsPage() {
           <div className="rounded-lg border border-line bg-paper p-5">
             <h3 className="text-sm font-semibold text-ink">Quality Assurance and Escalation</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              Quality expectations, interaction review procedures, reporting requirements and escalation contacts are defined during onboarding.
+              Service delivery is governed by agreed response objectives, quality standards, interaction reviews and management reporting. Property-specific instructions are maintained through an agreed update process, with operational reviews used to identify recurring issues and training requirements.
             </p>
           </div>
         </div>
@@ -843,20 +870,29 @@ export default function CentralReservationsPage() {
             </div>
 
             <div className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">Getting Started</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">Related Services and Resources</p>
               <div className="flex flex-col divide-y divide-line">
                 {[
-                  { step: "01", title: "Portfolio review", note: "Tell us your participating properties, existing systems, reservation channels and coverage requirements. We scope the arrangement and confirm everything in writing." },
-                  { step: "02", title: "Property documentation and system access", note: "We document property information, approved rates, booking policies and escalation procedures. System access and permissions are confirmed before coverage begins." },
-                  { step: "03", title: "Routing, training and go-live", note: "We test reservation routing, property identification and permitted booking actions, train agents on agreed workflows and begin coverage according to your confirmed scope." },
+                  { label: "Missed Booking Calculator", href: "/resources/missed-booking-calculator" },
+                  { label: "Hotel Answering Service Cost", href: "/resources/hotel-answering-service-cost" },
+                  { label: "Hotel Answering Service vs Call Center", href: "/resources/hotel-answering-service-vs-call-center" },
+                ].map((r) => (
+                  <Link key={r.href} href={r.href} className="py-2.5 first:pt-0 last:pb-0 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
+                    {r.label} →
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-4 border-t border-line pt-4 flex flex-wrap gap-x-4 gap-y-2">
+                {[
+                  { label: "Reservation Support", href: "/services/reservation-support" },
+                  { label: "OTA Inbox Management", href: "/services/ota-inbox-management" },
+                  { label: "Guest Messaging", href: "/services/guest-messaging" },
+                  { label: "Back Office Operations", href: "/services/back-office-operations" },
+                  { label: "Dedicated Staffing", href: "/services/dedicated-staffing" },
                 ].map((s) => (
-                  <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
-                    <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{s.step}</p>
-                    <div>
-                      <p className="text-sm font-semibold text-ink">{s.title}</p>
-                      <p className="text-xs text-ink-soft mt-0.5">{s.note}</p>
-                    </div>
-                  </div>
+                  <Link key={s.href} href={s.href} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    {s.label}
+                  </Link>
                 ))}
               </div>
             </div>

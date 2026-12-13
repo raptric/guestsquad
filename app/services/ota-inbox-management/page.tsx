@@ -215,32 +215,33 @@ export default function OtaInboxManagementPage() {
       {/* PLATFORM LOGOS */}
       <PlatformLogos />
 
-      {/* SERVICE DEFINITION */}
+      {/* SERVICE DEFINITION + CAPABILITIES merged */}
       <Section surface id="what-is-ota-inbox-management">
         <SectionHeading
           eyebrow="The Service"
           title="Human-Managed OTA Inbox Management"
         />
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          OTA inbox management is the monitoring, answering and coordination of guest conversations received through online travel agencies. Guest Squad provides outsourced OTA inbox management through hospitality-trained human agents who respond on behalf of hotels and vacation rental operators using approved property information, policies and escalation procedures.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          OTA inbox management covers guest conversations originating through booking platforms. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
-          <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-            guest messaging service
-          </Link>
-          .
-        </p>
-      </Section>
+        <div className="mt-5 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
+          <p>
+            OTA inbox management is the monitoring, answering and coordination of guest conversations received through online travel agencies. Guest Squad provides outsourced OTA inbox management through hospitality-trained human agents who respond on behalf of hotels and vacation rental operators using approved property information, policies and escalation procedures.
+          </p>
+          <p>
+            OTA inbox management focuses on guest communication and operational requests rather than OTA distribution management, which typically covers rates, inventory and channel strategy.
+          </p>
+          <p>
+            OTA inbox management covers guest conversations originating through booking platforms. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
+            <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+              guest messaging service
+            </Link>
+            .
+          </p>
+        </div>
 
-      {/* CAPABILITIES */}
-      <Section id="scope">
-        <SectionHeading
-          eyebrow="What We Handle"
-          title="What Our OTA Inbox Management Service Includes"
-          description="From pre-booking inquiries to arrival coordination, in-stay requests and operational escalations."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mt-10 text-xl font-medium tracking-tight text-ink md:text-2xl" id="scope">
+          What Our OTA Inbox Management Service Includes
+        </h2>
+        <p className="mt-2 text-sm text-ink-soft">From pre-booking inquiries to arrival coordination, in-stay requests and operational escalations.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
@@ -275,7 +276,7 @@ export default function OtaInboxManagementPage() {
               body: "Document requests requiring management approval or local intervention and route them through agreed escalation procedures.",
             },
           ].map((cap) => (
-            <div key={cap.label} className="rounded-lg border border-line bg-paper p-5 md:p-6">
+            <div key={cap.label} className="rounded-lg border border-line bg-paper p-4 md:p-5">
               <span className="text-gold-dark">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d={cap.icon} />
@@ -304,7 +305,7 @@ export default function OtaInboxManagementPage() {
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
               Guest Squad is a managed human service, not another messaging software platform. Our agents operate within authorized OTA extranets, compatible property management systems and existing unified guest inboxes. Your property does not necessarily need to change its software.
             </p>
-            <div className="mt-6 flex flex-col gap-3">
+            <ul className="mt-6 flex flex-col gap-5">
               {[
                 {
                   label: "Native OTA extranets",
@@ -312,7 +313,7 @@ export default function OtaInboxManagementPage() {
                 },
                 {
                   label: "Property management systems",
-                  body: "Compatible workflows using systems such as Cloudbeds, Mews, Guesty, Hostaway, Hospitable and ResNexus, subject to confirmation during onboarding.",
+                  body: "Compatible workflows using systems such as Cloudbeds, Mews, Guesty, Hostaway, Hospitable, Oracle OPERA and ResNexus, subject to confirmation during onboarding.",
                 },
                 {
                   label: "Unified guest messaging inboxes",
@@ -320,8 +321,7 @@ export default function OtaInboxManagementPage() {
                 },
                 {
                   label: "AI-assisted workflows",
-                  body: null,
-                  bodyEl: (
+                  body: (
                     <>
                       Human agents can handle designated conversations and exceptions alongside existing messaging automation.{" "}
                       <Link href="/services/ai-human-escalation" className="text-gold-dark underline underline-offset-2 hover:text-gold">
@@ -331,22 +331,20 @@ export default function OtaInboxManagementPage() {
                   ),
                 },
               ].map((item) => (
-                <div key={item.label} className="flex gap-3 rounded-lg border border-line bg-paper px-4 py-3.5">
+                <li key={item.label} className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-dark/10 text-gold-dark">
                     <svg width="10" height="10" viewBox="0 0 16 16" fill="none">
                       <path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-ink">{item.label}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">
-                      {item.bodyEl ?? item.body}
-                    </p>
+                    <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
+                    <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
-            <p className="mt-4 text-xs text-ink-muted">
+            </ul>
+            <p className="mt-5 text-xs text-ink-muted">
               Agents follow property-approved account access arrangements, permitted actions and guest information handling procedures.
             </p>
           </div>
@@ -429,7 +427,7 @@ export default function OtaInboxManagementPage() {
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           <div className="rounded-lg border border-line bg-paper p-6">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Handled by our agents</p>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Handled by our agents</h3>
             <ul className="flex flex-col gap-2.5">
               {[
                 "Pre-booking inquiries and property information",
@@ -448,7 +446,7 @@ export default function OtaInboxManagementPage() {
             </ul>
           </div>
           <div className="rounded-lg border border-line bg-paper p-6">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Escalated to your team</p>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Escalated to your team</h3>
             <ul className="flex flex-col gap-2.5">
               {[
                 "Refunds, compensation and chargebacks",
@@ -478,7 +476,7 @@ export default function OtaInboxManagementPage() {
           title="OTA Inbox Coverage That Fits Your Operations"
         />
         <div className="mt-8 grid gap-8 sm:grid-cols-2" id="by-property-type">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Who we support</p>
             {[
               {
@@ -505,18 +503,18 @@ export default function OtaInboxManagementPage() {
                 href: null,
               },
             ].map((item) => (
-              <div key={item.label} className="rounded-lg border border-line bg-paper px-4 py-4">
+              <div key={item.label}>
                 <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
                 {item.href && (
-                  <Link href={item.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  <Link href={item.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
                     {item.linkLabel} →
                   </Link>
                 )}
               </div>
             ))}
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Coverage options</p>
             {[
               {
@@ -542,11 +540,11 @@ export default function OtaInboxManagementPage() {
                 linkLabel: "Dedicated staffing",
               },
             ].map((item) => (
-              <div key={item.label} className="rounded-lg border border-line bg-paper px-4 py-4">
+              <div key={item.label}>
                 <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
                 {item.href && (
-                  <Link href={item.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  <Link href={item.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
                     {item.linkLabel} →
                   </Link>
                 )}
@@ -593,9 +591,9 @@ export default function OtaInboxManagementPage() {
             { step: "03", title: "Configure access", body: "Establish authorized system access and permitted workflows." },
             { step: "04", title: "Begin coverage", body: "Manage guest conversations, record outcomes and coordinate operational exceptions." },
           ].map((s) => (
-            <div key={s.step} className="rounded-lg border border-line bg-paper px-5 py-5">
+            <div key={s.step} className="rounded-lg border border-line bg-paper p-4 md:p-5">
               <p className="text-xs font-medium text-ink-muted">{s.step}</p>
-              <p className="mt-2 text-sm font-semibold text-ink">{s.title}</p>
+              <h3 className="mt-2 text-sm font-semibold text-ink">{s.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
             </div>
           ))}
@@ -612,10 +610,10 @@ export default function OtaInboxManagementPage() {
         <div className="mt-6" id="handover">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Example — illustrative OTA inbox handover</p>
           <div className="overflow-hidden rounded-lg border border-line">
-            <div className="grid grid-cols-[2rem_1fr_6rem] items-center gap-x-4 border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
+            <div className="grid grid-cols-[2rem_1fr_auto] items-center gap-x-4 border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
               <span>OTA</span>
               <span>Request summary</span>
-              <span className="text-right">Outcome</span>
+              <span>Outcome</span>
             </div>
             {[
               {
@@ -639,15 +637,15 @@ export default function OtaInboxManagementPage() {
                 outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
               },
             ].map((row, i) => (
-              <div key={i} className="grid grid-cols-[2rem_1fr_6rem] items-center gap-x-4 border-b border-line px-4 py-3 last:border-b-0">
+              <div key={i} className="grid grid-cols-[2rem_1fr_auto] items-start gap-x-4 border-b border-line px-4 py-3 last:border-b-0">
                 <span
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[10px] font-bold text-white"
+                  className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[10px] font-bold text-white"
                   style={{ backgroundColor: row.badge.color }}
                 >
                   {row.badge.letter}
                 </span>
-                <p className="truncate text-sm text-ink-soft">{row.request}</p>
-                <span className={`justify-self-end whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${row.outcome.cls}`}>
+                <p className="text-sm leading-relaxed text-ink-soft">{row.request}</p>
+                <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${row.outcome.cls}`}>
                   {row.outcome.label}
                 </span>
               </div>
@@ -658,7 +656,7 @@ export default function OtaInboxManagementPage() {
 
       {/* PRICING */}
       <Section id="pricing">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
             <h2 className="mt-3 text-2xl font-medium text-ink">OTA Inbox Management Service Pricing</h2>

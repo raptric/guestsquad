@@ -121,7 +121,7 @@ export default function OtaInboxManagementPage() {
         <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Managed Hospitality Operations
+              Live Human Agents · Managed OTA Inbox Operations
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
               24/7 OTA Inbox Management for Hotels and Vacation Rentals
@@ -130,22 +130,33 @@ export default function OtaInboxManagementPage() {
               Outsource Booking.com, Expedia, Airbnb and Vrbo guest messaging to hospitality-trained human agents who work within your existing systems, follow your property policies and respond under your property&apos;s brand.
             </p>
             <p className="mt-3 max-w-lg text-base leading-relaxed text-ink-soft">
-              From pre-booking questions and reservation changes to late arrivals and in-stay requests, Guest Squad manages your OTA guest conversations during agreed coverage hours while your team retains control of operational decisions.
+              OTA inbox management is available as a standalone service or as part of a broader{" "}
+              <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">hotel answering</Link>,{" "}
+              <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">vacation rental support</Link>{" "}
+              or{" "}
+              <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">centralized reservations</Link>{" "}
+              arrangement.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {["Booking.com", "Expedia", "Airbnb", "Vrbo"].map((p) => (
-                <span key={p} className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-ink-soft">
-                  {p}
-                </span>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
+              {[
+                "24/7, after-hours and overflow OTA coverage",
+                "Pre-booking, in-stay and post-stay support",
+                "Guest requests, coordination and escalation",
+                "Interaction records and shift handovers",
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2 text-sm text-ink-soft">
+                  <span className="mt-0.5 shrink-0 font-semibold text-gold-dark">✓</span>
+                  {point}
+                </li>
               ))}
-            </div>
+            </ul>
             <div className="mt-7">
               <CoverageReviewButton variant="gold" size="lg" ctaLocation="ota_inbox_hero">
                 Get a Coverage Quote
               </CoverageReviewButton>
             </div>
             <p className="mt-4 text-xs text-ink-muted">
-              24/7, after-hours and overflow coverage available.
+              Flexible coverage. Property-specific procedures. Written proposal before onboarding.
             </p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
@@ -162,75 +173,150 @@ export default function OtaInboxManagementPage() {
         </div>
       </section>
 
-      {/* SERVICE DEFINITION */}
-      <Section surface id="what-is-ota-inbox-management">
-        <SectionHeading
-          title="What Is OTA Inbox Management?"
-          description="OTA inbox management is the ongoing monitoring, answering and coordination of guest conversations received through online travel agencies such as Booking.com, Expedia, Airbnb and Vrbo."
-        />
-        <div className="mt-4 max-w-3xl">
-          <p className="text-base leading-relaxed text-ink-soft">
-            Guest Squad provides this as a managed human service. Our hospitality-trained agents respond on behalf of your property, handle authorized guest requests and escalate matters that require your team&apos;s approval or physical intervention.
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            The service can support existing front-desk teams, centralized reservations desks and vacation rental operations during agreed coverage hours. OTA inbox management covers conversations originating through online travel agencies. Direct SMS, WhatsApp, email and website chat can be supported through our separate{" "}
-            <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              direct guest messaging service
-            </Link>.
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft">
-            OTA inbox management is available as a standalone service or as part of a broader{" "}
-            <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">hotel answering</Link>,{" "}
-            <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">vacation rental support</Link>{" "}
-            or{" "}
-            <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">centralized reservations</Link>{" "}
-            arrangement.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { label: "Human-managed communication", body: "Hospitality-trained agents handle conversations rather than relying solely on automated replies." },
-            { label: "Your property brand", body: "Replies follow your approved tone, guest policies and communication procedures." },
-            { label: "Your existing systems", body: "Agents work within authorized OTA extranets, PMS platforms or compatible unified inboxes." },
-            { label: "Your operational control", body: "Your team retains authority over financial decisions, policy exceptions and on-site operations." },
-          ].map((card) => (
-            <div key={card.label} className="rounded-lg border border-line bg-paper p-6">
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-gold-dark/10 text-gold-dark">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      {/* REASSURANCE STRIP */}
+      <section className="border-b border-white/10 bg-ink">
+        <div className="container py-5">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              { icon: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z", label: "Your Brand and Policies", note: "Agents reply using your approved property information and tone" },
+              { icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2", label: "Your Existing Systems", note: "Agents work in authorized OTA extranets and compatible PMS tools" },
+              { icon: "M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9", label: "Defined Escalation Paths", note: "Requests outside agreed permissions go to designated contacts" },
+              { icon: "M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", label: "Operational Accountability", note: "Interactions, escalations and handovers are documented" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 text-gold-dark">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={item.icon} />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-paper">{item.label}</p>
+                  <p className="mt-0.5 text-xs text-paper/55">{item.note}</p>
+                </div>
               </div>
-              <h3 className="text-sm font-semibold text-ink">{card.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PLATFORM TRUST STRIP */}
+      <section className="border-b border-line bg-paper">
+        <div className="container py-6">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">OTA platforms supported</p>
+          <div className="flex flex-wrap gap-3">
+            {[
+              { label: "Booking.com", color: "#003580" },
+              { label: "Expedia", color: "#1B6EC2" },
+              { label: "Airbnb", color: "#FF5A5F" },
+              { label: "Vrbo", color: "#1D7CBC" },
+            ].map((p) => (
+              <span key={p.label} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} aria-hidden="true" />
+                {p.label}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICE INTRODUCTION + SYSTEMS IMAGE */}
+      <Section id="what-is-ota-inbox-management">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <Image
+              src="/images/ota-inbox-management-systems.webp"
+              alt="Hospitality agent reviewing OTA guest messages across workstation displays."
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">What Is OTA Inbox Management?</p>
+            <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
+              Human Agents, Your Systems, Your Property Brand
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              OTA inbox management is the ongoing monitoring, answering and coordination of guest conversations received through online travel agencies. Guest Squad provides this as a managed human service — our hospitality-trained agents respond on behalf of your property, handle authorized guest requests and escalate matters that require your team&apos;s approval or physical intervention.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
+              Agents use authorized access to your existing OTA extranets, property management systems and compatible unified messaging tools. Guest Squad is a managed operations service, not another messaging platform. Available workflows are confirmed during onboarding.
+            </p>
+            <div className="mt-6 flex flex-col gap-4">
+              {[
+                { label: "Human-managed communication", body: "Hospitality-trained agents handle conversations rather than relying solely on automated replies." },
+                { label: "Your property brand and voice", body: "Replies follow your approved tone, guest policies and communication procedures." },
+                { label: "Authorized access and guest information", body: "Agents access agreed OTA and PMS environments using property-authorized arrangements. Guest interactions follow your approved procedures. Agents do not store payment details or sensitive identity documents, and do not take actions outside agreed authority." },
+                { label: "Your operational control", body: "Your team retains authority over financial decisions, policy exceptions and on-site operations. Compatible PMS tools include Cloudbeds, Mews, Guesty, Hostaway, Hospitable and ResNexus." },
+              ].map((item) => (
+                <div key={item.label}>
+                  <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                </div>
+              ))}
             </div>
-          ))}
+            <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+              OTA inbox management covers conversations originating through online travel agencies. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
+              <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                direct guest messaging service
+              </Link>.
+            </p>
+          </div>
         </div>
       </Section>
 
-      {/* COMMERCIAL BENEFITS */}
-      <Section id="benefits">
+      {/* WHAT'S INCLUDED — combined benefits + guest journey */}
+      <Section surface id="scope">
         <SectionHeading
-          eyebrow="Why Properties Choose Us"
-          title="Keep Your OTA Guest Conversations Covered"
-          description="Unanswered OTA messages create additional work for property teams and can delay booking decisions, arrival coordination and guest assistance. Guest Squad provides an extension of your hospitality operations team, covering guest conversations during the hours you need support."
+          eyebrow="What We Handle"
+          title="OTA Guest Communication Across the Reservation Lifecycle"
+          description="Our hospitality-trained agents cover OTA guest conversations from pre-booking through to post-stay, using your property's approved information, policies and escalation procedures."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { title: "Reduce front-desk interruptions", body: "Let your reception team focus on guests at the property while remote agents handle agreed OTA messaging responsibilities." },
-            { title: "Support booking inquiries", body: "Respond to questions about room types, availability, amenities, rates and property policies using approved information." },
-            { title: "Cover evenings, nights and weekends", body: "Maintain guest communication when your on-site team is unavailable or operating with reduced staffing." },
-            { title: "Maintain consistent guest communication", body: "Apply property-specific policies and approved procedures across different booking platforms." },
-            { title: "Coordinate operational exceptions", body: "Route requests requiring refunds, compensation, management decisions or local intervention to the appropriate contact." },
-            { title: "Support multiple properties", body: "Manage OTA guest conversations across a portfolio while maintaining separate property policies and escalation contacts." },
-          ].map((card) => (
-            <div key={card.title} className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink">{card.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+            {
+              label: "Pre-Booking Inquiries",
+              body: "Respond to approved questions about availability, rates, amenities, policies and property suitability. Support booking decisions using authorized information.",
+            },
+            {
+              label: "Reservation Requests",
+              body: "Assist with reservation information, permitted changes, special requests and arrival preparation within agreed policies.",
+              href: "/services/reservation-support",
+              linkLabel: "Reservation support",
+            },
+            {
+              label: "Arrival Coordination",
+              body: "Provide approved arrival instructions, coordinate late arrivals and assist with guest access inquiries through authorized procedures.",
+            },
+            {
+              label: "In-Stay Guest Support",
+              body: "Respond to property questions, record guest requests and coordinate housekeeping or maintenance escalations with the designated local team.",
+            },
+            {
+              label: "Post-Stay Communication",
+              body: "Handle agreed follow-up messages, review responses and routine post-departure inquiries where included in the agreed service scope.",
+            },
+            {
+              label: "Escalation Handling",
+              body: "Document requests outside agent authority and route them to the appropriate contact. All escalations are logged with full details for shift handover.",
+            },
+          ].map((cap) => (
+            <div key={cap.label} className="rounded-lg border border-line bg-paper p-6">
+              <h3 className="text-sm font-semibold text-ink">{cap.label}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
+              {"href" in cap && cap.href && (
+                <Link href={cap.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {cap.linkLabel} →
+                </Link>
+              )}
             </div>
           ))}
         </div>
       </Section>
 
       {/* OTA PLATFORMS */}
-      <Section surface id="platforms">
+      <Section id="platforms">
         <SectionHeading
           eyebrow="Platform Coverage"
           title="OTA Inbox Management Across Your Booking Platforms"
@@ -240,24 +326,21 @@ export default function OtaInboxManagementPage() {
           {[
             {
               platform: "Booking.com Inbox Management",
-              label: "B.",
-              labelColor: "#003580",
+              label: "B.", color: "#003580",
               body: "Our agents monitor and respond to Booking.com guest conversations, including pre-booking questions, arrival information, property policies and permitted reservation requests.",
               items: ["Room and amenity inquiries", "Check-in and check-out information", "Parking and accessibility questions", "Reservation modification requests", "Cancellation policy explanations", "Special requests and arrival coordination"],
               note: "Requests outside approved authority are escalated to your team.",
             },
             {
               platform: "Expedia Guest Messaging",
-              label: "E.",
-              labelColor: "#1B6EC2",
+              label: "E.", color: "#1B6EC2",
               body: "Guest Squad supports Expedia guest conversations through authorized Partner Central access or compatible messaging systems.",
               items: ["Reservation inquiries", "Arrival and departure information", "Property policy questions", "Permitted booking changes", "Guest requests and operational escalations"],
               note: "Financial disputes, compensation and restricted account actions remain subject to agreed approval procedures.",
             },
             {
               platform: "Airbnb Inbox Management",
-              label: "A.",
-              labelColor: "#FF5A5F",
+              label: "A.", color: "#FF5A5F",
               body: "Our agents support Airbnb hosts and professional vacation rental operators by responding to inquiries, coordinating arrival information and assisting guests throughout their stays.",
               items: ["Pre-booking questions", "House rules and property information", "Check-in instructions", "Guest access assistance", "In-stay requests and escalations", "Review responses when included in scope"],
               note: "Airbnb response standards may influence platform performance and Superhost eligibility. Guest Squad does not guarantee Superhost status or search ranking improvements.",
@@ -266,8 +349,7 @@ export default function OtaInboxManagementPage() {
             },
             {
               platform: "Vrbo Inbox Management",
-              label: "V.",
-              labelColor: "#1D7CBC",
+              label: "V.", color: "#1D7CBC",
               body: "Guest Squad supports Vrbo guest inquiries and reservation-related conversations using property-specific information and approved procedures.",
               items: ["Property and availability inquiries", "Arrival coordination", "House rules and amenities", "Reservation requests", "Cancellation policy explanations", "In-stay guest assistance"],
               note: "Hotels.com and other OTA channels may be supported where compatible access and operating procedures are agreed.",
@@ -277,7 +359,7 @@ export default function OtaInboxManagementPage() {
               <div className="mb-3 flex items-center gap-3">
                 <span
                   className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-bold text-white"
-                  style={{ backgroundColor: p.labelColor }}
+                  style={{ backgroundColor: p.color }}
                   aria-hidden="true"
                 >
                   {p.label}
@@ -304,126 +386,23 @@ export default function OtaInboxManagementPage() {
         </div>
       </Section>
 
-      {/* EXISTING SYSTEMS */}
-      <Section id="systems">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
-            <Image
-              src="/images/ota-inbox-management-systems.webp"
-              alt="Hospitality agent reviewing OTA guest messages across workstation displays."
-              fill
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Existing Systems</p>
-            <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
-              We Work Within Your Existing OTA and PMS Systems
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Guest Squad is a managed operations service, not another messaging software platform. Agents use authorized access to your existing OTA inboxes, property management systems and supported unified messaging tools. Available workflows are confirmed during onboarding.
-            </p>
-            <div className="mt-6 flex flex-col gap-5">
-              {[
-                {
-                  title: "Native OTA extranets",
-                  body: "Where authorized, agents work within the property-facing messaging environments provided by Booking.com, Expedia, Airbnb and Vrbo.",
-                },
-                {
-                  title: "Property management systems",
-                  body: "Where compatible, agents manage OTA guest conversations through your existing PMS and its supported messaging functions — including Cloudbeds, Mews, Guesty, Hostaway, Hospitable and ResNexus.",
-                },
-                {
-                  title: "Unified guest messaging inboxes",
-                  body: "If your property already consolidates OTA messages into a shared inbox, agents can work within that environment where access and functionality permit.",
-                },
-                {
-                  title: "AI-assisted messaging workflows",
-                  body: "Guest Squad can complement existing automation by handling agreed conversations and exceptions that require human review or intervention.",
-                  href: "/services/ai-human-escalation",
-                  linkLabel: "AI human escalation support",
-                },
-              ].map((item) => (
-                <div key={item.title}>
-                  <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-                  {"href" in item && item.href && (
-                    <Link href={item.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                      {item.linkLabel} →
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 rounded-lg border border-line bg-surface p-5">
-              <h3 className="text-sm font-semibold text-ink">Authorized access and guest information</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Agents access agreed OTA and PMS environments using property-authorized credentials or access arrangements established during onboarding. Guest interactions are handled according to your approved operating procedures. Agents do not store guest payment details or sensitive identity documents, and do not take actions outside the authority agreed in your property brief.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* GUEST JOURNEY */}
-      <Section surface id="guest-journey">
+      {/* OPERATIONAL BOUNDARIES */}
+      <Section surface id="handle-escalate">
         <SectionHeading
-          eyebrow="Guest Journey"
-          title="From Pre-Booking Inquiries to Post-Stay Communication"
-          description="Our OTA inbox management service supports guest conversations throughout the reservation lifecycle."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            { stage: "Before booking", body: "Respond to approved questions about availability, rates, amenities, policies and property suitability." },
-            { stage: "After booking", body: "Assist with reservation information, permitted changes, special requests and arrival preparation.", href: "/services/reservation-support", linkLabel: "Reservation support" },
-            { stage: "Arrival and check-in", body: "Provide approved arrival instructions, coordinate late arrivals and assist with guest access inquiries." },
-            { stage: "During the stay", body: "Respond to property questions, record guest requests and coordinate housekeeping or maintenance escalations with the local team." },
-            { stage: "After departure", body: "Handle agreed follow-up messages and review responses where included in the service scope." },
-          ].map((s, i) => (
-            <div key={s.stage} className="relative rounded-lg border border-line bg-paper p-5">
-              <span className="text-2xl font-medium text-gold-dark/30">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-sm font-semibold text-ink">{s.stage}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{s.body}</p>
-              {"href" in s && s.href && (
-                <Link href={s.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {s.linkLabel} →
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* OPERATIONAL SCOPE */}
-      <Section id="handle-escalate">
-        <SectionHeading
-          eyebrow="Operational Scope"
+          eyebrow="Operational Boundaries"
           title="What Our Agents Handle and What Your Team Controls"
           description="Guest Squad follows the authority limits agreed with your property. Requests outside those limits are documented and escalated rather than resolved through unauthorized commitments."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6">
-            <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-emerald-900">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3 3L11.5 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
-              What our agents handle
-            </h3>
-            <ul className="flex flex-col gap-2">
-              {[
-                "Pre-booking inquiries",
-                "Approved rate and availability information",
-                "Property and amenity questions",
-                "Check-in and check-out instructions",
-                "Permitted reservation modifications",
-                "Cancellation policy explanations",
-                "Guest access assistance under approved procedures",
-                "Guest requests and issue logging",
-                "Review responses when included in scope",
-                "Coordination with designated property contacts",
-              ].map((item) => (
+              <h3 className="text-sm font-semibold text-emerald-900">Handled by agents</h3>
+            </div>
+            <ul className="mt-3 flex flex-col gap-1.5">
+              {["Pre-booking inquiries", "Approved rate and availability information", "Property and amenity questions", "Check-in and check-out instructions", "Permitted reservation modifications", "Cancellation policy explanations", "Guest access assistance under approved procedures", "Guest requests and issue logging", "Review responses when in scope", "Coordination with designated property contacts"].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-emerald-800">
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                   {item}
@@ -431,25 +410,31 @@ export default function OtaInboxManagementPage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-red-200 bg-red-50/60 p-6">
-            <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-red-900">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red-100 text-red-700">
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 3v4m0 2.5V10M13 7A6 6 0 111 7a6 6 0 0112 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v4m0 4h.01M14 8A6 6 0 112 8a6 6 0 0112 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
               </span>
-              What we escalate
-            </h3>
-            <ul className="flex flex-col gap-2">
-              {[
-                "Refund and compensation decisions",
-                "Cancellation disputes",
-                "Chargebacks and financial exceptions",
-                "Unauthorized discounts or rate changes",
-                "Conflicting availability or reservation records",
-                "OTA account restrictions",
-                "Serious guest complaints",
-                "Security and safety concerns",
-                "Matters requiring physical intervention",
-              ].map((item) => (
+              <h3 className="text-sm font-semibold text-amber-900">Logged for follow-up</h3>
+            </div>
+            <ul className="mt-3 flex flex-col gap-1.5">
+              {["Non-urgent requests requiring on-site action", "Guest feedback requiring management response", "Unresolved administrative inquiries"].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-amber-800">
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-red-200 bg-red-50/60 p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-100 text-red-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v5m0 2.5v.5M14 8A6 6 0 112 8a6 6 0 0112 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              </span>
+              <h3 className="text-sm font-semibold text-red-900">Escalated to your team</h3>
+            </div>
+            <ul className="mt-3 flex flex-col gap-1.5">
+              {["Refund and compensation decisions", "Cancellation disputes and chargebacks", "Unauthorized discounts or rate changes", "OTA account restrictions", "Serious guest complaints", "Security and safety concerns", "Matters requiring physical intervention"].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-red-800">
                   <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400" />
                   {item}
@@ -458,102 +443,104 @@ export default function OtaInboxManagementPage() {
             </ul>
           </div>
         </div>
-      </Section>
-
-      {/* backward-compat anchors */}
-      <span id="scope" aria-hidden="true" />
-      <span id="response-times" aria-hidden="true" />
-
-      {/* COVERAGE MODELS */}
-      <Section surface id="coverage">
-        <SectionHeading
-          eyebrow="Coverage Options"
-          title="OTA Inbox Coverage That Fits Your Operations"
-          description="All coverage schedules, staffing arrangements and response objectives are agreed before service commencement."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "24/7 OTA inbox management",
-              body: "Continuous human coverage for agreed guest messaging responsibilities across your supported OTA channels.",
-            },
-            {
-              title: "After-hours OTA messaging",
-              body: "Evening, overnight, weekend and other scheduled coverage when your internal team is unavailable.",
-              href: "/services/after-hours-support",
-              linkLabel: "After-hours support",
-            },
-            {
-              title: "OTA inbox overflow support",
-              body: "Additional guest messaging capacity during busy periods, seasonal demand or temporary staffing gaps.",
-            },
-            {
-              title: "Dedicated hospitality staffing",
-              body: "Assigned staffing arrangements for operators requiring additional capacity or more specialized workflows, subject to an agreed proposal.",
-              href: "/services/dedicated-staffing",
-              linkLabel: "Dedicated hospitality staffing",
-            },
-          ].map((card) => (
-            <div key={card.title} className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink">{card.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
-              {"href" in card && card.href && (
-                <Link href={card.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {card.linkLabel} →
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 rounded-lg border border-line bg-paper p-6">
-          <h3 className="text-sm font-semibold text-ink">Agreed response windows</h3>
-          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            OTA message response objectives are agreed during onboarding based on your supported platforms, coverage hours and expected message workload. Urgent requests follow your property&apos;s approved escalation procedures.
+        <div className="mt-6 rounded-lg border border-line bg-paper p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">
+            <span className="font-semibold text-ink">When your primary contact is unavailable:</span> each property brief includes a secondary escalation contact and instructions for how agents should proceed if neither contact can be reached. Unresolved urgent requests are logged with full details and flagged clearly in the shift handover.
           </p>
         </div>
       </Section>
 
-      {/* PROPERTY TYPES */}
-      <Section id="by-property-type">
-        <SectionHeading
-          eyebrow="Who We Support"
-          title="OTA Inbox Management for Different Hospitality Businesses"
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "Independent and boutique hotels",
-              body: "Extend your existing front-desk team with remote Booking.com, Expedia and other OTA guest messaging coverage.",
-              href: "/services/hotel-answering-service",
-              linkLabel: "Hotel answering service",
-            },
-            {
-              title: "Hotel groups and portfolios",
-              body: "Centralize guest messaging responsibilities across multiple properties while maintaining each property's individual policies, permitted actions and escalation contacts.",
-              href: "/services/central-reservations",
-              linkLabel: "Central reservations desk",
-            },
-            {
-              title: "Vacation rental operators",
-              body: "Support Airbnb, Vrbo and Booking.com guest conversations across multiple listings without outsourcing your entire property management operation.",
-              href: "/services/vacation-rental-answering-service",
-              linkLabel: "Vacation rental answering service",
-            },
-            {
-              title: "Serviced apartments and extended-stay properties",
-              body: "Support reservation questions, arrival instructions and ongoing guest communication during agreed coverage hours.",
-            },
-          ].map((card) => (
-            <div key={card.title} className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink">{card.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
-              {"href" in card && card.href && (
-                <Link href={card.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {card.linkLabel} →
-                </Link>
-              )}
+      {/* COVERAGE + PROPERTY TYPES — two-column */}
+      <Section id="coverage">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Who We Support</p>
+            <h2 className="mt-3 text-2xl font-medium leading-tight tracking-tight text-ink">
+              OTA Inbox Management for Every Property Type
+            </h2>
+            <div className="mt-6 flex flex-col gap-5">
+              {[
+                {
+                  label: "Independent and boutique hotels",
+                  body: "Extend your existing front-desk team with remote Booking.com, Expedia and other OTA guest messaging coverage.",
+                  href: "/services/hotel-answering-service",
+                  linkLabel: "Hotel answering service",
+                },
+                {
+                  label: "Hotel groups and portfolios",
+                  body: "Centralize guest messaging responsibilities across multiple properties while maintaining each property's individual policies and escalation contacts.",
+                  href: "/services/central-reservations",
+                  linkLabel: "Central reservations desk",
+                },
+                {
+                  label: "Vacation rental operators",
+                  body: "Support Airbnb, Vrbo and Booking.com guest conversations across multiple listings.",
+                  href: "/services/vacation-rental-answering-service",
+                  linkLabel: "Vacation rental answering service",
+                },
+                {
+                  label: "Serviced apartments and extended-stay properties",
+                  body: "Support reservation questions, arrival instructions and ongoing guest communication during agreed coverage hours.",
+                },
+              ].map((pt) => (
+                <div key={pt.label}>
+                  <h3 className="text-sm font-semibold text-ink">{pt.label}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{pt.body}</p>
+                  {"href" in pt && pt.href && (
+                    <Link href={pt.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {pt.linkLabel} →
+                    </Link>
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Coverage Options</p>
+            <h2 className="mt-3 text-2xl font-medium leading-tight tracking-tight text-ink">
+              Coverage That Fits Your Operations
+            </h2>
+            <div className="mt-6 flex flex-col gap-5">
+              {[
+                {
+                  label: "24/7 OTA inbox management",
+                  body: "Continuous human coverage for agreed guest messaging responsibilities across your supported OTA channels.",
+                },
+                {
+                  label: "After-hours OTA messaging",
+                  body: "Evening, overnight, weekend and other scheduled coverage when your internal team is unavailable.",
+                  href: "/services/after-hours-support",
+                  linkLabel: "After-hours support",
+                },
+                {
+                  label: "OTA inbox overflow support",
+                  body: "Additional guest messaging capacity during busy periods, seasonal demand or temporary staffing gaps.",
+                },
+                {
+                  label: "Dedicated hospitality staffing",
+                  body: "Assigned staffing for operators requiring additional capacity or more specialized workflows, subject to an agreed proposal.",
+                  href: "/services/dedicated-staffing",
+                  linkLabel: "Dedicated hospitality staffing",
+                },
+              ].map((card) => (
+                <div key={card.label}>
+                  <h3 className="text-sm font-semibold text-ink">{card.label}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+                  {"href" in card && card.href && (
+                    <Link href={card.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {card.linkLabel} →
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 rounded-lg border border-line bg-surface p-5">
+              <h3 className="text-sm font-semibold text-ink">Agreed response windows</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                OTA message response objectives are agreed during onboarding based on your supported platforms, coverage hours and expected message workload. Urgent requests follow your property&apos;s approved escalation procedures.
+              </p>
+            </div>
+          </div>
         </div>
       </Section>
 
@@ -584,9 +571,9 @@ export default function OtaInboxManagementPage() {
         </p>
       </Section>
 
-      {/* REPORTING */}
+      {/* REPORTING + DIFFERENTIATION */}
       <Section id="handover">
-        <div className="grid gap-12 lg:grid-cols-[1fr_420px] lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[1fr_380px] lg:items-start">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Reporting &amp; Accountability</p>
             <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
@@ -595,7 +582,7 @@ export default function OtaInboxManagementPage() {
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
               Guest Squad records agreed interaction outcomes and escalation details so your property team can maintain continuity across shifts.
             </p>
-            <div className="mt-6 flex flex-col gap-5">
+            <div className="mt-6 flex flex-col gap-4">
               {[
                 { title: "Interaction records", body: "Document relevant conversation outcomes according to the agreed operating workflow." },
                 { title: "Escalation tracking", body: "Record requests requiring management approval or local intervention." },
@@ -608,6 +595,13 @@ export default function OtaInboxManagementPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Human Service vs Software</p>
+              <h3 className="mt-3 text-lg font-medium text-ink">Managed by people, within your existing tools</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                A unified inbox brings guest messages together. An outsourced OTA inbox management service provides people to monitor those conversations, respond to guests and coordinate operational exceptions. Guest Squad works within compatible existing tools rather than requiring your property to replace its software.
+              </p>
+            </div>
           </div>
           <div>
             <div className="rounded-lg border border-line bg-paper overflow-hidden">
@@ -619,6 +613,7 @@ export default function OtaInboxManagementPage() {
                     request: "Twin room availability inquiry",
                     outcome: "Replied using approved information",
                     resolved: true,
+                    color: "#003580",
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="2" y="5" width="20" height="14" rx="2" fill="#003580" opacity="0.12"/>
@@ -633,6 +628,7 @@ export default function OtaInboxManagementPage() {
                     request: "Wi-Fi access question",
                     outcome: "Replied with property instructions",
                     resolved: true,
+                    color: "#FF5A5F",
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="2" y="5" width="20" height="14" rx="2" fill="#FF5A5F" opacity="0.12"/>
@@ -648,6 +644,7 @@ export default function OtaInboxManagementPage() {
                     request: "Reservation date change",
                     outcome: "Handled within permitted policy",
                     resolved: true,
+                    color: "#1B6EC2",
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="2" y="5" width="20" height="14" rx="2" fill="#1B6EC2" opacity="0.12"/>
@@ -663,6 +660,7 @@ export default function OtaInboxManagementPage() {
                     request: "Cancellation dispute",
                     outcome: "Escalated to property manager",
                     resolved: false,
+                    color: "#1D7CBC",
                     icon: (
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <rect x="2" y="5" width="20" height="14" rx="2" fill="#1D7CBC" opacity="0.12"/>
@@ -679,60 +677,21 @@ export default function OtaInboxManagementPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-semibold text-ink-muted">{row.platform}</p>
-                      <p className="mt-0.5 text-sm text-ink truncate">{row.request}</p>
+                      <p className="mt-0.5 truncate text-sm text-ink">{row.request}</p>
                     </div>
-                    <div className="shrink-0">
-                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
-                        row.resolved
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-amber-50 text-amber-700 border border-amber-200"
-                      }`}>
-                        <span className={`h-1.5 w-1.5 rounded-full ${row.resolved ? "bg-emerald-500" : "bg-amber-500"}`} />
-                        {row.outcome}
-                      </span>
-                    </div>
+                    <span className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
+                      row.resolved
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-50 text-amber-700 border border-amber-200"
+                    }`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${row.resolved ? "bg-emerald-500" : "bg-amber-500"}`} />
+                      {row.resolved ? "Resolved" : "Escalated"}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-      </Section>
-
-      {/* HUMAN VS SOFTWARE */}
-      <Section surface id="human-vs-software">
-        <SectionHeading
-          eyebrow="Human Service vs Software"
-          title="Human-Managed OTA Messaging, Not Another Software Platform"
-          description="A unified inbox brings guest messages together. An outsourced OTA inbox management service provides people to monitor those conversations, respond to guests and coordinate operational exceptions. Guest Squad works within compatible existing tools rather than requiring your property to replace its software."
-        />
-        <div className="mt-10 overflow-x-auto rounded-lg border border-line bg-paper">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-line text-left">
-                <th className="px-5 py-3 font-semibold text-ink">Capability</th>
-                <th className="px-5 py-3 font-semibold text-ink">Messaging software alone</th>
-                <th className="px-5 py-3 font-semibold text-ink text-gold-dark">Guest Squad managed service</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["Centralized conversations", "Depends on software", "Uses compatible existing tools"],
-                ["Human guest replies", "Requires internal staffing", "Managed by hospitality-trained agents"],
-                ["Property-specific procedures", "Configured rules and workflows", "Agents follow approved property briefs"],
-                ["Operational exceptions", "Routing or automation", "Human handling and escalation"],
-                ["Overnight staffing", "Not inherently included", "Available under agreed coverage"],
-                ["Shift handover", "Depends on platform features", "Agreed operational handover"],
-                ["Existing software", "May require adoption or integration", "Works within compatible systems"],
-              ].map(([cap, software, gs], i) => (
-                <tr key={i} className="border-b border-line last:border-0">
-                  <td className="px-5 py-3 font-medium text-ink">{cap}</td>
-                  <td className="px-5 py-3 text-ink-soft">{software}</td>
-                  <td className="px-5 py-3 text-ink-soft">{gs}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </Section>
 
@@ -755,7 +714,7 @@ export default function OtaInboxManagementPage() {
       </section>
 
       {/* PRICING */}
-      <Section id="pricing">
+      <Section surface id="pricing">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
@@ -763,6 +722,24 @@ export default function OtaInboxManagementPage() {
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
               Pricing is based on the operational coverage required by your property, including supported booking channels, anticipated message volume, number of properties, coverage hours and permitted responsibilities. We provide a written coverage proposal based on your requirements.
             </p>
+            <div className="mt-5 border-t border-line pt-5">
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s Included</h3>
+              <ul className="flex flex-col gap-2">
+                {[
+                  "Agreed OTA platforms and messaging channels",
+                  "Hospitality-trained human agents",
+                  "Property-specific operating procedures",
+                  "Guest request handling and escalation",
+                  "Interaction records and shift handovers",
+                  "Agreed coverage hours",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2 text-sm text-ink-soft">
+                    <span className="font-semibold text-gold-dark">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className="mt-6">
               <CoverageReviewButton variant="gold" size="default" ctaLocation="ota_inbox_pricing">
                 Get a Coverage Quote
@@ -770,24 +747,49 @@ export default function OtaInboxManagementPage() {
               <p className="mt-3 text-xs text-ink-muted">Month-to-month agreements with 30 days&apos; notice.</p>
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <h3 className="mb-4 text-sm font-semibold text-ink">Pricing factors</h3>
-            <ul className="flex flex-col gap-2.5">
-              {[
-                "Number of properties or listings",
-                "OTA platform mix",
-                "Expected guest message workload",
-                "Coverage hours and schedules",
-                "Required staffing model",
-                "Reservation and escalation responsibilities",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+
+          <div className="flex flex-col gap-6">
+            <div className="rounded-lg border border-line bg-paper p-7">
+              <h3 className="mb-3 text-sm font-semibold text-ink">What Shapes Your Pricing</h3>
+              <ul className="flex flex-col gap-2.5">
+                {[
+                  "Number of properties or listings",
+                  "OTA platform mix",
+                  "Expected guest message workload",
+                  "Coverage hours and schedules",
+                  "Required staffing model",
+                  "Reservation and escalation responsibilities",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg border border-line bg-paper p-7">
+              <h3 className="mb-3 text-sm font-semibold text-ink">Getting Started</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                Tell us about your properties, current OTA platforms and coverage requirements. We will review the requirements and prepare a coverage proposal.
+              </p>
+              <div className="mt-4">
+                <CoverageReviewButton variant="gold" size="sm" ctaLocation="ota_inbox_getting_started">
+                  Get a Coverage Quote
+                </CoverageReviewButton>
+              </div>
+            </div>
           </div>
+        </div>
+      </Section>
+
+      {/* FAQ */}
+      <Section id="faq">
+        <SectionHeading
+          eyebrow="FAQs"
+          title="Frequently Asked Questions About OTA Inbox Management"
+        />
+        <div className="mt-8 max-w-3xl">
+          <FaqAccordion items={FAQS} defaultOpenCount={1} />
         </div>
       </Section>
 
@@ -818,16 +820,9 @@ export default function OtaInboxManagementPage() {
         </div>
       </Section>
 
-      {/* FAQ */}
-      <Section id="faq">
-        <SectionHeading
-          eyebrow="FAQs"
-          title="Frequently Asked Questions About OTA Inbox Management"
-        />
-        <div className="mt-8 max-w-3xl">
-          <FaqAccordion items={FAQS} />
-        </div>
-      </Section>
+      {/* backward-compat anchors */}
+      <span id="scope-compat" aria-hidden="true" />
+      <span id="response-times" aria-hidden="true" />
 
       {/* FINAL CTA */}
       <CtaSection
@@ -839,7 +834,7 @@ export default function OtaInboxManagementPage() {
             <CoverageReviewButton variant="gold" size="lg" ctaLocation="ota_inbox_final_cta">
               Get a Coverage Quote
             </CoverageReviewButton>
-            <p className="text-xs text-paper/50">Hospitality-trained human agents. Your systems. Your policies. Your property brand.</p>
+            <p className="text-xs text-paper/50">Hospitality-trained human agents. Your systems. Your policies. Your brand.</p>
           </div>
         }
       />

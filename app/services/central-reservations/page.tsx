@@ -527,7 +527,7 @@ export default function CentralReservationsPage() {
           Guest Squad can operate as your outsourced Central Reservations Office (CRO), managing agreed reservation operations across your portfolio or working alongside your existing reservations department.
         </p>
         <p className="mt-3 text-xs text-ink-muted">
-          Shared or dedicated staffing, extended operating hours and 24/7 coverage can be scoped according to your portfolio's workload and operational requirements.
+          Shared or dedicated staffing, extended operating hours and 24/7 coverage can be scoped according to your portfolio&apos;s workload and operational requirements.
         </p>
       </Section>
 

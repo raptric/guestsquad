@@ -345,120 +345,7 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </div>
 
-      {/* 4. AFTER-HOURS CALLS */}
-      <Section id="after-hours-calls">
-        <SectionHeading
-          eyebrow="After-Hours Support"
-          title="After-hours calls that can't wait until morning."
-        />
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Vacation rental after-hours support helps property managers maintain reliable guest coverage when their daytime teams are unavailable. Late arrivals, lockouts, maintenance problems and urgent guest requests require more than voicemail or a next-morning callback.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Guest Squad agents respond using the approved procedures for each listing, providing remote assistance and coordinating local escalation when required.
-        </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              label: "Late Check-In",
-              body: "The agent confirms the new arrival time, checks the check-in method for that listing and tells the cleaner or you if timing affects the stay.",
-            },
-            {
-              label: "Lockouts and Access Assistance",
-              body: "The agent walks the guest through the access steps for that listing and the alternatives you approved. If it is not resolved, they contact your local contact.",
-            },
-            {
-              label: "Wi-Fi and Property Information",
-              body: "Router reset steps, door codes, gate and parking details, answered from the listing brief.",
-            },
-            {
-              label: "Noise Complaints",
-              body: "The agent logs the complaint and follows your house rules. If it repeats, they alert you.",
-            },
-            {
-              label: "Maintenance and Safety Emergencies",
-              body: "Water leaks, heating failures, smoke alarms and safety concerns are escalated without delay to your designated contacts and emergency services where appropriate. Urgent safety concerns are not delayed by routine troubleshooting. Guests receive updates through the agreed escalation process.",
-            },
-            {
-              label: "Turnover Coordination",
-              body: "Late checkouts and early check-in requests go to the cleaner or turnover team per your procedure.",
-            },
-          ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-line bg-paper p-5">
-              <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-4">
-          <p className="text-sm text-ink-soft">
-            <span className="font-medium text-ink">How escalation works.</span>{" "}
-            Agents guide guests through approved access and troubleshooting steps. When an issue needs local action, they contact your designated person and update the guest through the agreed escalation process. For each listing we agree who is called first, who is called second and how long we wait before moving on.
-          </p>
-          <p className="mt-2 text-sm text-ink-soft">
-            Our team records the issue, actions taken, escalation contact, acknowledgment status and outstanding follow-up according to your approved procedures. For issues requiring local intervention, we coordinate with your designated contacts rather than replacing your on-site maintenance or emergency response providers.
-          </p>
-        </div>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <CoverageReviewButton variant="gold" ctaLocation="vras_afterhours_cta">
-            Get a Coverage Quote
-          </CoverageReviewButton>
-          <Link href="/services/after-hours-support" className="inline-flex items-center text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-            After-Hours Support →
-          </Link>
-        </div>
-      </Section>
-
-      {/* 5. COVERAGE */}
-      <Section surface id="coverage">
-        <SectionHeading
-          eyebrow="Coverage Options"
-          title="After-hours, overflow or 24/7."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              label: "After-Hours Vacation Rental Support",
-              body: "We handle agreed guest calls and messages outside your team's normal operating hours, including evenings, overnight periods, weekends and holidays.",
-              link: null,
-            },
-            {
-              label: "Vacation Rental Overflow Call Center",
-              body: "Extend your existing guest services operation during busy periods. Guest Squad handles forwarded calls and agreed messaging workloads when your internal team is unavailable or at capacity.",
-              link: null,
-            },
-            {
-              label: "24/7 Guest Support",
-              body: "Maintain continuous coverage across agreed listings, communication channels and operational workflows throughout the day and night.",
-              link: null,
-            },
-            {
-              label: "Dedicated Guest Services Teams",
-              body: "Establish a dedicated team trained on your portfolio, systems, brand requirements and property-specific procedures, with staffing aligned to your operational workload.",
-              link: { href: "/services/dedicated-staffing", label: "Dedicated Staffing →" },
-            },
-          ].map((opt) => (
-            <div key={opt.label} className="rounded-lg border border-line bg-paper px-5 py-5">
-              <h3 className="text-sm font-semibold text-ink">{opt.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
-              {opt.link && (
-                <Link href={opt.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {opt.link.label}
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-ink-soft">
-          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.
-        </p>
-        <p className="mt-3 text-sm text-ink-soft">
-          <span className="font-medium text-ink">Phone calls and inboxes work differently.</span>{" "}
-          For calls, you set up forwarding from your listing number to ours. For messages, we get access to the inboxes you agree — Airbnb, Vrbo or your PMS — and monitor and reply there. Forwarding and inbox access are set up and tested separately for each listing. 24/7 availability does not mean unlimited handling; coverage hours, channels and workload allowances are confirmed during scoping.
-        </p>
-      </Section>
-
-      {/* 6. CAPABILITIES */}
+      {/* 4. CAPABILITIES */}
       <Section id="capabilities">
         <SectionHeading
           eyebrow="What We Handle"
@@ -534,7 +421,7 @@ export default function VacationRentalAnsweringServicePage() {
         </p>
       </Section>
 
-      {/* 7. WORKFLOWS */}
+      {/* 5. WORKFLOWS */}
       <Section surface id="workflows">
         <SectionHeading
           eyebrow="STR Workflows"
@@ -564,7 +451,7 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </Section>
 
-      {/* 8. MULTI-PROPERTY PORTFOLIO */}
+      {/* 6. MULTI-PROPERTY PORTFOLIO */}
       <Section id="portfolio-operations">
         <div className="grid gap-10 md:grid-cols-2 md:items-center">
           <div>
@@ -600,6 +487,137 @@ export default function VacationRentalAnsweringServicePage() {
               className="object-cover"
             />
           </div>
+        </div>
+      </Section>
+
+      {/* MID-PAGE CTA */}
+      <div className="bg-ink">
+        <div className="container flex flex-col items-start justify-between gap-5 py-10 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Your Properties. Your Dedicated Guest Team.</p>
+            <h2 className="text-xl font-medium text-paper">Scale Your Guest Operations Without Expanding Your In-House Team.</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/60">
+              From after-hours coverage to fully managed 24/7 guest operations, Guest Squad provides hospitality-trained teams tailored to your vacation rental portfolio.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <CoverageReviewButton variant="gold" size="sm" ctaLocation="vras_midpage_cta">
+              Get a Coverage Quote
+            </CoverageReviewButton>
+          </div>
+        </div>
+      </div>
+
+      {/* 7. COVERAGE */}
+      <Section surface id="coverage">
+        <SectionHeading
+          eyebrow="Coverage Options"
+          title="After-hours, overflow or 24/7."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              label: "After-Hours Vacation Rental Support",
+              body: "We handle agreed guest calls and messages outside your team's normal operating hours, including evenings, overnight periods, weekends and holidays.",
+              link: null,
+            },
+            {
+              label: "Vacation Rental Overflow Call Center",
+              body: "Extend your existing guest services operation during busy periods. Guest Squad handles forwarded calls and agreed messaging workloads when your internal team is unavailable or at capacity.",
+              link: null,
+            },
+            {
+              label: "24/7 Guest Support",
+              body: "Maintain continuous coverage across agreed listings, communication channels and operational workflows throughout the day and night.",
+              link: null,
+            },
+            {
+              label: "Dedicated Guest Services Teams",
+              body: "Establish a dedicated team trained on your portfolio, systems, brand requirements and property-specific procedures, with staffing aligned to your operational workload.",
+              link: { href: "/services/dedicated-staffing", label: "Dedicated Staffing →" },
+            },
+          ].map((opt) => (
+            <div key={opt.label} className="rounded-lg border border-line bg-paper px-5 py-5">
+              <h3 className="text-sm font-semibold text-ink">{opt.label}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
+              {opt.link && (
+                <Link href={opt.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {opt.link.label}
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 text-sm text-ink-soft">
+          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.
+        </p>
+        <p className="mt-3 text-sm text-ink-soft">
+          <span className="font-medium text-ink">Phone calls and inboxes work differently.</span>{" "}
+          For calls, you set up forwarding from your listing number to ours. For messages, we get access to the inboxes you agree — Airbnb, Vrbo or your PMS — and monitor and reply there. Forwarding and inbox access are set up and tested separately for each listing. 24/7 availability does not mean unlimited handling; coverage hours, channels and workload allowances are confirmed during scoping.
+        </p>
+      </Section>
+
+      {/* 8. AFTER-HOURS CALLS */}
+      <Section id="after-hours-calls">
+        <SectionHeading
+          eyebrow="After-Hours Support"
+          title="After-hours calls that can't wait until morning."
+        />
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Vacation rental after-hours support helps property managers maintain reliable guest coverage when their daytime teams are unavailable. Late arrivals, lockouts, maintenance problems and urgent guest requests require more than voicemail or a next-morning callback.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Guest Squad agents respond using the approved procedures for each listing, providing remote assistance and coordinating local escalation when required.
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              label: "Late Check-In",
+              body: "The agent confirms the new arrival time, checks the check-in method for that listing and tells the cleaner or you if timing affects the stay.",
+            },
+            {
+              label: "Lockouts and Access Assistance",
+              body: "The agent walks the guest through the access steps for that listing and the alternatives you approved. If it is not resolved, they contact your local contact.",
+            },
+            {
+              label: "Wi-Fi and Property Information",
+              body: "Router reset steps, door codes, gate and parking details, answered from the listing brief.",
+            },
+            {
+              label: "Noise Complaints",
+              body: "The agent logs the complaint and follows your house rules. If it repeats, they alert you.",
+            },
+            {
+              label: "Maintenance and Safety Emergencies",
+              body: "Water leaks, heating failures, smoke alarms and safety concerns are escalated without delay to your designated contacts and emergency services where appropriate. Urgent safety concerns are not delayed by routine troubleshooting. Guests receive updates through the agreed escalation process.",
+            },
+            {
+              label: "Turnover Coordination",
+              body: "Late checkouts and early check-in requests go to the cleaner or turnover team per your procedure.",
+            },
+          ].map((item) => (
+            <div key={item.label} className="rounded-lg border border-line bg-paper p-5">
+              <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-4">
+          <p className="text-sm text-ink-soft">
+            <span className="font-medium text-ink">How escalation works.</span>{" "}
+            Agents guide guests through approved access and troubleshooting steps. When an issue needs local action, they contact your designated person and update the guest through the agreed escalation process. For each listing we agree who is called first, who is called second and how long we wait before moving on.
+          </p>
+          <p className="mt-2 text-sm text-ink-soft">
+            Our team records the issue, actions taken, escalation contact, acknowledgment status and outstanding follow-up according to your approved procedures. For issues requiring local intervention, we coordinate with your designated contacts rather than replacing your on-site maintenance or emergency response providers.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <CoverageReviewButton variant="gold" ctaLocation="vras_afterhours_cta">
+            Get a Coverage Quote
+          </CoverageReviewButton>
+          <Link href="/services/after-hours-support" className="inline-flex items-center text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
+            After-Hours Support →
+          </Link>
         </div>
       </Section>
 
@@ -856,19 +874,6 @@ export default function VacationRentalAnsweringServicePage() {
           </div>
         </div>
       </Section>
-
-      {/* MID-PAGE DARK CTA */}
-      <div className="bg-ink">
-        <div className="container flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-base font-medium text-paper">Ready to stop being on call for your listings?</p>
-            <p className="mt-1 text-sm text-paper/60">Get a Coverage Quote and we will map your listings, channels and escalation contacts.</p>
-          </div>
-          <CoverageReviewButton variant="gold" size="sm" ctaLocation="vras_mid_cta">
-            Get a Coverage Quote
-          </CoverageReviewButton>
-        </div>
-      </div>
 
       {/* 13. FAQ + STICKY */}
       <Section surface>

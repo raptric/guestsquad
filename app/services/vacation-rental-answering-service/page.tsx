@@ -6,7 +6,6 @@ import { CtaSection } from "@/components/site/cta-section";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { TestimonialsBlock } from "@/components/site/testimonials-block";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -785,6 +784,57 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </Section>
 
+      {/* CUSTOMER TESTIMONIALS */}
+      <section id="customer-reviews" className="border-t border-line bg-paper">
+        <div className="container py-14">
+          <div className="mb-10 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Customer Experiences</p>
+            <h2 className="mt-3 text-2xl font-medium text-ink">Trusted by Hospitality and Property Management Operators</h2>
+            <p className="mt-3 max-w-xl mx-auto text-sm leading-relaxed text-ink-soft">
+              Discover how Guest Squad helps hospitality operators maintain reliable guest communications, extend coverage and support their daily operations.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 max-w-2xl mx-auto">
+            {[
+              {
+                quote: "We were losing reservation calls every night after 10pm. Within the first week of coverage it was clear it was working.",
+                attr: "General Manager, 48-room boutique hotel",
+                location: "Southeast US",
+              },
+              {
+                quote: "Our OTA response times were hurting our Booking.com ranking. Guest Squad took over the inbox and the response window dropped significantly.",
+                attr: "Owner-operator, serviced apartment portfolio",
+                location: "UK",
+              },
+            ].map((item) => (
+              <blockquote key={item.attr} className="rounded-xl border border-[#E5E0D8] bg-[#F7F5F2] p-5 shadow-sm">
+                <svg className="h-5 w-5 text-gold/70" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                </svg>
+                <p className="mt-3 text-sm leading-relaxed text-ink">{item.quote}</p>
+                <footer className="mt-4 border-t border-[#E5E0D8] pt-3">
+                  <p className="text-xs font-semibold text-ink">{item.attr}</p>
+                  <p className="mt-0.5 text-xs text-ink-soft">{item.location}</p>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <a
+              href="https://www.trustpilot.com/review/guestsquad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-gold-dark"
+            >
+              <span className="text-sm text-ink-soft">Read our customer reviews on</span>
+              <span className="font-semibold text-gold-dark underline underline-offset-2">Trustpilot</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 12. PRICING */}
       <Section id="pricing">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
@@ -842,9 +892,6 @@ export default function VacationRentalAnsweringServicePage() {
           </div>
         </div>
       </Section>
-
-      {/* TESTIMONIALS */}
-      <TestimonialsBlock />
 
       {/* MID-PAGE DARK CTA */}
       <div className="bg-ink">

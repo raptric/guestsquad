@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Section, SectionHeading } from "@/components/site/section";
-import { CtaSection } from "@/components/site/cta-section";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
@@ -46,17 +45,25 @@ export default function BackOfficeOperationsPage() {
       <ServicePageViewTracker serviceName="back-office-operations" />
       <JsonLd
         data={[
-          serviceSchema({
-            name: "Hotel Back Office Services",
-            serviceType: "Hotel Back Office Operations",
-            description:
-              "Guest Squad provides outsourced hotel back office services, remote night audit support and financial reconciliation for independent hotels and hotel groups, working within existing PMS, OTA extranets and approved financial procedures.",
-            path: PATH,
-            audienceTypes: ["Independent Hotel", "Boutique Hotel", "Hotel Group"],
-            subjectOf: [
-              { "@id": "https://guestsquad.com/resources/after-hours-hotel-support-checklist#article" },
-            ],
-          }),
+          {
+            ...serviceSchema({
+              name: "Hotel Back Office Services",
+              serviceType: "Hotel Back Office Operations",
+              description:
+                "Guest Squad provides outsourced hotel back office services, remote night audit support and financial reconciliation for independent hotels and hotel groups, working within existing PMS, OTA extranets and approved financial procedures.",
+              path: PATH,
+              audienceTypes: ["Independent Hotel", "Boutique Hotel", "Hotel Group"],
+              subjectOf: [
+                { "@id": "https://guestsquad.com/resources/after-hours-hotel-support-checklist#article" },
+              ],
+            }),
+            category: "Hotel Back Office Outsourcing",
+            availableChannel: {
+              "@type": "ServiceChannel",
+              name: "Book a Back Office Review",
+              serviceUrl: `${SITE.url}/contact`,
+            },
+          },
           webPageSchema({
             name: "Hotel Back Office Services & Remote Night Audit Support",
             description:
@@ -211,6 +218,7 @@ export default function BackOfficeOperationsPage() {
       </Section>
 
       {/* NIGHT AUDIT SECTION */}
+      <span id="what-is-night-audit" className="sr-only" />
       <Section id="night-audit">
         <SectionHeading
           eyebrow="Night Audit Support"
@@ -224,9 +232,9 @@ export default function BackOfficeOperationsPage() {
         </div>
         <div className="mt-7 grid gap-3 sm:grid-cols-5">
           {[
-            { step: "01", label: "Review guest folios and outstanding postings" },
-            { step: "02", label: "Verify room charges, taxes, deposits and payment records" },
-            { step: "03", label: "Review no-shows and cancellation discrepancies" },
+            { step: "01", label: "Review guest folios, outstanding postings and incorrect room rates" },
+            { step: "02", label: "Verify room charges, taxes, unapplied deposits and payment records" },
+            { step: "03", label: "Balance cash and card totals against day postings; review no-shows and cancellations" },
             { step: "04", label: "Complete authorized corrections and day-end close" },
             { step: "05", label: "Deliver an exception report to the morning team" },
           ].map((s) => (
@@ -255,7 +263,7 @@ export default function BackOfficeOperationsPage() {
             {
               step: "01",
               label: "Retrieve Payout and Commission Reports",
-              body: "Booking.com, Expedia and Airbnb payout statements and commission summaries downloaded from each extranet on the agreed schedule.",
+              body: "Booking.com, Expedia and Airbnb payout statements and commission summaries downloaded from each extranet on the agreed schedule — daily or weekly.",
             },
             {
               step: "02",
@@ -292,6 +300,14 @@ export default function BackOfficeOperationsPage() {
           </p>
         </div>
         <p className="mt-4 max-w-2xl text-xs text-ink-muted">Guest Squad identifies and documents discrepancies. Actual recovery, OTA disputes and financial decisions remain with the authorized hotel team.</p>
+        <div className="mt-6 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
+          <p>
+            Our managed back office services help hotel owners and finance teams identify potential revenue leakage earlier, reduce repetitive reconciliation work and maintain consistent financial visibility across individual properties or hotel portfolios. We work alongside your existing accountant or controller, rather than replacing them.
+          </p>
+          <p className="text-xs text-ink-muted">
+            Agreed operational indicators — including audit completion, reconciliation completion, reporting timeliness and outstanding exceptions — are established based on your property&apos;s coverage requirements and actual service capability.
+          </p>
+        </div>
       </Section>
 
       {/* MID-PAGE CTA */}
@@ -352,6 +368,7 @@ export default function BackOfficeOperationsPage() {
       </Section>
 
       {/* GOVERNANCE */}
+      <span id="who-its-for" className="sr-only" />
       <Section surface id="handle-escalate">
         <SectionHeading
           eyebrow="Financial Controls"
@@ -476,7 +493,8 @@ export default function BackOfficeOperationsPage() {
             <div className="mt-5 border-t border-line pt-5">
               <ul className="flex flex-col gap-2">
                 {[
-                  "Night audit close and PMS reconciliation",
+                  "Night audit close 7 nights a week",
+                  "PMS reconciliation and folio review",
                   "OTA payout matching and billing error checks",
                   "Commission and settlement verification",
                   "Exception reporting to your finance team",
@@ -493,7 +511,7 @@ export default function BackOfficeOperationsPage() {
               <CoverageReviewButton variant="gold" ctaLocation="backoffice_pricing_cta" className="w-full justify-center">
                 Book a Back Office Review
               </CoverageReviewButton>
-              <p className="mt-3 text-xs text-ink-muted">Written proposal before onboarding · No obligation to continue</p>
+              <p className="mt-3 text-xs text-ink-muted">Written proposal before onboarding · Month-to-month · No obligation to continue</p>
             </div>
           </div>
           <div className="flex flex-col gap-4">
@@ -556,7 +574,7 @@ export default function BackOfficeOperationsPage() {
               <Link href="/services/reservation-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel reservation support</Link>
               <Link href="/services/dedicated-staffing" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated staffing</Link>
             </div>
-            <div className="mt-6 border-t border-line pt-5">
+            <div className="mt-6 border-t border-line pt-5" id="guides">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Related Guide</p>
               <Link href="/resources/after-hours-hotel-support-checklist" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
                 After-hours hotel support checklist →
@@ -566,10 +584,19 @@ export default function BackOfficeOperationsPage() {
         </div>
       </Section>
 
-      <CtaSection
-        title="Outsource Your Hotel Back Office Operations"
-        description="Give your finance and operations teams additional execution capacity while retaining control of your financial decisions, systems and property procedures."
-      />
+      <section className="border-t border-line bg-ink">
+        <div className="container py-16 text-center md:py-20">
+          <h2 className="text-3xl font-medium text-paper md:text-4xl">Outsource Your Hotel Back Office Operations</h2>
+          <p className="mt-4 mx-auto max-w-xl text-base leading-relaxed text-paper/60">
+            Give your finance and operations teams additional execution capacity while retaining control of your financial decisions, systems and property procedures.
+          </p>
+          <div className="mt-8">
+            <CoverageReviewButton variant="gold" size="lg" ctaLocation="backoffice_final_cta">
+              Book a Back Office Review
+            </CoverageReviewButton>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

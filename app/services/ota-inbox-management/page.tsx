@@ -215,6 +215,57 @@ export default function OtaInboxManagementPage() {
       {/* PLATFORM LOGOS */}
       <PlatformLogos />
 
+      {/* OTA PLATFORM COVERAGE */}
+      <Section id="platforms">
+        <SectionHeading
+          eyebrow="Platform Coverage"
+          title="OTA Inbox Management Across Your Booking Platforms"
+        />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              logo: { src: "https://cf2.bstatic.com/static/img/favicon/9ca83ba2a5a3293ff07452cb24949a5843af4592.svg", name: "Booking.com" },
+              label: "Booking.com Inbox Management",
+              body: "Guest inquiries, arrival instructions, reservation modifications and cancellation questions.",
+              href: null,
+            },
+            {
+              logo: { src: "https://www.expedia.com/favicon.ico", name: "Expedia" },
+              label: "Expedia Guest Messaging",
+              body: "Partner Central access for reservation inquiries, booking changes and arrival coordination.",
+              href: null,
+            },
+            {
+              logo: { src: "https://a0.muscache.com/airbnb/static/icons/apple-touch-icon-152x152-7b7c6444b63d8b6ebad9dae7169e5ed6.png", name: "Airbnb" },
+              label: "Airbnb Inbox Management",
+              body: "House rules, arrival instructions, in-stay requests and agreed review responses.",
+              href: "/services/airbnb-guest-support",
+              linkLabel: "Airbnb guest support",
+            },
+            {
+              logo: { src: "https://www.vrbo.com/favicon.ico", name: "Vrbo" },
+              label: "Vrbo Inbox Management",
+              body: "Property inquiries, arrival coordination, cancellation explanations and in-stay requests.",
+              href: null,
+            },
+          ].map((p) => (
+            <div key={p.label} className="rounded-lg border border-line bg-paper p-4 md:p-5">
+              <img src={p.logo.src} alt={p.logo.name} width={20} height={20} className="object-contain opacity-80" />
+              <h3 className="mt-3 text-sm font-semibold text-ink">{p.label}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{p.body}</p>
+              {p.href && (
+                <Link href={p.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {p.linkLabel} →
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs text-ink-muted">
+          Hotels.com and other channels may be supported where compatible access and operating procedures are agreed.
+        </p>
+      </Section>
+
       {/* SERVICE DEFINITION + CAPABILITIES merged */}
       <Section surface id="what-is-ota-inbox-management">
         <SectionHeading
@@ -359,63 +410,6 @@ export default function OtaInboxManagementPage() {
             />
           </div>
         </div>
-      </Section>
-
-      {/* PLATFORMS */}
-      <Section id="platforms">
-        <SectionHeading
-          eyebrow="Platform Coverage"
-          title="OTA Inbox Management Across Your Booking Platforms"
-          description="Manage hotel OTA messaging and vacation rental guest conversations across major booking platforms using authorized access and property-specific operating procedures."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {[
-            {
-              badge: { letter: "B.", color: "#003580" },
-              label: "Booking.com Inbox Management",
-              body: "Support Booking.com guest conversations including room inquiries, arrival instructions, reservation modification requests, special requests and cancellation policy questions. Requests outside agreed authority are escalated.",
-              href: null,
-            },
-            {
-              badge: { letter: "E.", color: "#1a6faf" },
-              label: "Expedia Guest Messaging",
-              body: "Manage Expedia guest inquiries through authorized Partner Central access or compatible messaging systems, including reservation information, permitted booking changes, arrival coordination and operational requests.",
-              href: null,
-            },
-            {
-              badge: { letter: "A.", color: "#FF5A5F" },
-              label: "Airbnb Inbox Management",
-              body: "Support Airbnb inquiries, house rules, arrival instructions, guest access, in-stay requests and agreed review responses. Coverage supports your communication processes.",
-              href: "/services/airbnb-guest-support",
-              linkLabel: "Airbnb guest support",
-            },
-            {
-              badge: { letter: "V.", color: "#1A5276" },
-              label: "Vrbo Inbox Management",
-              body: "Manage property inquiries, reservation questions, arrival coordination, cancellation policy explanations and in-stay guest requests across supported Vrbo listings.",
-              href: null,
-            },
-          ].map((p) => (
-            <div key={p.label} className="rounded-lg border border-line bg-paper p-5 md:p-6">
-              <span
-                className="inline-flex h-7 w-7 items-center justify-center rounded text-[11px] font-bold text-white"
-                style={{ backgroundColor: p.badge.color }}
-              >
-                {p.badge.letter}
-              </span>
-              <h3 className="mt-3 text-sm font-semibold text-ink">{p.label}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{p.body}</p>
-              {p.href && (
-                <Link href={p.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {p.linkLabel} →
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-ink-muted">
-          Hotels.com and other channels may be supported where compatible access and operating procedures are agreed.
-        </p>
       </Section>
 
       {/* ESCALATION */}

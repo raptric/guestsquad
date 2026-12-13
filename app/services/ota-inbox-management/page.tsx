@@ -624,19 +624,19 @@ export default function OtaInboxManagementPage() {
 
       {/* PRICING */}
       <Section id="pricing">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
             <h2 className="mt-3 text-2xl font-medium text-ink">OTA Inbox Management Service Pricing</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Pricing depends on your OTA platform mix, property count, expected message workload, coverage hours and operational responsibilities. We provide a written coverage proposal based on your requirements.
+              Flexible pricing based on your property&apos;s OTA messaging workload and coverage requirements. Receive a tailored written proposal before onboarding.
             </p>
             <div className="mt-5 border-t border-line pt-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>
               <ul className="flex flex-col gap-2">
                 {[
                   "Hospitality-trained human agents",
-                  "Agreed OTA channels and coverage hours",
+                  "Agreed OTA platforms and coverage hours",
                   "Property-specific operating procedures",
                   "Guest request handling and escalation",
                   "Interaction records and shift handovers",
@@ -658,13 +658,13 @@ export default function OtaInboxManagementPage() {
           </div>
 
           <div className="rounded-lg border border-line bg-surface p-7">
-            <p className="mb-3 text-sm font-semibold text-ink">What shapes your pricing:</p>
+            <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
             <ul className="flex flex-col gap-2.5">
               {[
                 "Number of properties or listings",
-                "Supported booking platforms",
-                "Expected messaging volume",
-                "Coverage schedule",
+                "Supported OTA platforms",
+                "Expected message volume",
+                "24/7, after-hours or overflow coverage",
                 "Staffing requirements",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">

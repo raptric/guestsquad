@@ -469,95 +469,60 @@ export default function OtaInboxManagementPage() {
         </div>
       </Section>
 
-      {/* COVERAGE / PROPERTY TYPES */}
+      {/* PROPERTY TYPES */}
       <Section id="coverage">
         <SectionHeading
-          eyebrow="Coverage Options"
-          title="OTA Inbox Coverage That Fits Your Operations"
+          eyebrow="Who We Support"
+          title="OTA Inbox Management for Your Property Type"
         />
-        <div className="mt-8 grid gap-8 sm:grid-cols-2" id="by-property-type">
-          <div className="flex flex-col gap-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Who we support</p>
-            {[
-              {
-                label: "Independent and boutique hotels",
-                body: "Extend your existing front desk with remote Booking.com, Expedia and other OTA guest messaging coverage.",
-                href: "/services/hotel-answering-service",
-                linkLabel: "Hotel answering service",
-              },
-              {
-                label: "Hotel groups and portfolios",
-                body: "Centralize OTA guest communication while maintaining separate property policies and escalation contacts.",
-                href: "/services/central-reservations",
-                linkLabel: "Central reservations",
-              },
-              {
-                label: "Vacation rental operators",
-                body: "Manage Airbnb, Vrbo and other OTA conversations across multiple listings without outsourcing your entire property management operation.",
-                href: "/services/vacation-rental-answering-service",
-                linkLabel: "Vacation rental answering service",
-              },
-              {
-                label: "Serviced apartments",
-                body: "Support reservation inquiries, arrival instructions and guest communication during agreed hours.",
-                href: null,
-              },
-            ].map((item) => (
-              <div key={item.label}>
-                <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-                {item.href && (
-                  <Link href={item.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                    {item.linkLabel} →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col gap-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Coverage options</p>
-            {[
-              {
-                label: "24/7 OTA inbox management",
-                body: "Continuous human coverage for agreed OTA responsibilities.",
-                href: null,
-              },
-              {
-                label: "After-hours OTA messaging",
-                body: "Evening, overnight and weekend coverage.",
-                href: "/services/after-hours-support",
-                linkLabel: "After-hours support",
-              },
-              {
-                label: "OTA inbox overflow support",
-                body: "Additional capacity during busy periods and seasonal demand.",
-                href: null,
-              },
-              {
-                label: "Dedicated hospitality staffing",
-                body: "Assigned staffing arrangements for more specialized operational requirements.",
-                href: "/services/dedicated-staffing",
-                linkLabel: "Dedicated staffing",
-              },
-            ].map((item) => (
-              <div key={item.label}>
-                <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-                {item.href && (
-                  <Link href={item.href} className="mt-1.5 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                    {item.linkLabel} →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="by-property-type">
+          {[
+            {
+              icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 00-1-1h-2a1 1 0 00-1 1v5m4 0H9",
+              label: "Independent & Boutique Hotels",
+              body: "Extend your front desk with remote Booking.com, Expedia and OTA guest messaging coverage, 24/7, after-hours or overflow.",
+              href: "/services/hotel-answering-service",
+              linkLabel: "Hotel answering service",
+            },
+            {
+              icon: "M3 21h18M3 7v1m18-1v1M3 14h18M3 10h18M9 21V7m6 14V7",
+              label: "Hotel Groups & Portfolios",
+              body: "Centralize OTA guest communication across properties while maintaining separate policies and escalation contacts.",
+              href: "/services/central-reservations",
+              linkLabel: "Central reservations",
+            },
+            {
+              icon: "M3 9l7-7 7 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9zM9 21V13h4v8",
+              label: "Vacation Rental Operators",
+              body: "Manage Airbnb, Vrbo and other OTA conversations across multiple listings without outsourcing your entire operation.",
+              href: "/services/vacation-rental-answering-service",
+              linkLabel: "Vacation rental answering service",
+            },
+            {
+              icon: "M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z",
+              label: "Serviced Apartments",
+              body: "Support reservation inquiries, arrival instructions and guest communication during agreed coverage hours.",
+              href: null,
+              linkLabel: null,
+            },
+          ].map((card) => (
+            <div key={card.label} className="rounded-lg border border-line bg-paper p-4 md:p-5">
+              <span className="text-gold-dark">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={card.icon} />
+                </svg>
+              </span>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{card.label}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+              {card.href && (
+                <Link href={card.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {card.linkLabel} →
+                </Link>
+              )}
+            </div>
+          ))}
         </div>
-        {/* Response times strip */}
-        <div className="mt-6 rounded-lg border border-line bg-surface px-5 py-4" id="response-times">
-          <p className="text-sm text-ink-soft">
-            <span className="font-semibold text-ink">OTA response objectives</span> are agreed during onboarding based on supported platforms, coverage hours and anticipated workload.
-          </p>
-        </div>
+        <span id="response-times" aria-hidden="true" />
       </Section>
 
       {/* MID-PAGE CTA */}
@@ -602,7 +567,10 @@ export default function OtaInboxManagementPage() {
         <div className="mt-6 rounded-lg border border-line bg-paper px-6 py-5">
           <h3 className="text-sm font-semibold text-ink">Operational accountability</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            Quality review procedures, response objectives, interaction records and shift handover requirements are agreed during onboarding.
+            Quality review procedures, response objectives, interaction records and shift handover requirements are agreed during onboarding. OTA response objectives are set based on supported platforms, coverage hours and anticipated workload.
+          </p>
+          <p className="mt-3 text-xs text-ink-muted">
+            Coverage is available 24/7, after-hours or as overflow support during busy periods. Schedules are confirmed during the coverage review.
           </p>
         </div>
 
@@ -756,6 +724,7 @@ export default function OtaInboxManagementPage() {
             { label: "After-Hours Support", href: "/services/after-hours-support" },
             { label: "Reservation Support", href: "/services/reservation-support" },
             { label: "Vacation Rental Answering", href: "/services/vacation-rental-answering-service" },
+            { label: "Dedicated Staffing", href: "/services/dedicated-staffing" },
           ].map((s) => (
             <Link
               key={s.label}

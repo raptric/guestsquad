@@ -418,7 +418,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               label: "Guest Request and Maintenance Escalation",
-              body: "Urgent issues escalated to your duty manager by your preferred method. Nothing slips through without a record.",
+              body: "Urgent issues are escalated to your duty manager using your preferred communication method. Escalations are logged for follow-up.",
             },
             {
               icon: (
@@ -506,7 +506,7 @@ export default function HotelAnsweringServicePage() {
               tag: null,
               label: "Hotel Front Desk Overflow Support",
               hours: "During busy periods",
-              body: "Your desk answers first. When lines are busy or the team is with a guest, calls route to us automatically, keeping every inbound call covered during your busiest hours.",
+              body: "Your desk answers first. When lines are busy or your team is with a guest, incoming calls route to us automatically during your agreed coverage hours.",
               href: null,
               linkLabel: null,
             },
@@ -550,7 +550,7 @@ export default function HotelAnsweringServicePage() {
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Find the Right Coverage</p>
-              <h2 className="mt-2 text-xl font-medium text-paper md:text-2xl">After-hours, overflow or 24/7.</h2>
+              <p className="mt-2 text-xl font-medium text-paper md:text-2xl">After-hours, overflow or 24/7.</p>
               <p className="mt-1.5 text-sm leading-relaxed text-paper/65">Get a plan built around your property. Scoped, priced and confirmed in writing.</p>
             </div>
             <div className="flex shrink-0">
@@ -576,12 +576,8 @@ export default function HotelAnsweringServicePage() {
               body: "Our operating procedures are designed around hotel reservation workflows, property management systems, guest communication and front desk operations rather than generic office answering.",
             },
             {
-              label: "Your Rules, Your Escalations",
-              body: "You define the policies, permissions and escalation thresholds. Our team works within those boundaries and refers matters requiring local action to your designated contacts.",
-            },
-            {
-              label: "Your Property, Your Service Standards",
-              body: "Greetings, guest communication standards and service procedures are configured around your property's requirements rather than a standardised answering script.",
+              label: "Your Rules, Your Service Standards",
+              body: "You define the greetings, guest communication standards, policies, permissions and escalation procedures. Our team follows your approved requirements and coordinates local action with your designated contacts.",
             },
             {
               label: "Flexible coverage without additional staffing",
@@ -593,8 +589,8 @@ export default function HotelAnsweringServicePage() {
               href: "/resources/hotel-answering-service-vs-ai-voice",
             },
             {
-              label: "Operational Accountability",
-              body: "Your team receives structured handover information to maintain continuity between remote coverage and on-site operations.",
+              label: "Month-to-Month Terms",
+              body: "Flexible monthly agreements with 30 days' notice and no long-term contract.",
             },
           ].map((item) => (
             <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm" >

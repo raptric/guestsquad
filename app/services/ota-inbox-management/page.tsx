@@ -515,7 +515,7 @@ export default function OtaInboxManagementPage() {
 
         {/* Illustrative handover panel */}
         <div className="mt-6" id="handover">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Example — illustrative OTA inbox handover</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">OTA inbox handover summary</p>
           <div className="overflow-hidden rounded-lg border border-line">
             <table className="w-full text-sm">
               <thead>

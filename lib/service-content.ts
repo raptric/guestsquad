@@ -5,7 +5,7 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
   eyebrow: "Hotel Answering Service",
   title: "Hotel Answering Service for Independent Hotels and Boutique Properties",
   description:
-    "Guest Squad provides 24/7 hotel answering services and outsourced virtual front desk support for independent hotels, boutique hotels, motels, inns, bed and breakfasts, and serviced apartments. Hospitality-trained human agents handle live guest calls, direct reservation inquiries, guest messaging, OTA inbox management, late check-in assistance, maintenance escalation and operational reporting. Services operate within existing hotel telephone systems, property management systems and approved procedures, with flexible after-hours, overflow or round-the-clock coverage.",
+    "Guest Squad provides a 24/7 hotel answering service and remote front desk support for independent hotels, boutique hotels, small hotels, motels, inns, bed and breakfasts, and serviced apartments. Hospitality-trained human agents handle live guest calls, direct reservation inquiries, guest messaging, OTA inbox management, late check-in assistance, maintenance escalation and operational reporting. Services operate within existing hotel telephone systems, property management systems and approved procedures, with flexible after-hours, overflow or round-the-clock coverage.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Front Desk Call Coverage" },
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-cost#article" },
@@ -17,6 +17,8 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
   schemaAudienceTypes: [
     "Independent Hotel",
     "Boutique Hotel",
+    "Small Hotel",
+    "Motel",
     "Bed and Breakfast",
     "Inn",
     "Resort",

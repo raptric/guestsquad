@@ -204,7 +204,7 @@ export default function HotelAnsweringServicePage() {
               24/7 Hotel Answering Service for Independent Hotels
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-soft">
-              Your guests deserve a live answer. Your hotel deserves more direct bookings. Extend your front desk with hospitality-trained agents who answer calls, handle reservations and support guests in your hotel&apos;s name, without expanding your in-house reception team.
+              Guest Squad provides a 24/7 hotel answering service, extending your front desk with hospitality-trained human agents. We answer calls, handle reservations and respond to guest and OTA messages in your hotel&apos;s name, after hours, during busy periods or around the clock.
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
               {[
@@ -278,7 +278,7 @@ export default function HotelAnsweringServicePage() {
           title="Never miss another hotel reservation call."
         />
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Missed reservation calls, busy reception desks and overnight staffing gaps can cost hotels valuable bookings. Our live hotel telephone answering service helps capture booking opportunities, reduce front desk workload and keep guests connected to your property.
+          Missed reservation calls, busy reception desks and overnight staffing gaps can cost hotels valuable bookings. Our hotel answering service helps capture booking opportunities, reduce front desk workload and keep guests connected to your property.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -289,7 +289,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "After-hours calls, answered live",
-              body: "Most hotels can't staff overnight, but guests still call. Our agents answer after close, capture late arrivals, early check-outs and reservation inquiries in real time, so no booking slips through to voicemail.",
+              body: "Booking inquiries do not stop when reception closes. Capture late-night reservation opportunities and assist guests arriving outside normal front desk hours.",
               href: "/resources/missed-booking-calculator",
               linkLabel: "Estimate revenue lost from missed hotel calls",
             },
@@ -300,7 +300,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "Live Front Desk Overflow Coverage",
-              body: "When your team is with guests at the desk, the phone rings unanswered. We handle overflow during agreed coverage hours. Calls are answered in your hotel's name, live, by a trained agent, every time.",
+              body: "When your team is assisting guests at the desk, incoming calls can go unanswered. Overflow coverage helps manage busy periods without interrupting your on-site team's work.",
               href: "/resources/hotel-front-desk-overflow-support",
               linkLabel: "Hotel front desk overflow support",
             },
@@ -310,8 +310,8 @@ export default function HotelAnsweringServicePage() {
                   <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h6m-6 3h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               ),
-              heading: "OTA inbox monitored around the clock",
-              body: "Guest messages on Booking.com, Airbnb and Expedia don't stop at 5pm. We respond overnight so your response rate stays high and your review scores don't suffer from slow replies.",
+              heading: "Give Your Reception Team More Time With Guests",
+              body: "Reduce interruptions from routine guest messages and administrative inquiries, allowing your on-site team to focus on arrivals, departures and the in-person guest experience.",
             },
             {
               icon: (
@@ -321,7 +321,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "Full coverage for staffless hotels",
-              body: "Our virtual hotel front desk supports contactless and owner-operated properties with live phone answering, reservation inquiries, guest communication and late-arrival assistance. Urgent matters are coordinated with your designated local contacts.",
+              body: "Support contactless and owner-operated properties without maintaining a permanently staffed reception desk. Urgent matters are coordinated with your designated local contacts.",
             },
           ].map((card) => (
             <div key={card.heading} className="rounded-lg border border-line bg-paper p-6">
@@ -363,7 +363,7 @@ export default function HotelAnsweringServicePage() {
         <SectionHeading
           eyebrow="What We Handle"
           title="What Our Hotel Answering Service Handles"
-          description="Every agent is trained on hospitality before they touch a live call. They answer in your hotel's name, follow your procedures and work inside the systems you already use."
+          description="From reservation inquiries to guest requests and shift handovers, our team manages remote front desk tasks within your approved procedures."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -374,7 +374,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               label: "Live Hotel Phone Answering",
-              body: "Answered in your hotel's name, every time. Agents greet callers with your preferred script and tone.",
+              body: "Agents answer calls in your hotel's name, using your preferred greeting, script and tone.",
             },
             {
               icon: (
@@ -460,39 +460,14 @@ export default function HotelAnsweringServicePage() {
               Live Hotel Call Center for Independent Hotels
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
-              Every Guest Squad agent goes through hospitality-specific training before handling a live call. They learn your property: your room types, your rates, your tone, your escalation contacts. Then they represent your hotel the way your best front desk team member would.
+              Our remote front desk agents complete hospitality-specific training before supporting your property. They learn your room types, approved rates, reservation procedures, guest communication standards and escalation contacts using a property-specific runbook.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Our virtual hotel front desk service is designed for independent hotels, boutique hotels, small hotels, motels, inns, bed and breakfasts, and serviced apartments that need reliable guest support without maintaining a fully staffed reception desk around the clock.
+              Our virtual front desk service is designed for independent hotels, boutique hotels, small hotels, motels, inns, bed and breakfasts, and serviced apartments that need reliable guest support without maintaining a fully staffed reception desk around the clock.
             </p>
-            <div className="mt-8 flex flex-col divide-y divide-line">
-              {[
-                {
-                  label: "Hospitality-trained before day one.",
-                  body: "Agents are trained on hotel operations, PMS tools and guest communication before they go live on your property.",
-                  href: "/resources/hotel-answering-service-vs-call-center",
-                  linkLabel: "Hotel answering service vs. traditional call center",
-                },
-                {
-                  label: "Your procedures, not ours.",
-                  body: "We follow the runbook you approve: your scripts, your escalation contacts, your rates. Nothing is improvised.",
-                },
-                {
-                  label: "Your brand, your name.",
-                  body: "Every call is answered with your hotel's name. To your guests, it's your front desk. Same name, same tone, same service.",
-                },
-              ].map((point) => (
-                <div key={point.label} className="py-5">
-                  <p className="text-sm font-semibold text-ink">{point.label}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{point.body}</p>
-                  {"href" in point && point.href && (
-                    <Link href={point.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                      {"linkLabel" in point ? point.linkLabel : "Learn more"} →
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
+            <Link href="/resources/hotel-answering-service-vs-call-center" className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
+              Hotel answering service vs. traditional call center →
+            </Link>
           </div>
           <div className="flex flex-col gap-4">
             {[
@@ -515,7 +490,7 @@ export default function HotelAnsweringServicePage() {
         <SectionHeading
           eyebrow="How We Cover Your Hotel"
           title="Hotel Answering Service Coverage Options"
-          description="Every property operates differently. Choose after-hours, front desk overflow or full 24/7 coverage. Keep your existing hotel telephone number and route calls to our remote hospitality team during your agreed coverage hours."
+          description="Choose after-hours, front desk overflow or full 24/7 coverage. Keep your existing hotel telephone number and route calls to our team during your agreed coverage hours."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
@@ -597,16 +572,16 @@ export default function HotelAnsweringServicePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              label: "Hospitality-trained reception agents",
-              body: "Our agents understand hotel operations, reservation workflows, PMS tools, OTA platforms and guest expectations. They provide specialist hospitality support rather than generic telephone answering.",
+              label: "Built Specifically for Hospitality",
+              body: "Our operating procedures are designed around hotel reservation workflows, property management systems, guest communication and front desk operations rather than generic office answering.",
             },
             {
-              label: "Works in your existing systems",
-              body: "We work inside your existing PMS and channels, no new tools on your end. Access and permissions are agreed before we go live.",
+              label: "Your Rules, Your Escalations",
+              body: "You define the policies, permissions and escalation thresholds. Our team works within those boundaries and refers matters requiring local action to your designated contacts.",
             },
             {
-              label: "Your brand on every call",
-              body: "Every call is answered in your hotel's name. Your guests interact with what feels like your own front desk team.",
+              label: "Your Property, Your Service Standards",
+              body: "Greetings, guest communication standards and service procedures are configured around your property's requirements rather than a standardised answering script.",
             },
             {
               label: "Flexible coverage without additional staffing",
@@ -618,8 +593,8 @@ export default function HotelAnsweringServicePage() {
               href: "/resources/hotel-answering-service-vs-ai-voice",
             },
             {
-              label: "Full audit trail",
-              body: "Every call, message and escalation is logged. Your team gets a shift report they can act on before the next guest arrives.",
+              label: "Operational Accountability",
+              body: "Your team receives structured handover information to maintain continuity between remote coverage and on-site operations.",
             },
           ].map((item) => (
             <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm" >

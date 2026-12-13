@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,26 +10,20 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { serviceSchema, webPageSchema, breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
-export const dynamic = "force-dynamic";
-
-const PAGE_TITLE = "Airbnb Guest Services & 24/7 Guest Support for Hosts";
 const PATH = "/services/airbnb-guest-support";
+const OG_IMAGE = `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`;
 
-export const metadata: Metadata = {
-  ...buildMetadata({
-    title: PAGE_TITLE,
-    description:
-      "Managed Airbnb guest support for hosts and property managers. Outsource guest messaging, booking inquiries, check-in assistance and overnight coverage.",
-    path: PATH,
-  }),
-  title: { absolute: PAGE_TITLE },
-  openGraph: {
-    images: [{ url: `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`, width: 1731, height: 909 }],
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Airbnb Guest Services & 24/7 Guest Support for Hosts",
+  description:
+    "Managed Airbnb guest support for hosts and property managers. Outsource guest messaging, booking inquiries, check-in assistance and overnight coverage.",
+  path: PATH,
+  ogImage: OG_IMAGE,
+  ogImageAlt: "Guest Squad — Airbnb Guest Services, 24/7 managed guest communication for hosts.",
+});
 
 const FAQS = [
   {
@@ -50,59 +46,25 @@ export default function AirbnbGuestSupportPage() {
       <ServicePageViewTracker serviceName="airbnb-guest-support" />
       <JsonLd
         data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "@id": `${SITE.url}${PATH}#service`,
+          serviceSchema({
             name: "Airbnb Guest Services",
-            alternateName: ["Airbnb Guest Support", "Managed Airbnb Guest Messaging"],
             serviceType: "Managed Airbnb Guest Communication",
-            category: "Hospitality Business Process Outsourcing",
             description:
-              "Guest Squad provides managed Airbnb guest support for hosts and property managers including guest messaging, booking inquiry handling, check-in assistance, in-stay support and post-stay communication within agreed procedures.",
-            url: `${SITE.url}${PATH}`,
-            provider: { "@id": `${SITE.url}/#organization` },
-            areaServed: "Worldwide",
-            audience: [
-              { "@type": "Audience", audienceType: "Airbnb Host" },
-              { "@type": "BusinessAudience", businessType: "Short-Term Rental Operator" },
-              { "@type": "BusinessAudience", businessType: "Vacation Rental Property Manager" },
-            ],
-            hoursAvailable: {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-              opens: "00:00",
-              closes: "23:59",
-            },
-            availableChannel: {
-              "@type": "ServiceChannel",
-              serviceUrl: `${SITE.url}${PATH}`,
-              availableLanguage: { "@type": "Language", name: "English" },
-            },
-            mainEntityOfPage: { "@id": `${SITE.url}${PATH}#webpage` },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": `${SITE.url}${PATH}#webpage`,
-            url: `${SITE.url}${PATH}`,
-            name: PAGE_TITLE,
+              "Guest Squad provides a managed Airbnb guest communication service for hosts and property managers including guest messaging, booking inquiry handling, check-in assistance, in-stay support and post-stay communication within agreed procedures.",
+            path: PATH,
+            audienceTypes: ["Airbnb Host", "Short-Term Rental Operator", "Vacation Rental Property Manager"],
+          }),
+          webPageSchema({
+            name: "Airbnb Guest Services & 24/7 Guest Support for Hosts",
             description:
               "Managed Airbnb guest support for hosts and property managers. Outsource guest messaging, booking inquiries, check-in assistance and overnight coverage.",
-            inLanguage: "en",
+            path: PATH,
+            primaryImageUrl: OG_IMAGE,
+            primaryImageAlt: "Guest Squad — Airbnb Guest Services, 24/7 managed guest communication for hosts.",
             dateModified: "2026-12-14",
-            isPartOf: { "@id": `${SITE.url}/#website` },
-            about: { "@id": `${SITE.url}${PATH}#service` },
-            breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
-            mainEntityOfPage: { "@id": `${SITE.url}${PATH}#service` },
-            primaryImageOfPage: {
-              "@type": "ImageObject",
-              "@id": `${SITE.url}${PATH}#primaryimage`,
-              url: `${SITE.url}/brand-assets/airbnb-guest-support-og.jpg`,
-              width: 1731,
-              height: 909,
-            },
-          },
+            mainEntityId: `${SITE.url}${PATH}#service`,
+            inLanguage: "en",
+          }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
@@ -119,7 +81,7 @@ export default function AirbnbGuestSupportPage() {
         ]}
       />
 
-      {/* 1. HERO */}
+      {/* HERO */}
       <section className="border-b border-line bg-paper">
         <div className="container grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-20">
           <div>
@@ -130,10 +92,7 @@ export default function AirbnbGuestSupportPage() {
               Airbnb Guest Services for Hosts and Property Managers
             </h1>
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
-              Guest Squad provides 24/7 Airbnb guest support and managed guest messaging services for hosts, co-hosts and short-term rental property managers.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              Our hospitality-trained agents handle booking inquiries, guest messages, check-in assistance and in-stay requests using your existing systems, listing-specific instructions and approved procedures.
+              Guest Squad provides a managed Airbnb guest communication service for hosts, co-hosts and short-term rental property managers — covering guest messages, booking inquiries, check-in assistance and in-stay requests using your existing systems, listing-specific instructions and approved procedures.
             </p>
             <ul className="mt-5 flex flex-col gap-2">
               {[
@@ -174,7 +133,7 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </section>
 
-      {/* 2. REASSURANCE STRIP */}
+      {/* REASSURANCE STRIP */}
       <div className="border-b border-line bg-ink">
         <div className="container grid grid-cols-2 gap-5 py-7 md:grid-cols-4">
           {[
@@ -191,14 +150,17 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </div>
 
-      {/* 3. SUPPORTED SYSTEMS */}
-      <Section id="systems">
+      {/* WHAT IT IS */}
+      <Section id="what-it-is">
         <SectionHeading
           eyebrow="Supported Systems"
           title="Airbnb Guest Support Within Your Existing Systems"
         />
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Guest Squad works through compatible property management systems or appropriately authorized Airbnb co-host access, confirmed during onboarding. Access is configured around your existing tools and workflows rather than requiring a platform change.
+          Guest Squad works through compatible property management systems or appropriately authorized Airbnb co-host access, confirmed during onboarding. Access is configured around your existing tools and workflows. Vrbo and direct-booking messaging can be included within your agreed scope, subject to access and channel confirmation.{" "}
+          <Link href="/services/ota-inbox-management" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+            OTA inbox management →
+          </Link>
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
           {[
@@ -220,8 +182,8 @@ export default function AirbnbGuestSupportPage() {
         <p className="mt-4 text-xs text-ink-muted">Subject to compatibility confirmation. Guest Squad is not an official Airbnb integration partner or member of the Airbnb Co-Host Network.</p>
       </Section>
 
-      {/* 4. CAPABILITIES */}
-      <Section surface id="capabilities">
+      {/* INCLUDED / CAPABILITIES */}
+      <Section surface id="included">
         <SectionHeading
           eyebrow="What We Handle"
           title="Managed Airbnb Guest Messaging and Support"
@@ -242,21 +204,21 @@ export default function AirbnbGuestSupportPage() {
             },
             {
               label: "Pre-Arrival Communication",
-              body: "Provide arrival guidance, property information, house rules and approved check-in instructions.",
+              body: "Provide arrival guidance, property information, house rules and approved check-in instructions including lockbox codes and access details.",
               href: null,
               linkLabel: null,
             },
             {
               label: "Check-In and Access Assistance",
-              body: "Assist with access questions, late arrivals and approved remote troubleshooting.",
+              body: "Assist with lockboxes, failed access codes, late arrivals and approved remote troubleshooting when guests cannot reach their accommodation.",
               href: null,
               linkLabel: null,
             },
             {
               label: "In-Stay Guest Support",
-              body: "Respond to guest requests, document reported issues and coordinate agreed local escalations.",
-              href: "/services/ota-inbox-management",
-              linkLabel: "OTA inbox management →",
+              body: "Respond to Wi-Fi questions, appliance queries, guest requests and in-stay issues. Document reported problems and coordinate agreed local escalations.",
+              href: null,
+              linkLabel: null,
             },
             {
               label: "Post-Stay Communication",
@@ -278,8 +240,8 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 5. LIFECYCLE */}
-      <Section id="how-it-works">
+      {/* LIFECYCLE */}
+      <Section id="guest-lifecycle">
         <SectionHeading
           eyebrow="Guest Communication Lifecycle"
           title="Guest Communication Before, During and After Every Stay"
@@ -288,8 +250,8 @@ export default function AirbnbGuestSupportPage() {
           {[
             { stage: "01", label: "Pre-booking", note: "Inquiry responses, property questions, availability" },
             { stage: "02", label: "Pre-arrival", note: "Arrival instructions, check-in details, house rules" },
-            { stage: "03", label: "Check-in", note: "Access assistance, late arrivals, troubleshooting" },
-            { stage: "04", label: "During the stay", note: "In-stay requests, issue triage, escalation" },
+            { stage: "03", label: "Check-in", note: "Lockbox codes, access assistance, late arrivals" },
+            { stage: "04", label: "During the stay", note: "Wi-Fi, appliances, in-stay requests, escalation" },
             { stage: "05", label: "Post-stay", note: "Departure follow-up, authorized review responses" },
           ].map((s) => (
             <div key={s.stage} className="rounded-lg border border-line bg-paper p-5 text-center">
@@ -301,13 +263,13 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 6. MID-PAGE CTA */}
+      {/* MID-PAGE CTA */}
       <div className="bg-ink">
         <div className="container flex flex-col items-start justify-between gap-5 py-10 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-xl font-medium text-paper">Take Guest Messaging Off Your Daily Workload</h2>
+            <h2 className="text-xl font-medium text-paper">Keep Your Airbnb Inbox Covered Without Being on Call</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/60">
-              Delegate your Airbnb guest communications to a trained hospitality support team while retaining control of your listings and property operations.
+              Reduce your daily messaging workload, keep guest inquiries moving and give guests consistent human support — without handing over your listings or hiring another employee.
             </p>
           </div>
           <div className="shrink-0">
@@ -318,7 +280,7 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </div>
 
-      {/* 7. COVERAGE OPTIONS */}
+      {/* COVERAGE OPTIONS */}
       <Section surface id="coverage">
         <SectionHeading
           eyebrow="Coverage Options"
@@ -353,7 +315,7 @@ export default function AirbnbGuestSupportPage() {
         </p>
       </Section>
 
-      {/* 8. RESPONSE RATE */}
+      {/* RESPONSE RATE */}
       <Section id="response-rate">
         <SectionHeading
           eyebrow="Response Rate and Superhost"
@@ -361,10 +323,10 @@ export default function AirbnbGuestSupportPage() {
         />
         <div className="mt-5 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-soft">
           <p>
-            Airbnb measures response rate on first replies to new inquiries and reservation requests within 24 hours, reviewed quarterly. Responding promptly to initial contact — especially new booking inquiries and reservation requests — matters more than reply speed on routine follow-up conversations already in progress.
+            Airbnb measures response rate on first replies to new messages and booking requests within 24 hours, calculated over a rolling 30-day period. Reservation requests require acceptance or decline within 24 hours. Ordinary follow-up messages in an existing conversation do not affect the standard response-rate metric.
           </p>
           <p>
-            Guest Squad helps maintain agreed communication coverage across your participating listings. We do not guarantee Superhost status, search rankings, review outcomes or booking performance, which depend on factors beyond guest messaging alone.
+            Superhost status requires at least a 90% response rate alongside other requirements — including stays, cancellation rate and overall rating — assessed quarterly over the preceding 12 months. Guest Squad helps maintain agreed communication coverage across your participating listings but does not guarantee Superhost status, search rankings, review outcomes or booking performance.
           </p>
           <p className="text-xs text-ink-muted">
             Sources:{" "}
@@ -375,8 +337,8 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 9. GOVERNANCE */}
-      <Section surface id="governance">
+      {/* GOVERNANCE */}
+      <Section surface id="handle-escalate">
         <SectionHeading
           eyebrow="Operational Governance"
           title="Delegate Guest Communication. Retain Property Control."
@@ -387,10 +349,10 @@ export default function AirbnbGuestSupportPage() {
             <ul className="flex flex-col gap-2.5">
               {[
                 "Guest messages and approved booking inquiries",
-                "Arrival and check-in communication",
-                "Guest issue triage and approved escalation",
+                "Arrival, check-in and access communication",
+                "Guest issue triage, reporting and approved escalation",
                 "Authorized post-stay communication",
-                "Interaction records and handovers",
+                "Interaction records, activity reporting and unresolved issue handovers",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
@@ -404,10 +366,10 @@ export default function AirbnbGuestSupportPage() {
             <ul className="flex flex-col gap-2.5">
               {[
                 "Airbnb account and listing ownership",
-                "Pricing and payouts",
-                "Refund approvals",
-                "Property policies and exceptions",
-                "On-site services and commercial decisions",
+                "Pricing, payouts and calendar management",
+                "Reservation decisions and guest reviews",
+                "Refund approvals and Airbnb dispute escalation",
+                "Property policies, exceptions and on-site services",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/40" />
@@ -419,7 +381,7 @@ export default function AirbnbGuestSupportPage() {
         </div>
         <div className="mt-5 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
           <p>
-            Access is configured through compatible property management systems or appropriately authorized Airbnb co-host permissions. For more information on co-host access levels, see{" "}
+            Access is configured through compatible property management systems or appropriately authorized Airbnb co-host permissions. Calendar and messaging co-host permissions differ from permissions for reservation decisions and guest reviews — access levels are confirmed and documented during onboarding. For more information on co-host access levels, see{" "}
             <a href="https://www.airbnb.com/help/article/1534" target="_blank" rel="noopener noreferrer" className="text-gold-dark underline underline-offset-2 hover:text-gold">Airbnb co-host permissions</a>.
           </p>
           <p>
@@ -434,16 +396,9 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 10. TRUSTPILOT STRIP */}
-      <div className="border-t border-line bg-paper">
+      {/* TRUSTPILOT STRIP */}
+      <div className="border-t border-line bg-paper" id="who-its-for">
         <div className="container flex items-center justify-center gap-3 py-6">
-          <div className="flex -space-x-1.5">
-            {["GM", "OP", "MG", "OW"].map((initials) => (
-              <div key={initials} className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-paper bg-gold-dark/20 text-[9px] font-semibold text-gold-dark">
-                {initials}
-              </div>
-            ))}
-          </div>
           <p className="text-sm text-ink-soft">
             Trusted by hospitality and property management operators —{" "}
             <a
@@ -458,7 +413,7 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </div>
 
-      {/* 11. GETTING STARTED */}
+      {/* GETTING STARTED / PRICING */}
       <Section id="pricing">
         <div className="mb-10">
           <h2 className="text-2xl font-medium text-ink">Getting Started With Guest Squad</h2>
@@ -511,7 +466,7 @@ export default function AirbnbGuestSupportPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-paper p-6">
+            <div className="rounded-lg border border-line bg-paper p-6" id="how-it-works">
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">From Listing Review to Live Coverage</h3>
               <div className="flex flex-col divide-y divide-line">
                 {[
@@ -533,8 +488,8 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 12. FAQ */}
-      <Section surface>
+      {/* FAQ */}
+      <Section surface id="faq">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
@@ -556,7 +511,7 @@ export default function AirbnbGuestSupportPage() {
         </div>
       </Section>
 
-      {/* 13. FINAL CTA */}
+      {/* FINAL CTA */}
       <CtaSection
         title="Outsource Your Airbnb Guest Communications"
         description="Keep your listings, systems and property decisions under your control while Guest Squad manages your agreed guest communication workload."

@@ -35,7 +35,7 @@ export default function ReservationSupportPage() {
               name: "Reservation Support",
               serviceType: "Hospitality Reservation Support",
               description:
-                "Guest Squad provides human-managed reservation support for hotels and vacation rentals as part of its hospitality services. Agents handle booking inquiries, availability checks, approved rate quotes, authorized reservations, modifications and cancellations within existing systems and property policies.",
+                "Guest Squad provides human-managed reservation support for hotels and vacation rentals. Agents handle booking inquiries, availability checks, approved rate quotes, authorized reservations, modifications and cancellations within existing systems and property policies.",
               path: PATH,
               audienceTypes: ["Hotel", "BoutiqueHotel", "LodgingBusiness", "VacationRental"],
             }),
@@ -93,7 +93,7 @@ export default function ReservationSupportPage() {
               Guest Squad provides hotel reservation support through hospitality-trained human agents who handle booking inquiries, check availability, quote approved rates and process reservations within your existing systems and property policies.
             </p>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Delivered as part of our hotel answering, central reservations and vacation rental guest operations solutions.
+              Available 24/7, after-hours or during periods of high booking demand.
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
               {[
@@ -384,7 +384,7 @@ export default function ReservationSupportPage() {
         <SectionHeading
           eyebrow="Our Hospitality Solutions"
           title="Reservation Support Across Our Hospitality Services"
-          description="Reservation support is an operational capability delivered within our managed hospitality solutions, with coverage and booking responsibilities tailored to your property or portfolio."
+          description="Our reservation capabilities support independent hotels, hotel groups and vacation rental operators, with coverage tailored to their operational requirements."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
@@ -453,7 +453,7 @@ export default function ReservationSupportPage() {
         <span id="how-it-works" aria-hidden="true" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { step: "01", title: "Define Reservation Coverage", body: "Confirm your flagship service, booking channels, expected inquiry volume and required coverage hours." },
+            { step: "01", title: "Define Reservation Coverage", body: "Confirm your reservation requirements, booking channels, expected inquiry volume and required coverage hours." },
             { step: "02", title: "Build Your Reservation Brief", body: "Document room types, approved rates, minimum stays, blackout dates, booking policies and escalation contacts." },
             { step: "03", title: "Configure Access and Permissions", body: "Establish authorized system access and define which reservation actions agents may perform." },
             { step: "04", title: "Begin Coverage", body: "Handle agreed booking inquiries and reservation actions, recording outcomes and escalating exceptions." },
@@ -519,7 +519,7 @@ export default function ReservationSupportPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
             <h2 className="mt-3 text-2xl font-medium text-ink">Reservation Support Tailored to Your Operations</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Reservation support is scoped within your selected Guest Squad hospitality service. Pricing reflects your booking workload, coverage hours, supported channels and agreed reservation responsibilities. A written proposal confirms your service scope before onboarding.
+              Reservation support is tailored to your booking workload, coverage hours, supported channels and operational requirements. We provide a written proposal confirming your scope and pricing before onboarding.
             </p>
             <div className="mt-5 border-t border-line pt-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>

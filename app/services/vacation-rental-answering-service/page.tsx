@@ -8,7 +8,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
 export const dynamic = "force-dynamic";
@@ -156,7 +156,6 @@ export default function VacationRentalAnsweringServicePage() {
             { name: "Services", path: "/services" },
             { name: "Vacation Rental Answering Service", path: PATH },
           ]),
-          faqSchema(FAQS),
         ]}
       />
 

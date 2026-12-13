@@ -178,6 +178,14 @@ export default function OtaInboxManagementPage() {
               direct guest messaging service
             </Link>.
           </p>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft">
+            OTA inbox management is available as a standalone service or as part of a broader{" "}
+            <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">hotel answering</Link>,{" "}
+            <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">vacation rental support</Link>{" "}
+            or{" "}
+            <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">centralized reservations</Link>{" "}
+            arrangement.
+          </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -232,21 +240,24 @@ export default function OtaInboxManagementPage() {
           {[
             {
               platform: "Booking.com Inbox Management",
-              logo: "https://cf2.bstatic.com/static/img/favicon/9ca83ba2a5a3293ff07452cb24949a5843af4592.svg",
+              label: "B.",
+              labelColor: "#003580",
               body: "Our agents monitor and respond to Booking.com guest conversations, including pre-booking questions, arrival information, property policies and permitted reservation requests.",
               items: ["Room and amenity inquiries", "Check-in and check-out information", "Parking and accessibility questions", "Reservation modification requests", "Cancellation policy explanations", "Special requests and arrival coordination"],
               note: "Requests outside approved authority are escalated to your team.",
             },
             {
               platform: "Expedia Guest Messaging",
-              logo: "https://www.expedia.com/favicon.ico",
+              label: "E.",
+              labelColor: "#1B6EC2",
               body: "Guest Squad supports Expedia guest conversations through authorized Partner Central access or compatible messaging systems.",
               items: ["Reservation inquiries", "Arrival and departure information", "Property policy questions", "Permitted booking changes", "Guest requests and operational escalations"],
               note: "Financial disputes, compensation and restricted account actions remain subject to agreed approval procedures.",
             },
             {
               platform: "Airbnb Inbox Management",
-              logo: "https://a0.muscache.com/airbnb/static/icons/apple-touch-icon-152x152-7b7c6444b63d8b6ebad9dae7169e5ed6.png",
+              label: "A.",
+              labelColor: "#FF5A5F",
               body: "Our agents support Airbnb hosts and professional vacation rental operators by responding to inquiries, coordinating arrival information and assisting guests throughout their stays.",
               items: ["Pre-booking questions", "House rules and property information", "Check-in instructions", "Guest access assistance", "In-stay requests and escalations", "Review responses when included in scope"],
               note: "Airbnb response standards may influence platform performance and Superhost eligibility. Guest Squad does not guarantee Superhost status or search ranking improvements.",
@@ -255,7 +266,8 @@ export default function OtaInboxManagementPage() {
             },
             {
               platform: "Vrbo Inbox Management",
-              logo: "https://www.vrbo.com/favicon.ico",
+              label: "V.",
+              labelColor: "#1D7CBC",
               body: "Guest Squad supports Vrbo guest inquiries and reservation-related conversations using property-specific information and approved procedures.",
               items: ["Property and availability inquiries", "Arrival coordination", "House rules and amenities", "Reservation requests", "Cancellation policy explanations", "In-stay guest assistance"],
               note: "Hotels.com and other OTA channels may be supported where compatible access and operating procedures are agreed.",
@@ -263,7 +275,13 @@ export default function OtaInboxManagementPage() {
           ].map((p) => (
             <div key={p.platform} className="rounded-lg border border-line bg-paper p-6">
               <div className="mb-3 flex items-center gap-3">
-                <img src={p.logo} alt={p.platform} width={22} height={22} className="rounded" loading="lazy" />
+                <span
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-bold text-white"
+                  style={{ backgroundColor: p.labelColor }}
+                  aria-hidden="true"
+                >
+                  {p.label}
+                </span>
                 <h3 className="text-sm font-semibold text-ink">{p.platform}</h3>
               </div>
               <p className="text-sm leading-relaxed text-ink-soft">{p.body}</p>
@@ -339,6 +357,12 @@ export default function OtaInboxManagementPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-8 rounded-lg border border-line bg-surface p-5">
+              <h3 className="text-sm font-semibold text-ink">Authorized access and guest information</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Agents access agreed OTA and PMS environments using property-authorized credentials or access arrangements established during onboarding. Guest interactions are handled according to your approved operating procedures. Agents do not store guest payment details or sensitive identity documents, and do not take actions outside the authority agreed in your property brief.
+              </p>
+            </div>
           </div>
         </div>
       </Section>
@@ -353,10 +377,10 @@ export default function OtaInboxManagementPage() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { stage: "Before booking", body: "Respond to approved questions about availability, rates, amenities, policies and property suitability." },
-            { stage: "After booking", body: "Assist with reservation information, permitted changes, special requests and arrival preparation." },
+            { stage: "After booking", body: "Assist with reservation information, permitted changes, special requests and arrival preparation.", href: "/services/reservation-support", linkLabel: "Reservation support" },
             { stage: "Arrival and check-in", body: "Provide approved arrival instructions, coordinate late arrivals and assist with guest access inquiries." },
             { stage: "During the stay", body: "Respond to property questions, record guest requests and coordinate housekeeping or maintenance escalations with the local team." },
-            { stage: "After departure", body: "Handle agreed follow-up messages and review responses where included in the service scope.", href: "/services/reservation-support", linkLabel: "Reservation support" },
+            { stage: "After departure", body: "Handle agreed follow-up messages and review responses where included in the service scope." },
           ].map((s, i) => (
             <div key={s.stage} className="relative rounded-lg border border-line bg-paper p-5">
               <span className="text-2xl font-medium text-gold-dark/30">{String(i + 1).padStart(2, "0")}</span>
@@ -436,6 +460,10 @@ export default function OtaInboxManagementPage() {
         </div>
       </Section>
 
+      {/* backward-compat anchors */}
+      <span id="scope" aria-hidden="true" />
+      <span id="response-times" aria-hidden="true" />
+
       {/* COVERAGE MODELS */}
       <Section surface id="coverage">
         <SectionHeading
@@ -476,6 +504,12 @@ export default function OtaInboxManagementPage() {
               )}
             </div>
           ))}
+        </div>
+        <div className="mt-8 rounded-lg border border-line bg-paper p-6">
+          <h3 className="text-sm font-semibold text-ink">Agreed response windows</h3>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            OTA message response objectives are agreed during onboarding based on your supported platforms, coverage hours and expected message workload. Urgent requests follow your property&apos;s approved escalation procedures.
+          </p>
         </div>
       </Section>
 
@@ -552,7 +586,7 @@ export default function OtaInboxManagementPage() {
 
       {/* REPORTING */}
       <Section id="handover">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[1fr_420px] lg:items-start">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Reporting &amp; Accountability</p>
             <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
@@ -575,42 +609,91 @@ export default function OtaInboxManagementPage() {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
-              <Image
-                src="/images/ota-inbox-management-reporting.webp"
-                alt="Hospitality operations team reviewing shift handover and reporting at workstation."
-                fill
-                unoptimized
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="overflow-x-auto rounded-lg border border-line bg-paper">
-              <p className="border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Example: illustrative OTA inbox handover</p>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-line text-left">
-                    <th className="px-4 py-3 font-semibold text-ink">Platform</th>
-                    <th className="px-4 py-3 font-semibold text-ink">Guest request</th>
-                    <th className="px-4 py-3 font-semibold text-ink">Outcome</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ["Booking.com", "Twin room availability inquiry", "Replied using approved information"],
-                    ["Airbnb", "Wi-Fi access question", "Replied with property instructions"],
-                    ["Expedia", "Reservation date change", "Handled within permitted policy"],
-                    ["Vrbo", "Cancellation dispute", "Escalated to property manager"],
-                  ].map(([platform, request, outcome], i) => (
-                    <tr key={i} className="border-b border-line last:border-0">
-                      <td className="px-4 py-3 text-ink-soft">{platform}</td>
-                      <td className="px-4 py-3 text-ink-soft">{request}</td>
-                      <td className="px-4 py-3 text-ink-soft">{outcome}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <div>
+            <div className="rounded-lg border border-line bg-paper overflow-hidden">
+              <p className="border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">OTA inbox handover</p>
+              <div className="divide-y divide-line">
+                {[
+                  {
+                    platform: "Booking.com",
+                    request: "Twin room availability inquiry",
+                    outcome: "Replied using approved information",
+                    resolved: true,
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#003580" opacity="0.12"/>
+                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#003580" strokeWidth="1.4"/>
+                        <circle cx="8" cy="12" r="2" fill="#003580"/>
+                        <path d="M13 10h4M13 12h3M13 14h4" stroke="#003580" strokeWidth="1.2" strokeLinecap="round"/>
+                      </svg>
+                    ),
+                  },
+                  {
+                    platform: "Airbnb",
+                    request: "Wi-Fi access question",
+                    outcome: "Replied with property instructions",
+                    resolved: true,
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#FF5A5F" opacity="0.12"/>
+                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#FF5A5F" strokeWidth="1.4"/>
+                        <path d="M12 16a1 1 0 100-2 1 1 0 000 2z" fill="#FF5A5F"/>
+                        <path d="M9.5 13.5a3.5 3.5 0 015 0" stroke="#FF5A5F" strokeWidth="1.3" strokeLinecap="round"/>
+                        <path d="M7 11a6 6 0 0110 0" stroke="#FF5A5F" strokeWidth="1.3" strokeLinecap="round"/>
+                      </svg>
+                    ),
+                  },
+                  {
+                    platform: "Expedia",
+                    request: "Reservation date change",
+                    outcome: "Handled within permitted policy",
+                    resolved: true,
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#1B6EC2" opacity="0.12"/>
+                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#1B6EC2" strokeWidth="1.4"/>
+                        <rect x="6" y="9" width="12" height="2" rx="1" fill="#1B6EC2" opacity="0.5"/>
+                        <path d="M6 13h8" stroke="#1B6EC2" strokeWidth="1.2" strokeLinecap="round"/>
+                        <path d="M15 13l2-2 2 2" stroke="#1B6EC2" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    ),
+                  },
+                  {
+                    platform: "Vrbo",
+                    request: "Cancellation dispute",
+                    outcome: "Escalated to property manager",
+                    resolved: false,
+                    icon: (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" fill="#1D7CBC" opacity="0.12"/>
+                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#1D7CBC" strokeWidth="1.4"/>
+                        <path d="M12 9v3m0 2.5V15" stroke="#1D7CBC" strokeWidth="1.5" strokeLinecap="round"/>
+                        <circle cx="12" cy="12" r="5" stroke="#1D7CBC" strokeWidth="1.2"/>
+                      </svg>
+                    ),
+                  },
+                ].map((row) => (
+                  <div key={row.platform} className="flex items-center gap-4 px-5 py-4">
+                    <div className="shrink-0 flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface">
+                      {row.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold text-ink-muted">{row.platform}</p>
+                      <p className="mt-0.5 text-sm text-ink truncate">{row.request}</p>
+                    </div>
+                    <div className="shrink-0">
+                      <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
+                        row.resolved
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : "bg-amber-50 text-amber-700 border border-amber-200"
+                      }`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${row.resolved ? "bg-emerald-500" : "bg-amber-500"}`} />
+                        {row.outcome}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

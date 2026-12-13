@@ -244,7 +244,7 @@ export default function VacationRentalAnsweringServicePage() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line">
             <Image
-              src="/images/vacation-rental-answering-hero.webp"
+              src="/vacation-rental-interior.webp"
               alt="Hospitality-trained guest support team providing vacation rental answering services across multiple properties."
               fill
               priority

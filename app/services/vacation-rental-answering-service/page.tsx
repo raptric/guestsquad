@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "What property management systems do you work in?",
-    a: "Guesty, Hostaway, Breezeway, Lodgify, Hostfully, Hospitable, OwnerRez and iGMS. For other systems, we review access and workflow options during setup.",
+    a: "Guesty, Hostaway, Lodgify, Hostfully, Hospitable, OwnerRez and iGMS. For operational coordination we work alongside Turno and Breezeway. For other systems, we review access and workflow options during setup.",
   },
   {
     q: "Can you coordinate with our cleaner or turnover team?",
@@ -239,7 +239,7 @@ export default function VacationRentalAnsweringServicePage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line">
             <Image
               src="/vacation-rental-interior.webp"
-              alt="Hospitality-trained guest support team providing vacation rental answering services across multiple properties."
+              alt="Vacation rental interior showing a well-appointed living space managed by a professional short-term rental operator."
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -290,7 +290,6 @@ export default function VacationRentalAnsweringServicePage() {
                     { name: "Hostaway", ico: "/images/platforms/hostaway.ico" },
                     { name: "OwnerRez", ico: "/images/platforms/ownerrez.ico" },
                     { name: "iGMS", ico: "/images/platforms/igms.ico" },
-                    { name: "Breezeway", ico: "/images/platforms/breezeway.png" },
                     { name: "Hospitable", ico: null },
                     { name: "Lodgify", ico: null },
                     { name: "Hostfully", ico: null },
@@ -324,6 +323,10 @@ export default function VacationRentalAnsweringServicePage() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Operational coordination</p>
                 <div className="flex flex-wrap gap-2">
                   <span className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">Turno</span>
+                  <span className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
+                    <img src="/images/platforms/breezeway.png" alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />
+                    Breezeway
+                  </span>
                 </div>
               </div>
               <div className="border-t border-line/40" />

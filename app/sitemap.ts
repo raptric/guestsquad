@@ -18,7 +18,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/terms-of-service": "2026-11-17",
   // Service pages
   "/services/hotel-answering-service": "2026-12-13",
-  "/services/reservation-support": "2026-12-04",
+  "/services/reservation-support": "2026-12-15",
   "/services/guest-messaging": "2026-12-04",
   "/services/central-reservations": "2026-12-04",
   "/services/ota-inbox-management": "2026-12-15",

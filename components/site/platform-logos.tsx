@@ -39,7 +39,7 @@ const PMS = [
   { src: "/images/platforms/mews.ico",        name: "Mews" },
   { src: "/images/platforms/oracle.ico",      name: "Opera PMS" },
   { src: "/images/platforms/guesty.ico",      name: "Guesty" },
-  { src: "https://www.resnexus.com/favicon.ico", name: "ResNexus" },
+  { src: "/images/platforms/resnexus.ico",        name: "ResNexus" },
 ];
 
 const CHANNELS = [
@@ -88,7 +88,7 @@ const CHANNELS = [
   },
 ];
 
-export function PlatformLogos() {
+export function PlatformLogos({ channelsLabel = "Additional guest communication channels" }: { channelsLabel?: string } = {}) {
   return (
     <div className="border-b border-line bg-paper">
       <div className="container py-9">
@@ -140,7 +140,7 @@ export function PlatformLogos() {
 
             {/* Communication channels */}
             <div>
-              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>Additional guest communication channels</p>
+              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{channelsLabel}</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 {CHANNELS.map((ch) => (
                   <span key={ch.name} className="flex items-center gap-1.5 text-sm text-ink-soft opacity-60">

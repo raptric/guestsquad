@@ -93,7 +93,7 @@ export default function ReservationSupportPage() {
               Guest Squad provides hotel reservation support through hospitality-trained human agents who handle booking inquiries, check availability, quote approved rates and process reservations within your existing systems and property policies.
             </p>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Available 24/7, after-hours or during periods of high booking demand.
+              Available 24/7, after-hours or as overflow support during periods of high booking demand.
             </p>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
               {[
@@ -172,7 +172,7 @@ export default function ReservationSupportPage() {
       </section>
 
       {/* PLATFORM LOGOS */}
-      <PlatformLogos />
+      <PlatformLogos channelsLabel="Reservation communication channels" />
 
       {/* CAPABILITIES */}
       <Section surface id="scope">

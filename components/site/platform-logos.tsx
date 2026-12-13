@@ -140,7 +140,7 @@ export function PlatformLogos() {
 
             {/* Communication channels */}
             <div>
-              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>Guest communication channels</p>
+              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>Additional guest communication channels</p>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 {CHANNELS.map((ch) => (
                   <span key={ch.name} className="flex items-center gap-1.5 text-sm text-ink-soft opacity-60">

@@ -30,13 +30,16 @@ export default function OtaInboxManagementPage() {
       <ServicePageViewTracker serviceName="ota-inbox-management" />
       <JsonLd
         data={[
-          serviceSchema({
-            name: "OTA Inbox Management Service",
-            description:
-              "Outsource OTA inbox management to hospitality-trained human agents. 24/7 Booking.com, Expedia, Airbnb and Vrbo guest messaging support.",
-            path: PATH,
-            audienceTypes: ["Hotel", "LodgingBusiness", "VacationRental"],
-          }),
+          {
+            ...serviceSchema({
+              name: "OTA Inbox Management Service",
+              description:
+                "Outsource OTA inbox management to hospitality-trained human agents. 24/7 Booking.com, Expedia, Airbnb and Vrbo guest messaging support.",
+              path: PATH,
+              audienceTypes: ["Hotel", "LodgingBusiness", "VacationRental"],
+            }),
+            category: "Managed hospitality guest communication",
+          },
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
@@ -143,7 +146,7 @@ export default function OtaInboxManagementPage() {
               {
                 icon: "M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18",
                 label: "Existing OTA and PMS Systems",
-                note: "No new software required",
+                note: "Works with compatible existing systems.",
               },
               {
                 icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
@@ -514,41 +517,31 @@ export default function OtaInboxManagementPage() {
         <div className="mt-6" id="handover">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Example — illustrative OTA inbox handover</p>
           <div className="overflow-hidden rounded-lg border border-line">
-            <div className="grid grid-cols-[6rem_1fr_auto] items-center gap-x-4 border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
-              <span>Platform</span>
-              <span>Request summary</span>
-              <span>Outcome</span>
-            </div>
-            {[
-              {
-                platform: "Booking.com",
-                request: "Guest asking about early check-in at 11am for anniversary stay",
-                outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
-              },
-              {
-                platform: "Airbnb",
-                request: "Requesting extra towels and pillow — in-stay request night 2",
-                outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
-              },
-              {
-                platform: "Expedia",
-                request: "Cancellation request citing change of travel plans, seeks refund",
-                outcome: { label: "Escalated", cls: "text-amber-700 bg-amber-50" },
-              },
-              {
-                platform: "Vrbo",
-                request: "Query about parking availability and self check-in code",
-                outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
-              },
-            ].map((row, i) => (
-              <div key={i} className="grid grid-cols-[6rem_1fr_auto] items-start gap-x-4 border-b border-line px-4 py-3 last:border-b-0">
-                <span className="mt-0.5 text-xs font-semibold text-ink-soft">{row.platform}</span>
-                <p className="text-sm leading-relaxed text-ink-soft">{row.request}</p>
-                <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${row.outcome.cls}`}>
-                  {row.outcome.label}
-                </span>
-              </div>
-            ))}
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-line bg-surface">
+                  <th scope="col" className="w-24 px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">Platform</th>
+                  <th scope="col" className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">Request summary</th>
+                  <th scope="col" className="px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { platform: "Booking.com", request: "Guest asking about early check-in at 11am for anniversary stay", outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" } },
+                  { platform: "Airbnb",      request: "Requesting extra towels and pillow — in-stay request night 2",   outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" } },
+                  { platform: "Expedia",     request: "Cancellation request citing change of travel plans, seeks refund", outcome: { label: "Escalated", cls: "text-amber-700 bg-amber-50" } },
+                  { platform: "Vrbo",        request: "Query about parking availability and self check-in code",         outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" } },
+                ].map((row) => (
+                  <tr key={row.platform} className="border-b border-line last:border-b-0">
+                    <td className="w-24 px-4 py-3 text-xs font-semibold text-ink-soft align-top">{row.platform}</td>
+                    <td className="px-4 py-3 leading-relaxed text-ink-soft align-top">{row.request}</td>
+                    <td className="px-4 py-3 align-top">
+                      <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${row.outcome.cls}`}>{row.outcome.label}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </Section>

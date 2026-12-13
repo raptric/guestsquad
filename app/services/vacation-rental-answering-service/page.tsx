@@ -766,7 +766,7 @@ export default function VacationRentalAnsweringServicePage() {
             ))}
           </div>
           <p className="text-sm text-ink-soft">
-            Trusted by vacation rental and property management operators —{" "}
+            Trusted by hospitality and property management operators —{" "}
             <a
               href="https://www.trustpilot.com/review/guestsquad.com"
               target="_blank"
@@ -781,10 +781,14 @@ export default function VacationRentalAnsweringServicePage() {
 
       {/* 12. PRICING */}
       <Section id="pricing">
+        <div className="mb-10">
+          <h2 className="text-2xl font-medium text-ink">Getting Started With Guest Squad</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">Flexible coverage, straightforward onboarding and pricing tailored to your vacation rental portfolio.</p>
+        </div>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Portfolio-Based Pricing</p>
-            <h2 className="mt-3 text-2xl font-medium text-ink">Vacation Rental Answering Service Pricing</h2>
+            <h3 className="mt-3 text-xl font-medium text-ink">Vacation Rental Answering Service Pricing</h3>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
               Guest Squad structures vacation rental answering service and managed guest support pricing around your portfolio, coverage requirements, communication volume and operational responsibilities.
             </p>
@@ -817,7 +821,7 @@ export default function VacationRentalAnsweringServicePage() {
           </div>
           <div className="flex flex-col gap-4">
             <div className="rounded-lg border border-line bg-paper p-7">
-              <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
+              <h3 className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</h3>
               <ul className="flex flex-col gap-2.5">
                 {[
                   "Number of participating listings",
@@ -836,7 +840,7 @@ export default function VacationRentalAnsweringServicePage() {
               </ul>
             </div>
             <div className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">From Listing Review to Live Coverage</p>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">From Listing Review to Live Coverage</h3>
               <div className="flex flex-col divide-y divide-line">
                 {[
                   { step: "01", title: "Listing Review", note: "Properties, house rules, access procedures and escalation contacts." },
@@ -846,7 +850,7 @@ export default function VacationRentalAnsweringServicePage() {
                   <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
                     <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{s.step}</p>
                     <div>
-                      <p className="text-sm font-semibold text-ink">{s.title}</p>
+                      <h4 className="text-sm font-semibold text-ink">{s.title}</h4>
                       <p className="text-xs text-ink-soft mt-0.5">{s.note}</p>
                     </div>
                   </div>

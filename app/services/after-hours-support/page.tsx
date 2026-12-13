@@ -27,7 +27,7 @@ export const metadata: Metadata = buildMetadata({
 export default function AfterHoursSupportPage() {
   return (
     <>
-      <ServicePageViewTracker pageId="after-hours-support" />
+      <ServicePageViewTracker serviceName="after-hours-support" />
       <JsonLd
         data={[
           {

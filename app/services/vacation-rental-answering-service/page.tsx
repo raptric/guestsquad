@@ -853,24 +853,44 @@ export default function VacationRentalAnsweringServicePage() {
               <p className="mt-3 text-xs text-ink-muted">Written proposal before onboarding · No obligation to continue</p>
             </div>
           </div>
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
-            <ul className="flex flex-col gap-2.5">
-              {[
-                "Number of participating listings",
-                "Coverage hours and time zones",
-                "Supported communication channels",
-                "Expected call and message volume",
-                "Reservation and operational responsibilities",
-                "Shared or dedicated staffing requirements",
-                "Seasonal workload and portfolio requirements",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col gap-4">
+            <div className="rounded-lg border border-line bg-paper p-7">
+              <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
+              <ul className="flex flex-col gap-2.5">
+                {[
+                  "Number of participating listings",
+                  "Coverage hours and time zones",
+                  "Supported communication channels",
+                  "Expected call and message volume",
+                  "Reservation and operational responsibilities",
+                  "Shared or dedicated staffing requirements",
+                  "Seasonal workload and portfolio requirements",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg border border-line bg-paper p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">From Listing Review to Live Coverage</p>
+              <div className="flex flex-col divide-y divide-line">
+                {[
+                  { step: "01", title: "Listing Review", note: "Properties, house rules, access procedures and escalation contacts." },
+                  { step: "02", title: "Systems and Permissions", note: "Call routing, inbox access, PMS and operational procedures." },
+                  { step: "03", title: "Training and Go-Live", note: "Agent training, workflow validation and coverage activation." },
+                ].map((s) => (
+                  <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{s.step}</p>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{s.title}</p>
+                      <p className="text-xs text-ink-soft mt-0.5">{s.note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </Section>

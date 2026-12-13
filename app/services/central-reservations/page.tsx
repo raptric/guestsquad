@@ -47,7 +47,6 @@ export default function CentralReservationsPage() {
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",
-            dateModified: "2026-12-14",
             audience: [
               { "@type": "BusinessAudience", audienceType: "Hotel Groups" },
               { "@type": "BusinessAudience", audienceType: "Hospitality Management Companies" },
@@ -65,12 +64,6 @@ export default function CentralReservationsPage() {
               "@type": "ServiceChannel",
               serviceUrl: `${SITE.url}/contact`,
               availableLanguage: { "@type": "Language", name: "English" },
-              hoursAvailable: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-                opens: "00:00",
-                closes: "23:59",
-              },
             },
             mainEntityOfPage: { "@id": `${SITE.url}${PATH}#webpage` },
             subjectOf: [

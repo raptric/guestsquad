@@ -35,40 +35,8 @@ const FAQS = [
     a: "A vacation rental answering service takes your guests' calls and messages so you are not the one picking up at 11pm. Guest Squad's team works from a brief for each listing: check-in method, house rules, access steps, local contacts and who to call when something breaks. Agents work through the approved troubleshooting steps with the guest. When an issue needs someone on site, they contact your designated person. Booking disputes, refunds and OTA resolutions stay with you.",
   },
   {
-    q: "Do you answer guest phone calls 24/7?",
-    a: "Yes. Live phone answering with 24/7 coverage is available, with after-hours or overflow as alternatives. Coverage hours and listing count are confirmed during scoping, with everything set out in a written proposal.",
-  },
-  {
     q: "What should I look for in a phone answering service for vacation rentals?",
     a: "Live people answering, not only voicemail or a bot. A written brief for each listing. A clear escalation path with names and wait times. Coverage that matches your guests' time zones. Call logs and handover notes. A price that says which hours and listings it covers.",
-  },
-  {
-    q: "Can you handle access emergencies when I am not available?",
-    a: "Access issues follow a procedure per listing: troubleshooting steps, approved alternatives and your designated local contact. You are notified of anything that cannot be resolved remotely.",
-  },
-  {
-    q: "How does call forwarding differ from inbox monitoring?",
-    a: "Forwarding sends your phone calls to our team. Inbox monitoring means we have agreed access to your Airbnb, Vrbo or PMS inboxes and reply there. Each is set up separately.",
-  },
-  {
-    q: "Which OTA channels do you support?",
-    a: "Airbnb and Vrbo are the primary channels. Booking.com, direct messaging and others are confirmed during scoping.",
-  },
-  {
-    q: "What property management systems do you work in?",
-    a: "Guesty, Hostaway, Lodgify, Hostfully, Hospitable, OwnerRez and iGMS. For operational coordination we work alongside Turno and Breezeway. For other systems, we review access and workflow options during setup.",
-  },
-  {
-    q: "Can you coordinate with our cleaner or turnover team?",
-    a: "Yes, within the agreed procedure. We contact the cleaner, confirm they have acknowledged and tell you if they cannot be reached in the agreed window.",
-  },
-  {
-    q: "Do you handle multiple listings?",
-    a: "Yes. Each listing has its own brief and approved contacts. Scope is agreed listing by listing before handling begins.",
-  },
-  {
-    q: "What happens with booking disputes or refund requests?",
-    a: "They are flagged to you with full context. Guest Squad does not negotiate disputes, approve refunds or represent the host in OTA resolution.",
   },
   {
     q: "How much does a vacation rental answering service cost?",
@@ -868,7 +836,7 @@ export default function VacationRentalAnsweringServicePage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
             <h2 className="text-2xl font-medium text-ink">Vacation rental answering service questions, answered.</h2>
             <div className="mt-6">
-              <FaqAccordion items={FAQS} defaultOpenCount={2} />
+              <FaqAccordion items={FAQS} defaultOpenCount={3} />
             </div>
           </div>
 

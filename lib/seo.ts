@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { SITE } from "@/lib/site-data";
 
 /**
@@ -185,9 +185,9 @@ export function contactPageSchema() {
     "@type": "ContactPage",
     "@id": `${SITE.url}/contact#contactpage`,
     url: `${SITE.url}/contact`,
-    name: "Contact Guest Squad | Book a Coverage Review",
+    name: "Contact Guest Squad | Get a Coverage Quote",
     description:
-      "Contact Guest Squad to book a coverage review for hotel answering service, guest messaging, OTA inbox management, after-hours support, and managed guest operations coverage.",
+      "Contact Guest Squad to Get a Coverage Quote for hotel answering service, guest messaging, OTA inbox management, after-hours support, and managed guest operations coverage.",
     isPartOf: { "@id": `${SITE.url}/#website` },
     about: { "@id": `${SITE.url}/#organization` },
     mainEntity: { "@id": `${SITE.url}/#organization` },
@@ -237,7 +237,7 @@ export function serviceSchema({
       : [{ "@type": "BusinessAudience", audienceType: "Independent hotels" }],
     availableChannel: {
       "@type": "ServiceChannel",
-      name: "Book a Coverage Review",
+      name: "Get a Coverage Quote",
       serviceUrl: `${SITE.url}/contact`,
     },
     ...(isRelatedTo && isRelatedTo.length > 0 && { isRelatedTo }),

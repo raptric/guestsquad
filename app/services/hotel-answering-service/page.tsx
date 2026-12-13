@@ -14,11 +14,12 @@ import { TestimonialsBlock } from "@/components/site/testimonials-block";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { hotelAnsweringServiceData as d } from "@/lib/service-content";
+import { PlatformLogos } from "@/components/site/platform-logos";
 
 export const metadata: Metadata = buildMetadata({
-  title: "24/7 Hotel Answering Service & Live Agents | Guest Squad",
+  title: "24/7 Hotel Answering Service for Independent Hotels | Guest Squad",
   description:
-    "24/7 hotel answering service with live agents for reservation calls, after-hours support, front desk overflow, guest messaging and OTA inbox management.",
+    "Live hotel answering service for independent hotels. We handle after-hours calls, reservations, front desk overflow and guest messaging. Get a coverage quote.",
   path: "/services/hotel-answering-service",
   ogImage: `${SITE.url}/brand-assets/hotel-answering-service-og.jpg`,
   ogImageAlt: "Guest Squad hotel answering service — live agents answering calls for hotels 24/7.",
@@ -157,9 +158,10 @@ export default function HotelAnsweringServicePage() {
             "@type": "WebPage",
             "@id": `${SITE.url}${PATH}#webpage`,
             "url": `${SITE.url}${PATH}`,
-            "name": "Hotel Answering Service | 24/7 Live Hotel Support",
+            "name": "24/7 Hotel Answering Service for Independent Hotels | Guest Squad",
             "description": d.description,
             "inLanguage": "en",
+            "dateModified": "2026-12-13",
             "isPartOf": { "@id": `${SITE.url}/#website` },
             "about": { "@id": `${SITE.url}${PATH}#service` },
             "breadcrumb": { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -180,7 +182,6 @@ export default function HotelAnsweringServicePage() {
             { name: "Services", path: "/services" },
             { name: "Hotel Answering Service", path: PATH },
           ]),
-          faqSchema(FAQS),
         ]}
       />
 
@@ -197,39 +198,40 @@ export default function HotelAnsweringServicePage() {
         <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Live Hotel Phone Coverage
+              Live Human Agents · 24/7 Hotel Coverage
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-              24/7 Hotel Answering Service with Live Front Desk Support
+              24/7 Hotel Answering Service for Independent Hotels
             </h1>
-            <p className="mt-5 max-w-lg text-base font-medium leading-snug text-ink">
-              Never leave guest calls or reservation inquiries to voicemail during your agreed coverage hours.
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-soft">
+              Your guests deserve a live answer. Your hotel deserves more direct bookings. Extend your front desk with hospitality-trained agents who answer calls, handle reservations and support guests in your hotel&apos;s name, without expanding your in-house reception team.
             </p>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-              Our hospitality-trained agents answer in your hotel&apos;s name, handle after-hours calls, assist with bookings and manage guest communications using your existing systems.
-            </p>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-              Guest messaging and OTA inbox support are included, keeping your hotel&apos;s guest communications covered beyond the phone.
-            </p>
-            <p className="mt-3 text-sm text-ink-muted">
-              For independent hotels, boutique properties, B&amp;Bs, inns, lodges and serviced apartments.
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
+              {[
+                "Live human agents",
+                "Overnight coverage",
+                "Reservation support",
+                "OTA inbox included",
+              ].map((point) => (
+                <li key={point} className="flex items-center gap-2 text-sm text-ink-soft">
+                  <span className="text-gold-dark font-semibold">✓</span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7">
               <CoverageReviewButton variant="gold" size="lg" ctaLocation="hotel_answering_hero">
-                Book a Coverage Review
+                Get a Coverage Quote
               </CoverageReviewButton>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center rounded-lg border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
-              >
-                See How It Works
-              </a>
             </div>
+            <p className="mt-4 text-xs text-ink-muted">
+              Flexible monthly coverage. Built around your hotel&apos;s needs.
+            </p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
             <Image
-              src={d.image.src}
-              alt={d.image.alt}
+              src="/images/hotel-answering-hero.jpg"
+              alt="Hospitality-trained agent answering hotel calls and managing reservations at the front desk"
               fill
               unoptimized
               priority
@@ -240,146 +242,316 @@ export default function HotelAnsweringServicePage() {
         </div>
       </section>
 
-      {/* SITUATIONS */}
+      {/* TRUST BAR */}
+      <section className="border-b border-white/10 bg-ink">
+        <div className="container py-5">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", label: "Controlled System Access", note: "Property-approved permissions" },
+              { icon: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z", label: "Guest Confidentiality", note: "Defined data handling procedures" },
+              { icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z", label: "Keep Your Hotel Number", note: "Compatible call forwarding" },
+              { icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z", label: "Flexible Monthly Coverage", note: "Agreed service and contract terms" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 text-gold-dark">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={item.icon} />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-paper">{item.label}</p>
+                  <p className="mt-0.5 text-xs text-paper/55">{item.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST STRIP */}
+      <PlatformLogos />
+
+      {/* BUSINESS VALUE */}
       <Section surface>
         <SectionHeading
-          eyebrow="When You Need This"
-          title="The calls your front desk can't always answer."
+          eyebrow="Why Hotels Choose Us"
+          title="Never miss another hotel reservation call."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {SITUATIONS.map((s) => (
-            <div key={s.heading} className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink">{s.heading}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
-              {s.link && (
-                <Link href={s.link.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {s.link.label} →
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Missed reservation calls, busy reception desks and overnight staffing gaps can cost hotels valuable bookings. Our live hotel telephone answering service helps capture booking opportunities, reduce front desk workload and keep guests connected to your property.
+        </p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.773-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "After-hours calls, answered live",
+              body: "Most hotels can't staff overnight, but guests still call. Our agents answer after close, capture late arrivals, early check-outs and reservation inquiries in real time, so no booking slips through to voicemail.",
+              href: "/resources/missed-booking-calculator",
+              linkLabel: "Estimate revenue lost from missed hotel calls",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 3v1m0 12v1M3 10H2m16 0h-1M5.05 5.05l-.707-.707M15.657 15.657l-.707-.707M5.05 14.95l-.707.707M15.657 4.343l-.707.707M13 10a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+              ),
+              heading: "Live Front Desk Overflow Coverage",
+              body: "When your team is with guests at the desk, the phone rings unanswered. We handle overflow during agreed coverage hours. Calls are answered in your hotel's name, live, by a trained agent, every time.",
+              href: "/resources/hotel-front-desk-overflow-support",
+              linkLabel: "Hotel front desk overflow support",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h6m-6 3h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "OTA inbox monitored around the clock",
+              body: "Guest messages on Booking.com, Airbnb and Expedia don't stop at 5pm. We respond overnight so your response rate stays high and your review scores don't suffer from slow replies.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 9l7-7 7 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M8 19V13h4v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "Full coverage for staffless hotels",
+              body: "Our virtual hotel front desk supports contactless and owner-operated properties with live phone answering, reservation inquiries, guest communication and late-arrival assistance. Urgent matters are coordinated with your designated local contacts.",
+            },
+          ].map((card) => (
+            <div key={card.heading} className="rounded-lg border border-line bg-paper p-6">
+              <span className="text-gold-dark">{card.icon}</span>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{card.heading}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+              {"href" in card && card.href && (
+                <Link href={card.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {card.linkLabel} →
                 </Link>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="flex -space-x-1.5">
+            {["GM", "OP", "MG", "OW"].map((initials) => (
+              <div key={initials} className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-paper bg-gold-dark/20 text-[9px] font-semibold text-gold-dark">
+                {initials}
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-ink-soft">
+            Trusted by independent hotel operators —{" "}
+            <a
+              href="https://www.trustpilot.com/review/guestsquad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline underline-offset-2 hover:text-gold-dark"
+            >
+              see what they say on Trustpilot
+            </a>
+          </p>
+        </div>
+      </Section>
+
+      {/* SERVICE CAPABILITIES */}
+      <Section id="hotel-call-center">
+        <SectionHeading
+          eyebrow="What We Handle"
+          title="What Our Hotel Answering Service Handles"
+          description="Every agent is trained on hospitality before they touch a live call. They answer in your hotel's name, follow your procedures and work inside the systems you already use."
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.773-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Live Hotel Phone Answering",
+              body: "Answered in your hotel's name, every time. Agents greet callers with your preferred script and tone.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                </svg>
+              ),
+              label: "Hotel Reservation Support",
+              body: "Capture direct booking inquiries, check room availability, provide approved rate information and complete authorized reservation actions within your existing property management system.",
+              href: "/services/reservation-support",
+              linkLabel: "Hotel reservation support",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h6m-6 3h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Hotel Guest Messaging & OTA Inbox Management",
+              body: "Pre-arrival questions, in-stay requests and booking follow-up on Booking.com, Airbnb, Expedia and agreed channels.",
+              href: "/services/guest-messaging",
+              href2: "/services/ota-inbox-management",
+              linkLabel: "Hotel guest messaging services",
+              linkLabel2: "OTA inbox management",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 9l7-7 7 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M8 19V13h4v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Hotel Check-In and Check-Out Support",
+              body: "Late arrivals, early departures, room assignments and arrival instructions handled before your team starts the day.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 17H5a2 2 0 01-2-2V6a2 2 0 012-2h3l2-2 2 2h3a2 2 0 012 2v9a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9 11l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Guest Request and Maintenance Escalation",
+              body: "Urgent issues escalated to your duty manager by your preferred method. Nothing slips through without a record.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 17v-2m3 2v-4m3 4v-6M5 17v-2M3 7h14M3 11h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Hotel Operational Reporting",
+              body: "Every shift ends with a full log of calls handled, messages taken, open items and escalations, delivered to your team.",
+            },
+          ].map((cap) => (
+            <div key={cap.label} className="rounded-lg border border-line bg-paper p-6">
+              <span className="text-gold-dark">{cap.icon}</span>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{cap.label}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
+              {"href" in cap && cap.href && (
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <Link href={cap.href} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    {"linkLabel" in cap ? cap.linkLabel : "Learn more"} →
+                  </Link>
+                  {"href2" in cap && cap.href2 && (
+                    <Link href={cap.href2} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {"linkLabel2" in cap ? cap.linkLabel2 : "Learn more"} →
+                    </Link>
+                  )}
+                </div>
               )}
             </div>
           ))}
         </div>
       </Section>
 
-      {/* HOTEL CALL CENTER */}
-      <Section id="hotel-call-center">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="A dedicated hotel answering team that answers in your hotel's name."
-          description="Our hotel call-answering team learns your room types, policies, approved rates and escalation contacts before coverage begins. Agents answer in your hotel's name and complete only the actions you authorize."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { label: "A property brief", body: "Covering rooms, rates, policies, arrival steps and your tone of voice." },
-            { label: "PMS permissions", body: "That you set, so agents only do what you approve." },
-            { label: "Escalation rules", body: "That name who gets the call, text or email, and when." },
-            { label: "Activity reports", body: "With call volume, outcomes and escalations." },
-          ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-sm font-semibold text-ink">{item.label}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* WORKFLOWS */}
-      <Section surface>
-        <SectionHeading
-          eyebrow="Phone Workflows"
-          title="Six phone workflows, each with a clear escalation point."
-          description="Each workflow has a defined trigger, a clear set of actions and an agreed boundary."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WORKFLOWS.map((w) => (
-            <div key={w.label} className="flex flex-col rounded-lg border border-line bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">{w.label}</p>
-              <div className="mt-4 flex flex-col gap-3 grow">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted mb-1">Trigger</p>
-                  <p className="text-sm leading-relaxed text-ink-soft">{w.trigger}</p>
+      {/* HOSPITALITY TEAM */}
+      <Section surface id="our-team">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">The Team</p>
+            <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
+              Live Hotel Call Center for Independent Hotels
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              Every Guest Squad agent goes through hospitality-specific training before handling a live call. They learn your property: your room types, your rates, your tone, your escalation contacts. Then they represent your hotel the way your best front desk team member would.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Our virtual hotel front desk service is designed for independent hotels, boutique hotels, small hotels, motels, inns, bed and breakfasts, and serviced apartments that need reliable guest support without maintaining a fully staffed reception desk around the clock.
+            </p>
+            <div className="mt-8 flex flex-col divide-y divide-line">
+              {[
+                {
+                  label: "Hospitality-trained before day one.",
+                  body: "Agents are trained on hotel operations, PMS tools and guest communication before they go live on your property.",
+                  href: "/resources/hotel-answering-service-vs-call-center",
+                  linkLabel: "Hotel answering service vs. traditional call center",
+                },
+                {
+                  label: "Your procedures, not ours.",
+                  body: "We follow the runbook you approve: your scripts, your escalation contacts, your rates. Nothing is improvised.",
+                },
+                {
+                  label: "Your brand, your name.",
+                  body: "Every call is answered with your hotel's name. To your guests, it's your front desk. Same name, same tone, same service.",
+                },
+              ].map((point) => (
+                <div key={point.label} className="py-5">
+                  <p className="text-sm font-semibold text-ink">{point.label}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{point.body}</p>
+                  {"href" in point && point.href && (
+                    <Link href={point.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {"linkLabel" in point ? point.linkLabel : "Learn more"} →
+                    </Link>
+                  )}
                 </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted mb-1">Agent does</p>
-                  <p className="text-sm leading-relaxed text-ink-soft">{w.does}</p>
-                </div>
-              </div>
-              <div className="mt-4 border-t border-line pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted mb-1">Escalated when</p>
-                <p className="text-sm leading-relaxed text-ink-soft">{w.boundary}</p>
-              </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div className="flex flex-col gap-4">
+            {[
+              { stat: "24/7", label: "Coverage available every day of the year" },
+              { stat: "< 3 rings", label: "Average answer time during covered hours" },
+              { stat: "100%", label: "Calls logged with outcome and next action" },
+              { stat: "Your name", label: "Every call answered as your hotel" },
+            ].map((item) => (
+              <div key={item.stat} className="flex items-center gap-5 rounded-lg border border-line bg-paper px-6 py-5">
+                <p className="w-28 shrink-0 text-2xl font-medium text-gold-dark">{item.stat}</p>
+                <p className="text-sm text-ink-soft">{item.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
-
-      {/* MESSAGING & OTA */}
-      <Section id="messaging-ota">
-        <SectionHeading
-          eyebrow="Also Included"
-          title="Guest messaging and OTA inboxes, included in the same arrangement."
-          description="Guest messaging and OTA inbox support are included in our Hotel Answering Service, alongside live phone coverage and reservation inquiries. Our team manages guest communications through your approved systems and supported channels, including Booking.com, Expedia and other agreed platforms. Coverage hours, access permissions and workload allowances are confirmed during onboarding."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-3">
-          {[
-            {
-              label: "Hotel reservation support",
-              body: "Availability, approved rates and booking actions within your agreed permissions.",
-              href: "/services/reservation-support",
-            },
-            {
-              label: "OTA inbox management",
-              body: "Guest threads on Booking.com, Expedia and other supported channels: inquiries, pre-arrival questions and booking follow-up.",
-              href: "/services/ota-inbox-management",
-            },
-            {
-              label: "Hotel guest messaging",
-              body: "Arrival information, in-stay questions and guest requests through your agreed channels.",
-              href: "/services/guest-messaging",
-            },
-          ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-line bg-paper p-6">
-              <Link href={item.href} className="text-sm font-semibold text-gold-dark underline underline-offset-2 hover:text-gold">
-                {item.label}
-              </Link>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-ink-soft">
-          Phone forwarding and inbox monitoring work differently. Calls reach us through forwarding on your phone line. Inboxes are handled through the access you grant us. We agree both during onboarding.
-        </p>
       </Section>
 
       {/* COVERAGE OPTIONS */}
-      <Section surface id="coverage-options">
+      <Section id="coverage-options">
         <SectionHeading
-          eyebrow="Coverage Options"
-          title="Overflow, after hours or 24/7."
+          eyebrow="How We Cover Your Hotel"
+          title="Hotel Answering Service Coverage Options"
+          description="Every property operates differently. Choose after-hours, front desk overflow or full 24/7 coverage. Keep your existing hotel telephone number and route calls to our remote hospitality team during your agreed coverage hours."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
             {
-              label: "After hours",
-              body: "Calls forward to Guest Squad outside your front-desk hours. Your daytime team is unaffected.",
+              tag: null,
+              label: "After-Hours Hotel Answering Service",
+              hours: "Evening & overnight",
+              body: "Calls forward to Guest Squad outside your front-desk hours. Your daytime team handles everything as normal. We take over when they leave.",
               href: "/services/after-hours-support",
-              linkLabel: "After-hours hotel front desk support",
+              linkLabel: "Learn about after-hours coverage",
             },
             {
-              label: "Overflow",
-              body: "Your desk answers first. Unanswered or busy-line calls route to Guest Squad automatically.",
+              tag: null,
+              label: "Hotel Front Desk Overflow Support",
+              hours: "During busy periods",
+              body: "Your desk answers first. When lines are busy or the team is with a guest, calls route to us automatically, keeping every inbound call covered during your busiest hours.",
               href: null,
               linkLabel: null,
             },
             {
-              label: "24/7 coverage",
-              body: "Full coverage across all hours, including weekends, public holidays and peak periods. Quoted to your property.",
+              tag: null,
+              label: "24/7 Hotel Answering Service",
+              hours: "Round the clock",
+              body: "Complete coverage across all hours, weekends and public holidays. Ideal for staffless hotels or properties without on-site reception.",
               href: null,
               linkLabel: null,
             },
           ].map((opt) => (
-            <div key={opt.label} className="rounded-lg border border-line bg-paper px-5 py-5">
-              <p className="text-sm font-semibold text-ink">{opt.label}</p>
+            <div key={opt.label} className="relative rounded-lg border border-line bg-paper px-5 py-5">
+              {opt.tag && (
+                <span className="mb-3 inline-block rounded-full bg-gold-dark/10 px-2.5 py-0.5 text-xs font-medium text-gold-dark">
+                  {opt.tag}
+                </span>
+              )}
+              <p className="text-xs font-medium uppercase tracking-widest text-ink-muted">{opt.hours}</p>
+              <h3 className="mt-1 text-sm font-semibold text-ink">{opt.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
               {opt.href && (
                 <Link href={opt.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
@@ -391,10 +563,85 @@ export default function HotelAnsweringServicePage() {
         </div>
         <p className="mt-5 text-sm text-ink-soft">
           Running several hotels?{" "}
-          <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">See our hotel reservation call center</Link>.{" "}
+          <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">Central reservation services for hotel groups</Link>.{" "}
           Managing rentals?{" "}
-          <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">See our vacation rental answering service</Link>.
+          <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Vacation rental answering service</Link>.
         </p>
+      </Section>
+
+      {/* MID-PAGE CTA */}
+      <section className="border-y border-line bg-ink">
+        <div className="container py-12 md:py-14">
+          <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Find the Right Coverage</p>
+              <h2 className="mt-2 text-xl font-medium text-paper md:text-2xl">After-hours, overflow or 24/7.</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-paper/65">Get a plan built around your property. Scoped, priced and confirmed in writing.</p>
+            </div>
+            <div className="flex shrink-0">
+              <CoverageReviewButton variant="gold" size="default" ctaLocation="hotel_mid_cta">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY GUEST SQUAD */}
+      <Section surface id="why-guest-squad">
+        <SectionHeading
+          eyebrow="Why Guest Squad"
+          title="Why Hotels Choose Guest Squad"
+          description="Most answering services are built for offices, medical practices or general businesses. Guest Squad is built specifically for hospitality. The systems, the workflows and the expectations are different."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              label: "Hospitality-trained reception agents",
+              body: "Our agents understand hotel operations, reservation workflows, PMS tools, OTA platforms and guest expectations. They provide specialist hospitality support rather than generic telephone answering.",
+            },
+            {
+              label: "Works in your existing systems",
+              body: "We work inside your existing PMS and channels, no new tools on your end. Access and permissions are agreed before we go live.",
+            },
+            {
+              label: "Your brand on every call",
+              body: "Every call is answered in your hotel's name. Your guests interact with what feels like your own front desk team.",
+            },
+            {
+              label: "Flexible coverage without additional staffing",
+              body: "Extend your reception hours without recruiting, training and scheduling additional front desk employees for every shift. Adjust your monthly coverage as your operational needs change.",
+            },
+            {
+              label: "Human agents, not AI",
+              body: "Every call is answered by a real person. No voice bots, no automated menus. Just a trained hospitality agent who can handle nuance.",
+              href: "/resources/hotel-answering-service-vs-ai-voice",
+            },
+            {
+              label: "Full audit trail",
+              body: "Every call, message and escalation is logged. Your team gets a shift report they can act on before the next guest arrives.",
+            },
+          ].map((item) => (
+            <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm" >
+              <div className="mt-0.5 shrink-0">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-dark/10 text-gold-dark">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-ink">{item.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                {"href" in item && item.href && (
+                  <Link href={item.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    Live hotel answering service vs. AI receptionists →
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* PRICING */}
@@ -402,9 +649,12 @@ export default function HotelAnsweringServicePage() {
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
-            <h2 className="mt-3 text-2xl font-medium text-ink">Hotel Call Coverage That Fits Your Operation.</h2>
+            <h2 className="mt-3 text-2xl font-medium text-ink">Hotel Answering Service Pricing</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Every hotel has different call volumes, reception hours and guest needs. Your plan is built around the hours you need covered and the responsibilities you want our team to manage.
+              Get professional hotel front desk coverage without the overhead of expanding your in-house reception team. Monthly pricing is based on your coverage hours, call volumes, guest communication channels and operational requirements.{" "}
+              <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                Hotel answering service costs →
+              </Link>
             </p>
             <div className="mt-5 border-t border-line pt-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>
@@ -426,8 +676,12 @@ export default function HotelAnsweringServicePage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-5 border-t border-line pt-4">
+            <div className="mt-5 border-t border-line pt-4 flex flex-col gap-3">
               <p className="text-xs text-ink-muted">Month-to-month · 30 days&apos; notice</p>
+              <CoverageReviewButton variant="gold" ctaLocation="hotel_price_cta" className="w-full justify-center">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+              <p className="text-xs text-ink-muted">✓ Agreed scope · ✓ No automatic continuation · ✓ Flexible coverage</p>
             </div>
           </div>
 
@@ -448,120 +702,30 @@ export default function HotelAnsweringServicePage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-paper p-7">
-              <p className="text-sm font-semibold text-ink mb-2">Start With a Coverage Review.</p>
-              <p className="text-sm text-ink-soft mb-5">Tell us your property, coverage hours, call types and access requirements. We&apos;ll scope the coverage, agree a fee, and launch when you&apos;re ready. No automatic continuation — you decide whether to continue at any point.</p>
-              <CoverageReviewButton variant="gold" ctaLocation="hotel_price_cta" className="w-full justify-center">
-                Book a Coverage Review
-              </CoverageReviewButton>
-              <p className="mt-4 text-xs text-ink-muted">✓ Agreed coverage scope · ✓ No automatic continuation · ✓ Flexible ongoing coverage</p>
+            <div className="rounded-lg border border-line bg-paper p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">Getting Started</p>
+              <div className="flex flex-col divide-y divide-line">
+                {[
+                  { step: "01", title: "Coverage review", note: "Tell us your hours, call types and what you need agents to handle. We scope the coverage, agree a fee and confirm everything in writing." },
+                  { step: "02", title: "Property brief & system access", note: "We document your rooms, rates, policies, tone and escalation contacts. PMS permissions are set and agreed before go-live." },
+                  { step: "03", title: "Call forwarding, testing and go-live", note: "We configure and test call routing with your existing telephone provider, confirm your hotel's greeting and escalation procedures, and activate your agreed coverage. Your team receives regular activity reports." },
+                ].map((s) => (
+                  <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{s.step}</p>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{s.title}</p>
+                      <p className="text-xs text-ink-soft mt-0.5">{s.note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </Section>
 
-      {/* CAPABILITY COMPARISON */}
-      <Section surface id="capabilities-to-check">
-        <SectionHeading
-          eyebrow="Capabilities to Check"
-          title="Hotel Answering Service Capabilities."
-          description="Whether you are weighing a human team, an AI voice agent or a larger call center, ask each provider the same questions. Here are ours."
-        />
-        <div className="mt-8 overflow-x-auto rounded-lg border border-line">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-line bg-surface">
-                <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">Capability to verify</th>
-                <th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">How Guest Squad handles it</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line bg-paper">
-              {CAPABILITY_TABLE.map((row) => (
-                <tr key={row.cap}>
-                  <td className="px-5 py-4 font-medium text-ink align-top">{row.cap}</td>
-                  <td className="px-5 py-4 text-ink-soft">{row.how}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-sm text-ink-soft">
-          Read about{" "}
-          <Link href="/resources/hotel-answering-service-vs-ai-voice" className="text-gold-dark underline underline-offset-2 hover:text-gold">human agents compared with AI voice</Link>{" "}
-          options, or our guide to{" "}
-          <Link href="/resources/hotel-answering-service-vs-call-center" className="text-gold-dark underline underline-offset-2 hover:text-gold">how an answering service compares with a call center</Link>.
-        </p>
-      </Section>
-
-      {/* HOW IT WORKS */}
-      <Section id="how-it-works">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="From your existing phone line to a live answered call."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              step: "01",
-              title: "Property brief",
-              body: "We document your room information, rates, policies, arrival instructions, preferred tone and your designated contacts for exceptions and escalation.",
-            },
-            {
-              step: "02",
-              title: "System access and permissions",
-              body: "Where booking actions are included, we review PMS access and confirm what agents are permitted to complete. Rate exceptions and discretionary decisions stay with your team.",
-            },
-            {
-              step: "03",
-              title: "Routing and go-live",
-              body: "We test call forwarding, greetings, transfers and escalation procedures before coverage begins. Live agent availability, service-level expectations and operational reporting requirements are agreed with your property before go-live.",
-            },
-          ].map((s) => (
-            <div key={s.step} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-2xl font-light text-ink-muted">{s.step}</p>
-              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 rounded-lg border border-line bg-paper px-6 py-5">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Systems we work in</p>
-          <div className="flex flex-wrap gap-2">
-            {["Cloudbeds", "Mews", "Opera PMS", "Little Hotelier", "Booking.com Extranet", "Guesty", "Hostaway"].map((sys) => (
-              <span key={sys} className="rounded border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-soft">
-                {sys}
-              </span>
-            ))}
-            <span className="rounded border border-dashed border-line px-3 py-1 text-xs text-ink-muted">+ others on request</span>
-          </div>
-          <p className="mt-3 text-xs text-ink-muted">System access and permitted actions are agreed during onboarding. Rate changes and payment processing stay with your team.</p>
-        </div>
-        <div className="mt-4 rounded-lg border border-line bg-surface px-6 py-4">
-          <p className="text-sm text-ink-soft">
-            <span className="font-medium text-ink">On-site responsibility stays with your team.</span>{" "}
-            Urgent safety or security concerns follow your property&apos;s approved emergency procedures. Remote call coverage does not replace emergency services or required on-site action.
-          </p>
-        </div>
-      </Section>
-
-      {/* REPORTING */}
-      <Section surface>
-        <SectionHeading
-          eyebrow="Reporting"
-          title="Operational Performance Reporting and Shift Handovers."
-        />
-        <div className="mt-8 max-w-2xl">
-          <p className="text-sm leading-relaxed text-ink-soft">
-            Every guest interaction is documented, including the purpose of the call, action taken, outcome and required follow-up. Our operational reporting provides visibility into call volumes, reservation inquiries, guest requests, escalations and outstanding actions. Additional performance metrics, including call answer rates, average speed to answer, call abandonment rates and reservation conversion, can be included based on your telephone system and agreed reporting requirements.
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            Structured shift handovers keep your hotel team informed and ensure continuity of guest support.
-          </p>
-        </div>
-      </Section>
-
-      {/* CASE EXAMPLE */}
-      <Section surface>
+      {/* CASE EXAMPLE - REMOVED */}
+      {false && <Section surface>
         <div className="mx-auto max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark mb-4">In Practice</p>
           <h2 className="text-lg font-medium text-ink">How Guest Squad Supports Contactless Properties and Independent Hotels</h2>
@@ -599,82 +763,14 @@ export default function HotelAnsweringServicePage() {
             ))}
           </div>
         </div>
-      </Section>
+      </Section>}
 
-      {/* TESTIMONIALS */}
-      <TestimonialsBlock />
 
-      {/* MID-PAGE CTA */}
-      <div className="bg-ink">
-        <div className="container flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-base font-medium text-paper">Ready to close your coverage gap?</p>
-            <p className="mt-1 text-sm text-paper/60">Tell us about your property and we&apos;ll confirm scope and price in writing.</p>
-          </div>
-          <CoverageReviewButton variant="gold" size="sm" ctaLocation="hotel_answering_mid_cta">
-            Book a Coverage Review
-          </CoverageReviewButton>
-        </div>
-      </div>
-
-      {/* FAQ + STICKY */}
-      <Section surface>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* FAQ */}
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
-            <h2 className="text-2xl font-medium text-ink">Hotel answering service questions, answered.</h2>
-            <div className="mt-6">
-              <FaqAccordion items={FAQS} defaultOpenCount={2} />
-            </div>
-          </div>
-
-          {/* Sticky card */}
-          <div className="rounded-lg border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
-              Discuss the calls your hotel needs covered
-            </h3>
-            <p className="text-sm leading-relaxed text-ink-soft mb-5">
-              The coverage review covers your front-desk hours, your telephone setup, a rough weekly call count, the PMS and inboxes involved, and the actions you want agents to take.
-            </p>
-            <CoverageReviewButton variant="gold" ctaLocation="hotel_faq_cta" className="w-full justify-center">
-              Book a Coverage Review
-            </CoverageReviewButton>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Guides</p>
-              <div className="flex flex-col divide-y divide-line">
-                {[
-                  { label: "What drives the cost of outsourced call coverage", detail: "What coverage costs and what drives the price.", href: "/resources/hotel-answering-service-cost" },
-                  { label: "How an answering service compares with a call center", detail: "Differences in training, property knowledge and cost.", href: "/resources/hotel-answering-service-vs-call-center" },
-                  { label: "Human agents compared with AI voice", detail: "Where each one fits for guest calls.", href: "/resources/hotel-answering-service-vs-ai-voice" },
-                  { label: "When to outsource front desk overflow", detail: "Signs your hotel needs overflow coverage.", href: "/resources/hotel-front-desk-overflow-support" },
-                  { label: "Missed booking calculator", detail: "Estimate what unanswered calls cost you.", href: "/resources/missed-booking-calculator" },
-                ].map((guide) => (
-                  <Link key={guide.href} href={guide.href} className="flex flex-col py-3 hover:opacity-80 transition-opacity">
-                    <p className="text-sm text-gold-dark underline underline-offset-2">{guide.label}</p>
-                    <p className="mt-0.5 text-xs text-ink-soft">{guide.detail}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related services</p>
-              <div className="flex flex-col gap-2">
-                <Link href="/services/after-hours-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">After-hours hotel front desk support</Link>
-                <Link href="/services/reservation-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel reservation support</Link>
-                <Link href="/services/ota-inbox-management" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">OTA inbox management</Link>
-                <Link href="/services/guest-messaging" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel guest messaging</Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
 
       {/* FINAL CTA */}
       <CtaSection
-        title="Discuss the calls your hotel needs covered."
-        description="Book a coverage review and we'll confirm your scope and price in writing."
+        title="Get 24/7 Live Coverage for Your Hotel"
+        description="Get a Coverage Quote and we'll confirm your scope and price in writing."
       />
     </>
   );

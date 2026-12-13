@@ -148,7 +148,7 @@ export function Nav() {
             </RestaurantDiscoveryButton>
           ) : (
             <CoverageReviewButton variant="gold" size="sm" ctaLocation="nav">
-              Book a Coverage Review
+              Get a Coverage Quote
             </CoverageReviewButton>
           )}
         </div>
@@ -204,7 +204,7 @@ export function Nav() {
                 </RestaurantDiscoveryButton>
               ) : (
                 <CoverageReviewButton variant="gold" className="w-full" ctaLocation="nav_mobile">
-                  Book a Coverage Review
+                  Get a Coverage Quote
                 </CoverageReviewButton>
               )}
             </div>

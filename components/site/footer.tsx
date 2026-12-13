@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Linkedin } from "lucide-react";
 import { SERVICES, SITE } from "@/lib/site-data";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
@@ -98,7 +98,7 @@ export function Footer() {
               <li className="leading-relaxed">40 Corbin Ave<br />Bay Shore, NY 11706</li>
               <li>
                 <CoverageReviewButton variant="link" size="sm" className="hover:text-ink p-0 h-auto" ctaLocation="footer">
-                  Book a Coverage Review →
+                  Get a Coverage Quote →
                 </CoverageReviewButton>
               </li>
             </ul>

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { SITE } from "@/lib/site-data";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 
@@ -21,7 +21,7 @@ export function CampaignFooter() {
           </div>
           <div className="flex flex-col gap-4 sm:items-end">
             <CoverageReviewButton variant="gold" size="sm" ctaLocation="campaign_footer">
-              Book a Coverage Review
+              Get a Coverage Quote
             </CoverageReviewButton>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-muted sm:justify-end">
               <a href={`mailto:${SITE.email}`} className="hover:text-ink">{SITE.email}</a>
@@ -32,7 +32,7 @@ export function CampaignFooter() {
           </div>
         </div>
         <p className="mt-8 border-t border-line pt-6 text-xs text-ink-muted">
-          © {new Date().getFullYear()} {SITE.brand}. All rights reserved. Guest operations support, not a replacement for your team.
+          &copy; {new Date().getFullYear()} {SITE.brand}. All rights reserved. Guest operations support, not a replacement for your team.
         </p>
       </div>
     </footer>

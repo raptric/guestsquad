@@ -1,11 +1,11 @@
-﻿import type { ServiceDetailData } from "@/components/site/service-detail";
+import type { ServiceDetailData } from "@/components/site/service-detail";
 
 export const hotelAnsweringServiceData: ServiceDetailData = {
   slug: "hotel-answering-service",
   eyebrow: "Hotel Answering Service",
   title: "Hotel Answering Service for Independent Hotels and Boutique Properties",
   description:
-    "Guest Squad provides human-powered hotel answering services including live guest calls, reservation support, guest messaging, OTA inbox management, late check-in assistance, maintenance escalation and operational reporting. Hospitality-trained agents work within your property's existing systems and approved procedures, with after-hours, overflow or 24/7 coverage.",
+    "Guest Squad provides 24/7 hotel answering services and outsourced virtual front desk support for independent hotels, boutique hotels, motels, inns, bed and breakfasts, and serviced apartments. Hospitality-trained human agents handle live guest calls, direct reservation inquiries, guest messaging, OTA inbox management, late check-in assistance, maintenance escalation and operational reporting. Services operate within existing hotel telephone systems, property management systems and approved procedures, with flexible after-hours, overflow or round-the-clock coverage.",
   schemaAbout: { "@type": "Thing", "name": "Hotel Front Desk Call Coverage" },
   schemaSubjectOf: [
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-cost#article" },
@@ -28,7 +28,7 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
     { "@type": "Organization", "name": "Expedia", "sameAs": "https://en.wikipedia.org/wiki/Expedia_Group" },
     { "@type": "Thing", "name": "Property management system", "sameAs": "https://en.wikipedia.org/wiki/Property_management_system" },
   ],
-  primaryCta: "Book a Coverage Review",
+  primaryCta: "Get a Coverage Quote",
   primaryHref: undefined,
   introHeading: "What is a hotel answering service?",
   answerBlock:
@@ -186,7 +186,7 @@ export const reservationSupportData: ServiceDetailData = {
     { "@type": "Organization", "name": "Expedia" },
     { "@type": "Organization", "name": "Airbnb" },
   ],
-  primaryCta: "Book a Coverage Review",
+  primaryCta: "Get a Coverage Quote",
   primaryHref: undefined,
   introHeading: "What is hotel reservation support?",
   answerBlock:
@@ -264,7 +264,7 @@ export const reservationSupportData: ServiceDetailData = {
     { label: "View Sample Weekly Report", href: "/resources/sample-weekly-report" },
   ],
   ctaTitle: "Close the reservation coverage gap.",
-  ctaDescription: "Book a coverage review and see exactly how Guest Squad would handle your inbound reservation inquiries and guest calls.",
+  ctaDescription: "Get a Coverage Quote and see exactly how Guest Squad would handle your inbound reservation inquiries and guest calls.",
 };
 
 export const guestMessagingData: ServiceDetailData = {
@@ -369,7 +369,7 @@ export const guestMessagingData: ServiceDetailData = {
     { label: "View Sample Weekly Report", href: "/resources/sample-weekly-report" },
   ],
   ctaTitle: "Keep every guest conversation moving.",
-  ctaDescription: "Book a coverage review and see how Guest Squad handles your messaging channels so guests always get a reply.",
+  ctaDescription: "Get a Coverage Quote and see how Guest Squad handles your messaging channels so guests always get a reply.",
 };
 
 export const otaInboxData: ServiceDetailData = {
@@ -477,7 +477,7 @@ export const otaInboxData: ServiceDetailData = {
     { label: "View Sample Weekly Report", href: "/resources/sample-weekly-report" },
   ],
   ctaTitle: "Reply before the guest books somewhere else.",
-  ctaDescription: "Book a coverage review and see how Guest Squad manages your OTA inboxes so no message sits unread.",
+  ctaDescription: "Get a Coverage Quote and see how Guest Squad manages your OTA inboxes so no message sits unread.",
 };
 
 export const afterHoursData: ServiceDetailData = {
@@ -513,7 +513,7 @@ export const afterHoursData: ServiceDetailData = {
     { "@type": "Thing", "name": "Hotel Front Desk" },
     { "@type": "Thing", "name": "Guest Safety Protocol" },
   ],
-  primaryCta: "Book a Coverage Review",
+  primaryCta: "Get a Coverage Quote",
   primaryHref: undefined,
   introHeading: "What is after-hours hotel front desk support?",
   answerBlock:
@@ -592,7 +592,7 @@ export const afterHoursData: ServiceDetailData = {
     { label: "Guest Coverage Gap Assessment", href: "/resources/coverage-gap-assessment" },
   ],
   ctaTitle: "Give guests an answer after your front desk closes.",
-  ctaDescription: "Book a coverage review and see exactly how Guest Squad would handle your overnight calls, messages, and emergency escalations.",
+  ctaDescription: "Get a Coverage Quote and see exactly how Guest Squad would handle your overnight calls, messages, and emergency escalations.",
 };
 
 export const backOfficeData: ServiceDetailData = {
@@ -672,7 +672,7 @@ export const backOfficeData: ServiceDetailData = {
   comparisonSlugs: ["after-hours-hotel-support-checklist", "hotel-answering-service-cost"],
   faqs: [
     { q: "What is a hotel night audit?", a: "A hotel night audit is the day-end accounting process that closes out the business day: posting room charges and taxes to guest folios, balancing the cash drawer, reconciling payments, and producing the daily revenue report. It is typically run between midnight and 6am, which is why it is called a night audit. For hotels that run PMS systems like Opera, Cloudbeds, or Mews, the night audit also triggers automated room rate posting and generates the arrival and departure reports for the next day." },
-    { q: "How much does hotel back office support cost?", a: "Pricing depends on the scope of work: whether it covers night audit only, OTA reconciliation, guest billing support, or all three. It is quote-based and sized to your property's transaction volume and reporting needs. Book a coverage review at /pilot to discuss your specific back-office gaps and get a scoped recommendation." },
+    { q: "How much does hotel back office support cost?", a: "Pricing depends on the scope of work: whether it covers night audit only, OTA reconciliation, guest billing support, or all three. It is quote-based and sized to your property's transaction volume and reporting needs. Get a Coverage Quote at /pilot to discuss your specific back-office gaps and get a scoped recommendation." },
     { q: "How much revenue do hotels typically lose from OTA payout discrepancies?", a: "It varies by OTA mix and booking volume, but properties running several hundred bookings a month through Booking.com, Expedia, and Airbnb frequently find short settlements or missed commission adjustments totalling 1–3% of OTA revenue when rigorous reconciliation is done for the first time. On $50,000 a month in OTA bookings, that is $500–$1,500 going unnoticed every month until a systematic daily process catches it." },
     { q: "Do you replace our accountant or controller?", a: "No. We handle the daily reconciliation legwork: night audit, OTA payout matching, and billing exceptions. Everything is reported into your existing finance team or controller." },
     { q: "What exactly gets reconciled against what?", a: "OTA payout reports from Booking.com, Expedia, and Airbnb are matched against your PMS folios and processor settlements to flag missing, short, or duplicate payments." },
@@ -698,7 +698,7 @@ export const backOfficeData: ServiceDetailData = {
     { label: "View Sample Weekly Report", href: "/resources/sample-weekly-report" },
   ],
   ctaTitle: "Catch revenue leakage before month-end.",
-  ctaDescription: "Book a coverage review and see how Guest Squad's back-office support keeps your OTA payouts, billing, and night audit reconciled daily.",
+  ctaDescription: "Get a Coverage Quote and see how Guest Squad's back-office support keeps your OTA payouts, billing, and night audit reconciled daily.",
 };
 
 export const airbnbSupportData: ServiceDetailData = {
@@ -798,7 +798,7 @@ export const airbnbSupportData: ServiceDetailData = {
     { label: "Download Guest Messaging SOP Template", href: "/resources/guest-messaging-sop" },
   ],
   ctaTitle: "Keep guest replies moving without being on call all night.",
-  ctaDescription: "Book a coverage review and see how Guest Squad covers your Airbnb messages, check-in issues, and guest questions around the clock.",
+  ctaDescription: "Get a Coverage Quote and see how Guest Squad covers your Airbnb messages, check-in issues, and guest questions around the clock.",
 };
 
 export const vacationRentalAnsweringData: ServiceDetailData = {
@@ -903,5 +903,5 @@ export const vacationRentalAnsweringData: ServiceDetailData = {
     { label: "View Sample Weekly Report", href: "/resources/sample-weekly-report" },
   ],
   ctaTitle: "Keep guest replies moving without being on call all night.",
-  ctaDescription: "Book a coverage review and see how Guest Squad covers your Airbnb, Vrbo, and direct-booking guest calls around the clock.",
+  ctaDescription: "Get a Coverage Quote and see how Guest Squad covers your Airbnb, Vrbo, and direct-booking guest calls around the clock.",
 };

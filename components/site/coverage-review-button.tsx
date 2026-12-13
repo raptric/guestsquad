@@ -15,7 +15,7 @@ interface CoverageReviewButtonProps {
 }
 
 export function CoverageReviewButton({
-  children = "Book a Coverage Review",
+  children = "Get a Coverage Quote",
   variant = "gold",
   size = "default",
   className,

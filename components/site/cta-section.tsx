@@ -1,9 +1,9 @@
-﻿import { CoverageReviewButton } from "@/components/site/coverage-review-button";
+import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 
 export function CtaSection({
   title = "Close the coverage gap.",
-  description = "Book a coverage review and see how Guest Squad would cover your reservations, guest messages, OTA inboxes, and after-hours calls.",
-  primaryCta = "Book a Coverage Review",
+  description = "Get a Coverage Quote and see how Guest Squad would cover your reservations, guest messages, OTA inboxes, and after-hours calls.",
+  primaryCta = "Get a Coverage Quote",
   ctaElement,
 }: {
   title?: string;

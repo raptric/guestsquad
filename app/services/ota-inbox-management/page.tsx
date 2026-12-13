@@ -8,9 +8,8 @@ import { CtaSection } from "@/components/site/cta-section";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { serviceSchema, breadcrumbSchema, faqSchema, buildMetadata } from "@/lib/seo";
+import { serviceSchema, breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
-import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { PlatformLogos } from "@/components/site/platform-logos";
 
@@ -24,49 +23,6 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const PATH = "/services/ota-inbox-management";
-
-const FAQS = [
-  {
-    q: "Can I outsource OTA inbox management?",
-    a: "Yes. Guest Squad provides hospitality-trained human agents who manage agreed OTA guest conversations using approved property information and procedures.",
-  },
-  {
-    q: "Which OTA platforms do you support?",
-    a: "Booking.com, Expedia, Airbnb and Vrbo are supported, with additional channels subject to compatible access and agreed workflows.",
-  },
-  {
-    q: "Is 24/7 OTA inbox coverage available?",
-    a: "Yes. Coverage can be arranged around the clock, after hours or during agreed overflow periods.",
-  },
-  {
-    q: "Can I purchase OTA inbox management as a standalone service?",
-    a: "Yes. Standalone OTA inbox coverage and broader hospitality guest operations arrangements are both available.",
-  },
-  {
-    q: "Do I need to change my PMS?",
-    a: "Not necessarily. Guest Squad works within compatible existing systems. Available workflows are confirmed during onboarding.",
-  },
-  {
-    q: "Can agents modify reservations or cancel bookings?",
-    a: "Agents handle authorized reservation requests within agreed policies and system permissions. Exceptions and financial decisions are escalated.",
-  },
-  {
-    q: "Will agents respond under my property's brand?",
-    a: "Yes. Agents follow approved brand communication guidelines, property information and guest policies.",
-  },
-  {
-    q: "Can you manage multiple properties or listings?",
-    a: "Yes. Coverage can be arranged across multiple properties with separate policies and escalation contacts.",
-  },
-  {
-    q: "Can Guest Squad work alongside AI messaging tools?",
-    a: "Yes, where compatible workflows are agreed. Human agents can handle designated conversations and operational exceptions.",
-  },
-  {
-    q: "How much does OTA inbox management cost?",
-    a: "Pricing depends on coverage hours, message workload, supported platforms, property count and operational responsibilities.",
-  },
-];
 
 export default function OtaInboxManagementPage() {
   return (
@@ -108,7 +64,6 @@ export default function OtaInboxManagementPage() {
             { name: "Services", path: "/services" },
             { name: "OTA Inbox Management", path: PATH },
           ]),
-          faqSchema(FAQS),
         ]}
       />
 
@@ -266,29 +221,9 @@ export default function OtaInboxManagementPage() {
         </p>
       </Section>
 
-      {/* SERVICE DEFINITION + CAPABILITIES merged */}
+      {/* CAPABILITIES */}
       <Section surface id="what-is-ota-inbox-management">
-        <SectionHeading
-          eyebrow="The Service"
-          title="Human-Managed OTA Inbox Management"
-        />
-        <div className="mt-5 max-w-2xl space-y-3 text-sm leading-relaxed text-ink-soft">
-          <p>
-            OTA inbox management is the monitoring, answering and coordination of guest conversations received through online travel agencies. Guest Squad provides outsourced OTA inbox management through hospitality-trained human agents who respond on behalf of hotels and vacation rental operators using approved property information, policies and escalation procedures.
-          </p>
-          <p>
-            OTA inbox management focuses on guest communication and operational requests rather than OTA distribution management, which typically covers rates, inventory and channel strategy.
-          </p>
-          <p>
-            OTA inbox management covers guest conversations originating through booking platforms. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
-            <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              guest messaging service
-            </Link>
-            .
-          </p>
-        </div>
-
-        <h2 className="mt-10 text-xl font-medium tracking-tight text-ink md:text-2xl" id="scope">
+        <h2 className="text-xl font-medium tracking-tight text-ink md:text-2xl">
           What Our OTA Inbox Management Service Includes
         </h2>
         <p className="mt-2 text-sm text-ink-soft">From pre-booking inquiries to arrival coordination, in-stay requests and operational escalations.</p>
@@ -354,7 +289,7 @@ export default function OtaInboxManagementPage() {
               We Work Within Your Existing OTA and PMS Systems
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              Guest Squad is a managed human service, not another messaging software platform. Our agents operate within authorized OTA extranets, compatible property management systems and existing unified guest inboxes. Your property does not necessarily need to change its software.
+              Guest Squad is a managed human service, not another messaging software platform. Our agents operate within authorized OTA extranets, compatible property management systems and existing unified guest inboxes. Your property does not necessarily need to change its software. OTA inbox management focuses on guest communication and operational requests rather than OTA distribution management, which typically covers rates, inventory and channel strategy.
             </p>
             <ul className="mt-6 flex flex-col gap-5">
               {[
@@ -369,6 +304,17 @@ export default function OtaInboxManagementPage() {
                 {
                   label: "Unified guest messaging inboxes",
                   body: "Agents can work within compatible existing centralized inboxes.",
+                },
+                {
+                  label: "Guest messaging channels",
+                  body: (
+                    <>
+                      OTA inbox management covers guest conversations through booking platforms. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
+                      <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                        guest messaging service →
+                      </Link>
+                    </>
+                  ),
                 },
                 {
                   label: "AI-assisted workflows",
@@ -668,16 +614,6 @@ export default function OtaInboxManagementPage() {
               ))}
             </ul>
           </div>
-        </div>
-      </Section>
-
-      {/* FAQ */}
-      <Section surface id="faq">
-        <SectionHeading
-          title="Frequently Asked Questions About OTA Inbox Management"
-        />
-        <div className="mt-8 max-w-3xl">
-          <FaqAccordion items={FAQS} defaultOpenCount={1} />
         </div>
       </Section>
 

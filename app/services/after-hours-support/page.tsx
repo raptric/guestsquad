@@ -657,7 +657,7 @@ export default function AfterHoursSupportPage() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <div className="rounded-lg border border-line bg-surface p-7">
+            <div className="rounded-lg border border-line bg-paper p-7">
               <h3 className="mb-3 text-sm font-semibold text-ink">What Shapes Your Pricing</h3>
               <ul className="flex flex-col gap-2.5">
                 {[
@@ -674,7 +674,7 @@ export default function AfterHoursSupportPage() {
               </ul>
             </div>
 
-            <div id="guides" className="rounded-lg border border-line bg-surface p-7">
+            <div id="guides" className="rounded-lg border border-line bg-paper p-7">
               <h3 className="mb-4 text-sm font-semibold text-ink">Getting Started</h3>
               <div className="flex flex-col divide-y divide-line">
                 {[

@@ -12,6 +12,8 @@ import { ServicePageViewTracker } from "@/components/site/service-page-view-trac
 import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
+export const dynamic = "force-dynamic";
+
 const PAGE_TITLE = "Vacation Rental Answering Service | 24/7 Guest Calls";
 
 export const metadata: Metadata = {
@@ -69,6 +71,10 @@ const FAQS = [
     q: "What happens with booking disputes or refund requests?",
     a: "They are flagged to you with full context. Guest Squad does not negotiate disputes, approve refunds or represent the host in OTA resolution.",
   },
+  {
+    q: "How much does a vacation rental answering service cost?",
+    a: "Pricing depends on your listing count, coverage hours, communication volume, operational responsibilities and staffing requirements. Guest Squad provides a written coverage proposal based on your agreed service scope.",
+  },
 ];
 
 const WORKFLOWS = [
@@ -121,21 +127,39 @@ export default function VacationRentalAnsweringServicePage() {
             "@type": "Service",
             "@id": `${SITE.url}${PATH}#service`,
             name: "Vacation Rental Answering Service",
-            serviceType: "Vacation Rental Answering Service",
+            alternateName: [
+              "Vacation Rental Call Center",
+              "Short-Term Rental Answering Service",
+              "STR Guest Support Service",
+            ],
+            serviceType: "Managed Vacation Rental Guest Support",
+            category: "Hospitality Business Process Outsourcing",
             description:
-              "Guest Squad provides a vacation rental answering service including guest call handling, Airbnb and Vrbo message management, pre-arrival communication, late check-in assistance, lockout support and in-stay issue resolution. Agents work from listing-specific briefs across your portfolio.",
-            dateModified: "2026-12-04",
+              "Guest Squad provides managed vacation rental answering services and outsourced guest support operations for vacation rental management companies, short-term rental operators and hosts. Hospitality-trained agents handle guest calls, reservation inquiries, OTA messages, access assistance, maintenance coordination and operational handovers using approved property-specific procedures.",
             url: `${SITE.url}${PATH}`,
             provider: { "@id": `${SITE.url}/#organization` },
             areaServed: "Worldwide",
             audience: [
-              { "@type": "Audience", audienceType: "Short-Term Rental Operator" },
+              { "@type": "BusinessAudience", audienceType: "Vacation Rental Management Company" },
+              { "@type": "BusinessAudience", audienceType: "Short-Term Rental Operator" },
               { "@type": "Audience", audienceType: "Airbnb Host" },
               { "@type": "Audience", audienceType: "Vrbo Host" },
-              { "@type": "Audience", audienceType: "Vacation Rental Property Manager" },
+              { "@type": "Audience", audienceType: "Independent Vacation Rental Host" },
             ],
+            hoursAvailable: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+              opens: "00:00",
+              closes: "23:59",
+            },
+            availableChannel: {
+              "@type": "ServiceChannel",
+              serviceUrl: `${SITE.url}/contact`,
+              availableLanguage: { "@type": "Language", name: "English" },
+            },
+            mainEntityOfPage: { "@id": `${SITE.url}${PATH}#webpage` },
             subjectOf: [
-              { "@id": "https://guestsquad.com/resources/hotel-answering-service-vs-ai-voice#article" },
+              { "@id": `${SITE.url}/resources/hotel-answering-service-vs-ai-voice#article` },
             ],
           },
           {
@@ -147,6 +171,7 @@ export default function VacationRentalAnsweringServicePage() {
             description:
               "Vacation rental answering service: trained agents cover guest calls, Airbnb and Vrbo messages, late check-ins and lockouts, scoped to your listings.",
             inLanguage: "en",
+            dateModified: "2026-12-14",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -181,26 +206,33 @@ export default function VacationRentalAnsweringServicePage() {
         <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Premium Vacation Rental Call Center
+              Managed Vacation Rental Guest Operations
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
               Vacation Rental Answering Service: 24/7 Guest Support
             </h1>
             <p className="mt-5 max-w-lg text-base font-medium leading-snug text-ink">
-              Guest Support Operations for STR operators: live guest calls and agreed messaging channels covered after hours, on overflow or 24/7, listing by listing.
+              Guest Squad provides a managed vacation rental call center and live guest support service for vacation rental management companies, short-term rental operators and hosts.
             </p>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-              Guest Squad is a vacation rental answering service. Trained people answer your guests&apos; phone calls and your Airbnb, Vrbo and other agreed messages, including after hours and overnight, using a brief written for each listing.
+              Our hospitality-trained agents handle guest calls, reservation inquiries, Airbnb and Vrbo messages, access assistance and operational coordination across your listings, using your existing systems and property-specific procedures.
             </p>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
-              Late check-ins, lockouts, failed keypad codes, Wi-Fi problems and noise complaints are the calls we are set up for. Anything that needs you goes to your designated contact through the escalation process we agree.
-            </p>
-            <p className="mt-3 text-sm text-ink-muted">
-              For Airbnb hosts, Vrbo hosts, short-term rental operators and vacation rental property managers.
-            </p>
+            <ul className="mt-4 flex flex-col gap-2">
+              {[
+                "24/7 live guest calls and messaging",
+                "After-hours, overflow and dedicated coverage",
+                "Access, maintenance and turnover coordination",
+                "Managed guest operations across multiple properties",
+              ].map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                  {b}
+                </li>
+              ))}
+            </ul>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CoverageReviewButton variant="gold" size="lg" ctaLocation="vras_hero">
-                Book a Coverage Review
+                Get a Coverage Quote
               </CoverageReviewButton>
               <a
                 href="#how-it-works"
@@ -209,11 +241,12 @@ export default function VacationRentalAnsweringServicePage() {
                 See How It Works
               </a>
             </div>
+            <p className="mt-5 text-sm text-ink-muted">Your properties. Your brand. Your dedicated guest team.</p>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line">
             <Image
-              src="/vacation-rental-interior.webp"
-              alt="Bright vacation rental living room with natural light and plants"
+              src="/images/vacation-rental-answering-hero.webp"
+              alt="Hospitality-trained guest support team providing vacation rental answering services across multiple properties."
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -223,44 +256,131 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </section>
 
-      {/* 3. AFTER-HOURS CALLS */}
+      {/* 2. REASSURANCE STRIP */}
+      <div className="border-b border-white/10 bg-ink">
+        <div className="container grid grid-cols-2 gap-px md:grid-cols-4">
+          {[
+            { title: "Hospitality-Trained Agents", body: "Guest support teams trained on your listings, house rules and operating procedures." },
+            { title: "Listing-Specific Operations", body: "Property-specific access instructions, guest information and escalation contacts." },
+            { title: "Flexible Managed Coverage", body: "24/7, after-hours, overflow and dedicated guest services arrangements." },
+            { title: "Operational Accountability", body: "Documented interactions, issue tracking and agreed escalation procedures." },
+          ].map((p) => (
+            <div key={p.title} className="flex flex-col gap-1.5 px-6 py-7">
+              <p className="text-xs font-semibold text-paper flex items-center gap-2">
+                <span className="h-1 w-1 rounded-full bg-gold-dark shrink-0" />
+                {p.title}
+              </p>
+              <p className="text-xs leading-relaxed text-paper/55">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. SUPPORTED PLATFORMS */}
+      <div className="border-b border-line bg-paper">
+        <div className="container py-9">
+          <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12 md:items-start">
+            <div className="md:pt-0.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Channels and platforms we cover</p>
+              <h2 className="text-base font-semibold leading-snug text-ink">Supported Vacation Rental Systems and Channels</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                Our guest support teams work within compatible vacation rental management systems, booking platforms and communication channels without requiring you to replace your existing technology.
+              </p>
+              <p className="mt-3 text-xs text-ink-muted">System compatibility, access permissions and supported workflows are confirmed during onboarding.</p>
+            </div>
+            <div className="flex flex-col gap-4">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Property management systems</p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { name: "Guesty", ico: "/images/platforms/guesty.ico" },
+                    { name: "Hostaway", ico: "/images/platforms/hostaway.ico" },
+                    { name: "OwnerRez", ico: "/images/platforms/ownerrez.ico" },
+                    { name: "iGMS", ico: "/images/platforms/igms.ico" },
+                    { name: "Hospitable", ico: null },
+                    { name: "Lodgify", ico: null },
+                    { name: "Hostfully", ico: null },
+                  ].map((p) => (
+                    <span key={p.name} className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
+                      {p.ico && <img src={p.ico} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />}
+                      {p.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="border-t border-line/40" />
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">OTA platforms</p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { name: "Airbnb", ico: "/images/platforms/airbnb.png" },
+                    { name: "Vrbo", ico: "/images/platforms/vrbo.ico" },
+                    { name: "Booking.com", ico: "/images/platforms/booking-com.svg" },
+                    { name: "Expedia", ico: "/images/platforms/expedia.ico" },
+                    { name: "Turno", ico: null },
+                  ].map((p) => (
+                    <span key={p.name} className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
+                      {p.ico && <img src={p.ico} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />}
+                      {p.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="border-t border-line/40" />
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Guest communication channels</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {["Phone", "SMS", "Email", "WhatsApp", "Live chat"].map((ch) => (
+                    <span key={ch} className="text-sm text-ink-soft opacity-60">{ch}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. AFTER-HOURS CALLS */}
       <Section id="after-hours-calls">
         <SectionHeading
           eyebrow="After-Hours Support"
           title="After-hours calls that can't wait until morning."
         />
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Guests call when they are locked out or running late, and you shouldn&apos;t have to be the one picking up at 11pm. A voicemail and a morning callback can turn into a bad review. This is how vacation rental after-hours support works for common situations.
+          Vacation rental after-hours support helps property managers maintain reliable guest coverage when their daytime teams are unavailable. Late arrivals, lockouts, maintenance problems and urgent guest requests require more than voicemail or a next-morning callback.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Guest Squad agents respond using the approved procedures for each listing, providing remote assistance and coordinating local escalation when required.
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              label: "Late check-in",
+              label: "Late Check-In",
               body: "The agent confirms the new arrival time, checks the check-in method for that listing and tells the cleaner or you if timing affects the stay.",
             },
             {
-              label: "Lockout",
+              label: "Lockouts and Access Assistance",
               body: "The agent walks the guest through the access steps for that listing and the alternatives you approved. If it is not resolved, they contact your local contact.",
             },
             {
-              label: "Wi-Fi and access details",
+              label: "Wi-Fi and Property Information",
               body: "Router reset steps, door codes, gate and parking details, answered from the listing brief.",
             },
             {
-              label: "Noise complaints",
+              label: "Noise Complaints",
               body: "The agent logs the complaint and follows your house rules. If it repeats, they alert you.",
             },
             {
-              label: "Emergencies",
-              body: "Water leaks, no heat, smoke alarms and safety concerns are escalated to you and, where needed, to emergency services. The guest is updated through the agreed process.",
+              label: "Maintenance and Safety Emergencies",
+              body: "Water leaks, no heat, smoke alarms and safety concerns are escalated without delay. Urgent safety concerns follow appropriate emergency procedures and are not held for routine troubleshooting. The guest is updated through the agreed process.",
             },
             {
-              label: "Turnover pressure",
+              label: "Turnover Coordination",
               body: "Late checkouts and early check-in requests go to the cleaner or turnover team per your procedure.",
             },
           ].map((item) => (
             <div key={item.label} className="rounded-lg border border-line bg-paper p-5">
-              <p className="text-sm font-semibold text-ink">{item.label}</p>
+              <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
             </div>
           ))}
@@ -268,89 +388,137 @@ export default function VacationRentalAnsweringServicePage() {
         <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-4">
           <p className="text-sm text-ink-soft">
             <span className="font-medium text-ink">How escalation works.</span>{" "}
-            Agents guide guests through approved access and troubleshooting steps. When an issue needs local action, they contact your designated person and update the guest through the agreed escalation process. For each listing we agree who is called first, who is called second and how long we wait before moving on. Each call we handle is logged and appears in your handover notes.
+            Agents guide guests through approved access and troubleshooting steps. When an issue needs local action, they contact your designated person and update the guest through the agreed escalation process. For each listing we agree who is called first, who is called second and how long we wait before moving on.
+          </p>
+          <p className="mt-2 text-sm text-ink-soft">
+            Our team records the issue, actions taken, escalation contact, acknowledgment status and outstanding follow-up according to your approved procedures. For issues requiring local intervention, we coordinate with your designated contacts rather than replacing your on-site maintenance or emergency response providers.
           </p>
         </div>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-4">
           <CoverageReviewButton variant="gold" ctaLocation="vras_afterhours_cta">
-            Book a Coverage Review
+            Get a Coverage Quote
           </CoverageReviewButton>
+          <Link href="/services/after-hours-support" className="inline-flex items-center text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
+            After-Hours Support →
+          </Link>
         </div>
       </Section>
 
-      {/* 4. COVERAGE */}
+      {/* 5. COVERAGE */}
       <Section surface id="coverage">
         <SectionHeading
           eyebrow="Coverage Options"
           title="After-hours, overflow or 24/7."
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              label: "After-hours",
-              body: "We answer calls and agreed messages outside the hours you are available. For hosts who work days but cannot be on call at night.",
+              label: "After-Hours Vacation Rental Support",
+              body: "We handle agreed guest calls and messages outside your team's normal operating hours, including evenings, overnight periods, weekends and holidays.",
+              link: null,
             },
             {
-              label: "Overflow",
-              body: "You answer first. Calls you do not pick up are forwarded to Guest Squad, and agreed inboxes are monitored by us.",
+              label: "Vacation Rental Overflow Call Center",
+              body: "Extend your existing guest services operation during busy periods. Guest Squad handles forwarded calls and agreed messaging workloads when your internal team is unavailable or at capacity.",
+              link: null,
             },
             {
-              label: "24/7 coverage",
-              body: "Coverage runs across all hours and days for the listings and channels in scope. Included in the starting plan, subject to scope confirmation.",
+              label: "24/7 Guest Support",
+              body: "Maintain continuous coverage across agreed listings, communication channels and operational workflows throughout the day and night.",
+              link: null,
+            },
+            {
+              label: "Dedicated Guest Services Teams",
+              body: "Establish a dedicated team trained on your portfolio, systems, brand requirements and property-specific procedures, with staffing aligned to your operational workload.",
+              link: { href: "/services/dedicated-staffing", label: "Dedicated Staffing →" },
             },
           ].map((opt) => (
             <div key={opt.label} className="rounded-lg border border-line bg-paper px-5 py-5">
-              <p className="text-sm font-semibold text-ink">{opt.label}</p>
+              <h3 className="text-sm font-semibold text-ink">{opt.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
+              {opt.link && (
+                <Link href={opt.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {opt.link.label}
+                </Link>
+              )}
             </div>
           ))}
         </div>
         <p className="mt-5 text-sm text-ink-soft">
+          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.
+        </p>
+        <p className="mt-3 text-sm text-ink-soft">
           <span className="font-medium text-ink">Phone calls and inboxes work differently.</span>{" "}
           For calls, you set up forwarding from your listing number to ours. For messages, we get access to the inboxes you agree — Airbnb, Vrbo or your PMS — and monitor and reply there. Forwarding and inbox access are set up and tested separately for each listing. 24/7 availability does not mean unlimited handling; coverage hours, channels and workload allowances are confirmed during scoping.
         </p>
       </Section>
 
-      {/* 5. CAPABILITIES */}
+      {/* 6. CAPABILITIES */}
       <Section id="capabilities">
         <SectionHeading
           eyebrow="What We Handle"
           title="Guest calls, OTA inboxes and messages across your listings."
-          description="Each capability is scoped to your listings' channels, approved information and agreed procedures. You can use some or all."
         />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Guest Squad supports the agreed guest communication and operational workload across your vacation rental portfolio, from booking inquiries and pre-arrival communication to in-stay assistance and departure coordination. Each capability is configured around your listings, supported systems, operating procedures and approved permissions.
+        </p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              label: "Guest calls",
-              body: "Live phone answering for arrivals, access, in-stay problems and emergencies. If you need an Airbnb answering service for guest calls, this is it.",
+              label: "Live Vacation Rental Phone Answering",
+              body: "Handle guest calls, arrival questions, access issues, reservation inquiries and operational requests under your property management company's brand.",
               href: null,
               linkLabel: null,
             },
             {
-              label: "Airbnb and Vrbo threads",
-              body: "For messaging, response rate and Superhost standards.",
+              label: "Airbnb and Vrbo Guest Support",
+              body: "Respond to reservation-related messages, guest questions, arrival instructions and in-stay requests through agreed platform workflows.",
               href: "/services/airbnb-guest-support",
-              linkLabel: "Airbnb guest services",
+              linkLabel: "Airbnb guest services →",
             },
             {
-              label: "Inboxes across channels",
-              body: "Inquiry replies, house-rule questions and pre-arrival messages.",
+              label: "OTA Inbox Management",
+              body: "Monitor and respond to guest communications across supported booking platforms and property management inboxes.",
               href: "/services/ota-inbox-management",
-              linkLabel: "OTA inbox management",
+              linkLabel: "OTA inbox management →",
             },
             {
-              label: "In-stay questions",
-              body: "Arrival instructions and listing-specific conversations through your approved channels.",
+              label: "Direct Guest Messaging",
+              body: "Handle agreed SMS, WhatsApp, email and live chat conversations using property-specific information and approved communication procedures.",
               href: "/services/guest-messaging",
-              linkLabel: "Guest messaging service",
+              linkLabel: "Guest messaging service →",
+            },
+            {
+              label: "Reservation Support",
+              body: "Handle booking inquiries, approved availability and rate information, authorized reservations and permitted booking changes within supported systems.",
+              href: "/services/reservation-support",
+              linkLabel: "Reservation support →",
+            },
+            {
+              label: "Pre-Arrival and In-Stay Assistance",
+              body: "Provide approved check-in instructions, arrival information, property guidance and assistance throughout the guest's stay.",
+              href: null,
+              linkLabel: null,
+            },
+            {
+              label: "Maintenance and Vendor Coordination",
+              body: "Document guest-reported maintenance issues, contact designated vendors or local teams, track acknowledgments and provide approved guest updates.",
+              href: null,
+              linkLabel: null,
+            },
+            {
+              label: "Turnover and Back Office Coordination",
+              body: "Support cleaner communication, turnover requests, operational records, handovers and agreed administrative workflows.",
+              href: "/services/back-office-operations",
+              linkLabel: "Back office operations →",
             },
           ].map((item) => (
             <div key={item.label} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-sm font-semibold text-ink">{item.label}</p>
+              <h3 className="text-sm font-semibold text-ink">{item.label}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
               {item.href && (
                 <Link href={item.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {item.linkLabel} →
+                  {item.linkLabel}
                 </Link>
               )}
             </div>
@@ -361,7 +529,7 @@ export default function VacationRentalAnsweringServicePage() {
         </p>
       </Section>
 
-      {/* 6. WORKFLOWS */}
+      {/* 7. WORKFLOWS */}
       <Section surface id="workflows">
         <SectionHeading
           eyebrow="STR Workflows"
@@ -371,7 +539,7 @@ export default function VacationRentalAnsweringServicePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WORKFLOWS.map((w) => (
             <div key={w.label} className="flex flex-col rounded-lg border border-line bg-paper p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">{w.label}</p>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">{w.label}</h3>
               <div className="mt-4 flex flex-col gap-3 grow">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted mb-1">Trigger</p>
@@ -391,27 +559,81 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </Section>
 
-      {/* 7. PRICING */}
-      <Section id="pricing">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
-          {/* Left: price card */}
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
-            <h2 className="mt-3 text-2xl font-medium text-ink">Guest Support Priced to Your Listings and Volume.</h2>
+      {/* 8. MULTI-PROPERTY PORTFOLIO */}
+      <Section id="portfolio-operations">
+        <div className="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">One Team. Multiple Properties.</p>
+            <h2 className="text-2xl font-medium text-ink">Managed Guest Operations Across Your Vacation Rental Portfolio</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Coverage for short-term rental operators is built around your listing count, the platforms your guests use and the communication volume your team currently handles.
+              Managing guest communications across multiple vacation rentals requires more than a shared telephone number or inbox. Guest Squad centralizes your agreed guest support workload while preserving the individual operating requirements of each property.
             </p>
-            <div className="mt-5 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted mb-3">What&apos;s included</p>
+            <div className="mt-6 flex flex-col gap-4">
+              {[
+                { title: "Listing-Specific Knowledge", body: "Agents work from approved property briefs covering house rules, amenities, check-in procedures, access instructions and local escalation contacts." },
+                { title: "Centralized Guest Communications", body: "Manage agreed calls and messages across participating listings through one coordinated guest support operation." },
+                { title: "Multi-Brand and Multi-Location Support", body: "Support properties operating under different brands, locations, time zones and property-specific procedures, subject to agreed coverage and training." },
+                { title: "Local Vendor and Maintenance Coordination", body: "Work with your existing cleaning teams, maintenance providers, property managers and local contacts using approved escalation procedures." },
+                { title: "Scalable Portfolio Coverage", body: "Start with selected listings, channels or coverage periods and expand as your portfolio and guest communication requirements evolve." },
+              ].map((item) => (
+                <div key={item.title}>
+                  <p className="text-sm font-semibold text-ink">{item.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-ink-soft">
+              Your organization retains control of property policies, commercial decisions and local service providers while Guest Squad manages the agreed guest operations workload.
+            </p>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line">
+            <Image
+              src="/images/vacation-rental-portfolio-operations.webp"
+              alt="Vacation rental guest operations specialist coordinating communications across a multi-property portfolio."
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* 9. HUMAN SUPPORT & GOVERNANCE */}
+      <Section surface id="human-judgement">
+        <div className="grid gap-10 md:grid-cols-2 md:items-start">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Operational Governance</p>
+            <h2 className="text-2xl font-medium text-ink">Hospitality-Trained Agents and Operational Accountability</h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Guest Squad combines trained human agents, property-specific operational knowledge and agreed procedures to support guest communications and operational decisions across your vacation rental portfolio. Our agents work within defined permissions and escalation boundaries rather than relying solely on generic scripts.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Guest Squad can work alongside your existing automated guest messaging and AI answering tools, handling agreed operational exceptions and guest conversations requiring human judgment.{" "}
+              <Link href="/services/ai-human-escalation" className="text-gold-dark underline underline-offset-2 hover:text-gold">AI-human escalation →</Link>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              Read more in{" "}
+              <Link href="/resources/hotel-answering-service-vs-ai-voice" className="text-gold-dark underline underline-offset-2 hover:text-gold">human agents vs AI voice</Link>.
+            </p>
+            <div className="mt-5 rounded-lg border border-line bg-paper p-5">
+              <h3 className="text-sm font-semibold text-ink mb-3">Quality Assurance</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                Service delivery is supported by agreed response objectives, interaction reviews, property-specific training, escalation procedures and management reporting. Property instructions are maintained through an agreed update process.
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-5">
+            <div className="rounded-lg border border-line bg-paper p-6">
+              <h3 className="text-sm font-semibold text-ink mb-3">Handled by Guest Squad</h3>
               <ul className="flex flex-col gap-2">
                 {[
-                  "Live phone answering during agreed coverage hours (24/7 available)",
-                  "OTA message handling (Airbnb, Vrbo and agreed channels)",
-                  "Guest inquiry responses using your house rules",
-                  "Arrival and access assistance",
-                  "Cleaner and maintenance communication",
-                  "Escalation to your designated contact",
-                  "Activity summary",
+                  "Guest calls and approved messaging",
+                  "Listing information and arrival guidance",
+                  "Approved access troubleshooting",
+                  "Authorized booking and reservation workflows",
+                  "Cleaner and maintenance coordination",
+                  "Issue documentation and follow-up",
+                  "Agreed guest updates and operational handovers",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
@@ -420,54 +642,30 @@ export default function VacationRentalAnsweringServicePage() {
                 ))}
               </ul>
             </div>
-            <div className="mt-5 border-t border-line pt-4">
-              <p className="text-xs text-ink-muted">Month-to-month · 30 days&apos; notice</p>
-            </div>
-          </div>
-
-          {/* Right: what determines price + CTA */}
-          <div className="flex flex-col gap-6">
-            <div className="rounded-lg border border-line bg-surface p-7">
-              <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
-              <ul className="flex flex-col gap-2.5">
+            <div className="rounded-lg border border-line bg-paper p-6">
+              <h3 className="text-sm font-semibold text-ink mb-3">Retained by your organization</h3>
+              <ul className="flex flex-col gap-2">
                 {[
-                  "Number of listings",
-                  "Channels covered — phone, Airbnb, Vrbo, other",
-                  "Call and message volume",
-                  "Tasks included in the agreed scope",
+                  "Pricing strategy and discretionary discounts",
+                  "Refund and compensation approvals",
+                  "Booking disputes and OTA resolutions",
+                  "Exceptions to house rules and booking policies",
+                  "Unapproved vendor expenditure",
+                  "On-site service delivery",
+                  "Legal and commercial decisions",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/40" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-paper p-7">
-              <p className="text-sm font-semibold text-ink mb-2">Start With a Pilot.</p>
-              <p className="text-sm text-ink-soft mb-5">Tell us your property, coverage hours and what you need managed. We&apos;ll agree the scope and send a written proposal before anything begins.</p>
-              <CoverageReviewButton variant="gold" ctaLocation="vras_price_cta" className="w-full justify-center">
-                Pilot Guest Support
-              </CoverageReviewButton>
-              <p className="mt-4 text-xs text-ink-muted">✓ Written proposal before onboarding · ✓ Month-to-month · ✓ No obligation to continue</p>
-            </div>
           </div>
         </div>
       </Section>
 
-      {/* 8. TRAINED PEOPLE */}
-      <Section surface id="human-judgement">
-        <div className="max-w-2xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Trained People</p>
-          <h2 className="text-2xl font-medium text-ink">Trained people using your brief.</h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            Guest Squad agents are trained people who follow your brief and use judgement within it — such as when a noise complaint needs your attention or when to contact you overnight. If you are comparing AI voice tools, check how they handle upset guests, access problems and escalation. Read more in{" "}
-            <Link href="/resources/hotel-answering-service-vs-ai-voice" className="text-gold-dark underline underline-offset-2 hover:text-gold">human vs AI answering</Link>.
-          </p>
-        </div>
-      </Section>
-
-      {/* 9. HOW IT WORKS */}
+      {/* 10. HOW IT WORKS */}
       <Section id="how-it-works">
         <SectionHeading
           eyebrow="How It Works"
@@ -477,18 +675,18 @@ export default function VacationRentalAnsweringServicePage() {
           {[
             {
               step: "01",
-              title: "Listing review",
-              body: "We document each listing: check-in method, house rules, access procedures, local contacts, cleaner details and the channels guests use.",
+              title: "Listing Review",
+              body: "Document each participating property's check-in method, house rules, access procedures, local contacts, cleaner details and communication channels.",
             },
             {
               step: "02",
-              title: "Channel access and permissions",
-              body: "We set up call forwarding and agree inbox access. We agree what agents can send, what needs your approval and how escalations are routed per listing.",
+              title: "Channel Access and Permissions",
+              body: "Configure agreed telephone routing, inbox access and system permissions. Confirm approved actions, escalation boundaries and property-specific operating procedures.",
             },
             {
               step: "03",
-              title: "Go-live",
-              body: "We test call routing, message routing, access procedures and handover flows. Coverage starts once your brief, system access and escalation contacts are agreed.",
+              title: "Go-Live",
+              body: "Train agents, test communication routing, validate access procedures and confirm escalation and handover workflows before live coverage begins.",
             },
           ].map((s) => (
             <div key={s.step} className="rounded-lg border border-line bg-paper p-6">
@@ -498,39 +696,144 @@ export default function VacationRentalAnsweringServicePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 rounded-lg border border-line bg-paper px-6 py-5">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Systems we work in</p>
-          <div className="flex flex-wrap gap-2">
-            {["Guesty", "Hostaway", "Lodgify", "Hostfully", "Hospitable", "OwnerRez", "iGMS", "Turno", "Airbnb", "Vrbo"].map((sys) => (
-              <span key={sys} className="rounded border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-soft">
-                {sys}
-              </span>
-            ))}
-            <span className="rounded border border-dashed border-line px-3 py-1 text-xs text-ink-muted">+ others on request</span>
+        <p className="mt-5 text-sm text-ink-soft">
+          Coverage can begin with selected listings or operating periods before expanding to additional properties and workflows.
+        </p>
+      </Section>
+
+      {/* 11. REPORTING */}
+      <Section surface id="reporting">
+        <div className="grid gap-10 md:grid-cols-2 md:items-start">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Reporting</p>
+            <h2 className="text-2xl font-medium text-ink">Listing-Level and Portfolio-Wide Guest Support Reporting</h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Maintain visibility into guest communications, operational issues and service activity across participating vacation rentals through agreed reporting, interaction records and handover procedures.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {[
+                { n: "01", title: "Handled", body: "Agents respond using the appropriate listing information and agreed operational permissions." },
+                { n: "02", title: "Logged", body: "Record the listing, communication channel, issue, action taken, outcome and outstanding items." },
+                { n: "03", title: "Handover Notes", body: "Per-listing handover information, including unresolved issues, designated contacts and required follow-up." },
+                { n: "04", title: "Activity and Portfolio Reports", body: "Where data is available: call volumes, messages handled, issue categories, escalations and agreed service performance indicators." },
+              ].map((s) => (
+                <div key={s.n} className="rounded-lg border border-line bg-paper p-5">
+                  <p className="text-2xl font-light text-ink-muted">{s.n}</p>
+                  <p className="mt-3 text-sm font-semibold text-ink">{s.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 overflow-x-auto rounded-lg border border-line">
+              <table className="w-full text-sm">
+                <caption className="border-b border-line bg-surface px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                  Illustrative Guest Support Activity Report
+                </caption>
+                <thead className="bg-surface text-left text-xs text-ink-muted">
+                  <tr>
+                    <th scope="col" className="px-5 py-3 font-semibold">Property</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-right">Calls</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-right">Messages</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-right">Escalations</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-right">Open items</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line bg-paper">
+                  {[
+                    { p: "Listing A", calls: 24, msg: 86, esc: 3, open: 1 },
+                    { p: "Listing B", calls: 18, msg: 64, esc: 2, open: 0 },
+                    { p: "Listing C", calls: 12, msg: 42, esc: 1, open: 1 },
+                    { p: "Listing D", calls: 16, msg: 58, esc: 2, open: 0 },
+                  ].map((r) => (
+                    <tr key={r.p}>
+                      <td className="px-5 py-3 text-ink">{r.p}</td>
+                      <td className="px-5 py-3 text-right text-ink-soft">{r.calls}</td>
+                      <td className="px-5 py-3 text-right text-ink-soft">{r.msg}</td>
+                      <td className="px-5 py-3 text-right text-ink-soft">{r.esc}</td>
+                      <td className="px-5 py-3 text-right text-ink-soft">{r.open}</td>
+                    </tr>
+                  ))}
+                  <tr className="font-semibold">
+                    <td className="px-5 py-3 text-ink">Portfolio total</td>
+                    <td className="px-5 py-3 text-right text-ink">70</td>
+                    <td className="px-5 py-3 text-right text-ink">250</td>
+                    <td className="px-5 py-3 text-right text-ink">8</td>
+                    <td className="px-5 py-3 text-right text-ink">2</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className="border-t border-line px-5 py-3 text-xs text-ink-muted">
+                Illustrative reporting example using fictional data. Not actual client performance or guaranteed results. Available metrics and reporting frequency depend on the agreed service scope and system access.
+              </p>
+            </div>
           </div>
-          <p className="mt-3 text-xs text-ink-muted">Access is confirmed per listing during setup. Booking disputes, refunds and OTA resolutions stay with the operator.</p>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line md:sticky md:top-8">
+            <Image
+              src="/images/vacation-rental-reporting.webp"
+              alt="Hospitality operations team reviewing vacation rental guest communications and property-level service reports."
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </Section>
 
-      {/* 10. REPORTING */}
-      <Section surface id="reporting">
-        <SectionHeading
-          eyebrow="Reporting"
-          title="What you get back."
-        />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { n: "01", title: "Handled", body: "The agent acts using the correct listing brief and agreed permissions." },
-            { n: "02", title: "Logged", body: "Listing, channel, action taken, outcome, escalation contact and open items are recorded." },
-            { n: "03", title: "Handover notes", body: "Per-listing notes reach you at the agreed time, with open items flagged." },
-            { n: "04", title: "Activity reports", body: "Calls and messages handled, access issues and escalations per listing." },
-          ].map((s) => (
-            <div key={s.n} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-2xl font-light text-ink-muted">{s.n}</p>
-              <p className="mt-3 text-sm font-semibold text-ink">{s.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+      {/* 12. PRICING */}
+      <Section id="pricing">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="rounded-lg border border-line bg-paper p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Portfolio-Based Pricing</p>
+            <h2 className="mt-3 text-2xl font-medium text-ink">Vacation Rental Answering Service Pricing</h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Guest Squad structures vacation rental answering service and managed guest support pricing around your portfolio, coverage requirements, communication volume and operational responsibilities.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              Whether you require after-hours guest calls, full 24/7 coverage or a dedicated guest operations team, we provide a written proposal confirming your agreed scope and pricing before onboarding.
+            </p>
+            <div className="mt-5 border-t border-line pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted mb-3">Commercial benefits</p>
+              <ul className="flex flex-col gap-2">
+                {[
+                  "Coverage aligned to your operational workload",
+                  "Flexible arrangements for growing portfolios",
+                  "Defined service responsibilities",
+                  "Written scope and pricing before onboarding",
+                  "No requirement to replace compatible existing systems",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+            <div className="mt-5 border-t border-line pt-5">
+              <CoverageReviewButton variant="gold" ctaLocation="vras_price_cta" className="w-full justify-center">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+              <p className="mt-3 text-xs text-ink-muted">Written proposal before onboarding · No obligation to continue</p>
+            </div>
+          </div>
+          <div className="rounded-lg border border-line bg-paper p-7">
+            <p className="text-sm font-semibold text-ink mb-3">What shapes your pricing:</p>
+            <ul className="flex flex-col gap-2.5">
+              {[
+                "Number of participating listings",
+                "Coverage hours and time zones",
+                "Supported communication channels",
+                "Expected call and message volume",
+                "Reservation and operational responsibilities",
+                "Shared or dedicated staffing requirements",
+                "Seasonal workload and portfolio requirements",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
@@ -542,18 +845,17 @@ export default function VacationRentalAnsweringServicePage() {
         <div className="container flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
           <div>
             <p className="text-base font-medium text-paper">Ready to stop being on call for your listings?</p>
-            <p className="mt-1 text-sm text-paper/60">Book a coverage review and we will map your listings, channels and escalation contacts.</p>
+            <p className="mt-1 text-sm text-paper/60">Get a Coverage Quote and we will map your listings, channels and escalation contacts.</p>
           </div>
           <CoverageReviewButton variant="gold" size="sm" ctaLocation="vras_mid_cta">
-            Book a Coverage Review
+            Get a Coverage Quote
           </CoverageReviewButton>
         </div>
       </div>
 
-      {/* 11. FAQ + STICKY */}
+      {/* 13. FAQ + STICKY */}
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* FAQ */}
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
             <h2 className="text-2xl font-medium text-ink">Vacation rental answering service questions, answered.</h2>
@@ -562,17 +864,14 @@ export default function VacationRentalAnsweringServicePage() {
             </div>
           </div>
 
-          {/* Sticky card */}
           <div className="rounded-lg border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
-              Ready to stop being on call?
-            </h3>
+            <h3 className="text-xl font-medium text-ink mb-3">Ready to stop being on call?</h3>
             <p className="text-sm leading-relaxed text-ink-soft mb-5">
-              Book a Coverage Review. We will map your listings, your guests&apos; time zones and your escalation contacts, and quote your coverage.
+              Get a Coverage Quote. We will map your listings, your guests&apos; time zones and your escalation contacts, and quote your coverage.
             </p>
             <CoverageReviewButton variant="gold" ctaLocation="vras_faq_cta" className="w-full justify-center">
-              Book a Coverage Review
+              Get a Coverage Quote
             </CoverageReviewButton>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Guides</p>
@@ -592,7 +891,8 @@ export default function VacationRentalAnsweringServicePage() {
               <div className="flex flex-col gap-2">
                 <Link href="/services/airbnb-guest-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Airbnb guest services</Link>
                 <Link href="/services/ota-inbox-management" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">OTA inbox management</Link>
-                <Link href="/services/guest-messaging" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel guest messaging</Link>
+                <Link href="/services/guest-messaging" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Guest messaging</Link>
+                <Link href="/services/after-hours-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">After-hours support</Link>
                 <Link href="/services/hotel-answering-service" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel answering service</Link>
               </div>
             </div>
@@ -600,10 +900,10 @@ export default function VacationRentalAnsweringServicePage() {
         </div>
       </Section>
 
-      {/* 12. FINAL CTA */}
+      {/* 14. FINAL CTA */}
       <CtaSection
-        title="Ready to stop being on call for your vacation rentals?"
-        description="Book a coverage review and we will map your listings, channels and escalation contacts, and quote your coverage."
+        title="Extend Your Guest Support Without Expanding Your In-House Team"
+        description="Whether you manage a small collection of vacation rentals or an expanding property portfolio, Guest Squad provides managed guest support tailored to your properties, systems and operating requirements. Tell us about your listings, communication workload and coverage needs."
       />
     </>
   );

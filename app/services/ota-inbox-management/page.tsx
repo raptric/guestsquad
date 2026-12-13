@@ -12,6 +12,7 @@ import { serviceSchema, breadcrumbSchema, faqSchema, buildMetadata } from "@/lib
 import { SITE } from "@/lib/site-data";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
+import { PlatformLogos } from "@/components/site/platform-logos";
 
 export const metadata: Metadata = buildMetadata({
   title: "OTA Inbox Management Service | Guest Squad",
@@ -208,26 +209,11 @@ export default function OtaInboxManagementPage() {
               </div>
             ))}
           </div>
-          {/* OTA platform strip */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-paper/50">Supported platforms</p>
-            {[
-              { label: "Booking.com", color: "#003580" },
-              { label: "Expedia", color: "#FFC72C" },
-              { label: "Airbnb", color: "#FF5A5F" },
-              { label: "Vrbo", color: "#1A5276" },
-            ].map((p) => (
-              <span key={p.label} className="flex items-center gap-1.5 text-sm text-paper/80">
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: p.color }}
-                />
-                {p.label}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
+
+      {/* PLATFORM LOGOS */}
+      <PlatformLogos />
 
       {/* SERVICE DEFINITION */}
       <Section surface id="what-is-ota-inbox-management">

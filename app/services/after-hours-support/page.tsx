@@ -440,18 +440,83 @@ export default function AfterHoursSupportPage() {
 
         {/* Illustrative scenarios */}
         <div id="overnight-scenarios" className="mt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">Illustrative Workflows</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {[
-              { label: "Late Arrival", body: "A verified guest receives approved check-in instructions. If physical key assistance is required, the designated local contact is notified." },
-              { label: "Overnight Booking", body: "An agent checks available rooms, communicates approved rates and completes the reservation when authorized." },
-              { label: "Urgent Maintenance", body: "The agent documents the incident, follows the agreed escalation process and records outstanding actions for handover." },
-            ].map((s) => (
-              <div key={s.label} className="rounded-lg border border-line bg-paper p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark">{s.label}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+
+            {/* Late Arrival */}
+            <div className="rounded-lg border border-line bg-paper p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark">Late Arrival</p>
+              <div className="mt-4 flex flex-col gap-0">
+                {[
+                  { icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z", label: "Guest calls", note: "Late arrival reported" },
+                  { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", label: "Identity verified", note: "Per property procedure" },
+                  { icon: "M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z", label: "Instructions given", note: "Or local contact alerted" },
+                ].map((step, i, arr) => (
+                  <div key={step.label} className="flex flex-col items-center">
+                    <div className="flex w-full items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-dark/30 bg-gold-dark/5 text-gold-dark">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={step.icon}/></svg>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-ink">{step.label}</p>
+                        <p className="text-xs text-ink-muted">{step.note}</p>
+                      </div>
+                    </div>
+                    {i < arr.length - 1 && <div className="ml-4 my-1 h-4 w-px bg-line" />}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Overnight Booking */}
+            <div className="rounded-lg border border-line bg-paper p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark">Overnight Booking</p>
+              <div className="mt-4 flex flex-col gap-0">
+                {[
+                  { icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z", label: "Guest calls", note: "Room availability requested" },
+                  { icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4", label: "Rooms checked", note: "Approved rates communicated" },
+                  { icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4", label: "Reservation made", note: "When authorized" },
+                ].map((step, i, arr) => (
+                  <div key={step.label} className="flex flex-col items-center">
+                    <div className="flex w-full items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-dark/30 bg-gold-dark/5 text-gold-dark">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={step.icon}/></svg>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-ink">{step.label}</p>
+                        <p className="text-xs text-ink-muted">{step.note}</p>
+                      </div>
+                    </div>
+                    {i < arr.length - 1 && <div className="ml-4 my-1 h-4 w-px bg-line" />}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Urgent Maintenance */}
+            <div className="rounded-lg border border-line bg-paper p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark">Urgent Maintenance</p>
+              <div className="mt-4 flex flex-col gap-0">
+                {[
+                  { icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z", label: "Guest calls", note: "Maintenance issue reported" },
+                  { icon: "M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z", label: "Incident logged", note: "Details documented" },
+                  { icon: "M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9", label: "Contact escalated", note: "Actions recorded for handover" },
+                ].map((step, i, arr) => (
+                  <div key={step.label} className="flex flex-col items-center">
+                    <div className="flex w-full items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-dark/30 bg-gold-dark/5 text-gold-dark">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={step.icon}/></svg>
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-ink">{step.label}</p>
+                        <p className="text-xs text-ink-muted">{step.note}</p>
+                      </div>
+                    </div>
+                    {i < arr.length - 1 && <div className="ml-4 my-1 h-4 w-px bg-line" />}
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </Section>

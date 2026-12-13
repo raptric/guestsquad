@@ -77,6 +77,15 @@ const CHANNELS = [
       </svg>
     ),
   },
+  {
+    name: "Live Chat",
+    icon: (
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M1 2.5A1.5 1.5 0 012.5 1h7A1.5 1.5 0 0111 2.5v5A1.5 1.5 0 019.5 9H7l-2 2V9H2.5A1.5 1.5 0 011 7.5v-5z" stroke={MUTED} strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M3.5 4.5h5M3.5 6.5h3" stroke={MUTED} strokeWidth="1" strokeLinecap="round"/>
+      </svg>
+    ),
+  },
 ];
 
 export function PlatformLogos() {

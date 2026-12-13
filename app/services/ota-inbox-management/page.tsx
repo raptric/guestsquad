@@ -86,7 +86,7 @@ export default function OtaInboxManagementPage() {
               24/7 OTA Inbox Management for Hotels and Vacation Rentals
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-soft">
-              Outsource Booking.com, Expedia, Airbnb and Vrbo guest messaging to hospitality-trained human agents who work within your existing systems, follow your property policies and respond under your brand.
+              Guest Squad provides outsourced OTA inbox management for hotels and vacation rentals. Our hospitality-trained human agents manage Booking.com, Expedia, Airbnb and Vrbo guest conversations using your existing systems, property policies and brand voice.
             </p>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
               Available as standalone OTA inbox coverage or as part of a broader hospitality guest operations service.
@@ -133,7 +133,7 @@ export default function OtaInboxManagementPage() {
               {
                 icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
                 label: "Hospitality-Trained Human Agents",
-                note: "No bots, no automated menus",
+                note: "Real people managing guest conversations.",
               },
               {
                 icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 00-1-1h-2a1 1 0 00-1 1v5m4 0H9",
@@ -223,10 +223,10 @@ export default function OtaInboxManagementPage() {
 
       {/* CAPABILITIES */}
       <Section surface id="what-is-ota-inbox-management">
-        <h2 className="text-xl font-medium tracking-tight text-ink md:text-2xl">
+        <h2 className="text-xl font-medium tracking-tight text-ink md:text-2xl" id="scope">
           What Our OTA Inbox Management Service Includes
         </h2>
-        <p className="mt-2 text-sm text-ink-soft">From pre-booking inquiries to arrival coordination, in-stay requests and operational escalations.</p>
+        <p className="mt-2 text-sm text-ink-soft">Our hotel OTA messaging and vacation rental guest messaging service covers every stage of the reservation lifecycle.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
@@ -237,7 +237,7 @@ export default function OtaInboxManagementPage() {
             {
               icon: "M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1z",
               label: "Reservation Requests",
-              body: "Handle reservation inquiries, permitted modifications, cancellation policy questions and special requests within agreed authority.",
+              body: "Handle reservation modifications, cancellation requests and special requests within agreed property policies and system permissions.",
               href: "/services/reservation-support",
               linkLabel: "Hotel reservation support",
             },
@@ -289,7 +289,7 @@ export default function OtaInboxManagementPage() {
               We Work Within Your Existing OTA and PMS Systems
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              Guest Squad is a managed human service, not another messaging software platform. Our agents operate within authorized OTA extranets, compatible property management systems and existing unified guest inboxes. Your property does not necessarily need to change its software. OTA inbox management focuses on guest communication and operational requests rather than OTA distribution management, which typically covers rates, inventory and channel strategy.
+              Guest Squad is a managed human service, not another messaging software platform. Our agents operate within authorized online travel agency (OTA) extranets, compatible property management systems and existing unified guest inboxes. Your property does not necessarily need to change its software. OTA inbox management focuses on guest communication and operational requests rather than OTA distribution management, which typically covers rates, inventory and channel strategy.
             </p>
             <ul className="mt-6 flex flex-col gap-5">
               {[
@@ -309,7 +309,7 @@ export default function OtaInboxManagementPage() {
                   label: "Guest messaging channels",
                   body: (
                     <>
-                      OTA inbox management covers guest conversations through booking platforms. Direct SMS, WhatsApp, email and live chat can be supported through our separate{" "}
+                      OTA inbox management covers conversations through booking platforms. Direct SMS, WhatsApp, email and live chat are available as additional or bundled services through our{" "}
                       <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">
                         guest messaging service →
                       </Link>
@@ -462,7 +462,6 @@ export default function OtaInboxManagementPage() {
             </div>
           ))}
         </div>
-        <span id="response-times" aria-hidden="true" />
       </Section>
 
       {/* MID-PAGE CTA */}
@@ -504,13 +503,10 @@ export default function OtaInboxManagementPage() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-lg border border-line bg-paper px-6 py-5">
+        <div className="mt-6 rounded-lg border border-line bg-paper px-6 py-5" id="response-times">
           <h3 className="text-sm font-semibold text-ink">Operational accountability</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            Quality review procedures, response objectives, interaction records and shift handover requirements are agreed during onboarding. OTA response objectives are set based on supported platforms, coverage hours and anticipated workload.
-          </p>
-          <p className="mt-3 text-xs text-ink-muted">
-            Coverage is available 24/7, after-hours or as overflow support during busy periods. Schedules are confirmed during the coverage review.
+            Quality review procedures, response objectives, interaction records and shift handover requirements are agreed during onboarding based on supported platforms, coverage hours and anticipated workload. Coverage is available 24/7, after-hours or as overflow support during busy periods, with schedules confirmed during the coverage review.
           </p>
         </div>
 
@@ -518,40 +514,35 @@ export default function OtaInboxManagementPage() {
         <div className="mt-6" id="handover">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Example — illustrative OTA inbox handover</p>
           <div className="overflow-hidden rounded-lg border border-line">
-            <div className="grid grid-cols-[2rem_1fr_auto] items-center gap-x-4 border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
-              <span>OTA</span>
+            <div className="grid grid-cols-[6rem_1fr_auto] items-center gap-x-4 border-b border-line bg-surface px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
+              <span>Platform</span>
               <span>Request summary</span>
               <span>Outcome</span>
             </div>
             {[
               {
-                badge: { letter: "B.", color: "#003580" },
+                platform: "Booking.com",
                 request: "Guest asking about early check-in at 11am for anniversary stay",
                 outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
               },
               {
-                badge: { letter: "A.", color: "#FF5A5F" },
+                platform: "Airbnb",
                 request: "Requesting extra towels and pillow — in-stay request night 2",
                 outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
               },
               {
-                badge: { letter: "E.", color: "#1a6faf" },
+                platform: "Expedia",
                 request: "Cancellation request citing change of travel plans, seeks refund",
                 outcome: { label: "Escalated", cls: "text-amber-700 bg-amber-50" },
               },
               {
-                badge: { letter: "V.", color: "#1A5276" },
+                platform: "Vrbo",
                 request: "Query about parking availability and self check-in code",
                 outcome: { label: "Resolved", cls: "text-emerald-700 bg-emerald-50" },
               },
             ].map((row, i) => (
-              <div key={i} className="grid grid-cols-[2rem_1fr_auto] items-start gap-x-4 border-b border-line px-4 py-3 last:border-b-0">
-                <span
-                  className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded text-[10px] font-bold text-white"
-                  style={{ backgroundColor: row.badge.color }}
-                >
-                  {row.badge.letter}
-                </span>
+              <div key={i} className="grid grid-cols-[6rem_1fr_auto] items-start gap-x-4 border-b border-line px-4 py-3 last:border-b-0">
+                <span className="mt-0.5 text-xs font-semibold text-ink-soft">{row.platform}</span>
                 <p className="text-sm leading-relaxed text-ink-soft">{row.request}</p>
                 <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${row.outcome.cls}`}>
                   {row.outcome.label}
@@ -569,7 +560,7 @@ export default function OtaInboxManagementPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
             <h2 className="mt-3 text-2xl font-medium text-ink">OTA Inbox Management Service Pricing</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Flexible pricing based on your property&apos;s OTA messaging workload and coverage requirements. Receive a tailored written proposal before onboarding.
+              OTA inbox management pricing depends on your property&apos;s message volume and coverage requirements. We provide a tailored written proposal before onboarding.
             </p>
             <div className="mt-5 border-t border-line pt-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>
@@ -593,7 +584,7 @@ export default function OtaInboxManagementPage() {
               <CoverageReviewButton variant="gold" ctaLocation="ota_price_cta" className="w-full justify-center">
                 Get a Coverage Quote
               </CoverageReviewButton>
-              <p className="text-xs text-ink-muted">✓ Agreed scope · ✓ No automatic continuation · ✓ Flexible coverage</p>
+              <p className="text-xs text-ink-muted">✓ Agreed scope · ✓ Flexible coverage</p>
             </div>
           </div>
 

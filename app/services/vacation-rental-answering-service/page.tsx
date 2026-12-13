@@ -729,57 +729,48 @@ export default function VacationRentalAnsweringServicePage() {
                 </div>
               ))}
             </div>
-            <div className="mt-6 overflow-x-auto rounded-lg border border-line">
-              <table className="w-full text-sm">
-                <caption className="border-b border-line bg-surface px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                  Illustrative Guest Support Activity Report
-                </caption>
-                <thead className="bg-surface text-left text-xs text-ink-muted">
-                  <tr>
-                    <th scope="col" className="px-5 py-3 font-semibold">Property</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-right">Calls</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-right">Messages</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-right">Escalations</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-right">Open items</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line bg-paper">
-                  {[
-                    { p: "Listing A", calls: 24, msg: 86, esc: 3, open: 1 },
-                    { p: "Listing B", calls: 18, msg: 64, esc: 2, open: 0 },
-                    { p: "Listing C", calls: 12, msg: 42, esc: 1, open: 1 },
-                    { p: "Listing D", calls: 16, msg: 58, esc: 2, open: 0 },
-                  ].map((r) => (
-                    <tr key={r.p}>
-                      <td className="px-5 py-3 text-ink">{r.p}</td>
-                      <td className="px-5 py-3 text-right text-ink-soft">{r.calls}</td>
-                      <td className="px-5 py-3 text-right text-ink-soft">{r.msg}</td>
-                      <td className="px-5 py-3 text-right text-ink-soft">{r.esc}</td>
-                      <td className="px-5 py-3 text-right text-ink-soft">{r.open}</td>
-                    </tr>
-                  ))}
-                  <tr className="font-semibold">
-                    <td className="px-5 py-3 text-ink">Portfolio total</td>
-                    <td className="px-5 py-3 text-right text-ink">70</td>
-                    <td className="px-5 py-3 text-right text-ink">250</td>
-                    <td className="px-5 py-3 text-right text-ink">8</td>
-                    <td className="px-5 py-3 text-right text-ink">2</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p className="border-t border-line px-5 py-3 text-xs text-ink-muted">
-                Illustrative reporting example using fictional data. Not actual client performance or guaranteed results. Available metrics and reporting frequency depend on the agreed service scope and system access.
-              </p>
-            </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line md:sticky md:top-8">
-            <Image
-              src="/images/vacation-rental-reporting.webp"
-              alt="Hospitality operations team reviewing vacation rental guest communications and property-level service reports."
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
+          <div className="md:sticky md:top-8 overflow-x-auto rounded-lg border border-line">
+            <table className="w-full text-sm">
+              <caption className="border-b border-line bg-surface px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                Illustrative Guest Support Activity Report
+              </caption>
+              <thead className="bg-surface text-left text-xs text-ink-muted">
+                <tr>
+                  <th scope="col" className="px-5 py-3 font-semibold">Property</th>
+                  <th scope="col" className="px-5 py-3 font-semibold text-right">Calls</th>
+                  <th scope="col" className="px-5 py-3 font-semibold text-right">Messages</th>
+                  <th scope="col" className="px-5 py-3 font-semibold text-right">Escalations</th>
+                  <th scope="col" className="px-5 py-3 font-semibold text-right">Open items</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line bg-paper">
+                {[
+                  { p: "Listing A", calls: 24, msg: 86, esc: 3, open: 1 },
+                  { p: "Listing B", calls: 18, msg: 64, esc: 2, open: 0 },
+                  { p: "Listing C", calls: 12, msg: 42, esc: 1, open: 1 },
+                  { p: "Listing D", calls: 16, msg: 58, esc: 2, open: 0 },
+                ].map((r) => (
+                  <tr key={r.p}>
+                    <td className="px-5 py-3 text-ink">{r.p}</td>
+                    <td className="px-5 py-3 text-right text-ink-soft">{r.calls}</td>
+                    <td className="px-5 py-3 text-right text-ink-soft">{r.msg}</td>
+                    <td className="px-5 py-3 text-right text-ink-soft">{r.esc}</td>
+                    <td className="px-5 py-3 text-right text-ink-soft">{r.open}</td>
+                  </tr>
+                ))}
+                <tr className="font-semibold">
+                  <td className="px-5 py-3 text-ink">Portfolio total</td>
+                  <td className="px-5 py-3 text-right text-ink">70</td>
+                  <td className="px-5 py-3 text-right text-ink">250</td>
+                  <td className="px-5 py-3 text-right text-ink">8</td>
+                  <td className="px-5 py-3 text-right text-ink">2</td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="border-t border-line px-5 py-3 text-xs text-ink-muted">
+              Illustrative reporting example using fictional data. Not actual client performance or guaranteed results. Available metrics and reporting frequency depend on the agreed service scope and system access.
+            </p>
           </div>
         </div>
       </Section>

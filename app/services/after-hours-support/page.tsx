@@ -1,137 +1,101 @@
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Section, SectionHeading } from "@/components/site/section";
 import { CtaSection } from "@/components/site/cta-section";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
-import { FaqAccordion } from "@/components/site/faq-accordion";
-import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { breadcrumbSchema, buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
-
-const PAGE_TITLE = "After-Hours Hotel Front Desk Support | Live Overnight Calls";
-
-export const metadata: Metadata = {
-  ...buildMetadata({
-    title: PAGE_TITLE,
-    description:
-      "After-hours hotel support: overnight calls, late check-ins and guest messages answered live, emergencies escalated to your on-call manager.",
-    path: "/services/after-hours-support",
-  }),
-  title: { absolute: PAGE_TITLE },
-};
+import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
+import { PlatformLogos } from "@/components/site/platform-logos";
 
 const PATH = "/services/after-hours-support";
 
-const FAQS = [
-  {
-    q: "How much does after-hours hotel support cost?",
-    a: "Your price depends on your overnight hours, call volume, channels covered and the escalation responsibilities you want managed. Everything is set out in a written proposal before coverage begins.",
-  },
-  {
-    q: "Is this cheaper than hiring overnight staff?",
-    a: "For most hotels with moderate overnight activity, yes. A night position carries wages, employer costs, cover for absences and turnover, while after-hours support is priced to your coverage hours and volume. Compare your own overnight payroll cost with a quote for your property.",
-  },
-  {
-    q: "Can hotels get 24/7 coverage without hiring overnight staff?",
-    a: "Yes. Guest Squad can cover your phones and messages around the clock using your property rules and escalation contacts, with urgent situations routed to your on-call person. 24/7 coverage is quoted to your volume. Coverage starts once the brief, access and escalation contacts are agreed.",
-  },
-  {
-    q: "What hours do you cover?",
-    a: "Whatever gap you need filled: overnight only, weekends only, or 24/7. Most hotels start with overnight and weekend gaps, then adjust.",
-  },
-  {
-    q: "Can Guest Squad cover only nights and weekends?",
-    a: "Yes. Coverage hours are agreed during setup and can be changed as your needs change.",
-  },
-  {
-    q: "What counts as an emergency, and how is it handled?",
-    a: "Anything involving guest safety, security or property damage goes to your on-call contact, following the escalation protocol agreed during setup.",
-  },
-  {
-    q: "Can you handle a lockout or late check-in at 2am?",
-    a: "Yes. Late check-ins, early arrivals and access problems are among the most common overnight requests. They are handled using your property's procedures, and anything that needs someone on site goes to your on-call contact.",
-  },
-  {
-    q: "How does Guest Squad decide what gets escalated overnight?",
-    a: "You set the rules before go-live: what can be handled directly, what should be logged for morning review, and what should trigger an immediate call to your on-call contact.",
-  },
-  {
-    q: "Can after-hours support reduce front desk burnout?",
-    a: "Yes. Many teams use it so day staff are no longer expected to take overnight calls. A clear split of hours takes pressure off your in-house team.",
-  },
-  {
-    q: "Do we still need a night auditor?",
-    a: "We cover guest-facing calls and messages. The financial night audit is a separate function that stays with your team or accounting provider. If you want the accounting close covered too, see our hotel night audit support and back office operations page.",
-  },
-  {
-    q: "Do you cover vacation rentals after hours?",
-    a: "Yes, through our vacation rental answering service, which is built around listings, access codes and local contacts.",
-  },
-];
+export const metadata: Metadata = buildMetadata({
+  title: "After-Hours Hotel Answering Service | Guest Squad",
+  description:
+    "Live after-hours hotel answering service for overnight calls, reservations, late check-ins and guest messaging. Get a coverage quote.",
+  path: PATH,
+  ogImage: `${SITE.url}/brand-assets/after-hours-hotel-answering-service-og.jpg`,
+  ogImageAlt: "Guest Squad live after-hours hotel answering and overnight front desk support.",
+});
 
 export default function AfterHoursSupportPage() {
   return (
     <>
-      <ServicePageViewTracker serviceName="after-hours-support" />
+      <ServicePageViewTracker pageId="after-hours-support" />
       <JsonLd
         data={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
             "@id": `${SITE.url}${PATH}#service`,
-            name: "After-Hours Hotel Front Desk Support",
-            serviceType: "After-Hours Hotel Answering Service",
-            description:
-              "Guest Squad provides after-hours hotel front desk support including overnight and weekend call answering, guest messaging, late check-in assistance, emergency escalation and maintenance coordination. Hospitality-trained agents work from your property brief, handling routine inquiries and routing urgent situations to your on-call contact.",
-            dateModified: "2026-12-04",
-            url: `${SITE.url}${PATH}`,
-            provider: { "@id": `${SITE.url}/#organization` },
-            areaServed: "Worldwide",
-            offers: {
-              "@type": "Offer",
-              description: "Coverage scoped to your overnight hours, call volume and channels. Written proposal provided before onboarding.",
+            "name": "After-Hours Hotel Answering Service",
+            "serviceType": "After-Hours Hotel Answering Service",
+            "category": "Hospitality call center",
+            "description": "Guest Squad provides live after-hours hotel answering services and overnight front desk support for independent hotels, boutique hotels, small hotels, motels, inns and serviced apartments. Hospitality-trained human agents handle overnight calls, authorized reservations, guest messaging, OTA inbox management, late check-in assistance, verified guest access, maintenance escalation and documented morning handovers within property-approved procedures.",
+            "url": `${SITE.url}${PATH}`,
+            "provider": { "@id": `${SITE.url}/#organization` },
+            "brand": { "@id": `${SITE.url}/#organization` },
+            "areaServed": "Worldwide",
+            "audience": [
+              { "@type": "BusinessAudience", "audienceType": "Independent Hotel" },
+              { "@type": "BusinessAudience", "audienceType": "Boutique Hotel" },
+              { "@type": "BusinessAudience", "audienceType": "Small Hotel" },
+              { "@type": "BusinessAudience", "audienceType": "Motel" },
+              { "@type": "BusinessAudience", "audienceType": "Inn" },
+              { "@type": "BusinessAudience", "audienceType": "Serviced Apartment Operator" },
+            ],
+            "hoursAvailable": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+              "opens": "00:00",
+              "closes": "23:59",
             },
-            audience: [
-              { "@type": "Audience", audienceType: "Independent Hotel" },
-              { "@type": "Audience", audienceType: "Boutique Hotel" },
-              { "@type": "Audience", audienceType: "Serviced Apartment Operator" },
+            "availableChannel": {
+              "@type": "ServiceChannel",
+              "name": "Get a Coverage Quote",
+              "serviceUrl": `${SITE.url}/contact`,
+            },
+            "subjectOf": [
+              { "@id": `${SITE.url}/resources/after-hours-hotel-support-checklist#article` },
+              { "@id": `${SITE.url}/resources/hotel-answering-service-cost#article` },
+              { "@id": `${SITE.url}/resources/hotel-answering-service-vs-ai-voice#article` },
+              { "@id": `${SITE.url}/resources/missed-booking-calculator#webapp` },
+              { "@id": `${SITE.url}/resources/hotel-front-desk-overflow-support#article` },
             ],
-            subjectOf: [
-              { "@id": "https://guestsquad.com/resources/after-hours-hotel-support-checklist#article" },
-              { "@id": "https://guestsquad.com/resources/hotel-front-desk-overflow-support#article" },
-              { "@id": "https://guestsquad.com/resources/hotel-answering-service-vs-ai-voice#article" },
-              { "@id": "https://guestsquad.com/resources/missed-booking-calculator#webapp" },
-            ],
+            "mainEntityOfPage": { "@id": `${SITE.url}${PATH}#webpage` },
           },
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
             "@id": `${SITE.url}${PATH}#webpage`,
-            url: `${SITE.url}${PATH}`,
-            name: PAGE_TITLE,
-            description:
-              "After-hours hotel support: overnight calls, late check-ins and guest messages answered live, emergencies escalated to your on-call manager.",
-            inLanguage: "en",
-            isPartOf: { "@id": `${SITE.url}/#website` },
-            about: { "@id": `${SITE.url}${PATH}#service` },
-            breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
-            mainEntity: { "@id": `${SITE.url}${PATH}#service` },
-            primaryImageOfPage: {
+            "url": `${SITE.url}${PATH}`,
+            "name": "After-Hours Hotel Answering Service | Guest Squad",
+            "description": "Live after-hours hotel answering service for overnight calls, reservations, late check-ins and guest messaging. Get a coverage quote.",
+            "inLanguage": "en",
+            "dateModified": "2026-12-13",
+            "isPartOf": { "@id": `${SITE.url}/#website` },
+            "about": { "@id": `${SITE.url}${PATH}#service` },
+            "mainEntity": { "@id": `${SITE.url}${PATH}#service` },
+            "breadcrumb": { "@id": `${SITE.url}${PATH}#breadcrumb` },
+            "primaryImageOfPage": {
               "@type": "ImageObject",
               "@id": `${SITE.url}${PATH}#primaryimage`,
-              url: `${SITE.url}/brand-assets/og-image.jpg`,
-              width: 1200,
-              height: 630,
+              "url": `${SITE.url}/brand-assets/after-hours-hotel-answering-service-og.jpg`,
+              "width": 1200,
+              "height": 630,
             },
           },
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Services", path: "/services" },
-            { name: "After-Hours Hotel Support", path: PATH },
+            { name: "After-Hours Hotel Answering Service", path: PATH },
           ]),
-          faqSchema(FAQS),
         ]}
       />
 
@@ -139,238 +103,355 @@ export default function AfterHoursSupportPage() {
         items={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
-          { name: "After-Hours Hotel Support", path: PATH },
+          { name: "After-Hours Hotel Answering Service", path: PATH },
         ]}
       />
 
       {/* HERO */}
       <section className="border-b border-line bg-paper">
-        <div className="container py-16 md:py-20">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-            After-Hours Hotel Support
-          </p>
-          <h1 className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
-            After-Hours Hotel Front Desk Support for Calls and Guest Messages
-          </h1>
-          <p className="mt-5 max-w-2xl text-base font-medium leading-snug text-ink">
-            Guest Support Operations for independent hotels: overnight and weekend calls and messages answered live, with emergencies escalated to your on-call manager.
-          </p>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
-            After-hours hotel front desk support gives your hotel a trained person on guest calls and messages after your desk closes. We answer overnight and weekend calls, late check-in and access questions, and reservation inquiries. Emergencies go to your on-call manager. It works like a 24-hour front desk without a night shift on payroll. After-hours coverage is part of our{" "}
-            <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              hotel answering service
-            </Link>
-            . Coverage is scoped to your overnight hours and call volume, with a written proposal before anything begins.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <CoverageReviewButton variant="gold" size="lg" ctaLocation="afterhours_hero">
-              Book a Coverage Review
-            </CoverageReviewButton>
+        <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              Live Human Agents · Overnight Hotel Coverage
+            </p>
+            <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
+              After-Hours Hotel Answering Service for Independent Hotels
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-soft">
+              Guest Squad provides live after-hours hotel answering services when your front desk closes. Our hospitality-trained human agents handle overnight calls, reservations, late check-ins and guest messages in your hotel&apos;s name, following your approved procedures and escalation rules.
+            </p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
+              {[
+                "Overnight, weekend and holiday coverage",
+                "Late check-in and guest access assistance",
+                "Reservation and OTA inbox support",
+                "Emergency escalation",
+              ].map((point) => (
+                <li key={point} className="flex items-center gap-2 text-sm text-ink-soft">
+                  <span className="font-semibold text-gold-dark">✓</span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7">
+              <CoverageReviewButton variant="gold" size="lg" ctaLocation="after_hours_hero">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+            </div>
+            <p className="mt-4 text-xs text-ink-muted">
+              Flexible monthly coverage around your hotel&apos;s operating hours.
+            </p>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <Image
+              src="/images/after-hours-hotel-front-desk.webp"
+              alt="Boutique hotel reception at night."
+              fill
+              unoptimized
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
-      {/* WHAT IT IS */}
-      <Section id="what-it-is">
-        <SectionHeading
-          eyebrow="What it is"
-          title="After-hours hotel front desk support explained."
-        />
-        <div className="mt-5 max-w-2xl space-y-4 text-sm leading-relaxed text-ink-soft">
-          <p>
-            After-hours hotel front desk support means a trained person covers your guest calls and messages through the night and at weekends, without you hiring a full overnight shift. Late check-ins, access questions, noise complaints and routine overnight inquiries are handled using your procedures. Situations involving guest safety, security or property damage go to your designated on-call contact, following the protocol you set during setup.
-          </p>
-          <p>
-            Many independent hotels and boutique properties run the front desk until 10 or 11pm, then have little or no cover overnight. Hotel after hours calls still come in: late arrivals, guests who can&apos;t get in, and people trying to book for tomorrow. Our{" "}
-            <Link href="/resources/after-hours-hotel-support-checklist" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              after-hours coverage checklist
-            </Link>{" "}
-            helps you map those gaps before you choose a coverage level, and the{" "}
-            <Link href="/resources/missed-booking-calculator" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              hotel missed call revenue calculator
-            </Link>{" "}
-            estimates what unanswered calls may be costing you.
-          </p>
-          <p>
-            Running short-term rentals rather than a hotel? See our{" "}
-            <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-              vacation rental answering service
-            </Link>
-            .
-          </p>
-        </div>
-      </Section>
-
-      {/* WHAT'S INCLUDED */}
-      <Section surface id="included">
-        <SectionHeading
-          eyebrow="What&apos;s included"
-          title="Overnight calls, weekends and holidays, emergency escalation."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              label: "Overnight call coverage",
-              body: "Reservation, guest and general inquiry calls answered through the night.",
-            },
-            {
-              label: "Weekend and holiday coverage",
-              body: "Cover on the days your team is short-staffed or off.",
-            },
-            {
-              label: "Emergency escalation",
-              body: "Urgent situations routed to your on-call contact, using a protocol agreed in advance.",
-            },
-            {
-              label: "Late checkout and early-arrival queries",
-              body: "Routine after-hours questions handled within your policies, without waking your team.",
-            },
-          ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-line bg-paper p-5">
-              <p className="text-sm font-semibold text-ink">{item.label}</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-5">
-          <p className="text-sm text-ink-soft">
-            <span className="font-medium text-ink">In practice.</span>{" "}
-            A guest on a late flight calls at 1am for their room access instructions. The agent gives the check-in details from your property guide, and nobody on your team is woken. At 3am a guest reports noise from the next room. The agent logs the complaint, contacts your on-call person under your escalation protocol, and keeps the guest updated.
-          </p>
-        </div>
-      </Section>
-
-      {/* HANDLE / ESCALATE */}
-      <Section id="handle-escalate">
-        <SectionHeading
-          eyebrow="Scope"
-          title="What we handle overnight and what we escalate."
-        />
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
-              Handled using your procedures
-            </p>
-            <ul className="space-y-2.5">
-              {[
-                "Late check-in instructions and access questions",
-                "Early arrival and late checkout requests within your set policy",
-                "Parking, directions and local questions",
-                "General overnight calls and messages that need no on-site action",
-                "Routine noise or minor disturbance follow-ups, per your protocol",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">
-              Escalated to your team
-            </p>
-            <ul className="space-y-2.5">
-              {[
-                "Guest safety or medical emergencies",
-                "Security incidents or suspected unauthorized access",
-                "Property damage that needs someone on site",
-                "Complaints or compensation requests that can't be settled overnight",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p className="mt-6 text-sm text-ink-soft">
-          You decide where the line sits. Anything you&apos;d rather review in the morning is logged for the morning handover.
-        </p>
-      </Section>
-
-      {/* OVERNIGHT SCENARIOS */}
-      <Section id="overnight-scenarios">
-        <SectionHeading
-          eyebrow="Common overnight situations"
-          title="How the most common overnight calls are handled."
-        />
-        <div className="mt-8 space-y-4">
-          {[
-            {
-              situation: "Late arrival or lockout",
-              trigger: "Guest calls at 11:30pm — their flight was delayed and they don't have the room access code.",
-              action: "Agent confirms the guest's booking in your PMS, reads them the check-in instructions and access code from your property guide. If a physical key handover is needed, your on-call contact is called with the booking reference.",
-              outcome: "Guest is in their room. Your team is not woken unless a physical handover is needed.",
-            },
-            {
-              situation: "Noise complaint at 2am",
-              trigger: "In-house guest calls to report loud music from an adjacent room.",
-              action: "Agent logs the complaint, acknowledges the guest and contacts your on-call person using your escalation protocol. Guest is called back once the situation is being handled.",
-              outcome: "Complaint is logged and escalated. Guest has spoken to a person, not voicemail.",
-            },
-            {
-              situation: "Overnight booking inquiry",
-              trigger: "Caller wants to know if a room is available for tomorrow night and what the rate is.",
-              action: "Agent checks availability in your PMS, quotes your approved rate and processes the booking if the caller confirms. If availability is blocked or rate requires approval, it is noted and the caller is offered a callback at opening.",
-              outcome: "Booking captured overnight rather than lost to a competitor.",
-            },
-            {
-              situation: "Guest safety concern",
-              trigger: "Guest reports a suspected medical emergency in the next room.",
-              action: "Agent directs the caller to call emergency services immediately, contacts your on-call manager under your emergency protocol, and stays on the line until the situation is handed over.",
-              outcome: "Emergency services and your on-call contact are both reached within two minutes.",
-            },
-          ].map((item) => (
-            <div key={item.situation} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-sm font-semibold text-ink">{item.situation}</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      {/* REASSURANCE STRIP */}
+      <section className="border-b border-white/10 bg-ink">
+        <div className="container py-5">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {[
+              { icon: "M3 5a2 2 0 012-2h3.28a1 1 0 01.986.836l.74 4.435a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z", label: "Keep Your Hotel Number", note: "Scheduled call forwarding" },
+              { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", label: "Controlled Guest Access", note: "Identity verification procedures" },
+              { icon: "M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9", label: "Defined Escalation Rules", note: "Primary and fallback contacts" },
+              { icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2", label: "Operational Accountability", note: "Documented overnight handovers" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 text-gold-dark">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={item.icon} />
+                  </svg>
+                </span>
                 <div>
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Trigger</p>
-                  <p className="text-sm leading-relaxed text-ink-soft">{item.trigger}</p>
-                </div>
-                <div>
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What happens</p>
-                  <p className="text-sm leading-relaxed text-ink-soft">{item.action}</p>
-                </div>
-                <div>
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Outcome</p>
-                  <p className="text-sm leading-relaxed text-ink-soft">{item.outcome}</p>
+                  <p className="text-sm font-semibold text-paper">{item.label}</p>
+                  <p className="mt-0.5 text-xs text-paper/55">{item.note}</p>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SUPPORTED SYSTEMS */}
+      <PlatformLogos />
+
+      {/* BUSINESS OUTCOMES */}
+      <Section surface id="what-it-is">
+        <SectionHeading
+          eyebrow="Why Hotels Choose Us"
+          title="Keep Hotel After-Hours Calls Answered"
+        />
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          Hotel after-hours calls do not stop when reception closes. Guests need arrival assistance, callers want to book rooms, and overnight issues still require attention. Our after-hours hotel front desk support helps maintain guest service continuity without requiring an additional dedicated night shift for routine calls and messages.
+        </p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.773-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "Capture Overnight Reservations",
+              body: "Respond to late-night booking inquiries, check availability and complete authorized reservations while your front desk is closed.",
+              href: "/resources/missed-booking-calculator",
+              linkLabel: "Estimate revenue lost from missed hotel calls",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "Support Late Arrivals",
+              body: "Assist guests arriving outside normal reception hours with check-in instructions, verified access assistance and property information.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 8v4l3 3M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "Reduce Overnight Interruptions",
+              body: "Handle routine guest requests remotely, while escalating urgent matters to your designated contacts according to your property's procedures.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 9l7-7 7 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M8 19V13h4v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              heading: "Extend Coverage Without Additional Night Staffing",
+              body: "Maintain guest-facing telephone and messaging coverage overnight, on weekends and during holidays without recruiting additional staff solely for these tasks.",
+            },
+          ].map((card) => (
+            <div key={card.heading} className="rounded-lg border border-line bg-paper p-6">
+              <span className="text-gold-dark">{card.icon}</span>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{card.heading}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+              {"href" in card && card.href && (
+                <Link href={card.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {card.linkLabel} →
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="flex -space-x-1.5">
+            {["bg-gold-dark/20", "bg-gold-dark/40", "bg-gold-dark/60"].map((c, i) => (
+              <div key={i} className={`h-7 w-7 rounded-full border-2 border-paper ${c}`} />
+            ))}
+          </div>
+          <p className="text-sm text-ink-soft">
+            Trusted by independent hotel operators —{" "}
+            <a href="https://www.trustpilot.com/review/guestsquad.com" target="_blank" rel="noopener noreferrer" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+              see what they say on Trustpilot
+            </a>
+          </p>
+        </div>
+      </Section>
+
+      {/* CAPABILITIES */}
+      <Section id="included">
+        <SectionHeading
+          eyebrow="What We Handle"
+          title="What Our After-Hours Hotel Answering Service Handles"
+          description="Our hospitality-trained agents manage guest-facing overnight front desk tasks within your approved policies, permissions and escalation procedures."
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.773-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Overnight Hotel Call Answering",
+              body: "Live agents answer reservation calls, guest inquiries and general hotel calls in your property's name during your agreed overnight, weekend and holiday coverage hours.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" fill="currentColor"/>
+                </svg>
+              ),
+              label: "After-Hours Reservation Support",
+              body: "Agents check room availability, provide approved rate information and complete authorized reservations in your property management system. Requests requiring additional approval are documented for follow-up.",
+              href: "/services/reservation-support",
+              linkLabel: "Hotel reservation support",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Late Check-In and Guest Access Support",
+              body: "Assist guests with delayed arrivals, self-check-in instructions, lockouts and access questions. Agents follow your identity verification and access authorization procedures before sharing restricted information.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h6m-6 3h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Overnight Guest Messaging and OTA Inbox Management",
+              body: "Respond to pre-arrival questions, in-stay requests and booking-related messages across Booking.com, Expedia and other agreed OTA and direct communication channels.",
+              href: "/services/guest-messaging",
+              linkLabel: "Hotel guest messaging",
+              href2: "/services/ota-inbox-management",
+              linkLabel2: "OTA inbox management",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Guest Issue and Emergency Escalation",
+              body: "Triage overnight maintenance requests, noise complaints and urgent guest issues. Situations requiring local intervention are escalated to your designated contacts, with fallback procedures followed when necessary.",
+            },
+            {
+              icon: (
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Morning Handover and Reporting",
+              body: "Receive documented overnight activity, guest interaction outcomes, escalated incidents and unresolved requests so your daytime team knows what happened and what requires follow-up.",
+            },
+          ].map((cap) => (
+            <div key={cap.label} className="rounded-lg border border-line bg-paper p-6">
+              <span className="text-gold-dark">{cap.icon}</span>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{cap.label}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{cap.body}</p>
+              {"href" in cap && cap.href && (
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <Link href={cap.href} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    {"linkLabel" in cap ? cap.linkLabel : "Learn more"} →
+                  </Link>
+                  {"href2" in cap && cap.href2 && (
+                    <Link href={cap.href2} className="text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {"linkLabel2" in cap ? cap.linkLabel2 : "Learn more"} →
+                    </Link>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
       </Section>
 
-      {/* 24-HOUR FRONT DESK */}
-      <Section surface id="24-hour-front-desk">
+      {/* ESCALATION FRAMEWORK */}
+      <Section surface id="handle-escalate">
         <SectionHeading
-          eyebrow="Who this suits"
-          title="24-hour front desk coverage without a night shift."
+          eyebrow="Escalation Framework"
+          title="Overnight Hotel Guest Support and Emergency Escalation"
+          description="Your property defines which guest requests our agents can resolve, which require morning review and which need immediate local intervention."
         />
-        <div className="mt-8 grid gap-8 md:grid-cols-2 md:items-start">
-          <ul className="space-y-2.5">
+        <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          {/* Handled Remotely */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </span>
+              <h3 className="text-sm font-semibold text-emerald-900">Handled Remotely</h3>
+            </div>
+            <ul className="mt-4 flex flex-col gap-2">
+              {[
+                "Verified guest access and late check-in instructions",
+                "Authorized reservation actions",
+                "Early arrival and late checkout requests within policy",
+                "Parking, directions and routine property information",
+                "Routine guest inquiries and permitted complaint handling",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-emerald-800">
+                  <span className="mt-0.5 shrink-0 text-emerald-500">•</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Morning Review */}
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v4m0 4h.01M14 8A6 6 0 112 8a6 6 0 0112 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              </span>
+              <h3 className="text-sm font-semibold text-amber-900">Logged for Morning Review</h3>
+            </div>
+            <ul className="mt-4 flex flex-col gap-2">
+              {[
+                "Non-urgent maintenance requests that can safely wait",
+                "Administrative requests outside agent permissions",
+                "Pending management approvals",
+                "Unresolved guest inquiries requiring daytime follow-up",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-amber-800">
+                  <span className="mt-0.5 shrink-0 text-amber-500">•</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Immediate Escalation */}
+          <div className="rounded-xl border border-red-200 bg-red-50/60 p-6">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-100 text-red-700">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v5m0 2.5v.5M14 8A6 6 0 112 8a6 6 0 0112 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              </span>
+              <h3 className="text-sm font-semibold text-red-900">Escalated Immediately</h3>
+            </div>
+            <ul className="mt-4 flex flex-col gap-2">
+              {[
+                "Guest safety and medical emergencies",
+                "Security incidents and unauthorized access concerns",
+                "Urgent maintenance or significant property damage",
+                "Lockouts requiring physical assistance",
+                "Incidents requiring on-site intervention",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-red-800">
+                  <span className="mt-0.5 shrink-0 text-red-500">•</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-soft">
+          If the primary on-call contact is unavailable, agents follow your agreed fallback escalation procedures. Guests are directed to emergency services when appropriate. Your team retains responsibility for physical intervention, emergency response and decisions outside the agreed scope.
+        </p>
+
+        {/* Illustrative scenarios */}
+        <div id="overnight-scenarios" className="mt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-ink-muted">Illustrative Workflows</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {[
-              "Hotels without a 24-hour front desk",
-              "Hotels relying on a single overnight staff member",
-              "Boutique properties and serviced apartments with limited on-site hours",
-              "Independent hotels that want overnight cover without adding a permanent night position",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                {item}
-              </li>
+              { label: "Late Arrival", body: "A verified guest receives approved check-in instructions. If physical key assistance is required, the designated local contact is notified." },
+              { label: "Overnight Booking", body: "An agent checks available rooms, communicates approved rates and completes the reservation when authorized." },
+              { label: "Urgent Maintenance", body: "The agent documents the incident, follows the agreed escalation process and records outstanding actions for handover." },
+            ].map((s) => (
+              <div key={s.label} className="rounded-lg border border-line bg-paper p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark">{s.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+              </div>
             ))}
-          </ul>
-          <div className="rounded-lg border border-line bg-paper p-5">
-            <p className="text-sm text-ink-soft">
-              Most hotels start with overnight and weekend gaps. If you want round-the-clock cover, 24/7 coverage is available and quoted to your call volume and handling requirements.
-            </p>
-            <p className="mt-3 text-sm text-ink-soft">
-              Hotel channels we can cover, as agreed in setup: reservation and guest calls, Booking.com and Expedia messages, SMS, WhatsApp, email and guest app messages.
-            </p>
           </div>
         </div>
       </Section>
@@ -378,238 +459,262 @@ export default function AfterHoursSupportPage() {
       {/* HOW IT WORKS */}
       <Section id="how-it-works">
         <SectionHeading
-          eyebrow="How it works"
-          title="Set up once, stay in control."
-          description="Before coverage starts, we document your property rules, escalation contacts, tone of voice, channels and handling limits."
+          eyebrow="How It Works"
+          title="How Overnight Hotel Coverage Works"
+          description="Keep your existing hotel telephone number. During your agreed after-hours coverage window, compatible call forwarding routes incoming calls to our hospitality-trained agents."
         />
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            {
-              step: "01",
-              title: "Discovery call",
-              body: "We learn your property, systems and procedures, and where guests currently go unanswered.",
-            },
-            {
-              step: "02",
-              title: "Setup and briefing",
-              body: "Agents are briefed on your PMS, rates, policies and tone before they handle a guest.",
-            },
-            {
-              step: "03",
-              title: "Go live",
-              body: "Coverage starts on the channels you choose once the brief, access and escalation contacts are agreed.",
-            },
-            {
-              step: "04",
-              title: "Reporting and refinement",
-              body: "You receive activity summaries covering volume, outcomes and escalations, and we adjust the setup with you.",
-            },
+            { step: "01", title: "Scheduled Call Forwarding", note: "Your hotel's incoming calls are forwarded to Guest Squad during the agreed overnight, weekend or holiday hours." },
+            { step: "02", title: "Live Guest Assistance", note: "Agents answer in your hotel's name, access approved property information and handle authorized guest requests." },
+            { step: "03", title: "Escalation and Local Coordination", note: "Urgent matters are routed to your designated contacts using your property's escalation rules and fallback procedures." },
+            { step: "04", title: "Morning Shift Handover", note: "Documented interaction outcomes, escalations and unresolved requests are handed over to your daytime team for operational continuity." },
           ].map((s) => (
-            <div key={s.step} className="rounded-lg border border-line bg-paper p-6">
-              <p className="text-2xl font-light text-ink-muted">{s.step}</p>
-              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+            <div key={s.step} className="flex items-start gap-4 rounded-lg border border-line bg-paper p-5">
+              <span className="shrink-0 text-2xl font-medium text-gold-dark/40">{s.step}</span>
+              <div>
+                <p className="text-sm font-semibold text-ink">{s.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{s.note}</p>
+              </div>
             </div>
           ))}
         </div>
-        <div className="mt-6 rounded-lg border border-line bg-surface px-6 py-5">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-            What&apos;s set up before go-live
-          </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {[
-              "A property-specific brief",
-              "Written escalation rules for urgent issues",
-              "Your guest tone of voice",
-              "OTA, PMS and inbox workflows",
-              "Activity summaries and morning handover notes",
-              "Quality review of guest interactions",
-              "A clear line between what Guest Squad handles and what your team approves",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                {item}
-              </li>
-            ))}
-          </ul>
+        <p className="mt-6 text-sm leading-relaxed text-ink-soft">
+          During staffed reception hours, your normal telephone routing resumes according to the configured forwarding schedule. For broader telephone answering and front desk coverage, see our{" "}
+          <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+            hotel answering service
+          </Link>.{" "}
+          <Link href="/resources/hotel-front-desk-overflow-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+            Hotel front desk overflow support
+          </Link>{" "}
+          is also available for busy daytime periods.
+        </p>
+      </Section>
+
+      {/* PROPERTY SEGMENTS */}
+      <Section surface id="24-hour-front-desk">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Who We Support</p>
+            <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
+              Overnight Hotel Front Desk Support
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-ink-soft">
+              Guest Squad supports independent hotels, boutique hotels, small hotels, motels, inns and serviced apartments that need guest-facing support beyond staffed reception hours.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Our service is suitable for properties with limited front desk hours, self-check-in arrangements, seasonal staffing gaps or an on-call manager who handles urgent local matters.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Hotels can extend guest-facing telephone and messaging coverage to 24 hours by combining staffed reception hours with remote overnight support. Full 24/7 remote coverage is also available where agreed.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Remote coverage does not replace physical guest assistance, security, required on-site staffing or financial night audit responsibilities.
+            </p>
+            <div className="mt-6 flex flex-col gap-2">
+              <p className="text-sm text-ink-soft">
+                Need financial night audit assistance?{" "}
+                <Link href="/services/back-office-operations" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                  Hotel back office operations service
+                </Link>
+              </p>
+              <p className="text-sm text-ink-soft">
+                Operate short-term rentals?{" "}
+                <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                  Vacation rental answering service
+                </Link>
+              </p>
+            </div>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <Image
+              src="/images/independent-hotel-overnight-coverage.webp"
+              alt="Independent boutique hotel entrance illuminated at night."
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </Section>
 
-      {/* PRICING */}
+      {/* MID-PAGE CTA */}
+      <section className="border-y border-line bg-ink">
+        <div className="container py-12 md:py-14">
+          <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Cover Your Overnight Gap</p>
+              <p className="mt-2 text-xl font-medium text-paper md:text-2xl">Overnight, weekends or holidays.</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-paper/65">Get coverage built around your hotel&apos;s operating hours, guest activity and escalation requirements.</p>
+            </div>
+            <div className="flex shrink-0">
+              <CoverageReviewButton variant="gold" size="default" ctaLocation="after_hours_mid_cta">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY GUEST SQUAD */}
+      <Section id="why-guest-squad">
+        <SectionHeading
+          eyebrow="Why Guest Squad"
+          title="Why Hotels Choose Guest Squad for After-Hours Support"
+          description="Overnight hotel operations require more than answering a telephone. Our hospitality-trained team works within your property's systems, policies and escalation procedures to maintain guest service continuity."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              label: "Built Specifically for Hospitality",
+              body: "Our agents are trained around hotel reservation workflows, guest communication, property management systems and overnight guest support.",
+            },
+            {
+              label: "Your Rules, Your Service Standards",
+              body: "You define approved greetings, guest policies, handling permissions and escalation requirements. Our agents follow your property's agreed procedures.",
+            },
+            {
+              label: "Live Human Agents, Not AI Receptionists",
+              body: "Guest calls are handled by live hospitality-trained agents who can understand context, assist guests and coordinate approved next actions.",
+              href: "/resources/hotel-answering-service-vs-ai-voice",
+            },
+            {
+              label: "Controlled Guest Access",
+              body: "Agents follow approved identity verification procedures, system permissions and guest information handling requirements.",
+            },
+            {
+              label: "Operational Accountability",
+              body: "Overnight interactions are documented with outcomes, escalations and unresolved requests, giving your management team visibility into overnight guest operations.",
+            },
+            {
+              label: "Month-to-Month Terms",
+              body: "Flexible monthly agreements with 30 days' notice and no long-term contract.",
+            },
+          ].map((item) => (
+            <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm">
+              <div className="mt-0.5 shrink-0">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-dark/10 text-gold-dark">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-ink">{item.label}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                {"href" in item && item.href && (
+                  <Link href={item.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    Live hotel answering service vs. AI receptionists →
+                  </Link>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* PRICING & ONBOARDING */}
       <Section surface id="pricing">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
-            <h2 className="mt-3 text-2xl font-medium text-ink">After-Hours Coverage Scoped to Your Overnight Needs.</h2>
+            <h2 className="mt-3 text-2xl font-medium text-ink">After-Hours Hotel Answering Service Pricing</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Every hotel&apos;s overnight window is different. Your plan is scoped around the hours your desk is closed, your expected call volume and the escalation responsibilities you want managed.
+              Your overnight coverage is priced around your hotel&apos;s operating hours, expected call and message volumes, communication channels and agreed operational responsibilities.{" "}
+              <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                Hotel answering service costs →
+              </Link>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              For properties with moderate overnight activity, outsourced guest-facing coverage can reduce the need for additional overnight reception staffing. Compare your current staffing costs with a coverage proposal for your property.
             </p>
             <div className="mt-5 border-t border-line pt-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                What&apos;s included
-              </p>
+              <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s Included</h3>
               <ul className="flex flex-col gap-2">
                 {[
-                  "Overnight and weekend call answering",
-                  "Guest messaging and OTA inbox support",
-                  "Emergency escalation to your on-call contact",
-                  "Morning handover notes",
-                  "Activity summaries",
+                  "Live overnight and weekend call answering",
+                  "Authorized reservation assistance",
+                  "Late check-in and guest access support",
+                  "Guest messaging and OTA inbox management",
+                  "Guest issue triage and emergency escalation",
+                  "Documented morning handovers",
+                  "Overnight activity summaries",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                  <li key={item} className="flex items-center gap-2 text-sm text-ink-soft">
+                    <span className="font-semibold text-gold-dark">✓</span>
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="mt-5 border-t border-line pt-4">
-              <p className="text-xs text-ink-muted">Month-to-month · 30 days&apos; notice</p>
+            <div className="mt-6">
+              <CoverageReviewButton variant="gold" size="default" ctaLocation="after_hours_pricing">
+                Get a Coverage Quote
+              </CoverageReviewButton>
+              <p className="mt-3 text-xs text-ink-muted">Month-to-month agreements with 30 days&apos; notice.</p>
             </div>
           </div>
 
           <div className="flex flex-col gap-6">
             <div className="rounded-lg border border-line bg-surface p-7">
-              <p className="mb-3 text-sm font-semibold text-ink">What shapes your pricing:</p>
+              <h3 className="mb-3 text-sm font-semibold text-ink">What Shapes Your Pricing</h3>
               <ul className="flex flex-col gap-2.5">
                 {[
-                  "Coverage hours — overnight, weekends or 24/7",
-                  "Channels covered — phone, OTA, messaging",
-                  "Your overnight call and message volume",
-                  "Tasks included in the agreed scope",
+                  "Overnight, weekend and holiday coverage hours",
+                  "Number of properties and anticipated call volume",
+                  "Guest messaging workload and channels",
+                  "Authorized PMS actions and operational responsibilities",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
+                  <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-paper p-7">
-              <p className="mb-2 text-sm font-semibold text-ink">Start With a Pilot.</p>
-              <p className="mb-5 text-sm text-ink-soft">
-                Tell us your property, coverage hours and what you need managed. We&apos;ll agree the scope and send a written proposal before anything begins.
-              </p>
-              <CoverageReviewButton variant="gold" ctaLocation="afterhours_pricing_cta" className="w-full justify-center">
-                Pilot After-Hours Coverage
-              </CoverageReviewButton>
-              <p className="mt-4 text-xs text-ink-muted">✓ Written proposal before onboarding · ✓ Month-to-month · ✓ No obligation to continue</p>
-            </div>
-          </div>
-        </div>
-      </Section>
 
-      {/* GUIDES */}
-      <Section id="guides">
-        <SectionHeading
-          eyebrow="Guides"
-          title="More on after-hours coverage."
-        />
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              label: "Checklist",
-              title: "After-hours front desk checklist",
-              body: "Map your overnight gaps before choosing coverage.",
-              href: "/resources/after-hours-hotel-support-checklist",
-            },
-            {
-              label: "Guide",
-              title: "When to outsource front desk overflow",
-              body: "Signs your hotel needs overflow coverage.",
-              href: "/resources/hotel-front-desk-overflow-support",
-            },
-            {
-              label: "Comparison",
-              title: "Human agents compared with AI voice",
-              body: "Where each one fits for guest calls.",
-              href: "/resources/hotel-answering-service-vs-ai-voice",
-            },
-            {
-              label: "Calculator",
-              title: "Missed booking calculator",
-              body: "Estimate what unanswered calls cost you.",
-              href: "/resources/missed-booking-calculator",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-lg border border-line bg-paper p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">{item.label}</p>
-              <Link
-                href={item.href}
-                className="mt-2 block text-sm font-medium leading-snug text-ink hover:text-gold-dark"
-              >
-                {item.title}
-              </Link>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* MID-PAGE DARK CTA */}
-      <div className="bg-ink">
-        <div className="container flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-base font-medium text-paper">Give guests an answer after your front desk closes.</p>
-            <p className="mt-1 text-sm text-paper/60">
-              Book a coverage review and we will look at your overnight calls, messages and escalation needs.
-            </p>
-          </div>
-          <CoverageReviewButton variant="gold" size="sm" ctaLocation="afterhours_mid_cta">
-            Book a Coverage Review
-          </CoverageReviewButton>
-        </div>
-      </div>
-
-      {/* FAQ + STICKY */}
-      <Section surface>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
-            <h2 className="text-2xl font-medium text-ink">After-hours support questions, answered.</h2>
-            <div className="mt-6">
-              <FaqAccordion items={FAQS} defaultOpenCount={2} />
-            </div>
-          </div>
-
-          <div className="h-fit rounded-lg border border-line bg-paper p-7 lg:sticky lg:top-8">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
-              Give guests an answer overnight.
-            </h3>
-            <p className="mb-5 text-sm leading-relaxed text-ink-soft">
-              Book a coverage review. We will look at your overnight calls, messages and escalation needs, and set out the coverage, scope and price in writing.
-            </p>
-            <CoverageReviewButton variant="gold" ctaLocation="afterhours_faq_cta" className="w-full justify-center">
-              Book a Coverage Review
-            </CoverageReviewButton>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Related services</p>
-              <div className="flex flex-col gap-2">
-                <Link href="/services/hotel-answering-service" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  Hotel answering service
-                </Link>
-                <Link href="/services/reservation-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  Hotel reservation support
-                </Link>
-                <Link href="/services/guest-messaging" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  Hotel guest messaging
-                </Link>
-                <Link href="/services/vacation-rental-answering-service" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  Vacation rental answering service
-                </Link>
-                <Link href="/services/back-office-operations" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
-                  Hotel night audit support
-                </Link>
+            <div id="guides" className="rounded-lg border border-line bg-surface p-7">
+              <h3 className="mb-4 text-sm font-semibold text-ink">Getting Started</h3>
+              <div className="flex flex-col divide-y divide-line">
+                {[
+                  { step: "01", title: "Coverage Review", note: "We review your hotel, current overnight call volumes, guest communication channels and coverage requirements." },
+                  { step: "02", title: "Property Brief and System Access", note: "We document property procedures, approved access, escalation contacts, verification requirements and handling permissions." },
+                  { step: "03", title: "Call Forwarding Testing and Go-Live", note: "We test call routing, guest greetings, escalation procedures and handover requirements before starting your agreed coverage." },
+                ].map((s) => (
+                  <div key={s.step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
+                    <span className="shrink-0 text-sm font-medium text-gold-dark">{s.step}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{s.title}</p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{s.note}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
+              <p className="mt-4 text-xs text-ink-muted">
+                Also see:{" "}
+                <Link href="/resources/after-hours-hotel-support-checklist" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                  After-hours front desk checklist
+                </Link>
+              </p>
             </div>
           </div>
         </div>
       </Section>
 
+      {/* FINAL CTA */}
       <CtaSection
-        title="Ready to cover your overnight gap?"
-        description="Book a coverage review and we will look at your overnight calls, messages and escalation needs, and set out the coverage, scope and price in writing."
+        title="Give Your Guests an Answer Overnight"
+        description="Extend your hotel's guest support beyond staffed reception hours with live hospitality-trained agents. Get a coverage plan built around your overnight calls, guest messages and escalation requirements."
+        primaryCta="Get a Coverage Quote"
+        ctaElement={
+          <div className="flex flex-col items-center gap-3">
+            <CoverageReviewButton variant="gold" size="lg" ctaLocation="after_hours_final_cta">
+              Get a Coverage Quote
+            </CoverageReviewButton>
+            <p className="text-xs text-paper/50">Coverage scoped, priced and confirmed in writing.</p>
+          </div>
+        }
       />
     </>
   );

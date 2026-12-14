@@ -10,6 +10,7 @@ import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { StorageDiscoveryButton } from "@/components/site/storage-discovery-button";
 import { RestaurantDiscoveryButton } from "@/components/site/restaurant-discovery-button";
 import { PilotFormButton } from "@/components/site/pilot-form-button";
+import { PartnershipModal } from "@/components/site/partnership-modal";
 import { cn } from "@/lib/utils";
 
 const FLAGSHIP_LINKS = [
@@ -41,6 +42,7 @@ export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [partnerOpen, setPartnerOpen] = useState(false);
   const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,6 +77,7 @@ export function Nav() {
   }
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between md:h-20">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
@@ -146,6 +149,13 @@ export function Nav() {
             <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
               Book a Discovery Call
             </RestaurantDiscoveryButton>
+          ) : pathname === "/services/ai-human-escalation" ? (
+            <button
+              onClick={() => setPartnerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gold-dark px-4 py-2 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+            >
+              Become a Partner
+            </button>
           ) : (
             <CoverageReviewButton variant="gold" size="sm" ctaLocation="nav">
               Get a Coverage Quote
@@ -202,6 +212,13 @@ export function Nav() {
                 <RestaurantDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
                   Book a Discovery Call
                 </RestaurantDiscoveryButton>
+              ) : pathname === "/services/ai-human-escalation" ? (
+                <button
+                  onClick={() => { setPartnerOpen(true); setOpen(false); }}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gold-dark px-4 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+                >
+                  Become a Partner
+                </button>
               ) : (
                 <CoverageReviewButton variant="gold" className="w-full" ctaLocation="nav_mobile">
                   Get a Coverage Quote
@@ -212,5 +229,7 @@ export function Nav() {
         </div>
       )}
     </header>
+    <PartnershipModal open={partnerOpen} onClose={() => setPartnerOpen(false)} />
+    </>
   );
 }

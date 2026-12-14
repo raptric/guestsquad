@@ -21,6 +21,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { EscalationCalculator } from "@/components/site/escalation-calculator";
+import { PartnershipButton } from "@/components/site/partnership-button";
 import { buildMetadata, serviceSchema, webPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
@@ -397,13 +398,7 @@ export default function AiHumanEscalationPage() {
             </div>
             <div className="mt-5 border-t border-line pt-4 flex flex-col gap-3">
               <p className="text-xs text-ink-muted">Custom pricing · Agreed service levels · Wholesale rates</p>
-              <Link
-                href="/contact"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold-dark px-5 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
-              >
-                Become a Technology Partner
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <PartnershipButton />
               <p className="text-xs text-ink-muted">✓ White-label ready · ✓ Wholesale pricing · ✓ Dedicated support</p>
             </div>
           </div>

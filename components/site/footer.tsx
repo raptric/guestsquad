@@ -41,8 +41,6 @@ export function Footer() {
                 { slug: "hotel-answering-service", label: "Hotel Answering Service" },
                 { slug: "central-reservations", label: "Central Reservations Desk" },
                 { slug: "vacation-rental-answering-service", label: "Vacation Rental Answering Service" },
-                { slug: "storage-operations", label: "Storage & Locker Operations" },
-                { slug: "restaurant-operations", label: "Restaurant Operations" },
               ].map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="text-sm text-ink-soft hover:text-ink">
@@ -87,6 +85,8 @@ export function Footer() {
               <li><Link href="/resources" className="text-sm text-ink-soft hover:text-ink">Resources</Link></li>
               <li><Link href="/contact" className="text-sm text-ink-soft hover:text-ink">Contact</Link></li>
               <li><Link href="/travel" className="text-sm text-ink-soft hover:text-ink">Travel Solutions</Link></li>
+              <li><Link href="/services/storage-operations" className="text-sm text-ink-soft hover:text-ink">Storage & Locker Operations</Link></li>
+              <li><Link href="/services/restaurant-operations" className="text-sm text-ink-soft hover:text-ink">Restaurant Operations</Link></li>
             </ul>
           </div>
 

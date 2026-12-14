@@ -2,235 +2,163 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Users,
-  Briefcase,
-  CheckCircle,
   ArrowRight,
-  Clock,
+  CheckCircle,
+  Headset,
+  CalendarCheck,
+  MessagesSquare,
+  House,
+  Wrench,
   TrendingUp,
-  Headphones,
-  BarChart2,
-  DollarSign,
-  Settings,
-  Star,
-  Target,
-  Globe,
-  Layers,
+  Calculator,
+  Users,
   UserCheck,
-  Building2,
-  ShieldCheck,
+  Briefcase,
+  Target,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
-import { CtaSection } from "@/components/site/cta-section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { PlatformLogos } from "@/components/site/platform-logos";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { buildMetadata, serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { buildMetadata, serviceSchema, webPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
-  title: "Remote Hospitality Staffing | Dedicated Staff | Guest Squad",
+  title: "Remote Hospitality Staffing & Virtual Assistants | Guest Squad",
   description:
-    "Dedicated remote hospitality staff for hotels and vacation rentals. Guest Squad places its own trained professionals with your business — you direct the work, we manage everything behind them.",
+    "Hire dedicated remote hospitality staff and virtual assistants for hotels and vacation rentals. Front desk, reservations, guest support and operations personnel.",
   path: "/services/dedicated-staffing",
+  ogImage: `${SITE.url}/brand-assets/dedicated-staffing-og.jpg`,
+  ogImageAlt: "Guest Squad dedicated remote hospitality staffing and virtual assistant services.",
 });
 
 const PATH = "/services/dedicated-staffing";
 
-const PAIN_POINTS = [
+const ROLES = [
   {
-    icon: DollarSign,
-    title: "Local hiring costs more than the salary",
-    description: "Recruitment fees, employment taxes, office setup and benefits add thousands before a new hire delivers any value.",
+    icon: Headset,
+    department: "Front Office & Reception",
+    description:
+      "Extend your front desk capacity with dedicated remote front desk agents and hotel virtual assistants handling guest inquiries, remote reception and approved arrival assistance.",
+    roles: ["Remote Front Desk Agent", "Virtual Receptionist", "Night Receptionist"],
   },
   {
-    icon: Clock,
-    title: "Turnover disrupts your operation",
-    description: "Front desk and reservations roles have high churn. Every replacement means weeks of training and inconsistent guest experience.",
+    icon: CalendarCheck,
+    department: "Reservations & Bookings",
+    description:
+      "Support direct booking opportunities, reservation administration, guest inquiries and group booking coordination.",
+    roles: ["Reservations Agent", "Reservations Coordinator", "Group Reservations Coordinator"],
   },
   {
-    icon: Settings,
-    title: "Remote hiring is complicated",
-    description: "Finding, vetting and onboarding remote staff requires infrastructure and legal setup most properties don't have.",
+    icon: MessagesSquare,
+    department: "Guest Experience",
+    description:
+      "Maintain responsive and consistent guest communication before arrival, during the stay and after departure.",
+    roles: ["Guest Experience Coordinator", "Guest Relations Executive", "Guest Support Agent"],
+  },
+  {
+    icon: House,
+    department: "Vacation Rental Operations",
+    description:
+      "Hire dedicated vacation rental virtual assistants to support short-term rental (STR) portfolios with guest communication, booking administration and property coordination.",
+    roles: ["Hospitality Virtual Assistant", "Airbnb Virtual Assistant", "STR Operations Coordinator"],
+  },
+  {
+    icon: Wrench,
+    department: "Maintenance & Housekeeping",
+    description:
+      "Coordinate maintenance requests, housekeeping schedules, property turnovers and local contractor activities according to your operating procedures.",
+    roles: ["Maintenance Coordinator", "Housekeeping Coordinator", "Vendor Coordinator"],
+  },
+  {
+    icon: ChartNoAxesCombined,
+    department: "Revenue & Distribution",
+    description:
+      "Support rate administration, inventory updates, OTA listings and approved revenue management workflows.",
+    roles: ["Revenue Management Assistant", "OTA Coordinator", "Listing & Distribution Specialist"],
   },
   {
     icon: TrendingUp,
-    title: "You need people, not another outsourced service",
-    description: "You want someone who follows your processes and reports to you — not a shared team you have no visibility into.",
+    department: "Hotel Sales Support",
+    description:
+      "Extend your commercial team's capacity with dedicated professionals supporting sales inquiries, CRM administration, group bookings and follow-ups.",
+    roles: ["Hotel Sales Coordinator", "Reservations Sales Agent", "Sales Support Executive"],
   },
-];
-
-const BENEFITS = [
   {
-    icon: DollarSign,
-    title: "Lower operating costs",
-    description: "Access dedicated hospitality talent without the full overhead of traditional local hiring.",
+    icon: Calculator,
+    department: "Finance & Administration",
+    description:
+      "Support routine financial administration, reconciliation, night audit activities and hospitality reporting within approved procedures.",
+    roles: ["Hospitality Bookkeeping Assistant", "Night Audit Support", "Administrative Assistant"],
   },
   {
     icon: Users,
-    title: "Build a stronger team",
-    description: "Add skilled professionals who complement your existing on-site and management teams.",
+    department: "Operations & Management",
+    description:
+      "Build additional operational coordination, owner communication and supervisory capacity across your hospitality business.",
+    roles: [
+      "Remote Team Leader",
+      "Property Operations Coordinator",
+      "Owner Relations Coordinator",
+      "Owner Reporting Specialist",
+    ],
   },
-  {
-    icon: Target,
-    title: "Maintain full control",
-    description: "Set your own priorities, processes, schedules and service standards — your business, your way.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Scale with your business",
-    description: "Start with one professional and grow your remote team as your portfolio expands.",
-  },
-  {
-    icon: Globe,
-    title: "Extend your operating hours",
-    description: "Build remote teams around your business hours, time zones and seasonal requirements.",
-  },
+];
+
+const OUTCOMES = [
   {
     icon: Briefcase,
-    title: "Focus on your core business",
-    description: "Spend less time on recruitment and administration and more time growing your operation.",
-  },
-];
-
-const ROLES = [
-  {
-    department: "Front Office",
-    description: "Extend your front desk capacity and provide professional guest assistance without additional on-site headcount.",
-    roles: ["Remote Front Desk Agent", "Virtual Receptionist"],
-  },
-  {
-    department: "Reservations",
-    description: "Handle booking inquiries, manage reservations and help convert more inquiries into confirmed stays.",
-    roles: ["Reservations Agent", "Reservations Coordinator"],
-  },
-  {
-    department: "Guest Experience",
-    description: "Deliver consistent guest communication and personalized support throughout the guest journey.",
-    roles: ["Guest Relations Officer", "Guest Support Agent"],
-  },
-  {
-    department: "Vacation Rentals",
-    description: "Keep property communications, bookings and daily coordination organized across your portfolio.",
-    roles: ["STR Virtual Assistant", "Property Operations Coordinator"],
-  },
-  {
-    department: "Revenue Operations",
-    description: "Support distribution, rates, inventory and online booking channel administration.",
-    roles: ["Revenue Management Assistant", "OTA Coordinator"],
-  },
-  {
-    department: "Sales",
-    description: "Give your commercial team additional capacity to manage inquiries, follow-ups and booking opportunities.",
-    roles: ["Hotel Sales Coordinator", "Reservations Sales Agent"],
-  },
-  {
-    department: "Back Office",
-    description: "Reduce administrative workloads and keep daily business information organized.",
-    roles: ["Administrative Assistant", "Data Entry Specialist"],
-  },
-  {
-    department: "Finance",
-    description: "Support routine financial administration, reconciliation and hospitality reporting.",
-    roles: ["Hospitality Bookkeeping Assistant", "Night Audit Support"],
-  },
-  {
-    department: "Management Support",
-    description: "Build additional coordination and supervisory capacity across your remote operations.",
-    roles: ["Remote Team Leader", "Operations Coordinator"],
-  },
-];
-
-const GS_HANDLES = [
-  "Matching you with the right professional from our in-house team",
-  "Employment contracts and legal administration",
-  "Payroll processing and employment compliance",
-  "Remote working infrastructure and equipment",
-  "Attendance and workforce management",
-  "Hospitality systems training and onboarding support",
-  "IT support and remote access security",
-  "Staff replacement if your circumstances change",
-  "Ongoing workforce administration and HR support",
-  "Optional performance management support",
-];
-
-const HOW_IT_WORKS = [
-  {
-    step: "01",
-    title: "Tell us what you need",
-    description: "Share the role, hours, systems access and experience required. We confirm fit and cost before anything is agreed.",
-  },
-  {
-    step: "02",
-    title: "We match you with the right person",
-    description: "We identify the best fit from our in-house hospitality team. You meet them, ask questions and confirm you're happy before they start.",
-  },
-  {
-    step: "03",
-    title: "We handle everything behind them",
-    description: "Employment, payroll, attendance, infrastructure and HR administration — all managed by Guest Squad.",
-  },
-  {
-    step: "04",
-    title: "You manage their daily responsibilities",
-    description: "Your team member follows your schedules, processes and priorities. You manage the work. We manage the employment.",
-  },
-];
-
-const WHY_GS = [
-  {
-    icon: Headphones,
-    title: "Hospitality specialists",
-    description: "We understand the industry, not just staffing. Our in-house team is assessed on hospitality knowledge and guest operations — not generic office skills.",
+    title: "Reduce Hiring Overhead",
+    description:
+      "Access remote hospitality talent without establishing additional local workforce infrastructure.",
   },
   {
     icon: UserCheck,
-    title: "You meet the person first",
-    description: "We match from our in-house team and you meet them before anything is confirmed. No one joins your business without your approval.",
+    title: "Extend Your Existing Team",
+    description:
+      "Add dedicated capacity across reservations, guest experience, sales and operational departments.",
   },
   {
-    icon: ShieldCheck,
-    title: "Workforce infrastructure included",
-    description: "Employment, payroll, remote workspace and IT support are all managed by Guest Squad. No local setup required.",
+    icon: Target,
+    title: "Maintain Operational Control",
+    description:
+      "Manage your team's responsibilities, priorities, processes and service standards directly.",
   },
   {
-    icon: Layers,
-    title: "Flexible growth",
-    description: "Start with one role and add more as your business grows. Scale your remote team without increasing local headcount.",
-  },
-  {
-    icon: Building2,
-    title: "Operational experience",
-    description: "We understand guest services, reservations and hospitality workflows — which makes our placements faster and more accurate.",
-  },
-  {
-    icon: Star,
-    title: "We stay involved",
-    description: "Guest Squad stays involved after your team member starts. We manage attendance, HR matters and find a replacement if circumstances change.",
+    icon: TrendingUp,
+    title: "Scale With Your Portfolio",
+    description:
+      "Start with one professional and expand your dedicated remote team as business requirements grow.",
   },
 ];
 
-const WHO_ITS_FOR = [
+const STEPS = [
   {
-    icon: Headphones,
-    title: "Independent and boutique hotels",
-    description: "Add a dedicated reservations agent, front desk support or guest communications specialist without local hiring overhead.",
+    step: "01",
+    title: "Define Your Role",
+    description: "Agree on responsibilities, experience, systems, working hours and budget.",
   },
   {
-    icon: BarChart2,
-    title: "Hotel groups and portfolios",
-    description: "Build a remote team across reservations, revenue and operations to support multi-property management.",
+    step: "02",
+    title: "Meet Your Candidates",
+    description: "Guest Squad identifies suitable professionals for your review and selection.",
   },
   {
-    icon: Star,
-    title: "Vacation rental operators",
-    description: "Place a dedicated STR virtual assistant or property operations coordinator who works exclusively for your portfolio.",
+    step: "03",
+    title: "Onboard Your Team Member",
+    description:
+      "Establish employment arrangements, approved system access, role-specific training and operating procedures.",
   },
   {
-    icon: Briefcase,
-    title: "Revenue and sales teams",
-    description: "Extend your team with a remote OTA coordinator, revenue assistant or reservations sales agent.",
+    step: "04",
+    title: "Start Managing Your Remote Team",
+    description:
+      "Your dedicated professional begins agreed responsibilities, supported by Guest Squad's ongoing workforce administration.",
   },
 ];
 
@@ -238,78 +166,47 @@ const ARRANGEMENTS = [
   {
     name: "Part-Time",
     headline: "Flexible daily support",
-    description: "Dedicated professionals for businesses requiring additional capacity without a full-time hire.",
+    description:
+      "Dedicated remote capacity for specific schedules, workloads or additional departmental support.",
     features: ["Agreed part-time hours", "Dedicated to your business", "Monthly staffing fee"],
-    cta: "Request a Quote",
   },
   {
     name: "Full-Time",
     headline: "Your dedicated professional",
-    description: "Build your team with a full-time hospitality professional working exclusively for your business.",
-    features: ["Full-time dedicated allocation", "Fixed monthly fee", "Replacement arrangements included"],
-    cta: "Request a Quote",
+    description:
+      "An assigned hospitality professional working exclusively for your business during agreed hours.",
+    features: ["Full-time dedicated allocation", "Fixed monthly fee", "Replacement support available"],
     featured: true,
   },
   {
     name: "Dedicated Teams",
     headline: "Scale entire functions",
-    description: "Build a multi-person remote team across reservations, guest services and other hospitality functions.",
+    description:
+      "Build a team of multiple professionals across one or more hospitality departments, with responsibilities aligned to your operating requirements.",
     features: ["Multiple professionals", "Custom team structure", "Tailored arrangements"],
-    cta: "Discuss Your Needs",
   },
 ];
 
-const TECH_PMS = ["Cloudbeds", "Mews", "Opera PMS", "Guesty", "Hostaway", "ResNexus", "Lodgify", "Hospitable"];
-const TECH_OTA = ["Booking.com", "Airbnb", "Expedia", "SiteMinder", "Vrbo", "Agoda"];
-
 const FAQS = [
   {
-    q: "What is dedicated remote hospitality staffing?",
-    a: "Dedicated remote hospitality staffing enables hotels, hotel groups and vacation rental operators to place a trained professional from the Guest Squad team into their own business. That person works exclusively for the client. Guest Squad manages employment, payroll and workforce infrastructure, while clients direct their team member's daily activities.",
+    q: "What is remote hospitality staffing?",
+    a: "Remote hospitality staffing enables hotels, hotel groups and vacation rental operators to engage dedicated professionals who work remotely within their existing business operations. Guest Squad manages recruitment, employment, payroll and workforce infrastructure, while customers direct their team members' daily responsibilities.",
   },
   {
-    q: "How is dedicated staffing different from Guest Squad's managed services?",
-    a: "With managed services, Guest Squad owns and operates the function — you get outcomes (calls answered, inboxes managed) but no direct control over individual staff. With dedicated staffing, you select the person, set their schedule and direct their daily responsibilities. Guest Squad handles employment, payroll and infrastructure.",
+    q: "How is dedicated staffing different from managed hospitality services?",
+    a: "With dedicated staffing, you select an assigned professional and manage their daily responsibilities, working schedules and operational priorities. With managed hospitality services, Guest Squad manages the agreed operational function, such as guest communication, reservations or after-hours support.",
   },
   {
-    q: "Can we meet the person before they start?",
-    a: "Yes. We identify the right match from our in-house hospitality team and you meet them before anything is confirmed. You choose the person who joins your business.",
+    q: "Can I interview and select my dedicated team member?",
+    a: "Yes. Guest Squad identifies suitable candidates based on your role requirements, experience needs and working hours. You can meet proposed candidates and confirm your preferred match before the placement begins.",
   },
   {
-    q: "What systems can a dedicated staff member access?",
-    a: "Dedicated staff members can be given access to the systems your business uses — PMS, channel manager, OTA platforms, internal tools and communication platforms — with the access and permissions you define.",
+    q: "What happens if my staff member needs replacing?",
+    a: "Guest Squad supports replacement arrangements in accordance with the agreed staffing terms. If a replacement is required, we work to identify a suitable professional and minimize operational disruption.",
   },
   {
-    q: "What are the working hours and time zones?",
-    a: "Working hours are agreed as part of the placement. We can accommodate standard business hours, shift patterns, evenings, weekends and overnight coverage depending on the role and your requirements.",
-  },
-  {
-    q: "Can I hire part-time and full-time hospitality staff?",
-    a: "Yes. Guest Squad offers both part-time and full-time staffing arrangements. Part-time placements suit businesses that need additional capacity without a full-time commitment. Full-time placements are for businesses that need a dedicated professional working exclusively within their operation.",
-  },
-  {
-    q: "How long does it take to place a dedicated team member?",
-    a: "Timelines vary depending on the role, experience level and shift requirements. We discuss expected timelines during your initial consultation and keep you informed throughout the matching and onboarding process.",
-  },
-  {
-    q: "What happens if the staff member doesn't work out?",
-    a: "Guest Squad manages replacement arrangements. If a placed team member leaves or needs to be replaced, we identify another match from our team and aim to minimize disruption to your operations.",
-  },
-  {
-    q: "Can I combine dedicated staffing with Guest Squad's managed guest services?",
-    a: "Yes. A hotel can hire a dedicated reservations agent through staffing and supplement that role with Guest Squad's managed after-hours support. The two arrangements work alongside each other, giving you both a dedicated team member and operational coverage when you need it.",
-  },
-  {
-    q: "Can a dedicated staff member represent our brand directly to guests?",
-    a: "Yes. Dedicated staff members work exclusively for your business and can communicate with guests using your brand name, email addresses, greetings and service standards.",
-  },
-  {
-    q: "Where are Guest Squad's dedicated professionals based?",
-    a: "Guest Squad places hospitality professionals who work remotely. Location, language and time zone requirements are discussed during your consultation to ensure the right fit for your business.",
-  },
-  {
-    q: "How is pricing structured?",
-    a: "Pricing is based on the role, experience level, hours and shift requirements. Speak with our team for a quote tailored to your specific needs.",
+    q: "How much does remote hospitality staffing cost?",
+    a: "Pricing depends on the role, experience level, working hours and operational requirements. Guest Squad offers part-time, full-time and dedicated team arrangements, with proposals tailored to your staffing needs.",
   },
 ];
 
@@ -320,14 +217,46 @@ export default function DedicatedStaffingPage() {
     { name: "Dedicated Staffing", path: PATH },
   ];
 
+  const baseService = serviceSchema({
+    name: "Remote Hospitality Staffing & Virtual Assistants",
+    serviceType: "Dedicated Remote Hospitality Staffing",
+    description:
+      "Guest Squad provides dedicated remote hospitality professionals and virtual assistants for hotels, hotel groups, serviced apartments and vacation rental operators. Guest Squad manages recruitment, employment, payroll and workforce infrastructure while customers direct their assigned team members' daily responsibilities.",
+    path: PATH,
+    audienceTypes: [
+      "Independent and boutique hotels",
+      "Hotel groups and management companies",
+      "Serviced apartment operators",
+      "Vacation rental management companies",
+      "Professional short-term rental operators",
+    ],
+  });
+
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      serviceSchema({
-        name: "Dedicated Remote Hospitality Staffing",
+      {
+        ...baseService,
+        category: "Hospitality staffing services",
+        hoursAvailable: undefined,
+        areaServed: [
+          "United States", "United Kingdom", "Canada", "Australia",
+          "New Zealand", "Ireland", "South Africa", "United Arab Emirates",
+        ],
+        availableChannel: {
+          "@type": "ServiceChannel",
+          name: "Build Your Remote Team",
+          serviceUrl: `${SITE.url}/services/dedicated-staffing`,
+        },
+        mainEntityOfPage: undefined,
+      },
+      webPageSchema({
+        name: "Remote Hospitality Staffing & Virtual Assistants | Guest Squad",
         description:
-          "Remote hospitality staff placed exclusively with your property. Guest Squad handles sourcing, employment and infrastructure. You direct the work.",
+          "Hire dedicated remote hospitality staff and virtual assistants for hotels and vacation rentals. Front desk, reservations, guest support and operations personnel.",
         path: PATH,
+        dateModified: "2026-12-14",
+        mainEntityId: `${SITE.url}${PATH}#service`,
       }),
       breadcrumbSchema(breadcrumbs),
       faqSchema(FAQS),
@@ -349,19 +278,27 @@ export default function DedicatedStaffingPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Dedicated Hospitality Staffing
+              Dedicated Hospitality Talent
             </p>
             <h1 className="text-4xl font-medium leading-tight text-ink md:text-5xl">
-              Dedicated Remote Staffing for Hospitality
+              Remote Hospitality Staffing & Virtual Assistants
             </h1>
-            <p className="mt-3 text-lg font-medium text-gold-dark">
-              Your team. Your processes. Our people.
-            </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Build your hospitality team with dedicated remote professionals from the Guest
-              Squad team — across reservations, guest services, revenue and back-office
-              operations. We handle employment, payroll and workplace infrastructure while you
-              retain full control over your team&apos;s daily responsibilities.
+              Build your own dedicated hospitality team without the overhead and complexity of
+              traditional hiring.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
+              Hire hospitality-trained professionals for hotels, hotel groups, serviced apartments
+              and vacation rental operations. From front desk and reservations to guest experience,
+              maintenance coordination, revenue and back-office support, build a remote team around
+              your business requirements.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft">
+              You direct the work. We manage recruitment, employment, payroll and workforce
+              infrastructure.
+            </p>
+            <p className="mt-5 text-sm font-medium text-gold-dark">
+              Your team. Your processes. Our people.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -380,24 +317,11 @@ export default function DedicatedStaffingPage() {
                 Explore Staffing Roles
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-              {[
-                "Hospitality-focused talent",
-                "Dedicated to your business",
-                "Recruitment and HR managed",
-                "Flexible shifts and time zones",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-ink-soft">
-                  <CheckCircle className="h-4 w-4 shrink-0 text-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               src="/team-high-five.webp"
-              alt="Hospitality team collaborating remotely for Guest Squad"
+              alt="Dedicated remote hospitality professionals supporting hotel reservations and guest operations."
               fill
               className="object-cover"
               priority
@@ -407,55 +331,76 @@ export default function DedicatedStaffingPage() {
         </div>
       </Section>
 
-      {/* What is it — AEO definition block */}
-      <Section surface compact>
-        <div className="max-w-3xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-            What is dedicated remote hospitality staffing?
-          </p>
-          <p className="text-base leading-relaxed text-ink-soft">
-            Dedicated remote hospitality staffing enables hotels, hotel groups and vacation
-            rental operators to place a trained professional from the Guest Squad team into
-            their own business. That person works exclusively for you. Guest Squad manages
-            employment, payroll and workforce infrastructure, while you direct their daily
-            activities.
-          </p>
+      {/* Reassurance strip */}
+      <section className="bg-ink py-8">
+        <div className="container">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {[
+              {
+                icon: (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2a4 4 0 100 8 4 4 0 000-8zM6 14a4 4 0 00-4 4h16a4 4 0 00-4-4H6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                ),
+                label: "Dedicated Professionals",
+                sub: "Assigned exclusively to your business",
+              },
+              {
+                icon: (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                ),
+                label: "Hospitality-Focused Talent",
+                sub: "Industry-trained, not generic VAs",
+              },
+              {
+                icon: (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M9 5H7a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-2M13 3h4v4M17 3l-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                ),
+                label: "Managed Recruitment & HR",
+                sub: "Employment and payroll handled",
+              },
+              {
+                icon: (
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                ),
+                label: "Flexible Hours & Shifts",
+                sub: "Schedules aligned to your operation",
+              },
+            ].map(({ icon, label, sub }) => (
+              <div key={label} className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-gold">
+                  {icon}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-paper">{label}</p>
+                  <p className="text-xs text-paper/60">{sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Pain points */}
-      <Section>
+      {/* Roles */}
+      <Section id="roles">
         <SectionHeading
-          eyebrow="Why properties choose dedicated staffing"
-          title="Hiring locally costs more than the salary"
-          description="Most hotels and rental operators find local hiring expensive, slow and difficult to scale. Dedicated remote staffing changes that."
+          eyebrow="Staffing roles"
+          title="Hire Remote Professionals Across Your Hospitality Operations"
+          description="Build a dedicated team around your operational requirements, whether you need one reservations agent or a multi-department remote workforce. Guest Squad provides hospitality-focused professionals across guest-facing, commercial and administrative functions suitable for remote delivery."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PAIN_POINTS.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="rounded-xl border border-line bg-paper p-6">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ROLES.map(({ icon: Icon, department, description, roles }) => (
+            <div key={department} className="rounded-xl border border-line bg-paper p-6">
               <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
                 <Icon className="h-5 w-5 text-gold-dark" />
               </div>
-              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Roles */}
-      <Section surface id="roles">
-        <SectionHeading
-          eyebrow="Staffing roles"
-          title="Dedicated Remote Talent Across Your Hospitality Operations"
-          description="From front office and reservations to revenue, finance and management — we place dedicated remote professionals across the hospitality functions suitable for remote delivery."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ROLES.map(({ department, description, roles }) => (
-            <div key={department} className="rounded-xl border border-line bg-paper p-6">
-              <h3 className="mb-1 text-sm font-semibold uppercase tracking-[0.12em] text-gold-dark">
-                {department}
-              </h3>
+              <h3 className="mb-2 text-base font-semibold text-ink">{department}</h3>
               <p className="mb-4 text-sm leading-relaxed text-ink-soft">{description}</p>
               <ul className="space-y-1.5 border-t border-line pt-4">
                 {roles.map((role) => (
@@ -468,17 +413,113 @@ export default function DedicatedStaffingPage() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-xs text-ink-muted">
+          These are examples of remote hospitality staffing roles. Specialist placements are subject to role requirements, experience, candidate availability and agreed responsibilities.
+        </p>
       </Section>
 
-      {/* Business benefits */}
+      {/* Staffing model */}
+      <Section surface>
+        <SectionHeading
+          title="Your Dedicated Team. Without the Employment Administration."
+          description="Unlike shared outsourcing services or independent freelance arrangements, dedicated staffing provides an assigned professional who works within your business, follows your processes and operates according to your agreed schedule. Guest Squad manages the workforce infrastructure while you retain control over daily responsibilities."
+        />
+        <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-12">
+          {/* GS manages */}
+          <div className="rounded-xl border border-line bg-paper p-8">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              Guest Squad manages
+            </p>
+            <ul className="space-y-3">
+              {[
+                "Recruitment and candidate vetting",
+                "Employment administration",
+                "Payroll and HR support",
+                "Equipment and workforce infrastructure",
+                "Training and onboarding support",
+                "Attendance administration",
+                "Replacement arrangements",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
+                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* You control */}
+          <div className="rounded-xl border border-line bg-paper p-8">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              You control
+            </p>
+            <ul className="space-y-3">
+              {[
+                "Candidate selection",
+                "Daily tasks and responsibilities",
+                "Agreed working schedules",
+                "Operational processes",
+                "System access and permissions",
+                "Performance expectations",
+                "Brand and service standards",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
+                  <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Comparison table */}
+        <div className="mt-12">
+          <h3 className="mb-4 text-lg font-medium text-ink">
+            Dedicated Staffing or Managed Hospitality Services?
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-line">
+                  <th className="py-3 pr-6 text-left font-semibold text-ink">Capability</th>
+                  <th className="py-3 pr-6 text-left font-semibold text-ink">Dedicated Staffing</th>
+                  <th className="py-3 text-left font-semibold text-ink">Managed Services</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {[
+                  ["What you purchase", "Dedicated workforce capacity", "Managed operational coverage"],
+                  ["Daily supervision", "Your business", "Guest Squad"],
+                  ["Personnel allocation", "Assigned professionals", "Shared or dedicated teams"],
+                  ["Operational priorities", "Customer-directed", "Agreed service scope"],
+                  ["Employment and HR", "Guest Squad", "Guest Squad"],
+                ].map(([cap, staffing, managed]) => (
+                  <tr key={cap}>
+                    <td className="py-3 pr-6 font-medium text-ink">{cap}</td>
+                    <td className="py-3 pr-6 text-ink-soft">{staffing}</td>
+                    <td className="py-3 text-ink-soft">{managed}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+            If you prefer Guest Squad to manage an entire hospitality function rather than supervise individual team members yourself, explore our managed hospitality services:{" "}
+            <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Answering Service</Link>,{" "}
+            <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">Central Reservations Desk</Link>, or{" "}
+            <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Vacation Rental Answering Service</Link>.
+          </p>
+        </div>
+      </Section>
+
+      {/* Business outcomes */}
       <Section>
         <SectionHeading
-          eyebrow="Business benefits"
-          title="What dedicated remote staffing delivers"
-          description="Beyond reducing hiring complexity, dedicated remote staffing gives your hospitality business meaningful operational and commercial advantages."
+          eyebrow="Business outcomes"
+          title="Grow Your Hospitality Team Without Growing Your On-Site Headcount"
+          description="Dedicated remote hospitality staffing helps your business extend operational capacity while retaining control over service standards, workflows and daily priorities."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {BENEFITS.map(({ icon: Icon, title, description }) => (
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {OUTCOMES.map(({ icon: Icon, title, description }) => (
             <div key={title} className="flex gap-4">
               <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface">
                 <Icon className="h-4 w-4 text-gold-dark" />
@@ -492,154 +533,16 @@ export default function DedicatedStaffingPage() {
         </div>
       </Section>
 
-      {/* What GS handles vs client controls */}
-      <Section surface>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-start">
-          <div>
-            <SectionHeading
-              eyebrow="What Guest Squad manages"
-              title="Recruitment, employment and infrastructure — handled"
-              description="Everything that makes remote employment complex is managed by Guest Squad. You get the person, without the administrative burden."
-            />
-            <ul className="mt-8 space-y-3">
-              {GS_HANDLES.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
-                  <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-line bg-paper p-8 lg:sticky lg:top-24">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              What you control
-            </p>
-            <h3 className="mb-4 text-xl font-medium text-ink">Your team, your way</h3>
-            <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-              Dedicated staff work exclusively for your business and report directly to you. You decide:
-            </p>
-            <ul className="space-y-3">
-              {[
-                "Daily tasks, priorities and workflows",
-                "Shift schedules and working hours",
-                "Systems access and permissions",
-                "Service standards and guest communications",
-                "Performance expectations and feedback",
-                "Brand voice, greetings and email identity",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
-                  <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      {/* Who it's for */}
-      <Section>
-        <SectionHeading
-          eyebrow="Who this is for"
-          title="Built for hospitality operators who want control"
-          description="Dedicated staffing works best for properties and teams that know what they need and want a person who grows with their business."
-          align="center"
-        />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {WHO_ITS_FOR.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="rounded-xl border border-line bg-paper p-6 text-center">
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
-                <Icon className="h-5 w-5 text-gold-dark" />
-              </div>
-              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* How it works */}
+      {/* Engagement models */}
       <Section surface>
         <SectionHeading
-          eyebrow="How it works"
-          title="From role brief to your new team member"
-          description="A straightforward placement process with no surprises. You choose the person. We handle everything else."
-        />
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW_IT_WORKS.map(({ step, title, description }) => (
-            <div key={step}>
-              <p className="mb-3 text-3xl font-light text-gold-dark opacity-60">{step}</p>
-              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Technology compatibility */}
-      <Section>
-        <SectionHeading
-          eyebrow="Systems compatibility"
-          title="Your systems. Your processes. Your team."
-          description="Your dedicated hospitality professionals work within the systems your business already uses. Access and permissions are defined and controlled by you."
-        />
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          <div>
-            <p className="mb-4 text-sm font-semibold text-ink">Property management systems</p>
-            <div className="flex flex-wrap gap-2">
-              {TECH_PMS.map((name) => (
-                <span key={name} className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink-soft">
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-4 text-sm font-semibold text-ink">Booking and distribution platforms</p>
-            <div className="flex flex-wrap gap-2">
-              {TECH_OTA.map((name) => (
-                <span key={name} className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink-soft">
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <p className="mt-6 text-xs text-ink-muted">
-          Candidate experience across platforms varies. System access and training requirements are confirmed during the placement process.
-        </p>
-      </Section>
-
-      {/* Why Guest Squad */}
-      <Section surface>
-        <SectionHeading
-          eyebrow="Why Guest Squad"
-          title="Hospitality expertise, not just staffing"
-          description="Most remote staffing providers supply general virtual assistants. Guest Squad places its own trained hospitality professionals — people who understand the industry from the inside."
-        />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_GS.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="rounded-xl border border-line bg-paper p-6">
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
-                <Icon className="h-5 w-5 text-gold-dark" />
-              </div>
-              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Staffing arrangements */}
-      <Section>
-        <SectionHeading
-          eyebrow="Staffing arrangements"
-          title="Flexible engagements for every operation"
-          description="Whether you need part-time support or a dedicated full-time professional, we structure the arrangement to match your business."
+          eyebrow="Engagement models"
+          title="Flexible Staffing for Your Hospitality Business"
+          description="Choose a staffing arrangement based on your operational requirements, workload, working hours and experience needs."
           align="center"
         />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {ARRANGEMENTS.map(({ name, headline, description, features, cta, featured }) => (
+          {ARRANGEMENTS.map(({ name, headline, description, features, featured }) => (
             <div
               key={name}
               className={`rounded-2xl border p-8 ${featured ? "border-gold bg-surface" : "border-line bg-paper"}`}
@@ -668,20 +571,84 @@ export default function DedicatedStaffingPage() {
                   featured ? "bg-gold text-ink" : "border border-line text-ink hover:bg-surface"
                 }`}
               >
-                {cta}
+                Get a Staffing Quote
               </Link>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-sm text-ink-soft">
+          Pricing is based on the role, experience level, working hours and operational requirements.{" "}
+          <Link
+            href={SITE.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-gold-dark underline underline-offset-2 hover:text-gold"
+          >
+            Tell us what your business needs
+          </Link>{" "}
+          and we will prepare a dedicated staffing proposal.
+        </p>
+      </Section>
+
+      {/* Technology */}
+      <PlatformLogos
+        heading="Remote Professionals Working Within Your Existing Systems"
+        description="Your dedicated team members work within the property management, booking, communication and operational systems your business already uses. You define system access, permissions and workflows. Guest Squad supports role-specific training and onboarding."
+        pmsFirst
+      />
+
+      {/* Recruitment & onboarding */}
+      <Section surface>
+        <SectionHeading
+          eyebrow="Recruitment & onboarding"
+          title="From Your Staffing Requirements to Your Dedicated Team"
+          description="A straightforward staffing process built around your operational requirements, candidate preferences and existing systems."
+        />
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ step, title, description }) => (
+            <div key={step}>
+              <p className="mb-3 text-3xl font-light text-gold-dark opacity-60">{step}</p>
+              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
             </div>
           ))}
         </div>
       </Section>
 
+      {/* Customer reviews — compact strip */}
+      <Section id="reviews">
+        <div className="flex flex-col items-center gap-4 py-4 text-center sm:flex-row sm:justify-center sm:text-left">
+          <div className="flex -space-x-1.5">
+            {["GM", "OP", "MG", "OW"].map((initials) => (
+              <div
+                key={initials}
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-paper bg-gold-dark/20 text-[9px] font-semibold text-gold-dark"
+              >
+                {initials}
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-ink-soft">
+            Trusted by independent hotel and vacation rental operators —{" "}
+            <a
+              href="https://www.trustpilot.com/review/guestsquad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline underline-offset-2 hover:text-gold-dark"
+            >
+              see what they say on Trustpilot
+            </a>
+          </p>
+        </div>
+      </Section>
+
       {/* FAQ */}
-      <Section surface>
+      <Section surface id="guides">
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
           <div>
             <SectionHeading
               eyebrow="Frequently asked questions"
-              title="How dedicated staffing works"
+              title="Frequently Asked Questions About Remote Hospitality Staffing"
             />
             <div className="mt-8">
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
@@ -689,12 +656,9 @@ export default function DedicatedStaffingPage() {
           </div>
           <div className="lg:sticky lg:top-24">
             <div className="rounded-2xl border border-line bg-paper p-8">
-              <h3 className="mb-3 text-lg font-medium text-ink">
-                Ready to build your remote team?
-              </h3>
+              <h3 className="mb-3 text-lg font-medium text-ink">Ready to build your remote team?</h3>
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
-                Tell us the role you need and we&apos;ll confirm whether we can place the right
-                person — with no commitment required.
+                Tell us the role you need and we&apos;ll prepare a dedicated staffing proposal — no commitment required.
               </p>
               <Link
                 href={SITE.calendlyUrl}
@@ -702,22 +666,59 @@ export default function DedicatedStaffingPage() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
               >
-                Book a Staffing Consultation
+                Build Your Remote Team
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <p className="mt-4 text-center text-xs text-ink-muted">
-                30-minute call · No obligation
-              </p>
+              <p className="mt-4 text-center text-xs text-ink-muted">30-minute call · No obligation</p>
+            </div>
+            <div className="mt-6 rounded-xl border border-line bg-paper p-6">
+              <p className="mb-3 text-sm font-semibold text-ink">Related services</p>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <Link href="/services/back-office-operations" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                    Hotel Back Office Operations
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/after-hours-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                    After-Hours Support
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/airbnb-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                    Airbnb Guest Support
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </Section>
 
-      <CtaSection
-        title="Your next hire doesn't have to be a local hire"
-        description="Get a dedicated remote professional placed and working within your operation — without local hiring complexity or payroll overhead."
-        primaryCta="Book a Staffing Consultation"
-      />
+      {/* Final CTA */}
+      <section className="bg-ink py-20">
+        <div className="container text-center">
+          <h2 className="text-3xl font-medium text-paper md:text-4xl">
+            Build Your Dedicated Remote Hospitality Team
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-paper/70">
+            From a single reservations agent to a complete remote operations team, find
+            hospitality-trained professionals aligned with your business requirements.
+          </p>
+          <div className="mt-8">
+            <Link
+              href={SITE.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
+            >
+              Build Your Remote Team
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <p className="mt-5 text-sm text-paper/50">Your team. Your processes. Our people.</p>
+        </div>
+      </section>
     </>
   );
 }

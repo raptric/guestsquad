@@ -39,9 +39,17 @@ const PMS = [
   { src: "/images/platforms/mews.ico",             name: "Mews" },
   { src: "/images/platforms/oracle.ico",           name: "Opera PMS" },
   { src: "/images/platforms/little-hotelier.ico",  name: "Little Hotelier" },
+  { src: "/images/platforms/resnexus.ico",         name: "ResNexus" },
+];
+
+const VR_PMS = [
   { src: "/images/platforms/guesty.ico",           name: "Guesty" },
   { src: "/images/platforms/hostaway.ico",         name: "Hostaway" },
-  { src: "/images/platforms/resnexus.ico",         name: "ResNexus" },
+  { src: "/images/platforms/lodgify.ico",          name: "Lodgify" },
+  { src: "/images/platforms/hospitable.ico",       name: "Hospitable" },
+  { src: "/images/platforms/ownerrez.ico",         name: "OwnerRez" },
+  { src: "/images/platforms/hostfully.ico",        name: "Hostfully" },
+  { src: "/images/platforms/igms.ico",             name: "iGMS" },
 ];
 
 const CHANNELS = [
@@ -104,11 +112,13 @@ export function PlatformLogos({
   const logoGroups = pmsFirst
     ? [
         { label: "PMS / hotel systems", items: PMS },
+        { label: "Vacation rental systems", items: VR_PMS },
         { label: "OTA inboxes", items: OTA },
       ]
     : [
         { label: "OTA inboxes", items: OTA },
         { label: "PMS / hotel systems", items: PMS },
+        { label: "Vacation rental systems", items: VR_PMS },
       ];
 
   return (

@@ -111,14 +111,14 @@ export function PlatformLogos({
 } = {}) {
   const logoGroups = pmsFirst
     ? [
-        { label: "PMS / hotel systems", items: PMS },
-        { label: "Vacation rental systems", items: VR_PMS },
-        { label: "OTA inboxes", items: OTA },
+        { label: "Hotel Property Management Systems (PMS)", items: PMS },
+        { label: "Vacation Rental Management Systems", items: VR_PMS },
+        { label: "Online Travel Agency (OTA) Platforms", items: OTA },
       ]
     : [
-        { label: "OTA inboxes", items: OTA },
-        { label: "PMS / hotel systems", items: PMS },
-        { label: "Vacation rental systems", items: VR_PMS },
+        { label: "Online Travel Agency (OTA) Platforms", items: OTA },
+        { label: "Hotel Property Management Systems (PMS)", items: PMS },
+        { label: "Vacation Rental Management Systems", items: VR_PMS },
       ];
 
   return (
@@ -146,7 +146,7 @@ export function PlatformLogos({
               <>
                 {i > 0 && <div key={`div-${i}`} className="border-t border-line/40" />}
                 <div key={group.label}>
-                  <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{group.label}</p>
+                  <h3 className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{group.label}</h3>
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                     {group.items.map((l) => (
                       <div key={l.name} className="opacity-70 transition-opacity hover:opacity-100">
@@ -162,7 +162,7 @@ export function PlatformLogos({
 
             {/* Communication channels */}
             <div>
-              <p className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{channelsLabel}</p>
+              <h3 className={`${GROUP_LABEL} mb-2.5`} style={{ color: MUTED }}>{channelsLabel}</h3>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 {CHANNELS.map((ch) => (
                   <span key={ch.name} className="flex items-center gap-1.5 text-sm text-ink-soft opacity-60">

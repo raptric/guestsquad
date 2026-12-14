@@ -166,14 +166,14 @@ const STEPS = [
 const ARRANGEMENTS = [
   {
     name: "Part-Time",
-    headline: "Flexible daily support",
+    headline: "Part-Time Hospitality Staffing",
     description:
       "Dedicated remote capacity for specific schedules, workloads or additional departmental support.",
     features: ["Agreed part-time hours", "Dedicated to your business", "Monthly staffing fee"],
   },
   {
     name: "Full-Time",
-    headline: "Your dedicated professional",
+    headline: "Full-Time Dedicated Hospitality Staff",
     description:
       "An assigned hospitality professional working exclusively for your business during agreed hours.",
     features: ["Full-time dedicated allocation", "Fixed monthly fee", "Replacement support available"],
@@ -181,7 +181,7 @@ const ARRANGEMENTS = [
   },
   {
     name: "Dedicated Teams",
-    headline: "Scale entire functions",
+    headline: "Dedicated Remote Hospitality Teams",
     description:
       "Build a team of multiple professionals across one or more hospitality departments, with responsibilities aligned to your operating requirements.",
     features: ["Multiple professionals", "Custom team structure", "Tailored arrangements"],
@@ -285,14 +285,13 @@ export default function DedicatedStaffingPage() {
               Remote Hospitality Staffing & Virtual Assistants
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Build your own dedicated hospitality team without the overhead and complexity of
-              traditional hiring.
+              Guest Squad provides dedicated remote hospitality staffing and hospitality virtual
+              assistants for hotels, hotel groups, serviced apartments and vacation rental operators.
             </p>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              Hire hospitality-trained professionals for hotels, hotel groups, serviced apartments
-              and vacation rental operations. From front desk and reservations to guest experience,
-              maintenance coordination, revenue and back-office support, build a remote team around
-              your business requirements.
+              Hire hospitality-trained professionals for front desk support, reservations, guest
+              communication, maintenance coordination, revenue administration and back-office
+              operations.
             </p>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
               You direct the work. We manage recruitment, employment, payroll and workforce
@@ -384,7 +383,7 @@ export default function DedicatedStaffingPage() {
       <Section id="roles">
         <SectionHeading
           eyebrow="Staffing roles"
-          title="Hire Remote Professionals Across Your Hospitality Operations"
+          title="Remote Hospitality Staffing Roles for Hotels & Vacation Rentals"
           description="Build a dedicated team around your operational requirements, whether you need one reservations agent or a multi-department remote workforce. Guest Squad provides hospitality-focused professionals across guest-facing, commercial and administrative functions suitable for remote delivery."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -414,15 +413,15 @@ export default function DedicatedStaffingPage() {
       {/* Staffing model */}
       <Section surface>
         <SectionHeading
-          title="Your Dedicated Team. Without the Employment Administration."
+          title="How Dedicated Hospitality Staffing Works"
           description="Unlike shared outsourcing services or independent freelance arrangements, dedicated staffing provides an assigned professional who works within your business, follows your processes and operates according to your agreed schedule. Guest Squad manages the workforce infrastructure while you retain control over daily responsibilities."
         />
         <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-12">
           {/* GS manages */}
           <div className="rounded-xl border border-line bg-paper p-8">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Guest Squad manages
-            </p>
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              What Guest Squad Manages
+            </h3>
             <ul className="space-y-3">
               {[
                 "Recruitment and candidate vetting",
@@ -442,9 +441,9 @@ export default function DedicatedStaffingPage() {
           </div>
           {/* You control */}
           <div className="rounded-xl border border-line bg-paper p-8">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              You control
-            </p>
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              What Your Business Controls
+            </h3>
             <ul className="space-y-3">
               {[
                 "Candidate selection",
@@ -508,7 +507,7 @@ export default function DedicatedStaffingPage() {
       <Section>
         <SectionHeading
           eyebrow="Business outcomes"
-          title="Grow Your Hospitality Team Without Growing Your On-Site Headcount"
+          title="Benefits of Remote Hospitality Staffing"
           description="Dedicated remote hospitality staffing helps your business extend operational capacity while retaining control over service standards, workflows and daily priorities."
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -530,7 +529,7 @@ export default function DedicatedStaffingPage() {
       <Section surface>
         <SectionHeading
           eyebrow="Engagement models"
-          title="Flexible Staffing for Your Hospitality Business"
+          title="Part-Time, Full-Time & Dedicated Hospitality Teams"
           description="Choose a staffing arrangement based on your operational requirements, workload, working hours and experience needs."
           align="center"
         />
@@ -585,7 +584,7 @@ export default function DedicatedStaffingPage() {
 
       {/* Technology */}
       <PlatformLogos
-        heading="Remote Professionals Working Within Your Existing Systems"
+        heading="Hospitality Software, PMS & OTA Platforms"
         description="Your dedicated team members work within the property management, booking, communication and operational systems your business already uses. You define system access, permissions and workflows. Guest Squad supports role-specific training and onboarding."
         pmsFirst
       />
@@ -594,7 +593,7 @@ export default function DedicatedStaffingPage() {
       <Section surface>
         <SectionHeading
           eyebrow="Recruitment & onboarding"
-          title="From Your Staffing Requirements to Your Dedicated Team"
+          title="Our Hospitality Recruitment & Onboarding Process"
           description="A straightforward staffing process built around your operational requirements, candidate preferences and existing systems."
         />
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

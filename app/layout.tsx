@@ -70,8 +70,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="LIyNnCevk/ieatWN5JOZMw"

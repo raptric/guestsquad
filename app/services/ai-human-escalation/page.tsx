@@ -33,8 +33,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Add 24/7 human fallback to your hotel AI receptionist, chatbot or voice agent. Managed guest escalations, live agent handoff and white-label support.",
   path: PATH,
-  ogImage: `${SITE.url}/brand-assets/ai-human-escalation-og.jpg`,
-  ogImageAlt: "Guest Squad AI human escalation desk — 24/7 human fallback for hospitality AI.",
 });
 
 const FAQS = [
@@ -227,6 +225,11 @@ const schema = {
   "@graph": [
     {
       ...baseService,
+      availableChannel: {
+        "@type": "ServiceChannel",
+        name: "Request AI Escalation Service",
+        serviceUrl: `${SITE.url}/contact`,
+      },
       category: "Hospitality AI human escalation services",
       hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
       areaServed: ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "South Africa", "United Arab Emirates"],

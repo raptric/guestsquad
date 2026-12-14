@@ -148,6 +148,11 @@ export default function ServicesPage() {
                 description: "Night audit, OTA reconciliation, and guest billing support delivered daily to your finance team — without adding a dedicated back-office hire.",
                 href: "/services/back-office-operations",
               },
+              {
+                title: "AI Human Escalation Desk",
+                description: "Human fallback for hotel AI receptionists, chatbots and voice agents. Hospitality-trained agents handle the guest exceptions your AI cannot — from $29/month.",
+                href: "/services/ai-human-escalation",
+              },
             ].map((svc) => (
               <Link
                 key={svc.href}
@@ -175,7 +180,7 @@ export default function ServicesPage() {
             </Link>{" "}
             or{" "}
             <Link href="/contact" className="text-gold-dark underline underline-offset-4 hover:text-gold">
-              book a coverage review
+              Get a Coverage Quote
             </Link>{" "}
             to discuss the right service and scope for your operation.
           </p>
@@ -183,7 +188,7 @@ export default function ServicesPage() {
       </section>
 
       <CtaSection
-        title="Ready to book a coverage review?"
+        title="Ready to Get a Coverage Quote?"
         description="Tell us your property, coverage hours and channels. We'll walk through exactly what your operation needs."
       />
     </>

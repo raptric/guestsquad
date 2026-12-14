@@ -312,7 +312,7 @@ export default function AiHumanEscalationPage() {
               </a>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
             <Image
               src="/images/ai-human-escalation-hero.webp"
               alt="AI chatbot handing off a guest escalation ticket to a smiling hospitality-trained human agent wearing a headset — representing Guest Squad's AI human fallback service"
@@ -320,7 +320,7 @@ export default function AiHumanEscalationPage() {
               unoptimized
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain p-6"
+              className="object-cover"
             />
           </div>
         </div>

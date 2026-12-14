@@ -66,6 +66,8 @@ export function Footer() {
                 { slug: "after-hours-support", label: "After-Hours Support" },
                 { slug: "airbnb-guest-support", label: "Airbnb Guest Support" },
                 { slug: "back-office-operations", label: "Back Office Operations" },
+                { slug: "dedicated-staffing", label: "Dedicated Staffing" },
+                { slug: "ai-human-escalation", label: "AI Human Escalation Desk" },
               ].map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="text-sm text-ink-soft hover:text-ink">

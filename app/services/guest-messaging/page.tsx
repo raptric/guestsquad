@@ -63,7 +63,7 @@ export default function GuestMessagingPage() {
             "name": "Hotel Guest Messaging Service | Guest Squad",
             "description": "Outsource guest messaging to hospitality-trained human agents. 24/7 SMS, WhatsApp, email and live chat support for hotels and vacation rentals.",
             "inLanguage": "en",
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-14",
             "isPartOf": { "@id": `${SITE.url}/#website` },
             "about": { "@id": `${SITE.url}${PATH}#service` },
             "mainEntity": { "@id": `${SITE.url}${PATH}#service` },

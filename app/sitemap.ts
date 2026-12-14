@@ -21,7 +21,7 @@ const LAST_MODIFIED: Record<string, string> = {
   // Service pages
   "/services/hotel-answering-service": "2026-12-13",
   "/services/reservation-support": "2026-12-14",
-  "/services/guest-messaging": "2026-12-04",
+  "/services/guest-messaging": "2026-12-14",
   "/services/central-reservations": "2026-12-14",
   "/services/ota-inbox-management": "2026-12-15",
   "/services/after-hours-support": "2026-12-13",
@@ -30,7 +30,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/vacation-rental-answering-service": "2026-12-14",
   "/services/ai-human-escalation": "2026-12-14",
   "/services/dedicated-staffing": "2026-12-14",
-  "/services/storage-operations": "2026-12-09",
+  "/services/storage-operations": "2026-12-14",
   "/services/restaurant-operations": "2026-12-14",
   // Resource articles
   "/resources/hotel-answering-service-vs-ai-voice": "2026-11-18",

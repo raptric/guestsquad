@@ -143,7 +143,7 @@ export function Nav() {
         <div className="hidden md:block">
           {pathname === "/services/storage-operations" ? (
             <StorageDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
-              Book a Discovery Call
+              Start Your Free Pilot
             </StorageDiscoveryButton>
           ) : pathname === "/services/restaurant-operations" ? (
             <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
@@ -206,7 +206,7 @@ export function Nav() {
             <div className="mt-2 px-2">
               {pathname === "/services/storage-operations" ? (
                 <StorageDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
-                  Book a Discovery Call
+                  Start Your Free Pilot
                 </StorageDiscoveryButton>
               ) : pathname === "/services/restaurant-operations" ? (
                 <RestaurantDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">

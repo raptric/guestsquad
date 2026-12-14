@@ -152,7 +152,7 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
       className="fixed inset-0 z-[200] overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Book a Storage Discovery Call"
+      aria-label="Start Your Free 14-Day Storage Pilot"
     >
       <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm" onClick={handleClose} />
       <div className="flex min-h-full items-center justify-center p-4">
@@ -160,8 +160,8 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
           {/* Header */}
           <div className="flex items-start justify-between border-b border-line px-6 py-5">
             <div className="text-left">
-              <p className="text-base font-semibold text-ink">Book a Discovery Call</p>
-              <p className="mt-0.5 text-xs text-ink-soft">Tell us about your operation and we&rsquo;ll confirm a time within one business day.</p>
+              <p className="text-base font-semibold text-ink">Start Your Free 14-Day Pilot</p>
+              <p className="mt-0.5 text-xs text-ink-soft">Tell us about your operation and we&rsquo;ll confirm pilot eligibility and scope within one business day.</p>
             </div>
             <button
               onClick={handleClose}
@@ -180,9 +180,9 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
                   <div className="flex items-start gap-3">
                     <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />
                     <div>
-                      <p className="text-sm font-medium text-ink">Your request has been received.</p>
+                      <p className="text-sm font-medium text-ink">Your pilot request has been received.</p>
                       <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                        Select a time below to schedule your discovery call. One of our storage operations specialists will reach out to confirm your slot and answer any questions beforehand.
+                        Select a time below to confirm your pilot scope. One of our storage operations specialists will reach out to agree coverage, onboarding and service boundaries before activation.
                       </p>
                     </div>
                   </div>
@@ -323,7 +323,7 @@ export function StorageDiscoveryModal({ open, onClose, ctaLocation }: StorageDis
                   {status === "loading" ? (
                     <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
                   ) : (
-                    "Book My Discovery Call"
+                    "Request Your Free Pilot"
                   )}
                 </button>
 

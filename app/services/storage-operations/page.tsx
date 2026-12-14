@@ -213,17 +213,10 @@ export default function StorageOperationsPage() {
             <p className="mt-4 text-sm font-medium uppercase tracking-wide text-ink-muted">
               Your facilities. Your technology. Our operations team.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8">
               <StorageDiscoveryButton variant="gold" size="lg" ctaLocation="storage_hero">
                 Start Your Free Pilot
               </StorageDiscoveryButton>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
-              >
-                Get a Coverage Quote
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
             <p className="mt-4 text-xs text-ink-muted">
               14-day free pilot · Agreed service scope · No obligation to continue

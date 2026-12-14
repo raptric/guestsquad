@@ -593,35 +593,51 @@ export default function RestaurantOperationsPage() {
           ))}
         </ol>
 
-        {/* Review strip */}
-        <div className="mt-10 rounded-xl border border-line bg-paper px-6 py-4">
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
-            <div className="flex -space-x-2">
-              {[
-                { initials: "GM", bg: "bg-ink/10" },
-                { initials: "OP", bg: "bg-gold-dark/20" },
-                { initials: "MG", bg: "bg-ink/8" },
-                { initials: "OW", bg: "bg-gold-dark/15" },
-              ].map((av) => (
-                <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-paper ${av.bg}`}>
-                  <span className="text-[10px] font-semibold text-ink">{av.initials}</span>
+      </Section>
+
+      {/* ── OFFER + REVIEW STRIP ── */}
+      <section className="border-y border-white/10 bg-ink">
+        <div className="container py-7">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">Plans starting from</p>
+                <p className="text-3xl font-semibold text-paper">$29.99<span className="text-base font-normal text-paper/50">/month*</span></p>
+                <p className="mt-0.5 text-xs text-paper/40">Limited call allowance. Eligibility and service terms apply.</p>
+              </div>
+              <div className="hidden h-10 w-px bg-paper/10 sm:block" />
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {[
+                    { initials: "GM", bg: "bg-paper/15" },
+                    { initials: "OP", bg: "bg-gold/25" },
+                    { initials: "MG", bg: "bg-paper/10" },
+                    { initials: "OW", bg: "bg-gold/20" },
+                  ].map((av) => (
+                    <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink ${av.bg}`}>
+                      <span className="text-[10px] font-semibold text-paper">{av.initials}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+                <p className="text-sm text-paper/60">
+                  Trusted by our customers —{" "}
+                  <a
+                    href="https://www.trustpilot.com/review/guestsquad.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-dark underline underline-offset-2 hover:text-gold"
+                  >
+                    Trustpilot
+                  </a>
+                </p>
+              </div>
             </div>
-            <p className="text-sm text-ink-soft">
-              Trusted by our customers —{" "}
-              <a
-                href="https://www.trustpilot.com/review/guestsquad.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold-dark underline underline-offset-2 hover:text-gold"
-              >
-                read our reviews on Trustpilot
-              </a>
-            </p>
+            <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_strip_cta">
+              Get Started
+            </RestaurantDiscoveryButton>
           </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── FAQ ── */}
       <Section>

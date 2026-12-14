@@ -24,6 +24,7 @@ import { FaqAccordion } from "@/components/site/faq-accordion";
 import { PlatformLogos } from "@/components/site/platform-logos";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { buildMetadata, serviceSchema, webPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { StaffingInquiryButton } from "@/components/site/staffing-inquiry-button";
 import { SITE } from "@/lib/site-data";
 
 export const dynamic = "force-dynamic";
@@ -301,15 +302,7 @@ export default function DedicatedStaffingPage() {
               Your team. Your processes. Our people.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
-              >
-                Build Your Remote Team
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <StaffingInquiryButton ctaLocation="hero" size="lg" />
               <Link
                 href="#roles"
                 className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
@@ -660,15 +653,7 @@ export default function DedicatedStaffingPage() {
               <p className="mb-6 text-sm leading-relaxed text-ink-soft">
                 Tell us the role you need and we&apos;ll prepare a dedicated staffing proposal — no commitment required.
               </p>
-              <Link
-                href={SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
-              >
-                Build Your Remote Team
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <StaffingInquiryButton ctaLocation="sidebar" className="w-full" />
               <p className="mt-4 text-center text-xs text-ink-muted">30-minute call · No obligation</p>
             </div>
             <div className="mt-6 rounded-xl border border-line bg-paper p-6">
@@ -706,15 +691,7 @@ export default function DedicatedStaffingPage() {
             hospitality-trained professionals aligned with your business requirements.
           </p>
           <div className="mt-8">
-            <Link
-              href={SITE.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-gold px-8 py-4 text-sm font-semibold text-ink transition-opacity hover:opacity-90"
-            >
-              Build Your Remote Team
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <StaffingInquiryButton ctaLocation="final-cta" size="lg" />
           </div>
           <p className="mt-5 text-sm text-paper/50">Your team. Your processes. Our people.</p>
         </div>

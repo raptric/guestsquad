@@ -715,7 +715,7 @@ export default function RestaurantOperationsPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <Section surface>
+      <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_280px] lg:items-start">
           <div>
             <SectionHeading

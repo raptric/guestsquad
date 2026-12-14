@@ -371,72 +371,69 @@ export default function AiHumanEscalationPage() {
         </p>
       </Section>
 
-      {/* How it works */}
-      {/* Getting started — slim */}
-      <section className="border-y border-line bg-surface py-10">
+      {/* Getting started + Technology Partner — combined side-by-side */}
+      <section className="border-y border-line bg-surface py-12" id="partnership">
         <div className="container">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Getting started</p>
-            <h2 className="text-lg font-medium text-ink">Connect Your AI. Activate Human Backup.</h2>
-          </div>
-          <div className="my-5 border-t border-line" />
-          <div className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
-            {HOW_IT_WORKS.map(({ step, title, description }) => (
-              <div key={step} className="flex gap-3">
-                <span className="mt-0.5 text-sm font-light text-gold-dark opacity-50 shrink-0">{step}</span>
-                <div>
-                  <p className="text-sm font-semibold text-ink">{title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
-              <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs text-ink-soft">
-                <Icon className="h-3 w-3 text-gold-dark" />
-                {label}
-              </span>
-            ))}
-          </div>
-          <p className="mt-3 text-[11px] text-ink-muted">
-            Integration approaches confirmed during onboarding. Guest Squad does not claim native integrations with third-party platforms.
-          </p>
-        </div>
-      </section>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
 
-      {/* Technology partnerships — slim */}
-      <section className="border-b border-line py-10" id="partnership">
-        <div className="container">
-          <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-center">
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">For AI technology companies</p>
+            {/* Left — Getting started */}
+            <div className="flex flex-col">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Getting started</p>
+              <h2 className="mb-5 text-xl font-medium text-ink">Connect Your AI. Activate Human Backup.</h2>
+              <div className="flex flex-col gap-4">
+                {HOW_IT_WORKS.map(({ step, title, description }) => (
+                  <div key={step} className="flex gap-4">
+                    <span className="mt-0.5 w-6 shrink-0 text-sm font-light text-gold-dark opacity-50">{step}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-ink">{title}</p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
+                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs text-ink-soft">
+                    <Icon className="h-3 w-3 text-gold-dark" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3 text-[11px] text-ink-muted">
+                Integration approaches confirmed during onboarding. Guest Squad does not claim native integrations with third-party platforms.
+              </p>
+            </div>
+
+            {/* Right — Technology Partner */}
+            <div className="flex flex-col">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">For AI technology companies</p>
               <h2 className="mb-3 text-xl font-medium text-ink">The Human Operations Layer Behind Your Hospitality AI</h2>
-              <p className="text-sm leading-relaxed text-ink-soft">
+              <p className="mb-5 text-sm leading-relaxed text-ink-soft">
                 Add white-label human escalation to your hospitality AI platform without building your own round-the-clock team. Guest Squad provides trained agents, managed workflows and operational support under agreed arrangements. We also offer{" "}
                 <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote staffing</Link> and{" "}
                 <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services.
               </p>
-            </div>
-            <div className="rounded-xl border border-line bg-paper p-6">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Technology Partner</p>
-              <p className="mb-4 text-sm font-medium text-ink">Launch escalation under your own brand</p>
-              <div className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2">
-                {PARTNER_BENEFITS.map((b) => (
-                  <div key={b} className="flex items-center gap-1.5 text-xs text-ink-soft">
-                    <Check className="h-3 w-3 shrink-0 text-gold-dark" />
-                    {b}
-                  </div>
-                ))}
+              <div className="mt-auto rounded-xl border border-line bg-paper p-5">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Technology Partner</p>
+                <p className="mb-4 text-sm font-medium text-ink">Launch escalation under your own brand</p>
+                <div className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2">
+                  {PARTNER_BENEFITS.map((b) => (
+                    <div key={b} className="flex items-center gap-1.5 text-xs text-ink-soft">
+                      <Check className="h-3 w-3 shrink-0 text-gold-dark" />
+                      {b}
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+                >
+                  Become a Technology Partner
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
-              <Link
-                href="/contact"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                Become a Technology Partner
-                <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
+
           </div>
         </div>
       </section>

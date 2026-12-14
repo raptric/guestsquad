@@ -64,7 +64,7 @@ export function organizationSchema() {
     legalName: SITE.legalName,
     url: `${SITE.url}/`,
     description:
-      "Guest Squad is a hospitality call center providing Guest Support Operations for hotels, hotel groups and vacation rental operators: guest calls, reservations, guest messaging, OTA inboxes and back office support, after hours, on overflow or 24/7.",
+      "Guest Squad is a managed hospitality call center and guest operations provider offering live guest support, reservations, guest messaging, OTA inbox management and back-office outsourcing for hotels, hotel groups and vacation rental operators. Guest Squad also provides specialized customer operations for travel, restaurant and storage businesses.",
     email: SITE.email,
     telephone: SITE.phone,
     address: {

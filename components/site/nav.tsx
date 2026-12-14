@@ -147,7 +147,7 @@ export function Nav() {
             </StorageDiscoveryButton>
           ) : pathname === "/services/restaurant-operations" ? (
             <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="nav">
-              Book a Discovery Call
+              Get Started From $29.99/mo
             </RestaurantDiscoveryButton>
           ) : pathname === "/services/ai-human-escalation" ? (
             <button
@@ -210,7 +210,7 @@ export function Nav() {
                 </StorageDiscoveryButton>
               ) : pathname === "/services/restaurant-operations" ? (
                 <RestaurantDiscoveryButton variant="gold" className="w-full" ctaLocation="nav_mobile">
-                  Book a Discovery Call
+                  Get Started From $29.99/mo
                 </RestaurantDiscoveryButton>
               ) : pathname === "/services/ai-human-escalation" ? (
                 <button

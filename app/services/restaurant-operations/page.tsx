@@ -14,7 +14,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { serviceSchema, breadcrumbSchema, faqSchema, buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, buildMetadata, webPageSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
 const PATH = "/services/restaurant-operations";
@@ -23,24 +23,24 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: "Restaurant Answering Service & Reservations | Guest Squad",
     description:
-      "Outsource restaurant answering, reservations and guest communications with Guest Squad. Live human support, 24/7 coverage and dedicated remote staffing.",
+      "Capture more table bookings with 24/7 restaurant answering services, live reservation support, private dining inquiry management and guest communications.",
     path: PATH,
     ogImage: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
-    ogImageAlt: "Guest Squad — 24/7 restaurant answering service, reservations management and remote guest operations for restaurants and dining venues.",
+    ogImageAlt: "Guest Squad restaurant answering service, table reservations and remote dining operations.",
   }),
   openGraph: {
     ...buildMetadata({
       title: "Restaurant Answering Service & Reservations | Guest Squad",
-      description: "Outsource restaurant answering, reservations and guest communications with Guest Squad. Live human support, 24/7 coverage and dedicated remote staffing.",
+      description: "Live human restaurant answering, table reservations, private dining inquiries and centralized guest operations. Plans from $29.99/month, subject to service terms.",
       path: PATH,
     }).openGraph,
-    title: "Restaurant Answering & Reservations Service | Guest Squad",
-    description: "Fully managed guest communications, reservations and remote staffing for restaurants, dining venues and multi-location restaurant groups.",
+    title: "Restaurant Answering Service & Reservations | Guest Squad",
+    description: "Live human restaurant answering, table reservations, private dining inquiries and centralized guest operations. Plans from $29.99/month, subject to service terms.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Restaurant Answering & Reservations Service | Guest Squad",
-    description: "Fully managed guest communications, reservations and remote staffing for restaurants, dining venues and multi-location restaurant groups.",
+    title: "Restaurant Answering Service & Reservations | Guest Squad",
+    description: "Live human restaurant answering, table reservations, private dining inquiries and centralized guest operations. Plans from $29.99/month, subject to service terms.",
   },
   robots: { index: true, follow: true },
 };
@@ -50,49 +50,49 @@ const SERVICES = [
     icon: PhoneCall,
     title: "Restaurant Phone Answering Service",
     description:
-      "Live human answering for incoming calls, general enquiries, opening hours, menu questions and guest requests using your restaurant's approved information and brand voice.",
+      "Live human answering for restaurant calls, opening hours, menu inquiries, guest requests and missed-call recovery using your approved information and brand voice.",
   },
   {
     icon: CalendarCheck,
-    title: "Outsourced Restaurant Reservations & Table Bookings",
+    title: "Outsourced Restaurant Reservations",
     description:
-      "Manage reservation enquiries, availability checks, new bookings, amendments, cancellations, confirmations and waitlist communications within your approved reservation workflows.",
+      "Manage availability checks, table bookings, party-size changes, cancellations, confirmations and waitlist communications. Assist with reservation reminders and approved deposit procedures to help improve table occupancy and reduce avoidable no-shows.",
   },
   {
     icon: MessageSquare,
-    title: "Omnichannel Guest Communications",
+    title: "Guest Messaging & Virtual Reception",
     description:
-      "Provide consistent guest support across phone, email, WhatsApp, live chat and other agreed communication channels.",
+      "Provide consistent restaurant virtual receptionist support across phone, email, WhatsApp, live chat and agreed messaging channels, including special occasions, guest preferences and routine pre-arrival inquiries.",
   },
   {
     icon: PartyPopper,
-    title: "Private Dining, Groups & Event Enquiries",
+    title: "Private Dining & Event Sales Support",
     description:
-      "Capture and qualify group dining, private event, corporate booking and catering enquiries, ensuring valuable opportunities reach the appropriate team.",
+      "Capture and qualify private dining, corporate event, group booking and catering inquiries. Collect dates, headcounts and budgets, check approved availability and coordinate proposal follow-ups with your sales team.",
   },
   {
     icon: ShoppingBag,
     title: "Takeaway & Order Support",
     description:
-      "Assist with takeaway enquiries, order-related communications, order status updates and approved order-taking workflows where systems, menus, payment processes and procedures are available.",
+      "Handle takeaway inquiries, approved phone orders, menu modifiers, order status updates and customer communications using authorized menus, POS systems and ordering procedures.",
   },
   {
     icon: Clock,
-    title: "After-Hours & Overflow Support",
+    title: "After-Hours & Peak-Hour Overflow",
     description:
-      "Extend your existing team's coverage during busy service periods, weekends, holidays and outside normal restaurant operating hours.",
+      "Extend your existing restaurant team's availability during lunch and dinner service, weekends, holidays and outside normal opening hours.",
   },
   {
     icon: FileText,
     title: "Guest Relations & Back-Office Support",
     description:
-      "Support guest feedback, complaint triage, reservation administration, customer follow-ups, reporting and routine operational administration.",
+      "Assist with guest feedback, complaint triage, lost property inquiries, reservation administration, customer follow-ups and operational reporting.",
   },
   {
     icon: Bot,
-    title: "AI Human Escalation Desk",
+    title: "AI Human Fallback",
     description:
-      "Trained human support when AI receptionists or automated guest communication systems encounter complex requests, exceptions or sensitive guest enquiries.",
+      "Provide trained human assistance when restaurant AI receptionists and automated reservation systems encounter complex bookings, sensitive requests or operational exceptions.",
     link: "/services/ai-human-escalation",
   },
 ];
@@ -100,58 +100,58 @@ const SERVICES = [
 const INDUSTRIES = [
   {
     icon: Utensils,
-    name: "Independent & Fine Dining Restaurants",
+    title: "Independent & Fine Dining Restaurants",
     description:
-      "Personalized guest communications and reservation support that complements your restaurant's service standards.",
+      "Capture table bookings and provide personalized guest communications while your hosts and managers focus on delivering exceptional dining experiences.",
     image: "/images/restaurant/fine-dining.jpg",
   },
   {
     icon: Network,
-    name: "Multi-Location Restaurant Groups",
+    title: "Multi-Location Restaurant Groups",
     description:
-      "Centralized customer communications and reservations across multiple venues, brands and locations.",
+      "Centralize reservations, guest communications and customer support across multiple venues, brands and locations.",
     image: "/images/restaurant/hero-dining.jpg",
   },
   {
     icon: Building2,
-    name: "Hotel & Resort Restaurants",
+    title: "Hotel & Resort Restaurants",
     description:
-      "Restaurant reservations and guest enquiries aligned with the wider hotel guest experience.",
+      "Manage dining reservations, guest inquiries and restaurant communications in alignment with the wider hotel guest experience.",
     image: "/images/restaurant/hotel-restaurant.jpg",
   },
   {
     icon: Star,
-    name: "Private Dining & Event Venues",
+    title: "Private Dining & Event Venues",
     description:
-      "Dedicated enquiry handling for group bookings, celebrations, corporate events and private dining experiences.",
+      "Capture and qualify group bookings, corporate events, celebrations and private dining opportunities through dedicated inquiry handling and follow-up.",
     image: "/images/restaurant/private-dining.jpg",
   },
   {
     icon: Wine,
-    name: "Bars, Lounges & Rooftop Venues",
+    title: "Bars, Lounges & Rooftop Venues",
     description:
-      "Support for table bookings, VIP enquiries, venue information and event-related guest communications.",
+      "Support table reservations, VIP inquiries, venue information and event-related guest communications during busy operating periods.",
     image: "/images/restaurant/bar-lounge.jpg",
   },
   {
     icon: Umbrella,
-    name: "Beach Clubs & Lifestyle Venues",
+    title: "Beach Clubs & Lifestyle Venues",
     description:
-      "Manage guest enquiries, dining reservations and experience bookings while your team focuses on on-site service.",
+      "Coordinate dining reservations, experience bookings and guest inquiries while your on-site team focuses on service delivery.",
     image: "/images/restaurant/beach-club.jpg",
   },
   {
     icon: Coffee,
-    name: "Quick-Service & Takeaway Restaurants",
+    title: "Quick-Service & Takeaway Restaurants",
     description:
-      "Support incoming order enquiries, customer communications and overflow phone coverage.",
+      "Support peak-hour phone coverage, takeaway order inquiries, approved order-taking and customer communications.",
     image: "/images/restaurant/quick-service.jpg",
   },
   {
     icon: Truck,
-    name: "Catering & Banqueting Businesses",
+    title: "Catering & Banqueting Businesses",
     description:
-      "Capture and qualify catering enquiries, coordinate customer follow-ups and assist with booking administration.",
+      "Capture catering opportunities, qualify event requirements, coordinate customer follow-ups and assist with booking administration.",
     image: "/images/restaurant/private-dining.jpg",
   },
 ];
@@ -167,130 +167,125 @@ const PLATFORMS_POS = [
 
 const AI_ESCALATION = [
   "Complex reservations and special requests",
-  "Private dining and high-value event enquiries",
-  "Guest complaint handling and escalation",
+  "Private dining and high-value event inquiries",
+  "Guest complaint handling",
   "Booking exceptions and amendments",
-  "Human fallback for AI receptionists",
+  "AI-to-human handoffs",
   "Coordination with restaurant managers",
 ];
 
 const MANAGED_FEATURES = [
+  "Shared after-hours and overflow coverage",
   "Independent restaurants and dining venues",
-  "Restaurant groups with consistent standards",
-  "After-hours and overflow requirements",
-  "Operators seeking an outsourced reservations desk",
+  "Centralized reservation support",
+  "Multi-location restaurant operations",
 ];
 
 const STAFFING_FEATURES = [
-  "High-volume restaurants",
-  "Multi-location hospitality groups",
-  "Dedicated reservations departments",
-  "Businesses requiring assigned remote operational staff",
-];
-
-const STEPS = [
-  { n: "01", title: "Discovery", body: "Understand your restaurant, locations, customer interaction volumes, coverage requirements and existing technology." },
-  { n: "02", title: "Onboarding", body: "Document approved policies, menus, reservation procedures, communication standards and escalation rules." },
-  { n: "03", title: "Two-Week Trial", body: "Evaluate the agreed service through a two-week trial and refine workflows based on operational feedback." },
-  { n: "04", title: "Ongoing Operations", body: "Continue with the agreed managed service or dedicated staffing model, supported by supervision, reporting and ongoing quality improvement." },
+  "High-volume restaurant groups",
+  "Dedicated restaurant reservation departments",
+  "Private dining and event inquiry teams",
+  "Businesses requiring assigned remote operational personnel",
 ];
 
 const WHY_GS = [
-  { icon: PhoneCall, title: "24/7 Live Human Support", body: "Real people answer your guest calls and reservation enquiries around the clock." },
-  { icon: ShieldCheck, title: "Hospitality-Trained Teams", body: "Our teams are onboarded to your restaurant's brand, menus, policies and guest communication standards." },
-  { icon: Network, title: "Multi-Location Coverage", body: "Centralized guest communications across multiple venues, brands and locations." },
-  { icon: Settings2, title: "Technology-Independent", body: "We work with your existing reservation systems, POS and communication platforms." },
-  { icon: Users, title: "Managed & Dedicated Models", body: "Choose a fully managed outcome-based service or build your own dedicated remote team." },
-  { icon: Zap, title: "Two-Week Trial Available", body: "Evaluate the service through a structured trial before committing to an ongoing arrangement." },
+  { icon: PhoneCall, title: "24/7 Live Human Support", body: "Real people answer your guest calls and reservation inquiries around the clock." },
+  { icon: ShieldCheck, title: "Restaurant-Specific Agent Training", body: "Our teams are onboarded to your restaurant's brand, menus, policies and guest communication standards." },
+  { icon: Network, title: "Brand-Aligned Guest Communications", body: "Agents represent your restaurant's voice and service standards across all agreed channels." },
+  { icon: BarChart3, title: "Managed Quality & Reporting", body: "Operational oversight, quality management and regular reporting on agreed service performance." },
+  { icon: Settings2, title: "Existing Technology Compatibility", body: "We work with your existing reservation systems, POS and communication platforms." },
+  { icon: Zap, title: "Flexible Coverage & Trial Options", body: "Choose shared, managed or dedicated coverage. A two-week trial is available." },
 ];
 
 const FAQS = [
   {
     q: "What is a restaurant answering service?",
-    a: "A restaurant answering service handles incoming guest calls on behalf of restaurants. Guest Squad extends traditional answering services through reservation management, guest communications, event enquiry handling and remote operational support.",
+    a: "A restaurant answering service handles guest calls on behalf of restaurants. Guest Squad provides live human telephone answering, table reservation assistance, guest communications and private dining inquiry support using approved restaurant procedures.",
   },
   {
     q: "Can Guest Squad manage table reservations directly?",
-    a: "Yes. Where authorized access and suitable workflows are available, our teams can manage reservation requests, amendments, cancellations and confirmations within your restaurant's existing reservation system.",
+    a: "Yes. With authorized access and suitable workflows, our agents can manage availability checks, new table bookings, amendments, cancellations, confirmations and reservation follow-ups within your existing reservation system.",
   },
   {
     q: "Do you provide 24/7 restaurant answering?",
-    a: "Yes. Guest Squad offers flexible coverage, including peak-hour, after-hours, weekend, overflow and round-the-clock support.",
+    a: "Yes. Guest Squad offers flexible shared and managed coverage, including peak-hour overflow, after-hours, weekends and round-the-clock support, according to your agreed service plan.",
   },
   {
     q: "Can you support multiple restaurant locations?",
-    a: "Yes. We can establish centralized guest communications and reservations support across multiple restaurant locations, following the approved procedures of each venue.",
+    a: "Yes. Guest Squad provides centralized restaurant reservations and guest communications across multiple venues, following each location's approved menus, booking policies and operational procedures.",
   },
   {
-    q: "Can we keep our existing restaurant telephone number?",
-    a: "In most cases, your existing telephone number can be retained using compatible call forwarding, routing or telephone system configurations. Technical requirements are assessed during onboarding.",
+    q: "Can you handle private dining and catering inquiries?",
+    a: "Yes. Our agents can capture and qualify event inquiries, collect dates, headcounts and budgets, check approved availability and coordinate follow-ups with your restaurant's designated sales team.",
   },
   {
-    q: "Can you handle private dining and catering enquiries?",
-    a: "Yes. Our teams can capture and qualify enquiries, collect relevant event information and coordinate follow-ups according to your approved workflows.",
+    q: "How do you handle food allergies and dietary inquiries?",
+    a: "Our agents follow restaurant-approved information and procedures. Allergy-sensitive inquiries and uncertain ingredient information are escalated to authorized restaurant staff. Agents do not independently guarantee allergen safety.",
   },
   {
-    q: "Can you take takeaway orders?",
-    a: "Order-taking and order support can be included where the necessary systems, menus, payment processes and operational procedures are available and approved.",
-  },
-  {
-    q: "Can you work alongside our restaurant AI receptionist?",
-    a: "Yes. Guest Squad can provide human escalation and overflow support for compatible AI receptionists and automated customer communication systems.",
-  },
-  {
-    q: "How do you handle food allergies and dietary enquiries?",
-    a: "Our teams follow restaurant-approved information and procedures. Allergy-sensitive or uncertain requests are escalated to authorized restaurant staff. Agents do not independently guarantee allergen safety or interpret unverified ingredient information.",
-  },
-  {
-    q: "How much does restaurant answering outsourcing cost?",
-    a: "Pricing depends on coverage hours, call and message volumes, operational complexity, number of locations and whether shared or dedicated staffing is required. Contact Guest Squad for a tailored proposal.",
-  },
-  {
-    q: "Is a trial available?",
-    a: "Yes. Guest Squad offers a two-week trial option to evaluate service suitability and operational workflows before continuing with the agreed engagement.",
+    q: "How much does restaurant answering cost, and is a trial available?",
+    a: "Restaurant answering plans start from $29.99 per month for eligible entry-level workflows with a limited monthly call allowance. Final pricing depends on coverage, interaction volumes, locations and operational requirements. Full service terms are agreed before activation. A two-week trial is available.",
   },
 ];
 
 export default function RestaurantOperationsPage() {
-  const jsonLd = [
-    {
-      ...serviceSchema({
-        name: "Restaurant Answering & Reservations Service",
-        description:
-          "Fully managed restaurant answering service, reservations management and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups. Plans from $29.99/mo.",
-        path: PATH,
-        serviceType: "Restaurant Operations Outsourcing",
-        audienceTypes: [
-          "Independent Restaurants",
-          "Fine Dining Venues",
-          "Multi-Location Restaurant Groups",
-          "Hotel and Resort Restaurants",
-          "Private Dining and Event Venues",
-          "Bars, Lounges and Rooftop Venues",
-          "Beach Clubs and Lifestyle Venues",
-          "Quick-Service and Takeaway Restaurants",
-          "Catering and Banqueting Businesses",
-        ],
-      }),
-      availableChannel: {
-        "@type": "ServiceChannel",
-        name: "Book a Restaurant Discovery Call",
-        serviceUrl: `https://guestsquad.com${PATH}`,
-      },
-      offers: {
-        "@type": "Offer",
-        price: "29.99",
-        priceCurrency: "USD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "29.99",
-          priceCurrency: "USD",
-          unitText: "MON",
-        },
-        description: "Entry-level restaurant answering plan. Pricing depends on coverage hours, call volumes and operational complexity.",
-        availability: "https://schema.org/InStock",
-      },
+  const serviceEntity = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE.url}${PATH}#service`,
+    name: "Restaurant Answering Service & Reservations",
+    serviceType: "Outsourced Restaurant Answering, Reservations and Guest Operations",
+    category: "Hospitality call center",
+    description:
+      "Guest Squad provides live human restaurant answering, table reservations, private dining inquiry support and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups.",
+    url: `${SITE.url}${PATH}`,
+    provider: { "@id": `${SITE.url}/#organization` },
+    brand: { "@id": `${SITE.url}/#organization` },
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      opens: "00:00",
+      closes: "23:59",
     },
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Canada" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "Ireland" },
+    ],
+    audience: [
+      { "@type": "BusinessAudience", audienceType: "Independent Restaurants" },
+      { "@type": "BusinessAudience", audienceType: "Fine Dining Venues" },
+      { "@type": "BusinessAudience", audienceType: "Multi-Location Restaurant Groups" },
+      { "@type": "BusinessAudience", audienceType: "Hotel and Resort Restaurants" },
+      { "@type": "BusinessAudience", audienceType: "Private Dining and Event Venues" },
+      { "@type": "BusinessAudience", audienceType: "Bars, Lounges and Rooftop Venues" },
+      { "@type": "BusinessAudience", audienceType: "Beach Clubs and Lifestyle Venues" },
+      { "@type": "BusinessAudience", audienceType: "Quick-Service and Takeaway Restaurants" },
+      { "@type": "BusinessAudience", audienceType: "Catering and Banqueting Businesses" },
+    ],
+    availableChannel: {
+      "@type": "ServiceChannel",
+      name: "Book a Restaurant Discovery Call",
+      serviceUrl: `${SITE.url}/contact`,
+    },
+  };
+
+  const webPage = webPageSchema({
+    path: PATH,
+    name: "Restaurant Answering Service & Reservations | Guest Squad",
+    description:
+      "Capture more table bookings with 24/7 restaurant answering services, live reservation support, private dining inquiry management and guest communications.",
+    dateModified: "2026-12-14",
+    mainEntityId: `${SITE.url}${PATH}#service`,
+    primaryImageUrl: `${SITE.url}/images/restaurant/hero-dining.jpg`,
+    primaryImageAlt: "Upscale restaurant dining room with elegant lighting and table settings",
+  });
+
+  const jsonLd = [
+    serviceEntity,
+    webPage,
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },
@@ -320,30 +315,37 @@ export default function RestaurantOperationsPage() {
         </div>
         <div className="relative z-10 container py-20 md:py-28">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-            Restaurant &amp; Dining Operations
+            Restaurant &amp; Dining Operations Outsourcing
           </p>
           <h1 className="max-w-3xl text-4xl font-medium leading-[1.08] tracking-tight text-paper md:text-5xl lg:text-6xl">
-            24/7 Restaurant Answering &amp; Reservations Service
+            24/7 Restaurant Answering Service &amp; Reservations
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/75">
-            Fully managed guest communications, reservations and remote operations for restaurants,
-            dining venues and multi-location hospitality groups.
+            Capture more table bookings, private dining inquiries and guest opportunities without interrupting your front-of-house team.
           </p>
-          <p className="mt-4 max-w-xl text-sm font-medium tracking-wide text-paper/40 uppercase">
-            Your guests deserve your attention. We&rsquo;ll take care of the calls, reservations and enquiries.
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/60">
+            Hospitality-trained human agents handle restaurant calls, table reservations and guest communications using your existing systems and approved procedures.
+          </p>
+          <p className="mt-3 max-w-xl text-sm font-medium tracking-wide text-paper/40 uppercase">
+            Your team serves the guests. We handle the inquiries.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_hero">
               Book a Discovery Call
             </RestaurantDiscoveryButton>
           </div>
-          <p className="mt-3 text-xs text-paper/40">Plans from $29.99/mo · Two-week trial available · No lock-in</p>
+          <p className="mt-3 text-xs text-paper/40">
+            Plans from $29.99/month* · Two-week trial available · No long-term commitment
+          </p>
+          <p className="mt-1 text-xs text-paper/30">
+            *Entry-level plan includes a limited monthly call allowance. Agreed workflows, coverage and service terms apply.
+          </p>
           <div className="mt-12 flex flex-wrap gap-8 border-t border-paper/15 pt-10">
             {[
               { stat: "24/7", label: "Live Human Support" },
               { stat: "Hospitality-Trained", label: "Teams" },
               { stat: "Multi-Location", label: "Coverage" },
-              { stat: "Trial", label: "Two-week trial available" },
+              { stat: "Trial", label: "Two-Week Trial Available" },
             ].map((item) => (
               <div key={item.stat}>
                 <p className="text-2xl font-semibold text-paper">{item.stat}</p>
@@ -358,29 +360,29 @@ export default function RestaurantOperationsPage() {
       <div className="border-b border-line bg-paper py-5">
         <div className="container">
           <p className="text-sm leading-relaxed text-ink-soft">
-            <strong className="font-semibold text-ink">Guest Squad</strong> is a specialised outsourcing provider offering 24/7 restaurant call answering, reservations management, omnichannel guest communications and remote operational staffing for independent restaurants, fine dining venues, multi-location restaurant groups and hospitality businesses.
+            <strong className="font-semibold text-ink">Guest Squad</strong> provides outsourced restaurant answering services, table reservations, private dining inquiry support and remote guest operations for independent restaurants, dining venues and multi-location restaurant groups. Our agents work within your approved systems and procedures to capture commercial opportunities and support your front-of-house team.
           </p>
         </div>
       </div>
 
-      {/* ── CHALLENGES ── */}
+      {/* ── BENEFITS ── */}
       <Section surface>
         <SectionHeading
           eyebrow="Why Restaurants Work With Guest Squad"
-          title="Focus on the Guests at Your Tables. We'll Handle the Rest."
-          description="Running a restaurant means balancing exceptional guest experiences with incoming calls, reservation requests, event enquiries and customer communications. During busy service periods, your team cannot always give every enquiry the attention it deserves. Guest Squad provides a reliable extension of your front-of-house operations."
+          title="Capture More Bookings. Focus on Your Guests."
+          description="Guest Squad helps restaurants capture reservation opportunities, maintain guest availability and reduce interruptions during busy service periods. Our remote teams support your front-of-house operations without requiring additional on-site reception staff."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { title: "Missed Calls During Service", body: "Incoming calls can go unanswered when your restaurant is busiest, potentially resulting in lost bookings and enquiries." },
-            { title: "Overloaded Front-of-House Teams", body: "Constant phone calls and messages can distract your hosts and managers from delivering exceptional in-person service." },
-            { title: "Limited After-Hours Coverage", body: "Guests often make dining plans outside opening hours. Extend your availability without extending your on-site shifts." },
-            { title: "Inconsistent Multi-Location Support", body: "Managing reservations and enquiries across multiple locations can create unnecessary complexity and inconsistent guest experiences." },
+            { title: "Capture More Table Bookings", body: "Recover missed-call opportunities, assist guests with availability and convert more approved reservation inquiries into table bookings." },
+            { title: "Reduce Front-of-House Interruptions", body: "Keep your hosts and managers focused on guests at the restaurant while our remote teams handle incoming calls and routine inquiries." },
+            { title: "Extend Guest Availability", body: "Capture dining inquiries after closing, during weekends and throughout busy service periods without extending your on-site reception shifts." },
+            { title: "Centralize Multi-Location Support", body: "Maintain consistent guest communication and reservation procedures across multiple restaurants while reducing duplicated administrative work." },
           ].map((card) => (
-            <div key={card.title} className="rounded-xl border border-line bg-paper p-6">
+            <article key={card.title} className="rounded-xl border border-line bg-paper p-6">
               <h3 className="mb-3 text-sm font-semibold text-ink">{card.title}</h3>
               <p className="text-sm leading-relaxed text-ink-soft">{card.body}</p>
-            </div>
+            </article>
           ))}
         </div>
       </Section>
@@ -390,18 +392,18 @@ export default function RestaurantOperationsPage() {
         <SectionHeading
           eyebrow="Our Services"
           title="Restaurant Call Center & Guest Operations Services"
-          description="From the first reservation enquiry to post-visit guest communications, our remote teams support the customer-facing operations that keep your restaurant running smoothly."
+          description="Guest Squad provides outsourced restaurant answering services, table reservations, private dining inquiry support and remote guest operations for independent restaurants and multi-location dining groups. Our agents work within your approved systems and procedures to capture commercial opportunities and support your front-of-house team."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((svc) => {
             const Icon = svc.icon;
             const card = (
-              <div className="group flex flex-col gap-4 rounded-xl border border-line bg-paper p-6 transition-shadow hover:shadow-md h-full">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
+              <article className="group flex flex-col gap-4 rounded-xl border border-line bg-paper p-6 transition-shadow hover:shadow-md h-full">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
                   <Icon className="h-5 w-5 text-gold-dark" />
                 </div>
                 <div>
-                  <p className="mb-2 text-sm font-semibold text-ink group-hover:text-gold-dark transition-colors">{svc.title}</p>
+                  <h3 className="mb-2 text-sm font-semibold text-ink group-hover:text-gold-dark transition-colors">{svc.title}</h3>
                   <p className="text-xs leading-relaxed text-ink-soft">{svc.description}</p>
                 </div>
                 {svc.link && (
@@ -411,7 +413,7 @@ export default function RestaurantOperationsPage() {
                     </span>
                   </div>
                 )}
-              </div>
+              </article>
             );
             return svc.link ? (
               <Link key={svc.title} href={svc.link}>{card}</Link>
@@ -420,37 +422,40 @@ export default function RestaurantOperationsPage() {
             );
           })}
         </div>
+        <p className="mt-8 text-xs leading-relaxed text-ink-muted max-w-3xl">
+          All reservation, ordering and payment-related activities follow approved restaurant workflows and authorized system access. Allergy-sensitive inquiries and uncertain ingredient information are escalated to designated restaurant staff. Agents do not independently guarantee allergen safety or process payment card information through unapproved systems.
+        </p>
       </Section>
 
       {/* ── INDUSTRIES ── */}
       <Section surface>
         <SectionHeading
-          eyebrow="Industries We Serve"
-          title="Built for Every Type of Dining Business"
+          eyebrow="Industries Served"
+          title="Customer Support for Restaurants & Dining Venues"
           description="From independent fine dining venues to multi-location hospitality groups, our remote teams adapt to the operational requirements of each type of restaurant business."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {INDUSTRIES.map((ind) => {
             const Icon = ind.icon;
             return (
-              <div key={ind.name} className="group overflow-hidden rounded-xl border border-line bg-paper">
+              <article key={ind.title} className="group overflow-hidden rounded-xl border border-line bg-paper">
                 <div className="relative h-40 w-full overflow-hidden">
                   <Image
                     src={ind.image}
-                    alt={ind.name}
+                    alt={ind.title}
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-paper/90 shadow-sm">
+                  <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-paper/90 shadow-sm" aria-hidden="true">
                     <Icon className="h-4 w-4 text-gold-dark" />
                   </div>
                 </div>
                 <div className="p-5">
-                  <p className="text-sm font-semibold text-ink">{ind.name}</p>
+                  <h3 className="text-sm font-semibold text-ink">{ind.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{ind.description}</p>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
@@ -465,23 +470,24 @@ export default function RestaurantOperationsPage() {
                 For Restaurant Groups
               </p>
               <h2 className="text-3xl font-medium leading-snug text-paper lg:text-4xl">
-                One Reservations Desk. Every Location.
+                Centralized Restaurant Reservations for Every Location
               </h2>
+              <p className="mt-2 text-lg font-medium text-paper/60">One Reservations Desk. Every Location.</p>
               <p className="mt-5 text-sm leading-relaxed text-paper/70">
-                Centralize guest communications and reservations across your restaurant portfolio without maintaining a separate reservations team at every location. Guest Squad provides consistent service standards while respecting the individual policies, menus and booking requirements of each venue.
+                Guest Squad provides centralized restaurant reservations and guest communications across multi-location restaurant groups. Manage incoming inquiries, table availability and booking workflows from one outsourced operations desk without maintaining separate reservation teams at every venue.
               </p>
               <ul className="mt-6 flex flex-col gap-3">
                 {[
                   "Centralized call handling across all venues",
-                  "Location-specific reservation workflows and policies",
-                  "Private dining and group enquiry management",
-                  "Cross-location availability enquiries where authorized",
+                  "Location-specific menus, booking policies and reservation workflows",
+                  "Private dining and group inquiry management",
+                  "Cross-location availability and alternative venue assistance, where authorized",
                   "Consistent guest communication standards",
-                  "Consolidated reporting and performance oversight",
-                  "Flexible coverage as new locations are added",
+                  "Consolidated reporting and operational oversight",
+                  "Flexible coverage as additional locations are added",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm text-paper/75">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" aria-hidden="true" />
                     {f}
                   </li>
                 ))}
@@ -495,7 +501,7 @@ export default function RestaurantOperationsPage() {
             <div className="rounded-2xl border border-paper/10 bg-paper/5 p-8">
               <div className="mb-6 flex justify-center">
                 <div className="rounded-xl border border-gold/30 bg-gold/10 px-6 py-4 text-center">
-                  <Network className="mx-auto mb-2 h-8 w-8 text-gold" />
+                  <Network className="mx-auto mb-2 h-8 w-8 text-gold" aria-hidden="true" />
                   <p className="text-sm font-semibold text-paper">Guest Squad Operations Desk</p>
                   <p className="mt-1 text-xs text-paper/60">Centralized guest communications</p>
                 </div>
@@ -506,7 +512,7 @@ export default function RestaurantOperationsPage() {
               <div className="mt-2 grid grid-cols-3 gap-3">
                 {["Location 1", "Location 2", "Location 3", "Location 4", "Location 5", "Location 6"].map((loc) => (
                   <div key={loc} className="rounded-lg border border-paper/10 bg-paper/5 px-3 py-3 text-center">
-                    <Utensils className="mx-auto mb-1.5 h-4 w-4 text-paper/40" />
+                    <Utensils className="mx-auto mb-1.5 h-4 w-4 text-paper/40" aria-hidden="true" />
                     <p className="text-xs text-paper/60">{loc}</p>
                   </div>
                 ))}
@@ -521,21 +527,21 @@ export default function RestaurantOperationsPage() {
         <SectionHeading
           eyebrow="Flexible Service Delivery"
           title="Flexible Support for Your Restaurant Operations"
-          description="Two engagement models designed around different restaurant operational requirements and staffing preferences."
+          description="Choose flexible shared coverage, fully managed restaurant operations or dedicated remote staffing according to your guest volumes and operational requirements."
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="rounded-xl border border-line bg-surface p-7">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <Layers className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Fully Managed Restaurant Operations</p>
-            <h3 className="text-lg font-medium text-ink">
-              A supervised operations team managing your agreed guest communication and reservation workflows.
-            </h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Fully Managed Restaurant Operations</h3>
+            <p className="text-lg font-medium text-ink">
+              A Guest Squad-supervised operations team managing your agreed restaurant answering, reservation and guest communication workflows.
+            </p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {MANAGED_FEATURES.map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" aria-hidden="true" />
                   {f}
                 </li>
               ))}
@@ -547,21 +553,24 @@ export default function RestaurantOperationsPage() {
             </div>
           </div>
           <div className="rounded-xl border border-line bg-surface p-7">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <Users className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Dedicated Remote Staffing</p>
-            <h3 className="text-lg font-medium text-ink">
-              Dedicated remote personnel working within your restaurant&rsquo;s existing technology and operational structure.
-            </h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Dedicated Remote Staffing</h3>
+            <p className="text-lg font-medium text-ink">
+              Dedicated restaurant receptionists, reservation agents and remote administrative personnel working exclusively for your business within your approved operational structure.
+            </p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {STAFFING_FEATURES.map((f) => (
                 <li key={f} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" aria-hidden="true" />
                   {f}
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-xs text-ink-muted">
+              Managed operations are supervised by Guest Squad. Dedicated staffing personnel work within your agreed operational direction.
+            </p>
             <div className="mt-6">
               <Link href="/services/dedicated-staffing" className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-paper">
                 Explore Dedicated Staffing
@@ -576,23 +585,21 @@ export default function RestaurantOperationsPage() {
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <Bot className="h-5 w-5 text-gold-dark" />
             </div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Technology with a Human Touch</p>
             <h2 className="text-3xl font-medium leading-snug text-ink">
-              Technology Handles the Routine. People Handle the Exceptional.
+              Human Backup for Restaurant AI &amp; Automation
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              Restaurant automation can simplify reservations and routine guest enquiries. However, complex requests, sensitive conversations and exceptional circumstances still require human judgment.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Guest Squad works alongside your existing restaurant technology and AI systems, providing the human support needed when automated workflows reach their limits.
+            <p className="mt-2 text-base font-medium text-ink-soft">Technology Handles the Routine. People Handle the Exceptional.</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Guest Squad provides live human fallback for restaurant AI receptionists and automated guest communication systems. Our trained agents assist with complex reservations, high-value dining inquiries and sensitive guest requests when automated workflows require human intervention.
             </p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {AI_ESCALATION.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -624,9 +631,11 @@ export default function RestaurantOperationsPage() {
             <SectionHeading
               eyebrow="Your Systems. Our People."
               title="Work With Your Existing Restaurant Technology"
-              description="Our teams can be trained on your restaurant's existing reservation systems, communication platforms and approved operational workflows during onboarding. You do not need to replace your current technology to work with Guest Squad."
             />
-            <p className="mt-2 mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Reservation &amp; Guest Management</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Guest Squad agents can be trained on your restaurant&rsquo;s existing reservation platforms, POS systems, guest communication tools and approved workflows. System compatibility, permissions and training requirements are confirmed before live coverage begins.
+            </p>
+            <h3 className="mt-6 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Reservation &amp; Guest Management Systems</h3>
             <div className="grid grid-cols-3 gap-3">
               {PLATFORMS_RESERVATION.map((p) => (
                 <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-3 text-center">
@@ -634,7 +643,7 @@ export default function RestaurantOperationsPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">POS &amp; Order Management</p>
+            <h3 className="mt-5 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">POS &amp; Order Management Systems</h3>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {PLATFORMS_POS.map((p) => (
                 <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-3 text-center">
@@ -642,8 +651,12 @@ export default function RestaurantOperationsPage() {
                 </div>
               ))}
             </div>
+            <h3 className="mt-5 mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Private Dining &amp; Event Management</h3>
+            <p className="text-xs text-ink-muted">
+              Agents can also be trained on event inquiry and sales management platforms such as Tripleseat, where authorized workflows can be established. Compatibility is confirmed during onboarding.
+            </p>
             <p className="mt-4 text-xs text-ink-muted">
-              Examples of industry platforms. System compatibility and training requirements are established during onboarding.
+              Examples of industry platforms only. Our agents can be trained on your existing booking platforms, CRM systems, communication tools and ticketing systems. Compatibility and training requirements are confirmed during onboarding. No official partnerships or native integrations are implied.
             </p>
           </div>
           <div className="relative hidden h-[400px] overflow-hidden rounded-2xl lg:block">
@@ -657,58 +670,20 @@ export default function RestaurantOperationsPage() {
         </div>
       </Section>
 
-      {/* ── WHY GUEST SQUAD ── */}
-      <Section surface>
-        <SectionHeading
-          eyebrow="Why Guest Squad"
-          title="More Than a Restaurant Answering Service."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY_GS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex items-start gap-4 rounded-xl border border-line bg-paper p-6">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10">
-                  <Icon className="h-4 w-4 text-gold-dark" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-ink">{item.title}</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* ── GETTING STARTED ── */}
-      <Section>
-        <SectionHeading eyebrow="Getting Started" title="Getting Started Is Simple" />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((s) => (
-            <div key={s.n} className="rounded-xl border border-line bg-paper p-6">
-              <p className="text-3xl font-light text-gold-dark/40">{s.n}</p>
-              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
       {/* ── WHITE-LABEL PARTNERSHIP ── */}
       <div className="border-y border-line bg-surface">
         <div className="container py-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
                 <Globe className="h-5 w-5 text-gold-dark" />
               </div>
               <div>
                 <h3 className="mb-1 text-base font-semibold text-ink">
-                  A Human Operations Partner for Restaurant Technology Providers
+                  White-Label Human Support for Restaurant Technology Providers
                 </h3>
                 <p className="text-sm leading-relaxed text-ink-soft max-w-2xl">
-                  Guest Squad can provide white-label customer support and human escalation services for restaurant software companies, reservation platforms and AI receptionist providers looking to extend their customer operations capabilities.
+                  Add trained human customer support to your restaurant AI receptionist, reservation platform or hospitality technology solution without building an internal round-the-clock operations team. Partner capabilities may include branded communications, human escalation, shared or dedicated remote agents, multi-location support and agreed service levels.
                 </p>
               </div>
             </div>
@@ -724,12 +699,80 @@ export default function RestaurantOperationsPage() {
         </div>
       </div>
 
+      {/* ── WHY GUEST SQUAD ── */}
+      <Section surface>
+        <SectionHeading
+          eyebrow="Why Guest Squad"
+          title="Built Around Your Restaurant's Service Standards"
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {WHY_GS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="flex items-start gap-4 rounded-xl border border-line bg-paper p-6">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
+                  <Icon className="h-4 w-4 text-gold-dark" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-8 rounded-xl border border-line bg-paper px-6 py-4">
+          <p className="text-sm text-ink-soft text-center">
+            Trusted by our customers —{" "}
+            <a
+              href="https://www.trustpilot.com/review/guestsquad.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold-dark underline underline-offset-2 hover:text-gold"
+            >
+              read our reviews on Trustpilot
+            </a>
+          </p>
+        </div>
+      </Section>
+
+      {/* ── GETTING STARTED ── */}
+      <Section>
+        <SectionHeading eyebrow="Getting Started" title="Getting Started Is Simple" />
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 list-none">
+          {[
+            {
+              n: "01", title: "Discovery",
+              body: "Discuss your restaurant locations, customer volumes, operating hours, reservation requirements and existing technology. Confirm the service scope, entry-plan eligibility, included allowances and complete commercial terms.",
+            },
+            {
+              n: "02", title: "Onboarding",
+              body: "Train agents on approved menus, reservation procedures, communication standards, payment processes and escalation policies.",
+            },
+            {
+              n: "03", title: "Two-Week Trial",
+              body: "Evaluate agreed live coverage through a two-week trial and refine workflows based on operational feedback.",
+            },
+            {
+              n: "04", title: "Ongoing Operations",
+              body: "Continue with the agreed managed service or dedicated staffing model, supported by reporting, supervision and ongoing quality improvement.",
+            },
+          ].map((s) => (
+            <li key={s.n} className="rounded-xl border border-line bg-paper p-6">
+              <p className="text-3xl font-light text-gold-dark/40" aria-hidden="true">{s.n}</p>
+              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       {/* ── FAQ ── */}
       <Section surface>
         <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
           <div className="rounded-xl border border-line bg-paper p-7">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Frequently Asked Questions</p>
-            <h2 className="text-2xl font-medium text-ink">Restaurant Answering &amp; Reservations FAQs</h2>
+            <h2 className="text-2xl font-medium text-ink">FAQs About Restaurant Answering &amp; Reservations</h2>
             <div className="mt-6">
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>
@@ -743,7 +786,8 @@ export default function RestaurantOperationsPage() {
             <RestaurantDiscoveryButton variant="gold" ctaLocation="restaurant_faq_cta" className="w-full justify-center">
               Book a Discovery Call
             </RestaurantDiscoveryButton>
-            <p className="mt-4 text-xs text-ink-muted">✓ Plans from $29.99/mo · ✓ Two-week trial available · ✓ No lock-in</p>
+            <p className="mt-3 text-xs text-ink-muted">Plans from $29.99/month* · Two-week trial available · No lock-in</p>
+            <p className="mt-1 text-xs text-ink-muted">*Limited monthly call allowance, eligibility, agreed workflows and service terms apply.</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
@@ -765,7 +809,7 @@ export default function RestaurantOperationsPage() {
       {/* ── FINAL CTA ── */}
       <CtaSection
         title="Great Dining Experiences Start Before Guests Arrive."
-        description="Give your guests a reliable point of contact while allowing your restaurant team to focus on delivering exceptional service. Plans from $29.99/mo. Whether you need after-hours answering, dedicated reservations support or centralized guest operations across multiple locations, Guest Squad can help."
+        description="Capture more table bookings, maintain guest availability and reduce interruptions to your front-of-house team with live human restaurant answering and reservations support. Plans from $29.99/month* · Two-week trial available"
         ctaElement={
           <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_cta_section">
             Book a Discovery Call

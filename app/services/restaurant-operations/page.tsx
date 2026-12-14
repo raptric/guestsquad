@@ -513,56 +513,54 @@ export default function RestaurantOperationsPage() {
           title="Work With Your Existing Restaurant Technology"
           description="Our agents can be trained on your existing reservation systems, POS and communication platforms, subject to confirmed compatibility and authorized access. In most cases, you can retain your existing telephone number through compatible call forwarding or telephone routing."
         />
-        <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
-          <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Reservation &amp; Guest Management Systems</h3>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-              {PLATFORMS_RESERVATION.map((p) => (
-                <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-2.5 text-center">
-                  <p className="text-xs font-medium text-ink leading-tight">{p}</p>
-                </div>
-              ))}
-            </div>
-            <h3 className="mt-5 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">POS &amp; Event Management Systems</h3>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
-              {PLATFORMS_POS.map((p) => (
-                <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-2.5 text-center">
-                  <p className="text-xs font-medium text-ink leading-tight">{p}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-ink-muted">
-              Named platforms are industry examples. Compatibility, permissions and training requirements are confirmed during onboarding. No official partnerships or native integrations are implied.
-            </p>
+        <div className="mt-8">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Reservation &amp; Guest Management Systems</h3>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-10">
+            {PLATFORMS_RESERVATION.map((p) => (
+              <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-2.5 text-center">
+                <p className="text-xs font-medium text-ink leading-tight">{p}</p>
+              </div>
+            ))}
           </div>
-          <div className="flex flex-col gap-5">
-            <div className="rounded-xl border border-line bg-surface p-5">
-              <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
-                <Bot className="h-4 w-4 text-gold-dark" />
+          <h3 className="mt-5 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">POS &amp; Event Management Systems</h3>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {PLATFORMS_POS.map((p) => (
+              <div key={p} className="flex items-center justify-center rounded-lg border border-line bg-surface px-2 py-2.5 text-center">
+                <p className="text-xs font-medium text-ink leading-tight">{p}</p>
               </div>
-              <h3 className="text-sm font-semibold text-ink">Human Backup for Restaurant AI</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-                Trained human agents handle complex reservations, sensitive guest requests and operational exceptions transferred from compatible restaurant AI receptionists.
-              </p>
-              <Link href="/services/ai-human-escalation" className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                AI human escalation service &rarr;
-              </Link>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-ink-muted">
+            Named platforms are industry examples. Compatibility, permissions and training requirements are confirmed during onboarding. No official partnerships or native integrations are implied.
+          </p>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
+              <Bot className="h-4 w-4 text-gold-dark" />
             </div>
-            <div className="rounded-xl border border-line bg-surface p-5">
-              <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
-                <Globe className="h-4 w-4 text-gold-dark" />
-              </div>
-              <h3 className="text-sm font-semibold text-ink">White-Label Technology Partnerships</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
-                Restaurant technology providers can add branded human support, shared or dedicated agents, multi-location coverage, agreed service levels and operational reporting.
-              </p>
-              <Link
-                href="/contact"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-ink/80"
-              >
-                Become a Partner <ArrowRight className="h-3 w-3" />
-              </Link>
+            <h3 className="text-sm font-semibold text-ink">Human Backup for Restaurant AI</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
+              Trained human agents handle complex reservations, sensitive guest requests and operational exceptions transferred from compatible restaurant AI receptionists.
+            </p>
+            <Link href="/services/ai-human-escalation" className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+              AI human escalation service &rarr;
+            </Link>
+          </div>
+          <div className="rounded-xl border border-line bg-surface p-5">
+            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
+              <Globe className="h-4 w-4 text-gold-dark" />
             </div>
+            <h3 className="text-sm font-semibold text-ink">White-Label Technology Partnerships</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
+              Restaurant technology providers can add branded human support, shared or dedicated agents, multi-location coverage, agreed service levels and operational reporting.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-ink/80"
+            >
+              Become a Partner <ArrowRight className="h-3 w-3" />
+            </Link>
           </div>
         </div>
       </Section>
@@ -573,7 +571,7 @@ export default function RestaurantOperationsPage() {
         <ol className="mt-8 grid gap-5 sm:grid-cols-3 list-none">
           {[
             {
-              n: "01", title: "Agree Your Coverage",
+              n: "01", title: "Sign Up",
               body: "Discuss your requirements, eligible workflows, monthly allowances and complete commercial terms.",
             },
             {

@@ -27,6 +27,24 @@ export const metadata: Metadata = {
     ogImage: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
     ogImageAlt: "Guest Squad restaurant answering service, table reservations and remote dining operations.",
   }),
+  twitter: {
+    card: "summary_large_image",
+    title: "Restaurant Answering Service & Reservations | Guest Squad",
+    description: "Capture more table bookings with 24/7 restaurant answering services, live reservation support, private dining inquiry management and guest communications.",
+    images: {
+      url: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
+      alt: "Guest Squad restaurant answering service, table reservations and remote dining operations.",
+    },
+  },
+  openGraph: {
+    images: [{
+      url: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
+      width: 1200,
+      height: 630,
+      type: "image/webp",
+      alt: "Guest Squad restaurant answering service, table reservations and remote dining operations.",
+    }],
+  },
   robots: { index: true, follow: true },
 };
 
@@ -35,13 +53,13 @@ const SERVICES = [
     icon: PhoneCall,
     title: "Restaurant Phone Answering Service",
     description:
-      "Our live human answering service handles calls, menu inquiries, opening hours, guest requests and missed-call recovery using your approved information and brand voice.",
+      "Our live human answering service for restaurants handles calls, menu inquiries, opening hours, guest requests and missed-call recovery using your approved information and brand voice.",
   },
   {
     icon: CalendarCheck,
     title: "Outsourced Restaurant Reservations",
     description:
-      "Manage table availability, bookings, party-size changes, cancellations, confirmations and waitlists. Support reservation reminders and approved deposit procedures to help improve occupancy and reduce avoidable no-shows.",
+      "Our restaurant reservation management service handles table availability, bookings, party-size changes, cancellations, confirmations and waitlists. We support reservation reminders and approved deposit procedures to help improve table occupancy and reduce avoidable no-shows.",
   },
   {
     icon: MessageSquare,
@@ -249,7 +267,7 @@ export default function RestaurantOperationsPage() {
             </p>
             <div className="mt-8">
               <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_hero">
-                Get Started From $29.99
+                Get Started From $29.99/mo
               </RestaurantDiscoveryButton>
             </div>
             <p className="mt-3 text-xs text-ink-muted">
@@ -360,10 +378,10 @@ export default function RestaurantOperationsPage() {
               </p>
               <div className="mt-6">
                 <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_offer_cta">
-                  Get Started From $29.99
+                  Get Started
                 </RestaurantDiscoveryButton>
               </div>
-              <p className="mt-4 text-xs text-paper/40">
+              <p className="mt-4 text-xs text-paper/65">
                 *Entry-level plan includes a limited monthly call allowance. Eligibility, agreed workflows, coverage and service terms apply. Full pricing is agreed before signup.
               </p>
             </div>
@@ -481,7 +499,7 @@ export default function RestaurantOperationsPage() {
             </p>
             <div className="mt-5">
               <RestaurantDiscoveryButton variant="outline" size="sm" ctaLocation="restaurant_managed_cta">
-                Get Started From $29.99
+                Discuss Your Requirements
               </RestaurantDiscoveryButton>
             </div>
           </div>
@@ -551,6 +569,7 @@ export default function RestaurantOperationsPage() {
             <ul className="mt-5 flex flex-col gap-2.5">
               {[
                 "Branded guest communications",
+                "Human escalation & exception handling",
                 "Shared or dedicated agents",
                 "Multi-location support",
                 "Agreed service levels & reporting",
@@ -577,13 +596,13 @@ export default function RestaurantOperationsPage() {
         <ol className="mt-8 grid gap-5 sm:grid-cols-3 list-none">
           <li className="rounded-xl border border-gold-dark/20 bg-paper p-6 flex flex-col">
             <p className="text-3xl font-light text-gold-dark/40" aria-hidden="true">01</p>
-            <h3 className="mt-3 text-sm font-semibold text-ink">Sign Up</h3>
+            <h3 className="mt-3 text-sm font-semibold text-ink">Agree Your Coverage</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft flex-1">
               Discuss your requirements, eligible workflows, monthly allowances and complete commercial terms.
             </p>
             <div className="mt-5">
               <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="restaurant_signup_cta">
-                Get Started From $29.99
+                Get Started
               </RestaurantDiscoveryButton>
             </div>
           </li>
@@ -669,7 +688,7 @@ export default function RestaurantOperationsPage() {
       {/* ── FINAL CTA ── */}
       <CtaSection
         title="Let Us Handle the Calls. You Focus on Your Guests."
-        description="Live human restaurant answering and reservations support, tailored to your business. Plans from $29.99/month*"
+        description="Live human restaurant answering and reservations support, tailored to your business. Plans from $29.99/month* · *Limited monthly call allowance, eligibility and agreed service terms apply."
         ctaElement={
           <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_cta_section">
             Get Started

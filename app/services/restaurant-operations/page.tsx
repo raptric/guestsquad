@@ -513,7 +513,7 @@ export default function RestaurantOperationsPage() {
           title="Work With Your Existing Restaurant Technology"
           description="Our agents can be trained on your existing reservation systems, POS and communication platforms, subject to confirmed compatibility and authorized access. In most cases, you can retain your existing telephone number through compatible call forwarding or telephone routing."
         />
-        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+        <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start">
           <div>
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">Reservation &amp; Guest Management Systems</h3>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -558,7 +558,7 @@ export default function RestaurantOperationsPage() {
               </p>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-gold-dark px-3 py-1.5 text-xs font-medium text-gold-dark transition-colors hover:bg-gold-dark hover:text-paper"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-ink/80"
               >
                 Become a Partner <ArrowRight className="h-3 w-3" />
               </Link>

@@ -646,7 +646,7 @@ export default function StorageOperationsPage() {
             <div className="mt-6">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-ink/80"
               >
                 Get a Coverage Quote
                 <ArrowRight className="h-4 w-4" />

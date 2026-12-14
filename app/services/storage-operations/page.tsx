@@ -191,9 +191,7 @@ export default function StorageOperationsPage() {
       <ServicePageViewTracker serviceName="storage-operations" />
 
       {/* Breadcrumbs */}
-      <div className="container pt-4">
-        <Breadcrumbs items={breadcrumbs} />
-      </div>
+      <Breadcrumbs items={breadcrumbs} />
 
       {/* ── HERO ──────────────────────────────────────────────── */}
       <Section>

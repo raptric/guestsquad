@@ -51,48 +51,64 @@ export const metadata: Metadata = {
 const SERVICES = [
   {
     icon: PhoneCall,
+    image: "/images/restaurant/restaurant-agent.jpg",
+    imageAlt: "Restaurant agent answering calls",
     title: "Restaurant Phone Answering Service",
     description:
       "Our live human answering service for restaurants handles calls, menu inquiries, opening hours, guest requests and missed-call recovery using your approved information and brand voice.",
   },
   {
     icon: CalendarCheck,
+    image: "/images/restaurant/restaurant-reservation-tablet.jpg",
+    imageAlt: "Restaurant reservation management on tablet",
     title: "Outsourced Restaurant Reservations",
     description:
       "Our restaurant reservation management service handles table availability, bookings, party-size changes, cancellations, confirmations and waitlists. We support reservation reminders and approved deposit procedures to help improve table occupancy and reduce avoidable no-shows.",
   },
   {
     icon: MessageSquare,
+    image: "/images/restaurant/hotel-restaurant.jpg",
+    imageAlt: "Hotel restaurant guest messaging",
     title: "Guest Messaging & Virtual Reception",
     description:
       "Restaurant virtual receptionist support across phone, email, WhatsApp and live chat, including special occasions, guest preferences and pre-arrival inquiries.",
   },
   {
     icon: Wine,
+    image: "/images/restaurant/private-dining.jpg",
+    imageAlt: "Private dining room setup",
     title: "Private Dining & Event Sales Support",
     description:
       "Capture and qualify private dining, corporate event and catering inquiries. Collect dates, headcounts and budgets, check approved availability and coordinate proposal follow-ups.",
   },
   {
     icon: ShoppingBag,
+    image: "/images/restaurant/quick-service.jpg",
+    imageAlt: "Quick service restaurant order support",
     title: "Takeaway & Order Support",
     description:
       "Our restaurant order-taking service handles approved phone orders, menu modifiers, order confirmations and status updates using authorized menus, POS systems and procedures.",
   },
   {
     icon: Clock,
+    image: "/images/restaurant/bar-lounge.jpg",
+    imageAlt: "Bar and lounge evening service",
     title: "After-Hours & Peak-Hour Overflow",
     description:
       "Extend your team's availability during lunch and dinner service, weekends, holidays and outside normal opening hours.",
   },
   {
     icon: FileText,
+    image: "/images/restaurant/fine-dining.jpg",
+    imageAlt: "Fine dining guest relations",
     title: "Guest Relations & Back-Office Support",
     description:
       "Assist with guest feedback, complaints, lost property inquiries, reservation administration, customer follow-ups and operational reporting.",
   },
   {
     icon: Bot,
+    image: "/images/restaurant/beach-club.jpg",
+    imageAlt: "Beach club restaurant operations",
     title: "AI Human Fallback",
     description:
       "Provide trained human assistance for restaurant AI receptionists, complex bookings, sensitive inquiries and automated workflow exceptions.",
@@ -320,17 +336,29 @@ export default function RestaurantOperationsPage() {
           {SERVICES.map((svc) => {
             const Icon = svc.icon;
             return (
-              <article key={svc.title} className="rounded-xl border border-line bg-paper p-5 transition-shadow hover:shadow-sm">
-                <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
-                  <Icon className="h-4 w-4 text-gold-dark" />
+              <article key={svc.title} className="rounded-xl border border-line bg-paper overflow-hidden transition-shadow hover:shadow-sm">
+                <div className="relative h-36 w-full overflow-hidden">
+                  <Image
+                    src={svc.image}
+                    alt={svc.imageAlt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-ink/30" />
+                  <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-gold-dark/90" aria-hidden="true">
+                    <Icon className="h-4 w-4 text-paper" />
+                  </div>
                 </div>
-                <h3 className="text-sm font-semibold text-ink">{svc.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{svc.description}</p>
-                {svc.link && (
-                  <Link href={svc.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                    {svc.link.label} &rarr;
-                  </Link>
-                )}
+                <div className="p-5">
+                  <h3 className="text-sm font-semibold text-ink">{svc.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{svc.description}</p>
+                  {svc.link && (
+                    <Link href={svc.link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                      {svc.link.label} &rarr;
+                    </Link>
+                  )}
+                </div>
               </article>
             );
           })}

@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
 import { serviceSchema, breadcrumbSchema, faqSchema, buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site-data";
 
 const PATH = "/services/restaurant-operations";
 
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     description:
       "Outsource restaurant answering, reservations and guest communications with Guest Squad. Live human support, 24/7 coverage and dedicated remote staffing.",
     path: PATH,
+    ogImage: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
     ogImageAlt: "Guest Squad — 24/7 restaurant answering service, reservations management and remote guest operations for restaurants and dining venues.",
   }),
   openGraph: {

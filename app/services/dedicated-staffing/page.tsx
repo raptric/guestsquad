@@ -209,6 +209,18 @@ const FAQS = [
     q: "How much does remote hospitality staffing cost?",
     a: "Pricing depends on the role, experience level, working hours and operational requirements. Guest Squad offers part-time, full-time and dedicated team arrangements, with proposals tailored to your staffing needs.",
   },
+  {
+    q: "Can remote hospitality staff work in my time zone?",
+    a: "Yes. Guest Squad places professionals whose working hours align with your operational schedule and time zone requirements. When you define the role, you agree on working hours, shift coverage and any overlap requirements with your on-site team. This is confirmed before placement begins.",
+  },
+  {
+    q: "How is remote hospitality staffing different from hiring a freelancer?",
+    a: "A freelancer is typically self-employed, manages their own tax and equipment, and works across multiple clients simultaneously. With dedicated staffing through Guest Squad, your team member is an employed professional assigned exclusively to your business. Guest Squad manages employment administration, payroll, equipment and HR support — you manage their daily responsibilities.",
+  },
+  {
+    q: "How are dedicated hospitality staff trained?",
+    a: "Guest Squad recruits professionals with existing hospitality experience relevant to the role. Before starting, your team member receives role-specific onboarding covering your systems, processes, service standards and responsibilities. You define what training is required and Guest Squad supports the onboarding process.",
+  },
 ];
 
 export default function DedicatedStaffingPage() {

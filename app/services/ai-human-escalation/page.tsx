@@ -369,76 +369,73 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* How it works */}
-      <Section surface>
-        <SectionHeading
-          eyebrow="Getting started"
-          title="Connect Your AI. Activate Human Backup."
-          description="A straightforward setup process from plan selection through to live escalation routing."
-        />
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW_IT_WORKS.map(({ step, title, description }) => (
-            <div key={step}>
-              <p className="mb-3 text-3xl font-light text-gold-dark opacity-60">{step}</p>
-              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
-              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Integration compatibility */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-3 rounded-lg border border-line bg-paper px-4 py-3">
-              <Icon className="h-4 w-4 shrink-0 text-gold-dark" />
-              <span className="text-sm text-ink-soft">{label}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-xs text-ink-muted">
-          Integration approaches are confirmed during onboarding. Guest Squad does not claim native integrations or certified partnerships with third-party platforms.
-        </p>
-      </Section>
-
-      {/* Technology partnerships */}
-      <Section id="partnership">
-        <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
-          <div>
-            <SectionHeading
-              eyebrow="For AI technology companies"
-              title="The Human Operations Layer Behind Your Hospitality AI"
-              description="Add white-label human escalation capabilities to your hospitality AI platform without building your own round-the-clock support team. Guest Squad provides trained hospitality agents, managed escalation workflows and operational support under agreed commercial arrangements."
-            />
+      {/* Getting started — slim */}
+      <section className="border-y border-line bg-surface py-10">
+        <div className="container">
+          <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Getting started</p>
+            <h2 className="text-lg font-medium text-ink">Connect Your AI. Activate Human Backup.</h2>
           </div>
-          <p className="mt-4 text-sm text-ink-soft">
-            We also provide{" "}
-            <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote hospitality staffing</Link> and{" "}
-            <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services for operators who need additional staffing capacity beyond AI escalation coverage.
+          <div className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+            {HOW_IT_WORKS.map(({ step, title, description }) => (
+              <div key={step} className="flex gap-3">
+                <span className="mt-0.5 text-sm font-light text-gold-dark opacity-50 shrink-0">{step}</span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">{title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
+              <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs text-ink-soft">
+                <Icon className="h-3 w-3 text-gold-dark" />
+                {label}
+              </span>
+            ))}
+          </div>
+          <p className="mt-3 text-[11px] text-ink-muted">
+            Integration approaches confirmed during onboarding. Guest Squad does not claim native integrations with third-party platforms.
           </p>
-          <div className="rounded-2xl border border-line bg-paper p-8 lg:sticky lg:top-8">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Technology Partner
-            </p>
-            <h3 className="mb-4 text-lg font-medium text-ink">
-              Launch human escalation under your own brand
-            </h3>
-            <ul className="mb-6 space-y-2.5">
-              {PARTNER_BENEFITS.map((b) => (
-                <li key={b} className="flex items-center gap-2.5 text-sm text-ink-soft">
-                  <Check className="h-4 w-4 shrink-0 text-gold-dark" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-            >
-              Become a Technology Partner
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+        </div>
+      </section>
+
+      {/* Technology partnerships — slim */}
+      <section className="border-b border-line py-10" id="partnership">
+        <div className="container">
+          <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-center">
+            <div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">For AI technology companies</p>
+              <h2 className="mb-3 text-xl font-medium text-ink">The Human Operations Layer Behind Your Hospitality AI</h2>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                Add white-label human escalation to your hospitality AI platform without building your own round-the-clock team. Guest Squad provides trained agents, managed workflows and operational support under agreed arrangements. We also offer{" "}
+                <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote staffing</Link> and{" "}
+                <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services.
+              </p>
+            </div>
+            <div className="rounded-xl border border-line bg-paper p-6">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Technology Partner</p>
+              <p className="mb-4 text-sm font-medium text-ink">Launch escalation under your own brand</p>
+              <div className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2">
+                {PARTNER_BENEFITS.map((b) => (
+                  <div key={b} className="flex items-center gap-1.5 text-xs text-ink-soft">
+                    <Check className="h-3 w-3 shrink-0 text-gold-dark" />
+                    {b}
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
+              >
+                Become a Technology Partner
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
-      </Section>
+      </section>
 
       {/* Pricing */}
       <Section surface id="pricing">

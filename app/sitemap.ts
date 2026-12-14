@@ -4,6 +4,8 @@ import { RESOURCES } from "@/lib/resource-content";
 
 const ASSET_ROUTES = [
   "/resources/missed-booking-calculator",
+  "/services/ai-human-escalation",
+  "/services/dedicated-staffing",
 ];
 
 // Update these dates whenever meaningful content changes are made to a page
@@ -29,7 +31,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/ai-human-escalation": "2026-12-14",
   "/services/dedicated-staffing": "2026-12-14",
   "/services/storage-operations": "2026-12-09",
-  "/services/restaurant-operations": "2026-12-09",
+  "/services/restaurant-operations": "2026-12-14",
   // Resource articles
   "/resources/hotel-answering-service-vs-ai-voice": "2026-11-18",
   "/resources/hotel-answering-service-vs-call-center": "2026-11-18",

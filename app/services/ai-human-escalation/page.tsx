@@ -371,29 +371,81 @@ export default function AiHumanEscalationPage() {
         </p>
       </Section>
 
-      {/* Getting started + Technology Partner — combined side-by-side */}
-      <section className="border-y border-line bg-surface py-12" id="partnership">
-        <div className="container">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
+      {/* White Label Partnership + Getting Started */}
+      <Section id="partnership">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
 
-            {/* Left — Getting started */}
-            <div className="flex flex-col">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Getting started</p>
-              <h2 className="mb-5 text-xl font-medium text-ink">Connect Your AI. Activate Human Backup.</h2>
-              <div className="flex flex-col gap-4">
+          {/* Left — white card: partnership */}
+          <div className="rounded-lg border border-line bg-paper p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">For AI technology companies</p>
+            <h2 className="mt-3 text-2xl font-medium text-ink">The Human Operations Layer Behind Your Hospitality AI</h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Add white-label human escalation to your hospitality AI platform without building your own round-the-clock team. Guest Squad provides trained agents, managed workflows and operational support under agreed arrangements. We also offer{" "}
+              <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote staffing</Link> and{" "}
+              <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services.
+            </p>
+            <div className="mt-5 border-t border-line pt-5">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>
+              <ul className="flex flex-col gap-2">
+                {PARTNER_BENEFITS.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-5 border-t border-line pt-4 flex flex-col gap-3">
+              <p className="text-xs text-ink-muted">Custom pricing · Agreed service levels · Wholesale rates</p>
+              <Link
+                href="/contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold-dark px-5 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+              >
+                Become a Technology Partner
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <p className="text-xs text-ink-muted">✓ White-label ready · ✓ Wholesale pricing · ✓ Dedicated support</p>
+            </div>
+          </div>
+
+          {/* Right — two stacked cards */}
+          <div className="flex flex-col gap-6">
+
+            {/* What's available */}
+            <div className="rounded-lg border border-line bg-surface p-7">
+              <p className="mb-3 text-sm font-semibold text-ink">What shapes your partnership:</p>
+              <ul className="flex flex-col gap-2.5">
+                {[
+                  "Agreed coverage hours and escalation workflows",
+                  "Branded agent greetings and service standards",
+                  "Shared or dedicated agent arrangements",
+                  "Wholesale interaction rates by volume",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-muted/50" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Getting started */}
+            <div className="rounded-lg border border-line bg-paper p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-4">Getting Started</p>
+              <div className="flex flex-col divide-y divide-line">
                 {HOW_IT_WORKS.map(({ step, title, description }) => (
-                  <div key={step} className="flex gap-4">
-                    <span className="mt-0.5 w-6 shrink-0 text-sm font-light text-gold-dark opacity-50">{step}</span>
+                  <div key={step} className="flex items-start gap-4 py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-medium text-ink-muted w-5 shrink-0 mt-0.5">{step}</p>
                     <div>
                       <p className="text-sm font-semibold text-ink">{title}</p>
-                      <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{description}</p>
+                      <p className="text-xs text-ink-soft mt-0.5">{description}</p>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
                 {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
-                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 text-xs text-ink-soft">
+                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-soft">
                     <Icon className="h-3 w-3 text-gold-dark" />
                     {label}
                   </span>
@@ -404,39 +456,9 @@ export default function AiHumanEscalationPage() {
               </p>
             </div>
 
-            {/* Right — Technology Partner */}
-            <div className="flex flex-col">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">For AI technology companies</p>
-              <h2 className="mb-3 text-xl font-medium text-ink">The Human Operations Layer Behind Your Hospitality AI</h2>
-              <p className="mb-5 text-sm leading-relaxed text-ink-soft">
-                Add white-label human escalation to your hospitality AI platform without building your own round-the-clock team. Guest Squad provides trained agents, managed workflows and operational support under agreed arrangements. We also offer{" "}
-                <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote staffing</Link> and{" "}
-                <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services.
-              </p>
-              <div className="mt-auto rounded-xl border border-line bg-paper p-5">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Technology Partner</p>
-                <p className="mb-4 text-sm font-medium text-ink">Launch escalation under your own brand</p>
-                <div className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2">
-                  {PARTNER_BENEFITS.map((b) => (
-                    <div key={b} className="flex items-center gap-1.5 text-xs text-ink-soft">
-                      <Check className="h-3 w-3 shrink-0 text-gold-dark" />
-                      {b}
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href="/contact"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
-                >
-                  Become a Technology Partner
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Pricing */}
       <Section surface id="pricing">

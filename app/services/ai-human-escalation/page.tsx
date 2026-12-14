@@ -542,31 +542,31 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* Review strip */}
-      <section className="border-y border-line bg-surface">
+      <section className="border-y border-white/10 bg-ink">
         <div className="container py-5">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
             <div className="flex -space-x-2">
               {[
-                { initials: "GM", bg: "bg-ink/20" },
+                { initials: "GM", bg: "bg-paper/20" },
                 { initials: "OP", bg: "bg-gold/30" },
-                { initials: "MG", bg: "bg-ink/15" },
+                { initials: "MG", bg: "bg-paper/15" },
                 { initials: "OW", bg: "bg-gold/20" },
               ].map((av) => (
                 <div
                   key={av.initials}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface ${av.bg} text-[10px] font-semibold text-ink-soft`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink ${av.bg} text-[10px] font-semibold text-paper`}
                 >
                   {av.initials}
                 </div>
               ))}
             </div>
-            <p className="text-sm text-ink-soft">
+            <p className="text-sm text-paper/70">
               Trusted by hotel and vacation rental operators —{" "}
               <a
                 href="https://www.trustpilot.com/review/guestsquad.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-ink underline underline-offset-2 hover:text-gold-dark"
+                className="font-medium text-gold-dark underline underline-offset-2 hover:text-gold"
               >
                 see what they say on Trustpilot
               </a>

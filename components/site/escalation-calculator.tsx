@@ -94,7 +94,7 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
   const labelClass = "mb-1.5 block text-xs font-medium text-ink";
 
   return (
-    <div className="rounded-xl border border-line bg-surface">
+    <div className="rounded-xl border border-line bg-paper">
       <div className="grid gap-0 lg:grid-cols-2">
 
         {/* Left — inputs */}

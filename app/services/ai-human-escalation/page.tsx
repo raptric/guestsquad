@@ -412,7 +412,7 @@ export default function AiHumanEscalationPage() {
           <div className="flex flex-col gap-6">
 
             {/* What's available */}
-            <div className="rounded-lg border border-line bg-surface p-7">
+            <div className="rounded-lg border border-line bg-paper p-7">
               <p className="mb-3 text-sm font-semibold text-ink">What shapes your partnership:</p>
               <ul className="flex flex-col gap-2.5">
                 {[
@@ -514,7 +514,7 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* Calculator */}
-      <Section id="calculator">
+      <Section surface id="calculator">
         <SectionHeading
           eyebrow="Pricing calculator"
           title="Calculate Your Monthly Cost"
@@ -525,7 +525,7 @@ export default function AiHumanEscalationPage() {
         </div>
 
         {/* Billing terms */}
-        <details className="mt-6 rounded-xl border border-line bg-surface">
+        <details className="mt-6 rounded-xl border border-line bg-paper">
           <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-medium text-ink hover:text-gold-dark">
             How Usage Billing Works
             <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted transition-transform [[open]_&]:rotate-180" />

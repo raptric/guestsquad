@@ -24,7 +24,7 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource 24/7 self-storage call center services, rental sales, luggage storage customer support and smart locker operations. Try a free 14-day pilot.",
   path: PATH,
-  ogImage: `${SITE.url}/brand-assets/storage-operations-og.jpg`,
+  ogImage: `${SITE.url}/brand-assets/storage-operations-og.webp`,
   ogImageAlt: "Guest Squad — 24/7 self-storage call center, luggage storage customer support and smart locker operations.",
 });
 

@@ -391,7 +391,7 @@ export default function StorageOperationsPage() {
               </div>
               <h3 className="text-base font-semibold text-ink">Smart Locker &amp; Automated Storage Operators</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                Add a reliable human support layer to unattended facilities, smart locker networks and self-service storage technology. Help customers with digital access, booking verification and first-line troubleshooting while coordinating unresolved technical issues.
+                Add a reliable smart locker customer support layer to unattended facilities, smart locker networks and self-service storage technology. Help customers with digital access, booking verification and first-line troubleshooting while coordinating unresolved technical issues.
               </p>
               <ul className="mt-4 flex flex-col gap-1.5 text-xs text-ink-muted">
                 {[

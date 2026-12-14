@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    url: `${SITE.url}${PATH}`,
+    title: "Restaurant Answering Service & Reservations | Guest Squad",
+    description: "Capture more table bookings with 24/7 restaurant answering services, live reservation support, private dining inquiry management and guest communications.",
     images: [{
       url: `${SITE.url}/brand-assets/restaurant-answering-service-og.webp`,
       width: 1200,
@@ -628,11 +631,6 @@ export default function RestaurantOperationsPage() {
             <p className="mt-2 text-sm leading-relaxed text-ink-soft flex-1">
               Discuss your requirements, eligible workflows, monthly allowances and complete commercial terms.
             </p>
-            <div className="mt-5">
-              <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="restaurant_signup_cta">
-                Get Started
-              </RestaurantDiscoveryButton>
-            </div>
           </li>
           {[
             {
@@ -716,7 +714,7 @@ export default function RestaurantOperationsPage() {
       {/* ── FINAL CTA ── */}
       <CtaSection
         title="Let Us Handle the Calls. You Focus on Your Guests."
-        description="Live human restaurant answering and reservations support, tailored to your business. Plans from $29.99/month* · *Limited monthly call allowance, eligibility and agreed service terms apply."
+        description={"Live human restaurant answering and reservations support, tailored to your business.\nPlans from $29.99/month*\n*Limited monthly call allowance, eligibility and agreed service terms apply."}
         ctaElement={
           <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_cta_section">
             Get Started

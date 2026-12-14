@@ -17,7 +17,7 @@ export function CtaSection({
         <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">
           {title}
         </h2>
-        <p className="mt-3 text-base leading-relaxed text-paper/65">
+        <p className="mt-3 text-base leading-relaxed text-paper/65 whitespace-pre-line">
           {description}
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">

@@ -1,30 +1,8 @@
 const MUTED = "#A8A29E";
 const GROUP_LABEL = "text-[9px] font-semibold uppercase tracking-[0.18em]";
 
-// Icon + label — using exact brand icon URLs
-function IconLogo({ src, name, iconSize = 20 }: { src: string; name: string; iconSize?: number }) {
-  return (
-    <span className="flex items-center gap-2">
-      <img
-        src={src}
-        alt={name}
-        style={{ height: `${iconSize}px`, width: `${iconSize}px`, objectFit: "contain" }}
-        loading="lazy"
-      />
-      <span
-        style={{
-          fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif",
-          fontSize: "13px",
-          fontWeight: 700,
-          color: "#1C1917",
-          letterSpacing: "-0.1px",
-        }}
-      >
-        {name}
-      </span>
-    </span>
-  );
-}
+// Thin client wrapper so onError works inside a server-rendered parent
+import { IconLogo } from "./platform-icon-logo";
 
 const OTA = [
   { src: "/images/platforms/booking-com.svg", name: "Booking.com" },
@@ -45,10 +23,10 @@ const PMS = [
 const VR_PMS = [
   { src: "/images/platforms/guesty.ico",           name: "Guesty" },
   { src: "/images/platforms/hostaway.ico",         name: "Hostaway" },
-  { src: "/images/platforms/lodgify.ico",          name: "Lodgify" },
-  { src: "/images/platforms/hospitable.ico",       name: "Hospitable" },
+  { src: "/images/platforms/lodgify.png",          name: "Lodgify" },
+  { src: "/images/platforms/hospitable.png",       name: "Hospitable" },
   { src: "/images/platforms/ownerrez.ico",         name: "OwnerRez" },
-  { src: "/images/platforms/hostfully.ico",        name: "Hostfully" },
+  { src: "/images/platforms/hostfully.png",        name: "Hostfully" },
   { src: "/images/platforms/igms.ico",             name: "iGMS" },
 ];
 

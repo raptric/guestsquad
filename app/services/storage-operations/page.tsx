@@ -66,41 +66,57 @@ const CAPABILITIES = [
     icon: PhoneCall,
     title: "24/7 Storage Answering Service",
     body: "Handle inbound calls, email, live chat and messaging so customers can receive assistance when your reception team is unavailable.",
+    image: "/images/storage/support-team.jpg",
+    imageAlt: "Customer support agent answering calls for a storage facility",
   },
   {
     icon: CalendarCheck,
     title: "Rental Sales & Reservations",
     body: "Respond to rental inquiries, check unit availability, provide approved quotations, assist with bookings and follow up on rental leads to help improve conversion.",
+    image: "/images/storage/self-storage-teal.jpg",
+    imageAlt: "Self-storage facility units available for rental",
   },
   {
     icon: ConciergeBell,
     title: "Remote Reception & Tenant Onboarding",
     body: "Assist customers with move-ins, move-outs, facility information, rental agreements and onboarding through your existing storage management systems.",
+    image: "/images/storage/self-storage-orange.jpg",
+    imageAlt: "Storage facility reception and tenant onboarding",
   },
   {
     icon: Lock,
     title: "Smart Locker & Digital Access Support",
     body: "Assist verified customers with QR codes, PINs, gate access and locker access issues. Troubleshoot approved first-line problems and escalate technical faults to designated teams.",
+    image: "/images/storage/digital-access.jpg",
+    imageAlt: "Customer using digital access system at a smart locker",
   },
   {
     icon: Luggage,
     title: "Luggage Storage Operations",
     body: "Handle luggage booking inquiries, amendments, extensions, drop-off and collection assistance. Coordinate unavailable storage hosts, access problems and customer exceptions.",
+    image: "/images/storage/luggage-storage-shop.jpg",
+    imageAlt: "Luggage storage shop assisting a customer with their bags",
   },
   {
     icon: FileText,
     title: "Tenant & Billing Administration",
     body: "Support account updates, rental extensions, payment inquiries, invoices, payment reminders and approved refund coordination.",
+    image: "/images/storage/self-storage-corridor.jpg",
+    imageAlt: "Self-storage corridor representing tenant administration",
   },
   {
     icon: Wrench,
     title: "Operational Exception Handling",
     body: "Coordinate maintenance requests, contractor communication, customer complaints, incident reporting and lost or damaged luggage claims routing under agreed procedures.",
+    image: "/images/storage/self-service-kiosk.jpg",
+    imageAlt: "Self-service storage kiosk representing operational coordination",
   },
   {
     icon: Bot,
     title: "AI Human Fallback",
     body: "Provide human assistance when AI receptionists, automated lockers or self-service systems cannot complete a customer request.",
+    image: "/images/storage/storage-kiosk-couple.jpg",
+    imageAlt: "Customers at a storage kiosk receiving human support assistance",
   },
 ];
 
@@ -254,14 +270,23 @@ export default function StorageOperationsPage() {
           description="Guest Squad is an outsourced storage operations partner providing live customer support, rental assistance and remote operational coordination. Our agents work within your approved systems and procedures to help capture rental opportunities, support existing customers and maintain service continuity across your facilities."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map(({ icon: Icon, title, body }) => (
-            <article key={title} className="flex flex-col gap-4 rounded-xl border border-line bg-paper p-6 transition-shadow hover:shadow-sm">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
-                <Icon className="h-5 w-5 text-gold-dark" />
+          {CAPABILITIES.map(({ icon: Icon, title, body, image, imageAlt }) => (
+            <article key={title} className="group overflow-hidden rounded-xl border border-line bg-paper transition-shadow hover:shadow-sm">
+              <div className="relative h-36 w-full overflow-hidden">
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+                <div className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-lg bg-paper/90 shadow-sm" aria-hidden="true">
+                  <Icon className="h-4 w-4 text-gold-dark" />
+                </div>
               </div>
-              <div>
+              <div className="p-5">
                 <h3 className="text-sm font-semibold text-ink">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{body}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{body}</p>
               </div>
             </article>
           ))}

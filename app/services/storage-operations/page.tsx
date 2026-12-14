@@ -64,7 +64,7 @@ const FAQS = [
 const CAPABILITIES = [
   {
     icon: PhoneCall,
-    title: "24/7 Storage Answering Service",
+    title: "24/7 Self-Storage Answering Service",
     body: "Handle inbound calls, email, live chat and messaging so customers can receive assistance when your reception team is unavailable.",
     image: "/images/storage/support-team.jpg",
     imageAlt: "Customer support agent answering calls for a storage facility",
@@ -72,7 +72,7 @@ const CAPABILITIES = [
   {
     icon: CalendarCheck,
     title: "Rental Sales & Reservations",
-    body: "Respond to rental inquiries, check unit availability, provide approved quotations, assist with bookings and follow up on rental leads to help improve conversion.",
+    body: "Capture rental inquiries, recover missed-call opportunities, check unit availability, provide approved quotations, assist with bookings and follow up on rental leads to help improve conversion and occupancy.",
     image: "/images/storage/self-storage-teal.jpg",
     imageAlt: "Self-storage facility units available for rental",
   },
@@ -115,6 +115,7 @@ const CAPABILITIES = [
     icon: Bot,
     title: "AI Human Fallback",
     body: "Provide human assistance when AI receptionists, automated lockers or self-service systems cannot complete a customer request.",
+    link: { href: "/services/ai-human-escalation", label: "AI human escalation service" },
     image: "/images/storage/storage-kiosk-couple.jpg",
     imageAlt: "Customers at a storage kiosk receiving human support assistance",
   },
@@ -260,10 +261,12 @@ export default function StorageOperationsPage() {
         <SectionHeading
           eyebrow="Operational Capabilities"
           title="Self-Storage Call Center & Remote Operations Services"
-          description="Guest Squad is an outsourced storage operations partner providing live customer support, rental assistance and remote operational coordination. Our agents work within your approved systems and procedures to help capture rental opportunities, support existing customers and maintain service continuity across your facilities."
+          description="Guest Squad provides outsourced self-storage call center services, luggage storage customer support and smart locker operations for storage businesses. Our agents work within your approved systems and procedures to help capture rental opportunities, support existing customers and maintain service continuity across your facilities."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map(({ icon: Icon, title, body, image, imageAlt }) => (
+          {CAPABILITIES.map((cap) => {
+            const { icon: Icon, title, body, image, imageAlt } = cap;
+            return (
             <article key={title} className="group overflow-hidden rounded-xl border border-line bg-paper transition-shadow hover:shadow-sm">
               <div className="relative h-36 w-full overflow-hidden">
                 <Image
@@ -280,9 +283,15 @@ export default function StorageOperationsPage() {
               <div className="p-5">
                 <h3 className="text-sm font-semibold text-ink">{title}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{body}</p>
+                {"link" in cap && cap.link && (
+                  <Link href={(cap as { link: { href: string; label: string } }).link.href} className="mt-2 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                    {(cap as { link: { href: string; label: string } }).link.label} &rarr;
+                  </Link>
+                )}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
         <p className="mt-8 text-xs leading-relaxed text-ink-muted max-w-3xl">
           Our teams document customer interactions, actions taken and outstanding issues. Physical maintenance, security, emergency response and on-site responsibilities remain with the operator and designated service providers. All access assistance follows identity verification, authorization and operator-specific security procedures.
@@ -417,10 +426,10 @@ export default function StorageOperationsPage() {
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <Clock className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Shared Customer Support</p>
-            <h3 className="text-base font-medium text-ink">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Shared Customer Support</h3>
+            <p className="text-base font-medium text-ink">
               Flexible shared-agent coverage for smaller facilities, luggage lockers and businesses with variable customer demand.
-            </h3>
+            </p>
             <p className="mt-3 text-xs text-ink-muted">Usage-based or agreed monthly coverage arrangements.</p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {[
@@ -447,10 +456,10 @@ export default function StorageOperationsPage() {
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <LayoutGrid className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Managed Remote Operations</p>
-            <h3 className="text-base font-medium text-ink">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Managed Remote Operations</h3>
+            <p className="text-base font-medium text-ink">
               An outsourced operations team handling an agreed combination of customer support, rental sales, reception and remote administration.
-            </h3>
+            </p>
             <p className="mt-3 text-xs text-ink-muted">Customized monthly service fees based on operational scope and expected volumes.</p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {[
@@ -477,11 +486,11 @@ export default function StorageOperationsPage() {
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
               <Users className="h-5 w-5 text-gold-dark" />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Dedicated Remote Staffing</p>
-            <h3 className="text-base font-medium text-ink">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">Dedicated Remote Staffing</h3>
+            <p className="text-base font-medium text-ink">
               Dedicated customer support professionals, storage administrators and rental sales representatives working exclusively for your operation.
-            </h3>
-            <p className="mt-3 text-xs text-ink-muted">Customized staffing fees based on roles, schedules and responsibilities. Supervised by the customer's agreed operational direction.</p>
+            </p>
+            <p className="mt-3 text-xs text-ink-muted">Customized staffing fees based on roles, schedules and responsibilities. Managed operations are supervised by Guest Squad, while dedicated staffing personnel work within your agreed operational direction.</p>
             <ul className="mt-5 flex flex-col gap-2.5">
               {[
                 "Dedicated customer support agents",
@@ -517,7 +526,8 @@ export default function StorageOperationsPage() {
               eyebrow="Technology Compatibility"
               title="Works With Your Existing Storage Technology"
             />
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+            <h3 className="mt-6 text-sm font-semibold text-ink">Storage Management Software</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Guest Squad agents can be trained on your storage management, booking, communication and digital access systems during onboarding. Approved permissions and procedures are established before live coverage begins.
             </p>
             <div className="mt-6 grid grid-cols-3 gap-3">
@@ -534,7 +544,7 @@ export default function StorageOperationsPage() {
               ))}
             </div>
             <p className="mt-4 text-xs text-ink-muted">
-              Examples only. Also compatible with booking platforms, CRM systems, access control systems, smart locker management software, shared inboxes and ticketing systems. System compatibility and training requirements are confirmed during onboarding.
+              Examples only. Our agents can be trained on your existing booking platforms, CRM systems, access control systems, smart locker software, shared inboxes and ticketing systems. Compatibility and training requirements are confirmed during onboarding.
             </p>
           </div>
 
@@ -709,7 +719,7 @@ export default function StorageOperationsPage() {
               ))}
             </div>
             <p className="text-sm text-paper/70">
-              Trusted by hospitality and storage operators —{" "}
+              Trusted by our customers —{" "}
               <a
                 href="https://www.trustpilot.com/review/guestsquad.com"
                 target="_blank"

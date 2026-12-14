@@ -1,522 +1,435 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, ArrowRight, Phone, MessageSquare, AlertCircle, CreditCard, Settings, FileText, Zap, Users, PhoneForwarded, Inbox, Mail, Database, Webhook } from "lucide-react";
+import {
+  Check,
+  ArrowRight,
+  Phone,
+  MessageSquare,
+  AlertCircle,
+  FileText,
+  Zap,
+  PhoneForwarded,
+  Inbox,
+  Mail,
+  Webhook,
+  ChevronDown,
+} from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
-import { CtaSection } from "@/components/site/cta-section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ServicePageViewTracker } from "@/components/site/service-page-view-tracker";
-import { buildMetadata, serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { EscalationCalculator } from "@/components/site/escalation-calculator";
+import { buildMetadata, serviceSchema, webPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
-// Stripe payment link placeholders — replace with live Stripe URLs before launch
-const PAYMENT_LINKS = {
-  payg: "/contact",
-  shared: "/contact",
-  dedicated: "/contact",
-};
-
-export const metadata: Metadata = buildMetadata({
-  title: "AI Human Escalation Desk for Hospitality | Guest Squad",
-  description:
-    "Add 24/7 human fallback to your hospitality AI. Guest Squad handles complex guest inquiries, AI escalations and unresolved guest issues.",
-  path: "/services/ai-human-escalation",
-});
+export const dynamic = "force-dynamic";
 
 const PATH = "/services/ai-human-escalation";
 
+export const metadata: Metadata = buildMetadata({
+  title: "Human Fallback for Hospitality AI & Escalation Services | Guest Squad",
+  description:
+    "Add 24/7 human fallback to your hotel AI receptionist, chatbot or voice agent. Managed guest escalations, live agent handoff and white-label support.",
+  path: PATH,
+  ogImage: `${SITE.url}/brand-assets/ai-human-escalation-og.jpg`,
+  ogImageAlt: "Guest Squad AI human escalation desk — 24/7 human fallback for hospitality AI.",
+});
+
 const FAQS = [
   {
-    q: "What is an AI Human Escalation Desk?",
-    a: "An AI Human Escalation Desk is a managed human support service that takes over guest conversations, operational exceptions and unresolved requests transferred from AI-powered hospitality systems. When an AI receptionist, chatbot or voice agent cannot resolve an issue, a trained human agent steps in.",
+    q: "What is human fallback for hospitality AI?",
+    a: "Human fallback for hospitality AI is a managed service where trained human agents receive and resolve guest interactions transferred from an AI receptionist, chatbot or voice agent. When your AI cannot resolve a request, it routes the interaction to Guest Squad. A hospitality-trained agent takes over and resolves the issue within your approved procedures.",
   },
   {
-    q: "How does human fallback for hospitality AI work?",
-    a: "When your AI system identifies a conversation it cannot handle, it transfers the interaction to Guest Squad through your agreed escalation method — call forwarding, shared inbox, ticket routing or API webhook. A hospitality-trained agent takes ownership and resolves the issue or coordinates with your designated contacts.",
+    q: "Does this work with my existing AI receptionist or chatbot?",
+    a: "Guest Squad is AI-agnostic and designed to work alongside existing hospitality AI platforms without replacing them. Supported connection methods include call forwarding, warm transfers, shared inboxes, email routing and API webhooks. Specific integration approaches are confirmed during onboarding. Guest Squad does not claim native integrations with third-party platforms.",
   },
   {
-    q: "Does Guest Squad replace our existing AI receptionist?",
-    a: "No. Guest Squad is designed to complement your existing AI technology, not replace it. Successful automated interactions stay within your current system. Only exceptions, complex inquiries and unresolved issues are escalated to our team.",
+    q: "How much does human escalation cost?",
+    a: "The Starter plan is $29 per month plus $1.49 per text escalation and $2.99 per voice escalation. The Shared Desk plan is $59 per month plus $0.99 per text escalation and $2.49 per voice escalation. Additional active handling beyond the included time per case is billed at $0.50 per minute. Standard onboarding is free. There is no minimum usage and no long-term commitment required.",
   },
   {
-    q: "Can Guest Squad provide 24/7 human escalation coverage?",
-    a: "Yes. Human escalation coverage is available 24/7 across all plans, including overnight, weekends and peak periods.",
+    q: "How do I connect my AI platform?",
+    a: "During onboarding you provide your property information, escalation procedures and authorized contacts. You then configure your AI platform to route eligible escalations to Guest Squad using your agreed method — call forwarding, shared inbox, ticket routing or webhook. Guest Squad supports routing tests before go-live. Service activation is subject to completed onboarding and successful routing tests.",
   },
   {
-    q: "Can we integrate our existing hospitality AI platform?",
-    a: "Guest Squad is AI-agnostic and designed to work alongside different hospitality technology platforms. Supported integration approaches include call forwarding, shared guest messaging inboxes, email-based escalation, helpdesk ticket routing, PMS and CRM access, and API or webhook-based integrations subject to technical assessment.",
-  },
-  {
-    q: "What types of guest requests can Guest Squad handle?",
-    a: "Guest Squad handles complex guest complaints, sensitive inquiries, reservation exceptions, check-in and access issues, maintenance and emergency coordination, payment and refund escalations and any request requiring human judgment or operational intervention.",
-  },
-  {
-    q: "Do you offer white-label services to AI technology companies?",
-    a: "Yes. Hospitality AI companies can partner with Guest Squad to deliver white-label human escalation capabilities under their own brand. Partnership arrangements include dedicated escalation teams, shared coverage, exception handling and reporting.",
-  },
-  {
-    q: "Can we have dedicated human escalation agents?",
-    a: "Yes. The Dedicated Desk plan provides exclusive agents for higher-volume operations and enterprise AI partners requiring priority handling and guaranteed availability.",
-  },
-  {
-    q: "How are escalated conversations reported?",
-    a: "Guest Squad provides interaction logs, escalation records, resolution outcomes and recurring issue summaries at the agreed reporting cadence. This gives your team and AI platform visibility into where automated systems are transferring and why.",
-  },
-  {
-    q: "How is AI human escalation priced?",
-    a: "Plans start from $49/month. Each plan includes a monthly subscription fee plus per-interaction billing for escalations handled. Voice escalations are priced above text and messaging escalations. The Dedicated Desk plan is custom-quoted based on volume and requirements.",
-  },
-  {
-    q: "Can a hotel AI chatbot transfer directly to an outsourced human agent?",
-    a: "Yes. Guest Squad integrates with hospitality AI platforms through call forwarding, shared inboxes, ticket routing or API webhook. When an escalation trigger is met, the conversation or call is routed to a trained Guest Squad agent without requiring hotel staff to be available.",
-  },
-  {
-    q: "How quickly can an AI escalation desk be deployed?",
-    a: "Deployment timeline depends on the number of properties, channels, integrations and the complexity of approved procedures. A standard onboarding — covering escalation rule configuration, property knowledge and integration testing — typically takes one to three weeks. Pilot coverage can begin once procedures and routing are confirmed.",
-  },
-  {
-    q: "Can human agents resolve requests inside a hotel PMS?",
-    a: "Yes, where authorized access is provided. Guest Squad agents can access the property's reservation system to handle permitted booking actions, check availability and process agreed changes, subject to the access and permissions confirmed during onboarding.",
-  },
-  {
-    q: "What happens if the AI platform goes offline?",
-    a: "Guest Squad's coverage is configured at the channel level — phone, messaging or inbox — not solely through the AI platform. Where agreed, direct routing can be set up so guest contacts reach our team even if the AI system is unavailable. Business continuity arrangements are confirmed during onboarding.",
+    q: "Do you offer white-label human support?",
+    a: "Yes. Hospitality AI companies can partner with Guest Squad to deliver human escalation capabilities under their own brand. Technology Partner arrangements include wholesale interaction rates, pooled multi-property usage, shared or dedicated teams, white-label delivery and agreed service levels. Contact Guest Squad to discuss a partnership arrangement.",
   },
 ];
 
-const SERVICES_INCLUDED = [
-  { icon: Zap, title: "Live AI-to-Human Handover", description: "Trained agents take ownership of every escalated conversation — calls, messages and chat — across all agreed channels." },
-  { icon: Users, title: "Guest Relations and Complaints", description: "Handle sensitive complaints, service recovery and situations that require empathy, judgment and human presence." },
-  { icon: FileText, title: "Reservation Support", description: "Assist with complex bookings, changes, cancellations and special requests using your approved rates and PMS access." },
-  { icon: Phone, title: "Check-in and Access Assistance", description: "Help guests through self-check-in difficulties, digital keys, access codes and late arrivals." },
-  { icon: AlertCircle, title: "Maintenance and Property Coordination", description: "Act on reported property issues and coordinate with on-site or maintenance contacts according to your procedures." },
-  { icon: CreditCard, title: "Payment and Billing Queries", description: "Handle payment questions and billing disputes, coordinating with your team where authorization is required." },
-  { icon: Settings, title: "Automation Exception Handling", description: "Step in when automated workflows stall, loop or produce responses that require a human to take over." },
-  { icon: MessageSquare, title: "Escalation Reporting", description: "Every handled interaction is logged. Reports surface recurring issues, resolution outcomes and areas for AI improvement." },
+const CAPABILITIES = [
+  {
+    icon: PhoneForwarded,
+    title: "Voice AI Human Backup",
+    description: "Receive transferred calls from AI receptionists and voice agents when automated handling reaches its limits.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Chatbot Human Handoff",
+    description: "Assist guests when automated messaging cannot resolve their requests, taking ownership of the conversation.",
+  },
+  {
+    icon: FileText,
+    title: "Reservations & Booking Exceptions",
+    description: "Support permitted reservation changes, booking inquiries and special requests using your approved procedures.",
+  },
+  {
+    icon: AlertCircle,
+    title: "Guest Complaints & Service Recovery",
+    description: "Handle sensitive guest concerns within approved policies and authorized service recovery scope.",
+  },
+  {
+    icon: Phone,
+    title: "Property & Access Coordination",
+    description: "Assist with check-in issues, access difficulties, housekeeping and maintenance coordination.",
+  },
+  {
+    icon: Zap,
+    title: "AI Service Continuity",
+    description: "Provide agreed human backup during AI interruptions and periods when internal staff are unavailable.",
+  },
 ];
 
-const PROCESS_STEPS = [
-  { step: "01", title: "Connect your existing AI", description: "We work alongside your current AI receptionist, chatbot or voice agent using your agreed handoff methods — no replacement required." },
-  { step: "02", title: "Receive human escalations", description: "When a guest needs more than the AI can offer, the interaction is transferred to our hospitality support team with full context." },
-  { step: "03", title: "Assist and resolve", description: "Our trained agents handle the guest request using your approved policies, systems and service standards — 24/7." },
-  { step: "04", title: "Keep your team informed", description: "Every interaction is documented. Your team is notified when their involvement is needed, with a full escalation record on hand." },
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Choose Your Plan",
+    description: "Select coverage and estimate monthly costs using the calculator below.",
+  },
+  {
+    step: "02",
+    title: "Complete Onboarding",
+    description: "Provide property information, procedures and escalation contacts.",
+  },
+  {
+    step: "03",
+    title: "Connect Your AI",
+    description: "Configure approved voice transfers, shared inboxes or ticket routing.",
+  },
+  {
+    step: "04",
+    title: "Go Live",
+    description: "Begin routing eligible escalations after onboarding and routing tests are complete.",
+  },
 ];
 
-const WHO_HOSPITALITY = [
-  { title: "Independent and boutique hotels", description: "Add human reliability to AI reception or chatbot deployments without replacing existing technology." },
-  { title: "Hotel groups and portfolios", description: "Centralized human escalation across multiple AI-managed properties under one arrangement." },
-  { title: "Vacation rental operators", description: "Human fallback for AI guest communication platforms and STR automation tools." },
-];
-
-const WHO_TECHNOLOGY = [
-  { title: "AI receptionist providers", description: "White-label human escalation built directly into your product offering." },
-  { title: "Hospitality chatbot companies", description: "Extend your platform with 24/7 human handling of conversations your AI cannot resolve." },
-  { title: "Voice AI companies", description: "Warm transfer to trained hospitality agents when voice AI reaches its operational limits." },
-  { title: "Guest experience platforms", description: "Operational human support for technology platforms managing the guest journey." },
-];
-
-const ESCALATION_SCENARIOS = [
-  { situation: "Guest locked out at 2 AM", aiLimit: "Access instructions unsuccessful", resolution: "Agent verifies guest identity and coordinates access with approved property contact" },
-  { situation: "Guest demanding a refund", aiLimit: "Human judgment required", resolution: "Agent reviews policy, handles service recovery within approved authority" },
-  { situation: "AI unable to complete a booking", aiLimit: "Reservation exception outside AI scope", resolution: "Agent assists using approved rates and PMS access" },
-  { situation: "Maintenance issue reported", aiLimit: "Requires operational coordination", resolution: "Agent contacts authorized local maintenance team and logs outcome" },
-  { situation: "AI conversation loops repeatedly", aiLimit: "Automated resolution fails", resolution: "Agent takes over the conversation and resolves directly" },
-];
-
-const INTEGRATION_METHODS = [
-  { icon: PhoneForwarded, label: "Call forwarding and warm transfers" },
-  { icon: Inbox, label: "Shared guest messaging inboxes" },
-  { icon: Mail, label: "Email-based escalation routing" },
-  { icon: FileText, label: "Helpdesk and ticket systems" },
-  { icon: Database, label: "PMS and CRM access" },
-  { icon: Webhook, label: "API and webhook integrations" },
+const PARTNER_BENEFITS = [
+  "White-label human support",
+  "Shared or dedicated agents",
+  "Multi-property coverage",
+  "Pooled usage and wholesale pricing",
+  "Custom service levels",
+  "Escalation reporting",
 ];
 
 const PLANS = [
   {
-    name: "Pay As You Go",
-    price: "$49",
-    period: "/mo",
-    description: "Human escalation coverage with no volume commitment. Higher per-interaction rate.",
-    bestFor: "Low volume, testing, seasonal operations",
+    id: "starter" as const,
+    name: "Starter",
+    price: "$29",
+    period: "/month",
+    textRate: "$1.49 per text escalation",
+    voiceRate: "$2.99 per voice escalation",
     features: [
-      "24/7 human escalation coverage",
-      "Voice and text channel support",
-      "All escalation types handled",
-      "Per-interaction billing",
-      "Voice interactions priced above text",
-      "Monthly escalation report",
-      "Email onboarding",
+      "24/7 shared human fallback",
+      "Voice and messaging support",
+      "No minimum usage",
+      "Monthly reporting",
+      "Free standard onboarding",
+      "Month-to-month subscription",
     ],
-    cta: "Get Started",
-    href: PAYMENT_LINKS.payg,
+    cta: "Select Starter",
     featured: false,
   },
   {
+    id: "shared" as const,
     name: "Shared Desk",
-    price: "$79",
-    period: "/mo",
-    description: "Shared 24/7 human escalation with lower per-interaction rates than Pay As You Go.",
-    bestFor: "Consistent volume and growing AI platforms",
+    price: "$59",
+    period: "/month",
+    textRate: "$0.99 per text escalation",
+    voiceRate: "$2.49 per voice escalation",
     features: [
-      "Everything in Pay As You Go",
-      "Lower per-interaction rate",
-      "Voice and text escalation",
-      "Priority handling during business hours",
-      "Weekly escalation summary",
-      "Dedicated onboarding support",
-      "Integration assistance",
+      "All Starter capabilities",
+      "Lower interaction rates",
+      "Weekly reporting",
+      "Standard integration assistance",
+      "Free standard onboarding",
+      "Month-to-month subscription",
     ],
-    cta: "Get Started",
-    href: PAYMENT_LINKS.shared,
-    featured: false,
+    cta: "Select Shared Desk",
+    featured: true,
   },
   {
-    name: "Dedicated Desk",
+    id: "partner" as const,
+    name: "Technology Partner",
     price: "Custom",
     period: "",
-    description: "Exclusive agents for high-volume operations and enterprise AI partners.",
-    bestFor: "Enterprise AI companies and high-volume portfolios",
+    textRate: "Wholesale interaction rates",
+    voiceRate: "Pooled multi-property usage",
     features: [
-      "Everything in Shared Desk",
-      "Exclusive dedicated agents",
-      "Lowest per-interaction rate",
-      "Priority 24/7 handling",
-      "White-label delivery available",
-      "Custom SLAs and reporting",
-      "Enterprise integration support",
+      "White-label delivery",
+      "Shared or dedicated teams",
+      "Agreed service levels",
+      "Custom technical onboarding",
+      "Escalation reporting",
     ],
-    cta: "Get a Quote",
-    href: PAYMENT_LINKS.dedicated,
+    cta: "Become a Partner",
     featured: false,
   },
 ];
 
+const INTEGRATION_METHODS = [
+  { icon: PhoneForwarded, label: "Call forwarding and warm transfers" },
+  { icon: Inbox, label: "Shared inboxes and agent consoles" },
+  { icon: Mail, label: "Email and ticket routing" },
+  { icon: Webhook, label: "API and webhooks, subject to technical assessment" },
+];
+
+const BILLING_TERMS = [
+  "Text escalation includes up to 3 minutes of active agent handling.",
+  "Voice escalation includes up to 5 minutes of active agent handling.",
+  "Additional active handling is billed at $0.50 per minute.",
+  "Multiple messages relating to the same issue are treated as one case within agreed billing rules.",
+  "A reopened case concerning the same issue within 24 hours does not incur another base case charge; additional handling charges may apply.",
+  "Unattended waiting time is not billed.",
+  "Standard onboarding is free during launch.",
+  "Custom integrations are separately quoted.",
+  "Monthly subscriptions renew until cancelled.",
+  "Actual usage charges are billed separately.",
+];
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "AI Human Escalation Desk", path: PATH },
+];
+
+const baseService = serviceSchema({
+  name: "AI Human Escalation Desk for Hospitality",
+  serviceType: "Hospitality AI Human Escalation",
+  description:
+    "Guest Squad provides 24/7 managed human fallback for hotel AI receptionists, chatbots and voice agents. Hospitality-trained agents handle guest escalations, service recovery and operational exceptions transferred from AI systems.",
+  path: PATH,
+  audienceTypes: [
+    "Independent and boutique hotels",
+    "Hotel groups and management companies",
+    "Vacation rental operators",
+    "Hospitality AI technology companies",
+    "Serviced apartment operators",
+  ],
+});
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      ...baseService,
+      category: "Hospitality AI human escalation services",
+      hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
+      areaServed: ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "South Africa", "United Arab Emirates"],
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "USD",
+        lowPrice: "29",
+        offerCount: 2,
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Starter",
+            price: "29",
+            priceCurrency: "USD",
+            priceSpecification: { "@type": "UnitPriceSpecification", price: "29", priceCurrency: "USD", unitCode: "MON" },
+          },
+          {
+            "@type": "Offer",
+            name: "Shared Desk",
+            price: "59",
+            priceCurrency: "USD",
+            priceSpecification: { "@type": "UnitPriceSpecification", price: "59", priceCurrency: "USD", unitCode: "MON" },
+          },
+        ],
+      },
+    },
+    webPageSchema({
+      name: "Human Fallback for Hospitality AI & Escalation Services | Guest Squad",
+      description: "Add 24/7 human fallback to your hotel AI receptionist, chatbot or voice agent. Managed guest escalations, live agent handoff and white-label support.",
+      path: PATH,
+      dateModified: "2026-12-14",
+      mainEntityId: `${SITE.url}${PATH}#service`,
+    }),
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(FAQS),
+  ],
+};
+
 export default function AiHumanEscalationPage() {
   return (
     <>
+      <JsonLd data={schema} />
       <ServicePageViewTracker serviceName="ai-human-escalation" />
-      <JsonLd
-        data={[
-          serviceSchema({
-            name: "AI Human Escalation Desk",
-            serviceType: "Hospitality AI Human Escalation",
-            description:
-              "Guest Squad provides a fully managed AI human escalation desk for hospitality businesses. Hospitality-trained agents handle complex guest inquiries, AI escalations and unresolved requests transferred from AI receptionists, chatbots and voice agents, available 24/7 across all channels.",
-            path: PATH,
-            audienceTypes: [
-              "Hotel",
-              "BedAndBreakfast",
-              "LodgingBusiness",
-              "VacationRental",
-              "SoftwareCompany",
-            ],
-          }),
-          {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            "@id": `${SITE.url}${PATH}#webpage`,
-            url: `${SITE.url}${PATH}`,
-            name: "AI Human Escalation Desk for Hospitality | Guest Squad",
-            description:
-              "Add 24/7 human fallback to your hospitality AI. Guest Squad handles complex guest inquiries, AI escalations and unresolved guest issues.",
-            inLanguage: "en",
-            dateModified: "2026-12-05",
-            isPartOf: { "@id": `${SITE.url}/#website` },
-            about: { "@id": `${SITE.url}${PATH}#service` },
-            breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
-            mainEntity: { "@id": `${SITE.url}${PATH}#service` },
-            primaryImageOfPage: {
-              "@type": "ImageObject",
-              "@id": `${SITE.url}${PATH}#primaryimage`,
-              url: `${SITE.url}/brand-assets/og-image.jpg`,
-              width: 1200,
-              height: 630,
-            },
-          },
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-            { name: "AI Human Escalation Desk", path: PATH },
-          ]),
-          faqSchema(FAQS),
-        ]}
-      />
 
-      <Breadcrumbs
-        items={[
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: "AI Human Escalation Desk", path: PATH },
-        ]}
-      />
+      {/* Breadcrumbs */}
+      <div className="container pt-4">
+        <Breadcrumbs items={breadcrumbs} />
+      </div>
 
       {/* Hero */}
-      <section className="border-b border-line bg-paper">
-        <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-20">
+      <Section>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-gold-dark">
-              AI Human Escalation
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              AI Human Escalation Desk
             </p>
-            <h1 className="text-4xl font-semibold leading-tight text-ink md:text-5xl">
-              AI Human Escalation Desk for Hospitality
+            <h1 className="text-4xl font-medium leading-tight text-ink md:text-5xl">
+              24/7 Human Fallback for Hospitality AI
             </h1>
-            <p className="mt-5 text-xl font-medium text-ink-soft">
-              AI Handles the Routine. We Handle the Exceptions.
-            </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Give your hospitality AI the reliability of real human support. Guest Squad provides
-              a fully managed human escalation desk that takes over when automated systems cannot
-              resolve guest requests, ensuring continuity of guest service around the clock.
+              Connect your AI receptionist, chatbot or voice agent to hospitality-trained human support.
+              We handle the exceptions when your AI cannot.
             </p>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {["24/7 human fallback", "AI-agnostic delivery", "Hospitality-trained agents", "White-label options", "Multichannel escalation"].map((item) => (
-                <li key={item} className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink-soft">
-                  <Check className="h-3.5 w-3.5 text-gold-dark flex-shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-4 flex items-baseline gap-2">
+              <span className="text-2xl font-semibold text-ink">From $29</span>
+              <span className="text-sm text-ink-soft">/month</span>
+            </div>
+            <p className="mt-1 text-sm text-ink-soft">
+              A small monthly subscription plus usage-based charges. No minimum usage. No long-term commitment.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-white hover:bg-gold-dark transition-colors"
+                href="#pricing"
+                className="inline-flex items-center gap-2 rounded-lg bg-gold-dark px-6 py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
               >
-                Book a Consultation
+                Get Started
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#pricing"
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink-soft hover:border-ink hover:text-ink transition-colors"
+                href="#partnership"
+                className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
               >
-                See Pricing
+                Become a Partner
               </a>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-surface">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
             <Image
               src="/brand-assets/ai-human-escalation-hero.svg"
               alt="Diagram showing AI receptionist escalating to a human agent at Guest Squad"
               fill
               unoptimized
               priority
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-contain p-4"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain p-6"
             />
+          </div>
+        </div>
+      </Section>
+
+      {/* Trust strip */}
+      <section className="bg-ink py-8">
+        <div className="container">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {[
+              { label: "24/7 Human Fallback", sub: "Round-the-clock coverage" },
+              { label: "Hospitality-Trained Agents", sub: "Industry-focused, not generic" },
+              { label: "Works With Your Existing AI", sub: "No replacement required" },
+              { label: "White-Label Options", sub: "Available for technology partners" },
+            ].map(({ label, sub }) => (
+              <div key={label} className="flex flex-col gap-1">
+                <p className="text-sm font-semibold text-paper">{label}</p>
+                <p className="text-xs text-paper/60">{sub}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* What Is It */}
-      <Section className="bg-surface">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div>
-            <SectionHeading title="What Is an AI Human Escalation Desk?" />
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              An AI Human Escalation Desk is a managed human support service that handles guest
-              conversations, operational exceptions and unresolved requests transferred from
-              AI-powered hospitality systems.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Guest Squad works alongside existing AI receptionists, chatbots, voice agents and
-              automated guest communication platforms. When an issue requires human judgment,
-              operational intervention or coordination, our hospitality team takes over and sees
-              it through to resolution.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              The service complements your existing AI technology rather than replacing it.
-              Successful automated interactions stay within your current system — only exceptions
-              reach us.
-            </p>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
-            <Image
-              src="/reservation-agent.webp"
-              alt="Human agent reviewing and resolving a guest escalation transferred from an AI system"
-              fill
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </Section>
-
-      {/* AI Handoff vs Human Resolution */}
+      {/* Capabilities */}
       <Section>
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="rounded-lg border border-line bg-paper p-8">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">What most AI platforms offer</p>
-            <h3 className="text-xl font-medium text-ink">AI Handoff</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Many hospitality AI platforms can identify an unresolved guest request and transfer it to a human. The conversation moves. But transferring a conversation does not guarantee anyone is there to resolve it.
-            </p>
-            <ul className="mt-5 flex flex-col gap-2.5">
-              {[
-                "Conversation is flagged and transferred",
-                "Relies on hotel staff being available",
-                "No coverage overnight or at peak demand",
-                "Escalation outcome is not tracked",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <span className="mt-0.5 h-4 w-4 flex-shrink-0 rounded-full border border-line flex items-center justify-center">
-                    <span className="h-1.5 w-1.5 rounded-full bg-ink-muted" />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-lg border border-gold/40 bg-paper p-8">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">What Guest Squad provides</p>
-            <h3 className="text-xl font-medium text-ink">Managed Human Resolution</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Guest Squad is the managed operations layer behind your hospitality AI. Trained agents receive escalations, resolve guest requests within approved policies, coordinate with property teams and document every outcome — 24/7, without requiring you to build your own support operation.
-            </p>
-            <ul className="mt-5 flex flex-col gap-2.5">
-              {[
-                "Trained agents ready to receive every escalation",
-                "24/7 coverage — overnight, weekends, peak periods",
-                "Issues resolved, not just transferred",
-                "Every interaction documented and reported",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <SectionHeading
+          eyebrow="Human fallback capabilities"
+          title="Human Support When Your AI Needs It"
+          description="Guest Squad provides managed human support for unresolved guest requests transferred from hospitality AI systems. Keep your existing technology and add trained human agents to handle agreed operational exceptions."
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CAPABILITIES.map(({ icon: Icon, title, description }) => (
+            <div key={title} className="rounded-xl border border-line bg-paper p-6">
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
+                <Icon className="h-5 w-5 text-gold-dark" />
+              </div>
+              <h3 className="mb-2 text-sm font-semibold text-ink">{title}</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
+            </div>
+          ))}
         </div>
+        <p className="mt-5 text-xs text-ink-muted">
+          All services operate within approved procedures, authorized access and agreed escalation boundaries confirmed during onboarding.
+        </p>
       </Section>
 
-      {/* Escalation Scenarios */}
+      {/* How it works */}
       <Section surface>
         <SectionHeading
-          title="Real-World Escalation Scenarios"
-          description="Illustrative examples of the situations hospitality AI systems typically cannot resolve on their own."
+          eyebrow="Getting started"
+          title="Connect Your AI. Activate Human Backup."
+          description="A straightforward setup process from plan selection through to live escalation routing."
         />
-        <div className="mt-8 overflow-hidden rounded-lg border border-line">
-          <div className="grid grid-cols-3 gap-px bg-line text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            <div className="bg-surface px-5 py-3">Guest situation</div>
-            <div className="bg-surface px-5 py-3">AI limitation</div>
-            <div className="bg-surface px-5 py-3">Guest Squad resolution</div>
-          </div>
-          {ESCALATION_SCENARIOS.map((s, i) => (
-            <div key={i} className="grid grid-cols-3 gap-px bg-line">
-              <div className="bg-paper px-5 py-4 text-sm font-medium text-ink">{s.situation}</div>
-              <div className="bg-paper px-5 py-4 text-sm text-ink-soft">{s.aiLimit}</div>
-              <div className="bg-paper px-5 py-4 text-sm text-ink-soft">{s.resolution}</div>
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {HOW_IT_WORKS.map(({ step, title, description }) => (
+            <div key={step}>
+              <p className="mb-3 text-3xl font-light text-gold-dark opacity-60">{step}</p>
+              <h3 className="mb-2 text-base font-semibold text-ink">{title}</h3>
+              <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-ink-muted">These are illustrative scenarios, not actual client case studies.</p>
-      </Section>
 
-      {/* Services Included */}
-      <Section>
-        <SectionHeading
-          title="What Is Included"
-          description="Every escalation type handled by hospitality-trained agents, 24/7, across voice and text channels."
-        />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES_INCLUDED.map((s) => (
-            <div key={s.title} className="rounded-lg border border-line bg-paper p-6">
-              <s.icon className="h-5 w-5 text-gold-dark" />
-              <h3 className="mt-3 text-sm font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
+        {/* Integration compatibility */}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {INTEGRATION_METHODS.map(({ icon: Icon, label }) => (
+            <div key={label} className="flex items-center gap-3 rounded-lg border border-line bg-paper px-4 py-3">
+              <Icon className="h-4 w-4 shrink-0 text-gold-dark" />
+              <span className="text-sm text-ink-soft">{label}</span>
             </div>
           ))}
         </div>
+        <p className="mt-3 text-xs text-ink-muted">
+          Integration approaches are confirmed during onboarding. Guest Squad does not claim native integrations or certified partnerships with third-party platforms.
+        </p>
       </Section>
 
-      {/* How It Works */}
-      <Section surface>
-        <SectionHeading
-          title="How It Works"
-          description="Your AI handles what it can. Guest Squad handles the rest — from first escalation through to resolution."
-        />
-        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((s) => (
-            <div key={s.step} className="bg-paper p-7">
-              <span className="text-xs font-semibold uppercase tracking-wide text-gold-dark">
-                {s.step}
-              </span>
-              <h3 className="mt-3 text-base font-medium text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Who We Support — Hospitality */}
-      <Section>
-        <SectionHeading
-          eyebrow="Who We Support"
-          title="Hospitality Operators"
-          description="From independent hotels to vacation rental portfolios — add human reliability to your existing AI without replacing a single tool."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {WHO_HOSPITALITY.map((w) => (
-            <div key={w.title} className="rounded-lg border border-line bg-paper p-6">
-              <h3 className="text-sm font-semibold text-ink">{w.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{w.description}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Who We Support — Technology Companies */}
-      <Section surface id="partnership">
+      {/* Technology partnerships */}
+      <Section id="partnership">
         <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
           <div>
             <SectionHeading
-              eyebrow="For AI Technology Companies"
-              title="Human Operations Behind Your Hospitality Technology"
-              description="Hospitality AI companies can partner with Guest Squad to introduce human escalation capabilities without building their own round-the-clock support teams. We deliver the human layer under your brand, within your platform experience."
+              eyebrow="For AI technology companies"
+              title="The Human Operations Layer Behind Your Hospitality AI"
+              description="Add white-label human escalation capabilities to your hospitality AI platform without building your own round-the-clock support team. Guest Squad provides trained hospitality agents, managed escalation workflows and operational support under agreed commercial arrangements."
             />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {WHO_TECHNOLOGY.map((w) => (
-                <div key={w.title} className="rounded-lg border border-line bg-paper p-6">
-                  <h3 className="text-sm font-semibold text-ink">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{w.description}</p>
-                </div>
-              ))}
-            </div>
           </div>
-          <div className="rounded-lg border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">White-Label Partnership</p>
-            <h3 className="text-xl font-medium text-ink mb-3">
+          <div className="rounded-2xl border border-line bg-paper p-8 lg:sticky lg:top-8">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+              Technology Partner
+            </p>
+            <h3 className="mb-4 text-lg font-medium text-ink">
               Launch human escalation under your own brand
             </h3>
-            <p className="text-sm leading-relaxed text-ink-soft mb-5">
-              Offer 24/7 human fallback as part of your product — no internal ops team required.
-              We handle the people, the procedures and the reporting. You own the customer experience.
-            </p>
-            <ul className="flex flex-col gap-2.5 mb-6">
-              {[
-                "White-label human fallback",
-                "Dedicated escalation teams",
-                "Shared human escalation coverage",
-                "Hospitality operational support",
-                "Exception handling and reporting",
-                "Customer onboarding support",
-              ].map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-ink-soft">
-                  <Check className="h-4 w-4 flex-shrink-0 text-gold-dark" />
-                  {item}
+            <ul className="mb-6 space-y-2.5">
+              {PARTNER_BENEFITS.map((b) => (
+                <li key={b} className="flex items-center gap-2.5 text-sm text-ink-soft">
+                  <Check className="h-4 w-4 shrink-0 text-gold-dark" />
+                  {b}
                 </li>
               ))}
             </ul>
             <Link
               href="/contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-ink px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper"
             >
-              Explore a Partnership
+              Become a Technology Partner
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -524,145 +437,186 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* Pricing */}
-      <Section id="pricing">
+      <Section surface id="pricing">
         <SectionHeading
-          title="Flexible, Usage-Based Pricing"
-          description="Every plan includes 24/7 human escalation coverage. Monthly subscription plus per-interaction billing. A billable interaction is one escalated guest contact — a call, a messaging thread or a ticketed request handled by an agent. Voice escalations are billed above text and messaging."
+          eyebrow="Pricing"
+          title="Simple, Usage-Based Pricing"
+          description="Choose your plan and pay for the human escalations you use. All prices are USD."
+          align="center"
         />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {PLANS.map((plan) => (
             <div
-              key={plan.name}
-              className={`flex flex-col rounded-lg border p-8 ${
-                plan.featured
-                  ? "border-gold/40 bg-paper shadow-soft md:-translate-y-3"
-                  : "border-line bg-paper"
-              }`}
+              key={plan.id}
+              className={`flex flex-col rounded-2xl border p-8 ${plan.featured ? "border-gold bg-surface" : "border-line bg-paper"}`}
             >
+              {plan.featured && (
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                  Best value
+                </p>
+              )}
               <h3 className="text-xl font-medium text-ink">{plan.name}</h3>
-              <div className="mt-3 flex items-baseline gap-1">
+              <div className="mt-2 flex items-baseline gap-1">
                 <span className="text-3xl font-semibold text-ink">{plan.price}</span>
                 {plan.period && <span className="text-sm text-ink-muted">{plan.period}</span>}
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{plan.description}</p>
-              <p className="mt-3 text-xs font-medium uppercase tracking-wide text-ink-muted">
-                {plan.bestFor}
-              </p>
-              <ul className="mt-6 flex flex-1 flex-col gap-3">
+              <p className="mt-2 text-xs text-ink-soft">{plan.textRate}</p>
+              <p className="text-xs text-ink-soft">{plan.voiceRate}</p>
+              <ul className="mt-6 flex flex-1 flex-col gap-2.5">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex gap-2.5 text-sm text-ink-soft">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" />
+                  <li key={f} className="flex items-start gap-2 text-sm text-ink-soft">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
                     {f}
                   </li>
                 ))}
               </ul>
-              <Link
-                href={plan.href}
-                className={`mt-8 inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+              <a
+                href={plan.id === "partner" ? "#partnership" : "#calculator"}
+                className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
                   plan.featured
-                    ? "bg-gold text-white hover:bg-gold-dark"
-                    : "border border-line text-ink-soft hover:border-ink hover:text-ink"
+                    ? "bg-gold-dark text-paper hover:bg-gold"
+                    : "border border-line text-ink hover:bg-surface"
                 }`}
               >
                 {plan.cta}
-              </Link>
+              </a>
             </div>
           ))}
         </div>
         <p className="mt-6 text-center text-xs text-ink-muted">
-          Per-interaction rates vary by plan and channel. Voice escalations billed above text
-          and messaging. All plans include 24/7 coverage. No long-term contract required.
+          Text escalation includes up to 3 minutes of active agent handling. Voice escalation includes up to 5 minutes.
+          Additional active handling is $0.50/min. No long-term contract required.
         </p>
       </Section>
 
-      {/* Integration */}
-      <Section surface>
-        <div className="grid gap-10 md:grid-cols-2 md:items-start">
-          <div>
-            <SectionHeading
-              title="Integration and Compatibility"
-              description="Guest Squad is AI-agnostic. We connect to your existing hospitality technology through the methods your platform already supports — no new software stack required."
-            />
-            <p className="mt-4 text-sm text-ink-muted">
-              Integration approaches are confirmed during onboarding. Guest Squad does not claim
-              native integrations or certified partnerships with third-party platforms.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {INTEGRATION_METHODS.map((item) => (
-              <div key={item.label} className="flex items-start gap-3 rounded-lg border border-line bg-paper p-4">
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-gold/10">
-                  <item.icon className="h-4 w-4 text-gold-dark" />
-                </div>
-                <span className="text-sm leading-snug text-ink-soft">{item.label}</span>
-              </div>
-            ))}
-          </div>
+      {/* Calculator */}
+      <Section id="calculator">
+        <SectionHeading
+          eyebrow="Pricing calculator"
+          title="Calculate Your Monthly Cost"
+          description="Choose your plan and enter your estimated monthly human escalations."
+        />
+        <div className="mt-8">
+          <EscalationCalculator />
         </div>
+
+        {/* Billing terms */}
+        <details className="mt-6 rounded-xl border border-line bg-surface">
+          <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-medium text-ink hover:text-gold-dark">
+            How Usage Billing Works
+            <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted transition-transform [[open]_&]:rotate-180" />
+          </summary>
+          <ul className="space-y-2 px-5 pb-5 pt-1">
+            {BILLING_TERMS.map((t) => (
+              <li key={t} className="flex items-start gap-2 text-sm text-ink-soft">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </details>
       </Section>
 
-      {/* FAQ + Why Guest Squad sidebar */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* FAQ */}
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
-            <h2 className="text-2xl font-medium text-ink">AI Human Escalation questions, answered.</h2>
-            <div className="mt-6">
-              <FaqAccordion items={FAQS} defaultOpenCount={2} />
-            </div>
-          </div>
-
-          {/* Why Guest Squad sticky card */}
-          <div className="rounded-lg border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark mb-2">Why Guest Squad</p>
-            <h3 className="text-xl font-medium text-ink mb-4">
-              The human layer your hospitality AI needs
-            </h3>
-            <div className="flex flex-col gap-4">
+      {/* Review strip */}
+      <section className="border-y border-line bg-surface">
+        <div className="container py-5">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
+            <div className="flex -space-x-2">
               {[
-                { title: "Hospitality-focused", body: "Agents trained on hospitality operations, not generic call center procedures." },
-                { title: "Property-specific procedures", body: "Every escalation handled according to your approved workflows and escalation paths." },
-                { title: "Flexible coverage models", body: "Shared and dedicated arrangements available to match your volume and budget." },
-                { title: "Multichannel support", body: "Voice, SMS, WhatsApp, email and OTA messaging covered under a single arrangement." },
-                { title: "Defined escalation paths", body: "Clear procedures for when and how to involve your designated property contacts." },
-                { title: "Operational reporting", body: "Documented interaction logs, escalation records and recurring issue summaries." },
-              ].map((item) => (
-                <div key={item.title}>
-                  <p className="text-sm font-semibold text-ink">{item.title}</p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                { initials: "GM", bg: "bg-ink/20" },
+                { initials: "OP", bg: "bg-gold/30" },
+                { initials: "MG", bg: "bg-ink/15" },
+                { initials: "OW", bg: "bg-gold/20" },
+              ].map((av) => (
+                <div
+                  key={av.initials}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface ${av.bg} text-[10px] font-semibold text-ink-soft`}
+                >
+                  {av.initials}
                 </div>
               ))}
             </div>
-            <div className="mt-6 border-t border-line pt-5">
+            <p className="text-sm text-ink-soft">
+              Trusted by hotel and vacation rental operators —{" "}
               <a
-                href={SITE.calendlyUrl}
+                href="https://www.trustpilot.com/review/guestsquad.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-dark transition-colors"
+                className="font-medium text-ink underline underline-offset-2 hover:text-gold-dark"
               >
-                Book a Consultation
+                see what they say on Trustpilot
               </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <Section surface>
+        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
+          <div>
+            <SectionHeading
+              eyebrow="Frequently asked questions"
+              title="Frequently Asked Questions"
+            />
+            <div className="mt-8">
+              <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>
-            <div className="mt-5 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
-              <div className="flex flex-col gap-2">
-                <Link href="/services/hotel-answering-service" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Answering Service</Link>
-                <Link href="/services/guest-messaging" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Guest Messaging</Link>
-                <Link href="/services/after-hours-support" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">After-Hours Support</Link>
-                <Link href="/services/ota-inbox-management" className="text-sm text-gold-dark underline underline-offset-2 hover:text-gold">OTA Inbox Management</Link>
-              </div>
+          </div>
+          <div className="lg:sticky lg:top-24">
+            <div className="rounded-2xl border border-line bg-paper p-8">
+              <h3 className="mb-3 text-lg font-medium text-ink">Ready to add human backup?</h3>
+              <p className="mb-5 text-sm leading-relaxed text-ink-soft">
+                Start from $29/month. No minimum usage, no long-term commitment.
+              </p>
+              <a
+                href="#pricing"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold-dark px-5 py-2.5 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+              >
+                See Pricing
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <p className="mt-4 text-center text-xs text-ink-muted">Month-to-month · No obligation</p>
+            </div>
+            <div className="mt-6 rounded-xl border border-line bg-paper p-6">
+              <p className="mb-3 text-sm font-semibold text-ink">Related services</p>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Answering Service</Link></li>
+                <li><Link href="/services/after-hours-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">After-Hours Support</Link></li>
+                <li><Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Guest Messaging</Link></li>
+                <li><Link href="/services/ota-inbox-management" className="text-gold-dark underline underline-offset-2 hover:text-gold">OTA Inbox Management</Link></li>
+              </ul>
             </div>
           </div>
         </div>
       </Section>
 
       {/* Final CTA */}
-      <CtaSection
-        title="Make Your Hospitality AI More Reliable With Human Support"
-        description="Keep your existing AI technology while adding trained hospitality professionals to handle the situations that require a human touch."
-        primaryCta="Book a Consultation"
-      />
+      <section className="bg-ink py-20">
+        <div className="container text-center">
+          <h2 className="text-3xl font-medium text-paper md:text-4xl">
+            Your AI Handles the Routine. Our People Handle the Exceptions.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-paper/70">
+            Add 24/7 human backup to your hospitality AI from $29/month.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href="#pricing"
+              className="inline-flex items-center gap-2 rounded-lg bg-gold-dark px-8 py-4 text-sm font-semibold text-paper transition-opacity hover:opacity-90"
+            >
+              Get Started
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#partnership"
+              className="inline-flex items-center gap-2 rounded-lg border border-paper/30 px-8 py-4 text-sm font-semibold text-paper transition-colors hover:border-paper/60"
+            >
+              Become a Partner
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

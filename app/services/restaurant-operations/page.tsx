@@ -575,11 +575,19 @@ export default function RestaurantOperationsPage() {
       <Section surface>
         <SectionHeading eyebrow="Getting Started" title="Getting Started Is Simple" align="center" />
         <ol className="mt-8 grid gap-5 sm:grid-cols-3 list-none">
+          <li className="rounded-xl border border-gold-dark/20 bg-paper p-6 flex flex-col">
+            <p className="text-3xl font-light text-gold-dark/40" aria-hidden="true">01</p>
+            <h3 className="mt-3 text-sm font-semibold text-ink">Sign Up</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft flex-1">
+              Discuss your requirements, eligible workflows, monthly allowances and complete commercial terms.
+            </p>
+            <div className="mt-5">
+              <RestaurantDiscoveryButton variant="gold" size="sm" ctaLocation="restaurant_signup_cta">
+                Get Started From $29.99
+              </RestaurantDiscoveryButton>
+            </div>
+          </li>
           {[
-            {
-              n: "01", title: "Sign Up",
-              body: "Discuss your requirements, eligible workflows, monthly allowances and complete commercial terms.",
-            },
             {
               n: "02", title: "Complete Onboarding",
               body: "Configure approved telephone routing and systems. Train agents on your menus, reservation procedures, service standards and escalation policies.",
@@ -596,49 +604,35 @@ export default function RestaurantOperationsPage() {
             </li>
           ))}
         </ol>
-
       </Section>
 
-      {/* ── OFFER + REVIEW STRIP ── */}
+      {/* ── REVIEW STRIP ── */}
       <section className="border-y border-white/10 bg-ink">
-        <div className="container py-7">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-dark">Plans starting from</p>
-                <p className="text-3xl font-semibold text-paper">$29.99<span className="text-base font-normal text-paper/50">/month*</span></p>
-                <p className="mt-0.5 text-xs text-paper/40">Limited call allowance. Eligibility and service terms apply.</p>
-              </div>
-              <div className="hidden h-10 w-px bg-paper/10 sm:block" />
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {[
-                    { initials: "GM", bg: "bg-paper/15" },
-                    { initials: "OP", bg: "bg-gold/25" },
-                    { initials: "MG", bg: "bg-paper/10" },
-                    { initials: "OW", bg: "bg-gold/20" },
-                  ].map((av) => (
-                    <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink ${av.bg}`}>
-                      <span className="text-[10px] font-semibold text-paper">{av.initials}</span>
-                    </div>
-                  ))}
+        <div className="container py-5">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
+            <div className="flex -space-x-2">
+              {[
+                { initials: "GM", bg: "bg-paper/15" },
+                { initials: "OP", bg: "bg-gold/25" },
+                { initials: "MG", bg: "bg-paper/10" },
+                { initials: "OW", bg: "bg-gold/20" },
+              ].map((av) => (
+                <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink ${av.bg}`}>
+                  <span className="text-[10px] font-semibold text-paper">{av.initials}</span>
                 </div>
-                <p className="text-sm text-paper/60">
-                  Trusted by our customers —{" "}
-                  <a
-                    href="https://www.trustpilot.com/review/guestsquad.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gold-dark underline underline-offset-2 hover:text-gold"
-                  >
-                    Trustpilot
-                  </a>
-                </p>
-              </div>
+              ))}
             </div>
-            <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_strip_cta">
-              Get Started
-            </RestaurantDiscoveryButton>
+            <p className="text-sm text-paper/70">
+              Trusted by our customers —{" "}
+              <a
+                href="https://www.trustpilot.com/review/guestsquad.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold-dark underline underline-offset-2 hover:text-gold"
+              >
+                read our reviews on Trustpilot
+              </a>
+            </p>
           </div>
         </div>
       </section>

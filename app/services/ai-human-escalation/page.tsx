@@ -314,8 +314,8 @@ export default function AiHumanEscalationPage() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface">
             <Image
-              src="/brand-assets/ai-human-escalation-hero.svg"
-              alt="Diagram showing AI receptionist escalating to a human agent at Guest Squad"
+              src="/images/ai-human-escalation-hero.webp"
+              alt="AI chatbot handing off a guest escalation ticket to a smiling hospitality-trained human agent wearing a headset — representing Guest Squad's AI human fallback service"
               fill
               unoptimized
               priority

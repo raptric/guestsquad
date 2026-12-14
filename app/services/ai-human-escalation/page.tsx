@@ -372,10 +372,11 @@ export default function AiHumanEscalationPage() {
       {/* Getting started — slim */}
       <section className="border-y border-line bg-surface py-10">
         <div className="container">
-          <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Getting started</p>
             <h2 className="text-lg font-medium text-ink">Connect Your AI. Activate Human Backup.</h2>
           </div>
+          <div className="my-5 border-t border-line" />
           <div className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
             {HOW_IT_WORKS.map(({ step, title, description }) => (
               <div key={step} className="flex gap-3">

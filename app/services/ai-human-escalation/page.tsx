@@ -372,7 +372,7 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* White Label Partnership + Getting Started */}
-      <Section id="partnership">
+      <Section surface id="partnership">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
 
           {/* Left — white card: partnership */}
@@ -461,7 +461,7 @@ export default function AiHumanEscalationPage() {
       </Section>
 
       {/* Pricing */}
-      <Section surface id="pricing">
+      <Section id="pricing">
         <SectionHeading
           eyebrow="Pricing"
           title="Simple, Usage-Based Human Escalation Pricing"

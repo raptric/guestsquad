@@ -306,7 +306,7 @@ export default function AiHumanEscalationPage() {
               </a>
               <a
                 href="#partnership"
-                className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-ink/80"
               >
                 Become a Partner
               </a>

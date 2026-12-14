@@ -49,7 +49,7 @@ export default function OtaInboxManagementPage() {
             description:
               "Outsource OTA inbox management to hospitality-trained human agents. 24/7 Booking.com, Expedia, Airbnb and Vrbo guest messaging support.",
             inLanguage: "en",
-            dateModified: "2026-12-15",
+            dateModified: "2026-12-14",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },

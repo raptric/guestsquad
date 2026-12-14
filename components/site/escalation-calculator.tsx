@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -36,16 +36,23 @@ function calcTotal(plan: Plan, text: number, voice: number, minutes: number): nu
   return c.monthlyFeeCents + text * c.textCents + voice * c.voiceCents + minutes * c.handlingCents;
 }
 
-interface EscalationCalculatorProps {
+export interface EscalationCalculatorProps {
+  initialPlan?: Plan;
   onGetStarted?: (plan: Plan, text: number, voice: number, minutes: number) => void;
 }
 
-export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps) {
-  const [plan, setPlan] = useState<Plan>("starter");
+export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCalculatorProps) {
+  const [plan, setPlan] = useState<Plan>(initialPlan ?? "starter");
   const [text, setText] = useState(50);
   const [voice, setVoice] = useState(25);
   const [minutes, setMinutes] = useState(0);
   const [tracked, setTracked] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("plan");
+    if (p === "starter" || p === "shared") setPlan(p);
+  }, []);
 
   function handlePlan(p: Plan) {
     setPlan(p);
@@ -95,13 +102,14 @@ export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps
           <p className="mb-5 text-sm font-semibold text-ink">Configure your estimate</p>
 
           {/* Plan selector */}
-          <div className="mb-5">
-            <label className={labelClass}>Plan</label>
+          <div className="mb-5" role="group" aria-labelledby="calc-plan-label">
+            <p id="calc-plan-label" className={labelClass}>Plan</p>
             <div className="grid grid-cols-2 gap-2">
               {(["starter", "shared"] as Plan[]).map((p) => (
                 <button
                   key={p}
                   onClick={() => handlePlan(p)}
+                  aria-pressed={plan === p}
                   className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
                     plan === p
                       ? "border-gold-dark bg-gold-dark/5 text-ink"
@@ -116,10 +124,11 @@ export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps
 
           {/* Text escalations */}
           <div className="mb-4">
-            <label className={labelClass}>
+            <label htmlFor="calc-text" className={labelClass}>
               Estimated monthly text escalations
             </label>
             <input
+              id="calc-text"
               type="number"
               min={0}
               step={1}
@@ -136,15 +145,17 @@ export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps
               onChange={handleInput(setText)}
               className="mt-2 w-full accent-gold-dark"
               aria-label="Text escalations slider"
+              tabIndex={-1}
             />
           </div>
 
           {/* Voice escalations */}
           <div className="mb-4">
-            <label className={labelClass}>
+            <label htmlFor="calc-voice" className={labelClass}>
               Estimated monthly voice escalations
             </label>
             <input
+              id="calc-voice"
               type="number"
               min={0}
               step={1}
@@ -161,16 +172,18 @@ export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps
               onChange={handleInput(setVoice)}
               className="mt-2 w-full accent-gold-dark"
               aria-label="Voice escalations slider"
+              tabIndex={-1}
             />
           </div>
 
           {/* Additional minutes */}
           <div className="mb-2">
-            <label className={labelClass}>
+            <label htmlFor="calc-minutes" className={labelClass}>
               Additional handling minutes{" "}
               <span className="font-normal text-ink-muted">(optional)</span>
             </label>
             <input
+              id="calc-minutes"
               type="number"
               min={0}
               step={1}
@@ -215,7 +228,7 @@ export function EscalationCalculator({ onGetStarted }: EscalationCalculatorProps
             </div>
             <div className="mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink">
               <span>Estimated monthly total</span>
-              <span>{formatUSD(currentTotal)}</span>
+              <span aria-live="polite" aria-atomic="true">{formatUSD(currentTotal)}</span>
             </div>
           </div>
 

@@ -40,7 +40,7 @@ export const metadata: Metadata = buildMetadata({
 const FAQS = [
   {
     q: "What is human fallback for hospitality AI?",
-    a: "Human fallback for hospitality AI is a managed service where trained human agents receive and resolve guest interactions transferred from an AI receptionist, chatbot or voice agent. When your AI cannot resolve a request, it routes the interaction to Guest Squad. A hospitality-trained agent takes over and resolves the issue within your approved procedures.",
+    a: "Human fallback for hospitality AI is a managed service where trained human agents receive and assist with guest interactions transferred from an AI receptionist, chatbot or voice agent. When your AI cannot handle a request, it routes the interaction to Guest Squad. A hospitality-trained agent assists the guest using your approved procedures and coordinates further action where required.",
   },
   {
     q: "Does this work with my existing AI receptionist or chatbot?",
@@ -74,17 +74,17 @@ const CAPABILITIES = [
   {
     icon: FileText,
     title: "Reservations & Booking Exceptions",
-    description: "Support permitted reservation changes, booking inquiries and special requests using your approved procedures.",
+    description: "Assist with reservation changes, booking exceptions and special requests using approved procedures and authorized property management system (PMS) access.",
   },
   {
     icon: AlertCircle,
     title: "Guest Complaints & Service Recovery",
-    description: "Handle sensitive guest concerns within approved policies and authorized service recovery scope.",
+    description: "Handle sensitive guest complaints, billing inquiries and refund escalations within approved policies and authorized service recovery procedures.",
   },
   {
     icon: Phone,
     title: "Property & Access Coordination",
-    description: "Assist with check-in issues, access difficulties, housekeeping and maintenance coordination.",
+    description: "Assist with guest lockouts, self-check-in difficulties, housekeeping requests and maintenance coordination through approved property contacts.",
   },
   {
     icon: Zap,
@@ -209,7 +209,7 @@ const breadcrumbs = [
 
 const baseService = serviceSchema({
   name: "AI Human Escalation Desk for Hospitality",
-  serviceType: "Hospitality AI Human Escalation",
+  serviceType: "Managed Human Fallback and AI Escalation Services",
   description:
     "Guest Squad provides 24/7 managed human fallback for hotel AI receptionists, chatbots and voice agents. Hospitality-trained agents handle guest escalations, service recovery and operational exceptions transferred from AI systems.",
   path: PATH,
@@ -230,28 +230,24 @@ const schema = {
       category: "Hospitality AI human escalation services",
       hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
       areaServed: ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "South Africa", "United Arab Emirates"],
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "USD",
-        lowPrice: "29",
-        offerCount: 2,
-        offers: [
-          {
-            "@type": "Offer",
-            name: "Starter",
-            price: "29",
-            priceCurrency: "USD",
-            priceSpecification: { "@type": "UnitPriceSpecification", price: "29", priceCurrency: "USD", unitCode: "MON" },
-          },
-          {
-            "@type": "Offer",
-            name: "Shared Desk",
-            price: "59",
-            priceCurrency: "USD",
-            priceSpecification: { "@type": "UnitPriceSpecification", price: "59", priceCurrency: "USD", unitCode: "MON" },
-          },
-        ],
-      },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Starter — base monthly subscription plus usage charges",
+          description: "Base subscription $29/month. Text escalations $1.49 each. Voice escalations $2.99 each. Additional handling $0.50/min. No minimum usage.",
+          price: "29",
+          priceCurrency: "USD",
+          priceSpecification: { "@type": "UnitPriceSpecification", price: "29", priceCurrency: "USD", unitCode: "MON" },
+        },
+        {
+          "@type": "Offer",
+          name: "Shared Desk — base monthly subscription plus usage charges",
+          description: "Base subscription $59/month. Text escalations $0.99 each. Voice escalations $2.49 each. Additional handling $0.50/min. No minimum usage.",
+          price: "59",
+          priceCurrency: "USD",
+          priceSpecification: { "@type": "UnitPriceSpecification", price: "59", priceCurrency: "USD", unitCode: "MON" },
+        },
+      ],
     },
     webPageSchema({
       name: "Human Fallback for Hospitality AI & Escalation Services | Guest Squad",
@@ -287,8 +283,7 @@ export default function AiHumanEscalationPage() {
               24/7 Human Fallback for Hospitality AI
             </h1>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Connect your AI receptionist, chatbot or voice agent to hospitality-trained human support.
-              We handle the exceptions when your AI cannot.
+              Connect your AI receptionist, chatbot or voice agent to hospitality-trained human support. Built for hotels, vacation rental operators and hospitality AI platforms. We handle the exceptions when your AI cannot.
             </p>
             <div className="mt-4 flex items-baseline gap-2">
               <span className="text-2xl font-semibold text-ink">From $29</span>
@@ -350,8 +345,8 @@ export default function AiHumanEscalationPage() {
       <Section>
         <SectionHeading
           eyebrow="Human fallback capabilities"
-          title="Human Support When Your AI Needs It"
-          description="Guest Squad provides managed human support for unresolved guest requests transferred from hospitality AI systems. Keep your existing technology and add trained human agents to handle agreed operational exceptions."
+          title="Human Escalation Services for Hospitality AI"
+          description="Guest Squad provides outsourced AI escalation support for hotels, vacation rentals and hospitality technology companies. Hospitality-trained human agents receive AI-to-human handoffs, assist guests using approved procedures and coordinate operational exceptions when further intervention is required."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITIES.map(({ icon: Icon, title, description }) => (
@@ -364,8 +359,12 @@ export default function AiHumanEscalationPage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-xs text-ink-muted">
-          All services operate within approved procedures, authorized access and agreed escalation boundaries confirmed during onboarding.
+        <p className="mt-5 text-sm text-ink-soft">
+          Agents have access to available conversation context and authorized PMS or CRM access, subject to customer approval during onboarding. Escalation records document actions taken, outcomes and cases requiring further involvement from your property team. Guest Squad also provides{" "}
+          <Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">hotel answering services</Link>,{" "}
+          <Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">hotel guest messaging</Link>,{" "}
+          <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">vacation rental answering</Link> and{" "}
+          <Link href="/services/after-hours-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">after-hours support</Link> for hospitality operators.
         </p>
       </Section>
 
@@ -410,6 +409,11 @@ export default function AiHumanEscalationPage() {
               description="Add white-label human escalation capabilities to your hospitality AI platform without building your own round-the-clock support team. Guest Squad provides trained hospitality agents, managed escalation workflows and operational support under agreed commercial arrangements."
             />
           </div>
+          <p className="mt-4 text-sm text-ink-soft">
+            We also provide{" "}
+            <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated remote hospitality staffing</Link> and{" "}
+            <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">central reservations desk</Link> services for operators who need additional staffing capacity beyond AI escalation coverage.
+          </p>
           <div className="rounded-2xl border border-line bg-paper p-8 lg:sticky lg:top-8">
             <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
               Technology Partner
@@ -440,8 +444,8 @@ export default function AiHumanEscalationPage() {
       <Section surface id="pricing">
         <SectionHeading
           eyebrow="Pricing"
-          title="Simple, Usage-Based Pricing"
-          description="Choose your plan and pay for the human escalations you use. All prices are USD."
+          title="Simple, Usage-Based Human Escalation Pricing"
+          description="Choose your plan and pay for the human escalations you use. Monthly subscriptions are base fees — usage charges are additional. All prices are USD."
           align="center"
         />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -452,7 +456,7 @@ export default function AiHumanEscalationPage() {
             >
               {plan.featured && (
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-                  Best value
+                  For Higher Volumes
                 </p>
               )}
               <h3 className="text-xl font-medium text-ink">{plan.name}</h3>
@@ -471,7 +475,7 @@ export default function AiHumanEscalationPage() {
                 ))}
               </ul>
               <a
-                href={plan.id === "partner" ? "#partnership" : "#calculator"}
+                href={plan.id === "partner" ? "#partnership" : `?plan=${plan.id}#calculator`}
                 className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors ${
                   plan.featured
                     ? "bg-gold-dark text-paper hover:bg-gold"
@@ -557,7 +561,7 @@ export default function AiHumanEscalationPage() {
           <div>
             <SectionHeading
               eyebrow="Frequently asked questions"
-              title="Frequently Asked Questions"
+              title="FAQs About Hospitality AI Human Fallback"
             />
             <div className="mt-8">
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
@@ -582,9 +586,11 @@ export default function AiHumanEscalationPage() {
               <p className="mb-3 text-sm font-semibold text-ink">Related services</p>
               <ul className="space-y-2 text-sm">
                 <li><Link href="/services/hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Answering Service</Link></li>
-                <li><Link href="/services/after-hours-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">After-Hours Support</Link></li>
                 <li><Link href="/services/guest-messaging" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel Guest Messaging</Link></li>
-                <li><Link href="/services/ota-inbox-management" className="text-gold-dark underline underline-offset-2 hover:text-gold">OTA Inbox Management</Link></li>
+                <li><Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">Central Reservations Desk</Link></li>
+                <li><Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Vacation Rental Answering Service</Link></li>
+                <li><Link href="/services/after-hours-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">After-Hours Support</Link></li>
+                <li><Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">Dedicated Hospitality Staffing</Link></li>
               </ul>
             </div>
           </div>

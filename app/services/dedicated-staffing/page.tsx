@@ -43,63 +43,63 @@ const PATH = "/services/dedicated-staffing";
 const ROLES = [
   {
     icon: Headset,
-    department: "Front Office & Reception",
+    department: "Remote Front Desk & Reception Staff",
     description:
       "Extend your front desk capacity with dedicated remote front desk agents and hotel virtual assistants handling guest inquiries, remote reception and approved arrival assistance.",
     roles: ["Remote Front Desk Agent", "Virtual Receptionist", "Night Receptionist"],
   },
   {
     icon: CalendarCheck,
-    department: "Reservations & Bookings",
+    department: "Hotel Reservations & Booking Agents",
     description:
       "Support direct booking opportunities, reservation administration, guest inquiries and group booking coordination.",
     roles: ["Reservations Agent", "Reservations Coordinator", "Group Reservations Coordinator"],
   },
   {
     icon: MessagesSquare,
-    department: "Guest Experience",
+    department: "Guest Experience & Support Staff",
     description:
       "Maintain responsive and consistent guest communication before arrival, during the stay and after departure.",
     roles: ["Guest Experience Coordinator", "Guest Relations Executive", "Guest Support Agent"],
   },
   {
     icon: House,
-    department: "Vacation Rental Operations",
+    department: "Vacation Rental & Airbnb Virtual Assistants",
     description:
       "Hire dedicated vacation rental virtual assistants to support short-term rental (STR) portfolios with guest communication, booking administration and property coordination.",
     roles: ["Hospitality Virtual Assistant", "Airbnb Virtual Assistant", "STR Operations Coordinator"],
   },
   {
     icon: Wrench,
-    department: "Maintenance & Housekeeping",
+    department: "Maintenance & Housekeeping Coordinators",
     description:
       "Coordinate maintenance requests, housekeeping schedules, property turnovers and local contractor activities according to your operating procedures.",
     roles: ["Maintenance Coordinator", "Housekeeping Coordinator", "Vendor Coordinator"],
   },
   {
     icon: ChartNoAxesCombined,
-    department: "Revenue & Distribution",
+    department: "Revenue Management & OTA Distribution",
     description:
       "Support rate administration, inventory updates, OTA listings and approved revenue management workflows.",
     roles: ["Revenue Management Assistant", "OTA Coordinator", "Listing & Distribution Specialist"],
   },
   {
     icon: TrendingUp,
-    department: "Hotel Sales Support",
+    department: "Remote Hotel Sales Support",
     description:
       "Extend your commercial team's capacity with dedicated professionals supporting sales inquiries, CRM administration, group bookings and follow-ups.",
     roles: ["Hotel Sales Coordinator", "Reservations Sales Agent", "Sales Support Executive"],
   },
   {
     icon: Calculator,
-    department: "Finance & Administration",
+    department: "Hospitality Finance & Back-Office Staff",
     description:
       "Support routine financial administration, reconciliation, night audit activities and hospitality reporting within approved procedures.",
     roles: ["Hospitality Bookkeeping Assistant", "Night Audit Support", "Administrative Assistant"],
   },
   {
     icon: Users,
-    department: "Operations & Management",
+    department: "Remote Hospitality Operations Staff",
     description:
       "Build additional operational coordination, owner communication and supervisory capacity across your hospitality business.",
     roles: [

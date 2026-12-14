@@ -651,23 +651,55 @@ export default function RestaurantOperationsPage() {
         </ol>
       </Section>
 
+      {/* ── OFFER REPEAT ── */}
+      <section className="bg-ink py-16">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Affordable Restaurant Answering</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-paper sm:text-4xl">More Bookings. Fewer Missed Calls.</h2>
+              <p className="mt-4 text-base leading-relaxed text-paper/70">Let our people handle your calls and reservations while your team focuses on delivering exceptional dining experiences.</p>
+              <ul className="mt-6 space-y-2.5">
+                {["Real human agents", "Existing telephone number, subject to compatible routing", "Restaurant-specific workflows", "Flexible monthly coverage"].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-paper/80">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-dark" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Plans Starting From</p>
+              <p className="mt-2 text-5xl font-bold text-paper">$29.99<span className="text-2xl font-normal text-paper/60">/month*</span></p>
+              <p className="mt-3 text-sm text-paper/60">Discuss your requirements and confirm your service plan with our team.</p>
+              <div className="mt-6">
+                <RestaurantDiscoveryButton variant="gold" size="lg" ctaLocation="restaurant_offer_repeat_cta">
+                  Get Started
+                </RestaurantDiscoveryButton>
+              </div>
+              <p className="mt-4 text-xs text-paper/40">*Entry-level plan includes a limited monthly call allowance. Eligibility, agreed workflows, coverage and service terms apply. Full pricing is agreed before signup.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── REVIEW STRIP ── */}
-      <section className="border-y border-white/10 bg-ink">
+      <section className="border-y border-line bg-surface">
         <div className="container py-5">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
             <div className="flex -space-x-2">
               {[
-                { initials: "GM", bg: "bg-paper/15" },
-                { initials: "OP", bg: "bg-gold/25" },
-                { initials: "MG", bg: "bg-paper/10" },
-                { initials: "OW", bg: "bg-gold/20" },
+                { initials: "GM", bg: "bg-ink/10" },
+                { initials: "OP", bg: "bg-gold-dark/20" },
+                { initials: "MG", bg: "bg-ink/8" },
+                { initials: "OW", bg: "bg-gold-dark/15" },
               ].map((av) => (
-                <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink ${av.bg}`}>
-                  <span className="text-[10px] font-semibold text-paper">{av.initials}</span>
+                <div key={av.initials} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface ${av.bg}`}>
+                  <span className="text-[10px] font-semibold text-ink">{av.initials}</span>
                 </div>
               ))}
             </div>
-            <p className="text-sm text-paper/70">
+            <p className="text-sm text-ink-soft">
               Trusted by our customers —{" "}
               <a
                 href="https://www.trustpilot.com/review/guestsquad.com"
@@ -683,7 +715,7 @@ export default function RestaurantOperationsPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <Section>
+      <Section surface>
         <div className="grid gap-10 lg:grid-cols-[1fr_280px] lg:items-start">
           <div>
             <SectionHeading

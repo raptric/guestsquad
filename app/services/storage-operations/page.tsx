@@ -61,6 +61,49 @@ const FAQS = [
   },
 ];
 
+const CAPABILITIES = [
+  {
+    icon: PhoneCall,
+    title: "24/7 Storage Answering Service",
+    body: "Handle inbound calls, email, live chat and messaging so customers can receive assistance when your reception team is unavailable.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Rental Sales & Reservations",
+    body: "Respond to rental inquiries, check unit availability, provide approved quotations, assist with bookings and follow up on rental leads to help improve conversion.",
+  },
+  {
+    icon: ConciergeBell,
+    title: "Remote Reception & Tenant Onboarding",
+    body: "Assist customers with move-ins, move-outs, facility information, rental agreements and onboarding through your existing storage management systems.",
+  },
+  {
+    icon: Lock,
+    title: "Smart Locker & Digital Access Support",
+    body: "Assist verified customers with QR codes, PINs, gate access and locker access issues. Troubleshoot approved first-line problems and escalate technical faults to designated teams.",
+  },
+  {
+    icon: Luggage,
+    title: "Luggage Storage Operations",
+    body: "Handle luggage booking inquiries, amendments, extensions, drop-off and collection assistance. Coordinate unavailable storage hosts, access problems and customer exceptions.",
+  },
+  {
+    icon: FileText,
+    title: "Tenant & Billing Administration",
+    body: "Support account updates, rental extensions, payment inquiries, invoices, payment reminders and approved refund coordination.",
+  },
+  {
+    icon: Wrench,
+    title: "Operational Exception Handling",
+    body: "Coordinate maintenance requests, contractor communication, customer complaints, incident reporting and lost or damaged luggage claims routing under agreed procedures.",
+  },
+  {
+    icon: Bot,
+    title: "AI Human Fallback",
+    body: "Provide human assistance when AI receptionists, automated lockers or self-service systems cannot complete a customer request.",
+  },
+];
+
 const baseService = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -207,59 +250,18 @@ export default function StorageOperationsPage() {
       <Section id="our-services" surface>
         <SectionHeading
           eyebrow="Operational Capabilities"
-          title="Self-Storage Call Center &amp; Remote Operations Services"
+          title="Self-Storage Call Center & Remote Operations Services"
           description="Guest Squad is an outsourced storage operations partner providing live customer support, rental assistance and remote operational coordination. Our agents work within your approved systems and procedures to help capture rental opportunities, support existing customers and maintain service continuity across your facilities."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              icon: PhoneCall,
-              title: "24/7 Storage Answering Service",
-              body: "Handle inbound calls, email, live chat and messaging so customers can receive assistance when your reception team is unavailable.",
-            },
-            {
-              icon: CalendarCheck,
-              title: "Rental Sales &amp; Reservations",
-              body: "Respond to rental inquiries, check unit availability, provide approved quotations, assist with bookings and follow up on rental leads to help improve conversion.",
-            },
-            {
-              icon: ConciergeBell,
-              title: "Remote Reception &amp; Tenant Onboarding",
-              body: "Assist customers with move-ins, move-outs, facility information, rental agreements and onboarding through your existing storage management systems.",
-            },
-            {
-              icon: Lock,
-              title: "Smart Locker &amp; Digital Access Support",
-              body: "Assist verified customers with QR codes, PINs, gate access and locker access issues. Troubleshoot approved first-line problems and escalate technical faults to designated teams.",
-            },
-            {
-              icon: Luggage,
-              title: "Luggage Storage Operations",
-              body: "Handle luggage booking inquiries, amendments, extensions, drop-off and collection assistance. Coordinate unavailable storage hosts, access problems and customer exceptions.",
-            },
-            {
-              icon: FileText,
-              title: "Tenant &amp; Billing Administration",
-              body: "Support account updates, rental extensions, payment inquiries, invoices, payment reminders and approved refund coordination.",
-            },
-            {
-              icon: Wrench,
-              title: "Operational Exception Handling",
-              body: "Coordinate maintenance requests, contractor communication, customer complaints, incident reporting and lost or damaged luggage claims routing under agreed procedures.",
-            },
-            {
-              icon: Bot,
-              title: "AI Human Fallback",
-              body: "Provide human assistance when AI receptionists, automated lockers or self-service systems cannot complete a customer request.",
-            },
-          ].map(({ icon: Icon, title, body }) => (
-            <article key={title} className="flex items-start gap-4 rounded-xl border border-line bg-paper p-6 transition-shadow hover:shadow-sm">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
-                <Icon className="h-4 w-4 text-gold-dark" />
+          {CAPABILITIES.map(({ icon: Icon, title, body }) => (
+            <article key={title} className="flex flex-col gap-4 rounded-xl border border-line bg-paper p-6 transition-shadow hover:shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold-dark/10" aria-hidden="true">
+                <Icon className="h-5 w-5 text-gold-dark" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-ink" dangerouslySetInnerHTML={{ __html: title }} />
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft" dangerouslySetInnerHTML={{ __html: body }} />
+                <h3 className="text-sm font-semibold text-ink">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{body}</p>
               </div>
             </article>
           ))}

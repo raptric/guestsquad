@@ -12,37 +12,15 @@ import { FileText, Users, Shield, Lock } from "lucide-react";
 
 const PATH = "/travel/services/ground-transportation";
 
-export const metadata: Metadata = {
-  ...buildMetadata({
-    title: "24/7 Limo Dispatch & Reservations Outsourcing | Guest Squad",
-    description:
-      "Outsource limo dispatch, reservations and passenger support. Flexible 24/7 managed operations and remote staffing for chauffeur and transportation companies.",
-    path: PATH,
-    noindex: true,
-  }),
-  openGraph: {
-    url: `${SITE.url}${PATH}`,
-    title: "Limo Dispatch & Ground Transportation Outsourcing | Guest Squad",
-    description:
-      "Managed reservations, chauffeur dispatch and passenger support for ground transportation businesses. Flexible coverage, dedicated staffing and 24/7 operations.",
-    images: [{
-      url: `${SITE.url}/brand-assets/og-image.jpg`,
-      width: 1200,
-      height: 630,
-      alt: "Guest Squad outsourced limo dispatch, reservations and passenger support for ground transportation businesses.",
-    }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Limo Dispatch & Ground Transportation Outsourcing | Guest Squad",
-    description:
-      "Managed reservations, chauffeur dispatch and passenger support for ground transportation businesses. Flexible coverage, dedicated staffing and 24/7 operations.",
-    images: {
-      url: `${SITE.url}/brand-assets/og-image.jpg`,
-      alt: "Guest Squad outsourced limo dispatch, reservations and passenger support for ground transportation businesses.",
-    },
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: "24/7 Limo Dispatch & Reservations Outsourcing | Guest Squad",
+  description:
+    "Outsource limo dispatch, reservations and passenger support. Flexible 24/7 managed operations and remote staffing for chauffeur and transportation companies.",
+  path: PATH,
+  noindex: true,
+  ogImage: `${SITE.url}/images/travel/gt-hero.jpg`,
+  ogImageAlt: "Guest Squad outsourced limo dispatch, reservations and passenger support for ground transportation businesses.",
+});
 
 const FAQS = [
   {

@@ -298,7 +298,7 @@ export function TravelDiscoveryModal({ open, onClose, service, ctaLocation }: Tr
     >
       <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm" onClick={handleClose} />
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className="relative z-10 w-full max-w-2xl rounded-xl border border-line bg-paper shadow-xl">
+        <div className={`relative z-10 w-full rounded-xl border border-line bg-paper shadow-xl transition-all ${status === "done" ? "max-w-3xl" : "max-w-2xl"}`}>
           {/* Header */}
           <div className="flex items-start justify-between border-b border-line px-6 py-5">
             <div className="text-left">

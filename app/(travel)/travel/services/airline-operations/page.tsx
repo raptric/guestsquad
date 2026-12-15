@@ -628,7 +628,7 @@ export default function AirlineOperationsPage() {
                     <div key={p} className="flex h-12 items-center justify-center rounded-lg border border-line/30 bg-paper/5 px-3 text-sm font-medium text-paper/80 text-center leading-tight">{p}</div>
                   ))}
                 </div>
-                <p className="mt-3 text-xs text-paper/40">Support approved charter requests, aircraft availability inquiry coordination, quotation administration, customer records and commercial workflows according to the client's authorized system access.</p>
+                <p className="mt-3 text-xs text-paper/40">Support approved charter requests, aircraft availability inquiry coordination, quotation administration, customer records and commercial workflows according to the client&rsquo;s authorized system access.</p>
               </div>
               <div>
                 <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper/50">Customer Operations &amp; Communication Systems</h3>
@@ -651,7 +651,7 @@ export default function AirlineOperationsPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Tailored to Your Aviation Business</p>
             <h2 className="text-3xl font-medium leading-tight text-ink md:text-4xl">Managed Aviation Outsourcing &amp; Dedicated Staffing</h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Choose managed airline customer operations, outsourced private aviation charter sales support or dedicated remote personnel according to your organization's service requirements, commercial objectives and operational governance needs.
+              Choose managed airline customer operations, outsourced private aviation charter sales support or dedicated remote personnel according to your organization&rsquo;s service requirements, commercial objectives and operational governance needs.
             </p>
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">

@@ -576,7 +576,7 @@ export default function TravelHomePage() {
               Need More Operational Coverage Without Expanding Your Internal Team?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-paper/70">
-              Tell us about your travel business, reservation volumes, customer support requirements and operating hours. We'll recommend an outsourcing model tailored to your operation.
+              Tell us about your travel business, reservation volumes, customer support requirements and operating hours. We&rsquo;ll recommend an outsourcing model tailored to your operation.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <TravelDiscoveryCta
@@ -708,7 +708,7 @@ export default function TravelHomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Dedicated Operational Resources</p>
             <h3 className="mt-3 text-xl font-medium text-ink">Dedicated Remote Travel Staffing</h3>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-              Extend your internal operations with dedicated remote personnel recruited and onboarded according to your travel business's systems, working hours, roles and approved responsibilities.
+              Extend your internal operations with dedicated remote personnel recruited and onboarded according to your travel business&rsquo;s systems, working hours, roles and approved responsibilities.
             </p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">Available roles, subject to recruitment</p>
             <ul className="mt-3 flex flex-col gap-2.5">
@@ -831,7 +831,7 @@ export default function TravelHomePage() {
           <div className="flex flex-col gap-5">
             <div className="rounded-xl bg-ink p-7">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Get Started</p>
-              <h3 className="text-lg font-medium text-paper">Let's Build Your Travel Operations Team</h3>
+              <h3 className="text-lg font-medium text-paper">Let&rsquo;s Build Your Travel Operations Team</h3>
               <p className="mt-3 text-sm leading-relaxed text-paper/65">
                 Discuss your travel business, reservation volumes, customer support requirements and operating hours with our team.
               </p>

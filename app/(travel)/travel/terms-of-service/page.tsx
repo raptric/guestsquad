@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema } from "@/lib/seo";
-import { SITE } from "@/lib/site-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Service | Guest Squad Travel",

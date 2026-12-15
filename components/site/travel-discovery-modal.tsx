@@ -12,7 +12,8 @@ export type TravelServiceKey =
   | "tours-activities"
   | "marine-cruise"
   | "ground-transportation"
-  | "travel-agencies";
+  | "travel-agencies"
+  | "general";
 
 type ServiceConfig = {
   modalTitle: string;
@@ -159,6 +160,35 @@ const SERVICE_CONFIG: Record<TravelServiceKey, ServiceConfig> = {
       "Booking changes & amendments",
       "Itinerary & destination support",
       "24/7 client communication",
+      "Not sure — I'd like a recommendation",
+    ],
+  },
+  "general": {
+    modalTitle: "Book a Discovery Call",
+    modalSubtitle: "Tell us about your travel business — we'll confirm a time within one business day.",
+    businessLabel: "Business Name",
+    businessPlaceholder: "Your Travel Business",
+    types: [
+      "Airline or Aviation Operator",
+      "Travel Agency or OTA",
+      "Tour Operator",
+      "Marine or Cruise Business",
+      "Ground Transportation",
+      "Other",
+    ],
+    scaleLabel: "Monthly Inquiry Volume",
+    scaleOptions: [
+      "Under 100/month",
+      "100–500/month",
+      "500–2,000/month",
+      "2,000+/month",
+    ],
+    coverageLabel: "Support Needed",
+    coverageOptions: [
+      "Customer service & reservations",
+      "After-hours & overnight coverage",
+      "24/7 operations support",
+      "Back-office operations",
       "Not sure — I'd like a recommendation",
     ],
   },

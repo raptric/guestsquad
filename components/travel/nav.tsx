@@ -7,6 +7,7 @@ import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { TRAVEL_SERVICES } from "@/lib/travel-data";
 import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
+import { type TravelServiceKey } from "@/components/site/travel-discovery-modal";
 import { cn } from "@/lib/utils";
 
 
@@ -40,7 +41,7 @@ export function TravelNav() {
   const toggle = (key: string) =>
     setActiveDropdown((v) => (v === key ? null : key));
 
-  const NAV_CTAS: Record<string, { service: string; label: string }> = {
+  const NAV_CTAS: Record<string, { service: TravelServiceKey; label: string }> = {
     "/travel": { service: "general", label: "Book a Discovery Call" },
     "/travel/services/airline-operations": { service: "airline-operations", label: "Book a Consultation" },
     "/travel/services/marine-cruise": { service: "marine-cruise", label: "Book a Discovery Call" },
@@ -48,7 +49,7 @@ export function TravelNav() {
     "/travel/services/ground-transportation": { service: "ground-transportation", label: "Book a Discovery Call" },
     "/travel/services/travel-agencies": { service: "travel-agencies", label: "Book a Discovery Call" },
   };
-  const navCta = NAV_CTAS[pathname] ?? { service: "general", label: "Book a Call" };
+  const navCta = NAV_CTAS[pathname] ?? { service: "general" as TravelServiceKey, label: "Book a Call" };
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">

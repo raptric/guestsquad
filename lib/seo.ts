@@ -48,7 +48,7 @@ export function buildMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [ogImage.url],
+      images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
   };
 }
@@ -322,12 +322,31 @@ export function breadcrumbSchema(items: { name: string; path: string; noLink?: b
 export function compactOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${SITE.url}/#organization`,
-    name: SITE.brand,
-    legalName: SITE.legalName,
-    url: `${SITE.url}/`,
-    logo: { "@id": `${SITE.url}/#logo` },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE.url}/#organization`,
+        name: SITE.brand,
+        legalName: SITE.legalName,
+        url: `${SITE.url}/`,
+        logo: {
+          "@type": "ImageObject",
+          "@id": `${SITE.url}/#logo`,
+          url: `${SITE.url}/brand-assets/favicon-512x512.png`,
+          contentUrl: `${SITE.url}/brand-assets/favicon-512x512.png`,
+          width: 512,
+          height: 512,
+          caption: SITE.brand,
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        name: SITE.brand,
+        url: `${SITE.url}/`,
+        publisher: { "@id": `${SITE.url}/#organization` },
+      },
+    ],
   };
 }
 

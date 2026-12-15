@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { TRAVEL_SERVICES, TRAVEL_SITE } from "@/lib/travel-data";
+import { TRAVEL_SERVICES } from "@/lib/travel-data";
+import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { cn } from "@/lib/utils";
 
 
@@ -38,6 +39,16 @@ export function TravelNav() {
 
   const toggle = (key: string) =>
     setActiveDropdown((v) => (v === key ? null : key));
+
+  const NAV_CTAS: Record<string, { service: string; label: string }> = {
+    "/travel": { service: "general", label: "Book a Discovery Call" },
+    "/travel/services/airline-operations": { service: "airline-operations", label: "Book a Consultation" },
+    "/travel/services/marine-cruise": { service: "marine-cruise", label: "Book a Discovery Call" },
+    "/travel/services/tours-activities": { service: "tours-activities", label: "Book a Discovery Call" },
+    "/travel/services/ground-transportation": { service: "ground-transportation", label: "Book a Discovery Call" },
+    "/travel/services/travel-agencies": { service: "travel-agencies", label: "Book a Discovery Call" },
+  };
+  const navCta = NAV_CTAS[pathname] ?? { service: "general", label: "Book a Call" };
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
@@ -129,14 +140,12 @@ export function TravelNav() {
 
         {/* Desktop CTA */}
         <div className="hidden md:block">
-          <a
-            href={TRAVEL_SITE.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <TravelDiscoveryCta
+            service={navCta.service}
+            label={navCta.label}
             className="inline-flex h-9 items-center justify-center rounded-md bg-gold-dark px-4 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-          >
-            Book a Call
-          </a>
+            ctaLocation="nav-desktop"
+          />
         </div>
 
         {/* Mobile hamburger */}
@@ -175,14 +184,12 @@ export function TravelNav() {
             <Link href="/travel/contact" onClick={() => setMenuOpen(false)} className="rounded px-2 py-2.5 text-sm font-medium text-ink-soft hover:bg-surface hover:text-ink">Contact</Link>
 
             <div className="mt-2 px-2">
-              <a
-                href={TRAVEL_SITE.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <TravelDiscoveryCta
+                service={navCta.service}
+                label={navCta.label}
                 className="inline-flex h-10 w-full items-center justify-center rounded-md bg-gold-dark text-sm font-medium text-paper"
-              >
-                Book a Call
-              </a>
+                ctaLocation="nav-mobile"
+              />
             </div>
           </nav>
         </div>

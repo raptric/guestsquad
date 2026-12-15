@@ -638,10 +638,10 @@ export default function GroundTransportationPage() {
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
             </div>
           </div>
-          <div id="contact-dispatch-team" className="rounded-xl border border-line bg-paper p-7 h-fit lg:sticky lg:top-8">
+          <div id="contact-dispatch-team" className="rounded-xl border border-line/20 bg-ink p-7 h-fit lg:sticky lg:top-8">
             <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">Next Step</p>
-            <h3 className="text-xl font-medium text-ink mb-3">Let&rsquo;s Build Your Dispatch Coverage Plan</h3>
-            <p className="text-sm leading-relaxed text-ink-soft mb-5">
+            <h3 className="text-xl font-medium text-paper mb-3">Let&rsquo;s Build Your Dispatch Coverage Plan</h3>
+            <p className="text-sm leading-relaxed text-paper/70 mb-5">
               Discuss your fleet, operating hours and reservation requirements with our team.
             </p>
             <TravelDiscoveryCta
@@ -654,16 +654,16 @@ export default function GroundTransportationPage() {
               <TravelDiscoveryCta
                 service="ground-transportation"
                 label="Book a Discovery Call"
-                className="flex w-full items-center justify-center rounded-md border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-gold-dark hover:text-gold-dark"
+                className="flex w-full items-center justify-center rounded-md border border-paper/20 px-5 py-2.5 text-sm font-medium text-paper/80 transition-opacity hover:opacity-90"
                 ctaLocation="faq-sidebar-secondary"
               />
             </div>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted mb-3">Related Services</p>
+            <div className="mt-6 border-t border-line/20 pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-paper/40 mb-3">Related Services</p>
               <div className="flex flex-col gap-2">
-                <a href="/travel/services/tours-activities" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Tours &amp; Activities</a>
-                <a href="/travel/services/travel-agencies" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Travel Agencies &amp; Air Ticketing</a>
-                <a href="/travel/services/airline-operations" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:text-gold">Airline Operations</a>
+                <a href="/travel/services/tours-activities" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:opacity-80">Tours &amp; Activities</a>
+                <a href="/travel/services/travel-agencies" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:opacity-80">Travel Agencies &amp; Air Ticketing</a>
+                <a href="/travel/services/airline-operations" className="flex items-center gap-1.5 text-sm text-gold-dark underline underline-offset-2 hover:opacity-80">Airline Operations</a>
               </div>
             </div>
           </div>

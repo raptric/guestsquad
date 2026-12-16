@@ -48,6 +48,7 @@ export function TravelNav() {
     "/travel/services/tours-activities": { service: "tours-activities", label: "Book a Discovery Call" },
     "/travel/services/ground-transportation": { service: "ground-transportation", label: "Book a Discovery Call" },
     "/travel/services/travel-agencies": { service: "travel-agencies", label: "Book a Discovery Call" },
+    "/travel/services/rail-operations": { service: "rail-operations", label: "Book a Discovery Call" },
   };
   const navCta = NAV_CTAS[pathname] ?? { service: "general" as TravelServiceKey, label: "Book a Call" };
 

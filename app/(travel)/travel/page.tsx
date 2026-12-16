@@ -119,6 +119,15 @@ const INDUSTRIES = [
     image: "/images/travel/av-hero.jpg",
     alt: "Commercial aircraft on tarmac at golden hour",
   },
+  {
+    title: "Rail & Passenger Transport",
+    description:
+      "Rail reservations, passenger customer support, group sales administration and dedicated remote staffing for rail operators, scenic rail businesses, rail tour companies and ticketing platforms.",
+    linkText: "Explore Rail Reservations & Passenger Support Outsourcing",
+    href: "/travel/services/rail-operations",
+    image: "/images/travel/rail-hero.webp",
+    alt: "Modern passenger rail service representing rail reservations and passenger operations",
+  },
 ];
 
 const BPO_SERVICES = [
@@ -219,6 +228,13 @@ const TECH_CATEGORIES = [
     note: "Support may include authorized passenger reservations, charter sales administration and customer operations, subject to specialist qualifications.",
     link: "/travel/services/airline-operations",
     linkText: "Airline & Aviation Operations Outsourcing",
+  },
+  {
+    title: "Rail Reservation & Ticketing Platforms",
+    items: ["Client-specific rail booking systems", "Rail distribution platforms", "Ticketing administration tools"],
+    note: "Support may include authorized reservation inquiries, booking administration, passenger communications and approved ticketing workflows.",
+    link: "/travel/services/rail-operations",
+    linkText: "Rail Reservations & Passenger Support Outsourcing",
   },
   {
     title: "Customer Communication & CRM",

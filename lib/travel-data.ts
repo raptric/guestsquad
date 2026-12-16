@@ -62,6 +62,15 @@ export const TRAVEL_SERVICES: TravelService[] = [
     description:
       "Passenger support, flight inquiry handling, rebooking assistance, and operations communication for regional airlines, charter operators, and aviation businesses.",
   },
+  {
+    slug: "rail-operations",
+    title: "Rail & Passenger Transport",
+    shortTitle: "Rail & Passenger Transport",
+    category: "land",
+    tagline: "Rail reservations, passenger support and group sales administration for rail operators and rail tourism businesses.",
+    description:
+      "Managed rail reservations, passenger communications, group sales administration and dedicated remote staffing for rail operators, rail tourism businesses and ticketing platforms.",
+  },
 ];
 
 export const TRAVEL_NAV_CATEGORIES = [

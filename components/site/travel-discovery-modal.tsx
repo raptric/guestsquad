@@ -13,6 +13,7 @@ export type TravelServiceKey =
   | "marine-cruise"
   | "ground-transportation"
   | "travel-agencies"
+  | "rail-operations"
   | "general";
 
 type ServiceConfig = {
@@ -161,6 +162,39 @@ const SERVICE_CONFIG: Record<TravelServiceKey, ServiceConfig> = {
       "Itinerary & destination support",
       "24/7 client communication",
       "Not sure — I'd like a recommendation",
+    ],
+  },
+  "rail-operations": {
+    modalTitle: "Rail & Passenger Transport Outsourcing",
+    modalSubtitle: "Tell us about your rail business — we’ll recommend the right coverage model.",
+    businessLabel: "Business Name",
+    businessPlaceholder: "Your Rail Business",
+    types: [
+      "Luxury or Scenic Rail Operator",
+      "Rail Tour Operator",
+      "Rail Ticketing Platform",
+      "Heritage or Tourist Railway",
+      "Private Passenger Rail Operator",
+      "Regional or Larger Rail Operator",
+      "Rail Travel Agency",
+      "Multimodal Travel Business",
+      "Other",
+    ],
+    scaleLabel: "Monthly Reservation or Contact Volume",
+    scaleOptions: [
+      "Under 200/month",
+      "200–1,000/month",
+      "1,000–5,000/month",
+      "5,000+/month",
+    ],
+    coverageLabel: "Support Required",
+    coverageOptions: [
+      "Rail reservations & booking administration",
+      "Passenger customer support",
+      "Group sales administration",
+      "After-hours & disruption coverage",
+      "Dedicated remote staffing",
+      "Not sure — I’d like a recommendation",
     ],
   },
   "general": {

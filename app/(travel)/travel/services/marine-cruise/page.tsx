@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { FileText, Users, Shield, BarChart2 } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource yacht charter sales, boat rental reservations and cruise passenger support. Flexible 24/7 managed operations and dedicated remote staffing.",
   path: PATH,
-  noindex: true,
   ogImage: `${SITE.url}/images/travel/marine-hero.jpg`,
   ogImageAlt: "Guest Squad outsourced yacht charter sales, marine reservations and cruise passenger support.",
 });

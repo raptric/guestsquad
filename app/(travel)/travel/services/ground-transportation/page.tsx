@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
 import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
@@ -17,7 +17,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource limo dispatch, reservations and passenger support. Flexible 24/7 managed operations and remote staffing for chauffeur and transportation companies.",
   path: PATH,
-  noindex: true,
   ogImage: `${SITE.url}/images/travel/gt-hero.jpg`,
   ogImageAlt: "Guest Squad outsourced limo dispatch, reservations and passenger support for ground transportation businesses.",
 });

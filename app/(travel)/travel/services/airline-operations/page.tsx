@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { ShieldCheck, BadgeCheck, GitBranch, GraduationCap, BarChart2, RefreshCw, Users, CalendarCheck, TrendingUp, AlertTriangle, Star, FolderOpen } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource airline reservations, passenger support and private jet charter sales. Managed aviation contact center services and dedicated remote staffing.",
   path: PATH,
-  noindex: true,
   ogImage: `${SITE.url}/images/travel/av-hero.jpg`,
   ogImageAlt: "Guest Squad outsourced airline reservations, passenger support and private aviation charter sales operations.",
 });

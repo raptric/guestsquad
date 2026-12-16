@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, Headphones, Users, Ticket, LifeBuoy, FileText } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource rail reservations, passenger support, group sales and booking administration. Flexible managed operations and dedicated remote staffing for rail businesses.",
   path: PATH,
-  noindex: true,
   ogImage: `${SITE.url}/images/travel/rail-hero.webp`,
   ogImageAlt: "Guest Squad rail reservations and passenger support outsourcing services.",
 });

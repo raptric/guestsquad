@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema } from "@/lib/seo";
@@ -12,7 +12,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Guest Squad Travel provides human-powered guest operations support for travel and tourism businesses — cruise lines, tour operators, ground transport, airlines, and destination management companies.",
   path: "/travel/about",
-  noindex: true,
 });
 
 const TEAM = [

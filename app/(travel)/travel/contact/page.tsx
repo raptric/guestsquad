@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/site/contact-form";
 import { CalendlyInlineWidget } from "@/components/site/calendly-inline-widget";
@@ -12,7 +12,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Book a 30-minute discovery call or send your operation details. Guest Squad Travel responds within one business day.",
   path: "/travel/contact",
-  noindex: true,
 });
 
 export default function TravelContactPage() {

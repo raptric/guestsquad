@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -10,7 +10,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Guest Squad Travel provides human-powered guest operations support across marine & cruise, land transport, air travel, and destination management.",
   path: "/travel/services",
-  noindex: true,
 });
 
 const CATEGORIES = [

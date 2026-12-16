@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { FileText, Users, Shield, Lock } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "Outsource travel reservations, air ticketing support, customer service and back-office operations. Flexible 24/7 teams for travel agencies, OTAs and TMCs.",
   path: PATH,
-  noindex: true,
   ogImage: `${SITE.url}/images/travel/ta-hero.jpg`,
   ogImageAlt: "Guest Squad travel agency outsourcing, reservations, air ticketing assistance and traveler support services.",
 });

@@ -842,7 +842,7 @@ export default function RailOperationsPage() {
                 Rail Outsourcing &amp; Passenger Support FAQs
               </h2>
               <div className="mt-8">
-                <FaqAccordion faqs={FAQS} />
+                <FaqAccordion items={FAQS} />
               </div>
             </div>
 

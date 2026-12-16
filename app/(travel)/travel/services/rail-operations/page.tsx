@@ -17,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
     "Outsource rail reservations, passenger support, group sales and booking administration. Flexible managed operations and dedicated remote staffing for rail businesses.",
   path: PATH,
   noindex: true,
-  ogImage: `${SITE.url}/images/travel/rail-og.jpg`,
+  ogImage: `${SITE.url}/images/travel/rail-hero.webp`,
   ogImageAlt: "Guest Squad rail reservations and passenger support outsourcing services.",
 });
 

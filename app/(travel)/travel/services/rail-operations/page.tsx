@@ -552,51 +552,55 @@ export default function RailOperationsPage() {
       {/* Section 6 — Service Governance */}
       <section id="rail-operational-accountability" className="border-b border-line py-16 md:py-20">
         <div className="container">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Service Delivery Framework</p>
-          <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
-            Service Governance &amp; Operational Assurance
-          </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-soft">
-            Effective outsourcing requires clearly defined operational responsibilities, appropriate personnel preparation and transparent service management. Guest Squad&rsquo;s delivery framework is designed to establish agreed operating procedures, authorization boundaries and performance expectations before service commencement.
-          </p>
+          <div className="grid gap-12 lg:grid-cols-[340px_1fr] lg:gap-20 lg:items-start">
+            <div className="lg:sticky lg:top-24">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Service Delivery Framework</p>
+              <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                Service Governance &amp; Operational Assurance
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                Effective outsourcing requires clearly defined operational responsibilities, appropriate personnel preparation and transparent service management.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                Guest Squad&rsquo;s delivery framework establishes agreed operating procedures, authorization boundaries and performance expectations before service commencement.
+              </p>
 
-          <div className="mt-10 grid divide-y divide-line border border-line sm:grid-cols-2 sm:divide-y-0">
-            {GOVERNANCE_ITEMS.map((item, i) => (
-              <div
-                key={item.heading}
-                className={[
-                  "p-6",
-                  i % 2 === 0 ? "sm:border-r sm:border-line" : "",
-                  i < 4 ? "sm:border-b sm:border-line" : "",
-                ].join(" ")}
-              >
-                <h3 className="text-sm font-semibold text-ink">{item.heading}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Performance Indicators</p>
+                <ul className="mt-4 space-y-2.5">
+                  {[
+                    "Customer inquiry response times",
+                    "Reservation administration accuracy",
+                    "Customer case resolution or escalation",
+                    "Outstanding case volumes",
+                    "Quality assurance results",
+                    "Commercial follow-up completion",
+                  ].map((kpi) => (
+                    <li key={kpi} className="flex items-center gap-3 text-sm text-ink-soft">
+                      <span className="h-px w-4 shrink-0 bg-gold-dark" />
+                      {kpi}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-xs leading-relaxed text-ink-muted">
+                  Indicators and commitments are established within the applicable service agreement.
+                </p>
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className="mt-8 rounded-lg border border-line bg-surface p-6">
-            <h3 className="text-sm font-semibold text-ink">Performance Measurement</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Applicable service indicators may include:</p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                "Customer inquiry response times",
-                "Reservation administration accuracy",
-                "Customer case resolution or escalation",
-                "Outstanding case volumes",
-                "Quality assurance results",
-                "Commercial follow-up completion",
-              ].map((kpi) => (
-                <li key={kpi} className="flex items-start gap-2 text-sm text-ink-soft">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-dark" />
-                  {kpi}
-                </li>
+            <div className="space-y-0 divide-y divide-line">
+              {GOVERNANCE_ITEMS.map((item, i) => (
+                <div key={item.heading} className="flex gap-6 py-7">
+                  <span className="mt-0.5 shrink-0 text-xs font-bold tabular-nums text-gold-dark/50">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-semibold text-ink">{item.heading}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+                  </div>
+                </div>
               ))}
-            </ul>
-            <p className="mt-4 text-xs text-ink-muted">
-              Performance indicators, reporting arrangements and service-level commitments are established within the applicable service agreement.
-            </p>
+            </div>
           </div>
         </div>
       </section>

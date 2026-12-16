@@ -498,30 +498,66 @@ export default function RailOperationsPage() {
       </div>
 
       {/* Section 2 — Commercial Introduction */}
-      <section id="rail-outsourcing-introduction" className="py-16 md:py-24">
-        <div className="container max-w-3xl">
-          <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
-            Outsourced Operations for Rail &amp; Passenger Travel Businesses
-          </h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft">
-            <p>
-              Rail businesses manage a broad range of customer-facing and administrative responsibilities, from reservation inquiries and itinerary assistance to group sales, passenger communications and post-travel support.
-            </p>
-            <p>
-              Seasonal booking peaks, extended operating hours and disruption-related contact volumes can place additional pressure on internal teams.
-            </p>
-            <p>
-              Guest Squad provides flexible outsourced operations designed to extend your customer service and reservations capacity without requiring every additional workflow to be managed internally.
-            </p>
-            <p>
-              Our teams can support defined customer-facing, commercial and back-office responsibilities through documented operating procedures, approved systems and agreed escalation arrangements.
-            </p>
-            <p>
-              Whether you operate luxury rail journeys, manage rail holiday packages, sell train tickets or provide passenger transport services, we can assess the appropriate support model for your business.
-            </p>
-            <p>
-              Guest Squad operates as a B2B outsourcing provider rather than an independent railway operator or ticket retailer.
-            </p>
+      <section id="rail-outsourcing-introduction" className="border-t border-line py-16 md:py-20">
+        <div className="container">
+          <div className="grid gap-10 lg:grid-cols-[45fr_55fr] lg:gap-16">
+
+            {/* Left column */}
+            <div className="flex flex-col justify-center">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                Your Extended Operations Team
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                Scale Your Rail Reservations &amp; Passenger Operations
+              </h2>
+              <div className="mt-5 space-y-3 text-base leading-relaxed text-ink-soft">
+                <p>
+                  Rail businesses need reliable reservation coverage, responsive passenger communications and efficient back-office operations, particularly during seasonal booking peaks and service disruptions.
+                </p>
+                <p>
+                  Guest Squad provides managed rail outsourcing and dedicated remote staffing to extend your operational capacity without requiring every additional workflow to be managed internally.
+                </p>
+                <p>
+                  Our teams support agreed reservation, commercial and customer service workflows through your existing systems, operating procedures and escalation arrangements.
+                </p>
+              </div>
+              <a
+                href="#rail-outsourcing-services"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-gold-dark underline-offset-4 hover:underline"
+              >
+                Explore our rail services
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            {/* Right column — 2×2 outcome cards */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                {
+                  heading: "Capture More Booking Opportunities",
+                  body: "Support reservation inquiries, group bookings, quotations and structured sales follow-ups.",
+                },
+                {
+                  heading: "Extend Passenger Coverage",
+                  body: "Provide flexible after-hours, seasonal and overflow support across approved communication channels.",
+                },
+                {
+                  heading: "Scale Without Additional Internal Hiring",
+                  body: "Extend your existing operations through managed services and dedicated remote staffing.",
+                },
+                {
+                  heading: "Reduce Administrative Workload",
+                  body: "Delegate agreed booking administration, customer cases, reservation records and recurring back-office tasks.",
+                },
+              ].map((card) => (
+                <div key={card.heading} className="rounded-xl border border-line bg-surface p-6">
+                  <span className="mb-3 block h-1.5 w-6 rounded-full bg-gold-dark" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-ink">{card.heading}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{card.body}</p>
+                </div>
+              ))}
+            </div>
+
           </div>
         </div>
       </section>

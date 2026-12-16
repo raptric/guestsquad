@@ -627,7 +627,37 @@ export default function RailOperationsPage() {
         </div>
       </section>
 
-      {/* Section 8 — FAQs */}
+      {/* Section 8 — Commercial Engagement */}
+      <section id="rail-final-cta" className="bg-ink py-16 md:py-20">
+        <div className="container max-w-2xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Commercial Engagement</p>
+          <h2 className="text-3xl font-bold text-paper md:text-4xl">
+            Discuss Your Rail Outsourcing Requirements
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-paper/70">
+            Speak with Guest Squad about your reservation operations, passenger service requirements and existing delivery arrangements.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-paper/55">
+            We can assess the appropriate outsourcing scope, operational responsibilities and engagement model for your business.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+            <TravelDiscoveryCta
+              service="rail-operations"
+              label="Schedule a Consultation"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
+              ctaLocation="final-cta-primary"
+            />
+            <a
+              href="/travel/contact"
+              className="text-sm font-medium text-paper/70 underline-offset-4 hover:text-paper hover:underline"
+            >
+              Contact our team
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 9 — FAQs */}
       <section id="rail-faqs" className="border-b border-line py-16 md:py-20">
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-16">
@@ -657,36 +687,6 @@ export default function RailOperationsPage() {
                 </ul>
               </div>
             </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 9 — Commercial Engagement */}
-      <section id="rail-final-cta" className="bg-ink py-16 md:py-20">
-        <div className="container max-w-2xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Commercial Engagement</p>
-          <h2 className="text-3xl font-bold text-paper md:text-4xl">
-            Discuss Your Rail Outsourcing Requirements
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-paper/70">
-            Speak with Guest Squad about your reservation operations, passenger service requirements and existing delivery arrangements.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-paper/55">
-            We can assess the appropriate outsourcing scope, operational responsibilities and engagement model for your business.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-            <TravelDiscoveryCta
-              service="rail-operations"
-              label="Schedule a Consultation"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-gold-dark px-7 text-sm font-medium text-paper transition-opacity hover:opacity-90"
-              ctaLocation="final-cta-primary"
-            />
-            <a
-              href="/travel/contact"
-              className="text-sm font-medium text-paper/70 underline-offset-4 hover:text-paper hover:underline"
-            >
-              Contact our team
-            </a>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CalendarCheck, Headphones, Users, Ticket, LifeBuoy, FileText } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, compactOrganizationSchema, faqSchema } from "@/lib/seo";
 import { TravelDiscoveryCta } from "@/components/site/travel-discovery-cta";
 import { JsonLd } from "@/components/site/json-ld";
@@ -148,6 +149,7 @@ const SEGMENTS = [
 const CAPABILITIES = [
   {
     id: "reservations",
+    icon: CalendarCheck,
     heading: "Reservations & Booking Operations",
     intro: "Support reservation workflows from initial journey inquiries through booking confirmation and pre-departure administration.",
     items: [
@@ -160,6 +162,7 @@ const CAPABILITIES = [
   },
   {
     id: "contact-center",
+    icon: Headphones,
     heading: "Passenger Contact Centre",
     intro: "Provide additional customer service capacity across agreed communication channels and operating hours.",
     items: [
@@ -172,6 +175,7 @@ const CAPABILITIES = [
   },
   {
     id: "group-sales",
+    icon: Users,
     heading: "Commercial & Group Sales Support",
     intro: "Support internal commercial teams through structured inquiry handling and reservation follow-up processes.",
     items: [
@@ -184,6 +188,7 @@ const CAPABILITIES = [
   },
   {
     id: "ticketing",
+    icon: Ticket,
     heading: "Rail Ticketing Administration",
     intro: "Support agreed ticketing-related workflows within authorized systems and established commercial policies.",
     items: [
@@ -196,6 +201,7 @@ const CAPABILITIES = [
   },
   {
     id: "disruption",
+    icon: LifeBuoy,
     heading: "Passenger Disruption & Assistance",
     intro: "Extend passenger communications and administrative capacity during service disruptions.",
     items: [
@@ -208,6 +214,7 @@ const CAPABILITIES = [
   },
   {
     id: "back-office",
+    icon: FileText,
     heading: "Back-Office Operations",
     intro: "Support recurring administrative processes associated with reservations, passenger services and commercial operations.",
     items: [
@@ -408,24 +415,30 @@ export default function RailOperationsPage() {
             Guest Squad supports customer-facing, commercial and administrative functions across the rail passenger journey. Responsibilities are defined according to the agreed service scope, operating procedures and system permissions.
           </p>
 
-          <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
-            {CAPABILITIES.map((cap) => (
-              <article key={cap.id} id={cap.id} className="bg-paper p-7">
-                <h3 className="text-base font-semibold text-ink">{cap.heading}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{cap.intro}</p>
-                <ul className="mt-4 space-y-1.5">
-                  {cap.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-dark" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {cap.note && (
-                  <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-muted">{cap.note}</p>
-                )}
-              </article>
-            ))}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {CAPABILITIES.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <article key={cap.id} id={cap.id} className="flex flex-col rounded-xl border border-line bg-paper p-6 shadow-sm">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-dark/10">
+                    <Icon className="h-5 w-5 text-gold-dark" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-sm font-semibold text-ink">{cap.heading}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{cap.intro}</p>
+                  <ul className="mt-4 space-y-2 border-t border-line pt-4">
+                    {cap.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold-dark" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {cap.note && (
+                    <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-ink-muted">{cap.note}</p>
+                  )}
+                </article>
+              );
+            })}
           </div>
 
           <p className="mt-5 text-xs leading-relaxed text-ink-muted">

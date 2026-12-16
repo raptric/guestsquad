@@ -144,26 +144,38 @@ const SEGMENTS = [
   {
     heading: "Luxury & Scenic Rail Operators",
     body: "Support premium rail reservation inquiries, journey information, quotation follow-ups, booking administration and pre-departure passenger communications.",
+    image: "/images/travel/rail-luxury-scenic.webp",
+    alt: "Panoramic scenic rail car interior with mountain autumn views through floor-to-ceiling windows",
   },
   {
     heading: "Rail Tour Operators",
     body: "Extend rail holiday reservations, itinerary assistance, group travel administration and customer service capacity during seasonal booking periods.",
+    image: "/images/travel/rail-tour-operators.webp",
+    alt: "Rail tour planning workspace with route map on laptop and train station view",
   },
   {
     heading: "Rail Ticketing Platforms",
     body: "Support authorized ticket booking administration, customer inquiries, amendment requests, refund case intake and multichannel customer communications.",
+    image: "/images/travel/rail-ticketing.webp",
+    alt: "Passenger at busy station platform viewing train booking confirmation on smartphone",
   },
   {
     heading: "Heritage & Tourist Railways",
     body: "Provide flexible booking and visitor support for scheduled excursions, special events, seasonal services and group reservations.",
+    image: "/images/travel/rail-heritage.webp",
+    alt: "Classic steam locomotive at heritage railway station platform",
   },
   {
     heading: "Private & Regional Passenger Rail",
     body: "Extend passenger contact handling, journey information, reservation support, after-hours communications and authorized disruption-related workflows.",
+    image: "/images/travel/rail-private-regional.webp",
+    alt: "Passengers waiting at regional rail station platform with blue passenger train arriving",
   },
   {
     heading: "Rail Travel Agencies & Multimodal Travel Businesses",
     body: "Support rail-focused travel agencies, travel management companies and businesses coordinating rail with other travel services.",
+    image: "/images/travel/rail-travel-agencies.webp",
+    alt: "Travellers with luggage at airport-connected rail platform representing multimodal travel",
   },
 ];
 
@@ -525,9 +537,14 @@ export default function RailOperationsPage() {
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SEGMENTS.map((seg) => (
-              <div key={seg.heading} className="rounded-xl border border-line bg-paper p-6">
-                <h3 className="text-base font-semibold text-ink">{seg.heading}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{seg.body}</p>
+              <div key={seg.heading} className="overflow-hidden rounded-xl border border-line bg-paper">
+                <div className="relative h-44 w-full">
+                  <Image src={seg.image} alt={seg.alt} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-base font-semibold text-ink">{seg.heading}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{seg.body}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -648,12 +665,25 @@ export default function RailOperationsPage() {
       {/* Section 8 — Rail Technology */}
       <section id="rail-systems" className="border-t border-line py-16 md:py-24">
         <div className="container">
-          <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
-            Rail Reservation Systems &amp; Customer Service Technology
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
-            Guest Squad&rsquo;s managed service model is designed to support agreed workflows through your existing technology environment, subject to system assessment, access permissions and appropriate personnel training.
-          </p>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                Rail Reservation Systems &amp; Customer Service Technology
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
+                Guest Squad&rsquo;s managed service model is designed to support agreed workflows through your existing technology environment, subject to system assessment, access permissions and appropriate personnel training.
+              </p>
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-xl lg:h-72">
+              <Image
+                src="/images/travel/rail-systems.webp"
+                alt="Rail customer service agent with headset working across dual customer service screens"
+                fill
+                sizes="(max-width:1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {TECH_CATEGORIES.map((cat) => (
               <div key={cat.heading} className="rounded-xl border border-line bg-surface p-6">
@@ -671,10 +701,26 @@ export default function RailOperationsPage() {
       {/* Section 9 — Delivery Models */}
       <section id="rail-delivery-models" className="border-t border-line bg-surface py-16 md:py-24">
         <div className="container">
-          <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
-            Managed Rail Operations &amp; Dedicated Remote Staffing
-          </h2>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mb-12 grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+                Managed Rail Operations &amp; Dedicated Remote Staffing
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-soft">
+                Guest Squad supports defined rail customer operations through managed workflows and dedicated staffing. Services are configured according to your operating procedures, system permissions and commercial requirements.
+              </p>
+            </div>
+            <div className="relative h-64 overflow-hidden rounded-xl lg:h-72">
+              <Image
+                src="/images/travel/rail-managed-operations.webp"
+                alt="Rail operations team reviewing performance dashboards and booking data on screens"
+                fill
+                sizes="(max-width:1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <div className="mt-2 grid gap-6 lg:grid-cols-3">
             {/* Offer 1 */}
             <div className="flex flex-col rounded-xl border border-line bg-paper p-7">
               <h3 className="text-base font-semibold text-gold-dark">Managed Rail Reservations &amp; Sales Desk</h3>

@@ -79,8 +79,8 @@ export function organizationSchema() {
     logo: {
       "@type": "ImageObject",
       "@id": `${SITE.url}/#logo`,
-      url: `${SITE.url}/brand-assets/favicon-512x512.png`,
-      contentUrl: `${SITE.url}/brand-assets/favicon-512x512.png`,
+      url: `${SITE.url}/brand-assets/GuestSquad.png`,
+      contentUrl: `${SITE.url}/brand-assets/GuestSquad.png`,
       width: 512,
       height: 512,
       caption: "Guest Squad",
@@ -332,8 +332,8 @@ export function compactOrganizationSchema() {
         logo: {
           "@type": "ImageObject",
           "@id": `${SITE.url}/#logo`,
-          url: `${SITE.url}/brand-assets/favicon-512x512.png`,
-          contentUrl: `${SITE.url}/brand-assets/favicon-512x512.png`,
+          url: `${SITE.url}/brand-assets/GuestSquad.png`,
+          contentUrl: `${SITE.url}/brand-assets/GuestSquad.png`,
           width: 512,
           height: 512,
           caption: SITE.brand,

@@ -22,7 +22,7 @@ const DATE_PUBLISHED = "2026-12-18T00:00:00+00:00";
 const DATE_MODIFIED = "2026-12-18T00:00:00+00:00";
 const DATE_LABEL = "18 December 2026";
 const IMAGE_SRC = "/images/hotel-answering-service-buying-guide.webp";
-const IMAGE_ALT = "Modern hotel lobby with a reception desk and seating area, representing outsourced hotel answering service coverage";
+const IMAGE_ALT = "Hotel manager at a reception desk reviewing a checklist beside a video call with a support agent, with eight icons for the questions to ask before choosing a hotel answering service";
 const OG_IMAGE = `${SITE.url}/brand-assets/hotel-answering-service-buying-guide-og.jpg`;
 
 const AUTHOR = {

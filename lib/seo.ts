@@ -21,7 +21,7 @@ export function buildMetadata({
   ogImage?: string;
   ogImageAlt?: string;
 }): Metadata {
-  const url = `${SITE.url}${path}`;
+  const url = path === "" || path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
   const ogImage = {
     url: ogImageOverride ?? `${SITE.url}/brand-assets/og-image.jpg`,
     width: 1200,
@@ -35,7 +35,7 @@ export function buildMetadata({
     alternates: { canonical: url },
     robots: noindex
       ? { index: false, follow: true }
-      : { index: true, follow: true },
+      : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       title,
       description,
@@ -85,12 +85,7 @@ export function organizationSchema() {
       height: 512,
       caption: "Guest Squad",
     },
-    image: {
-      "@type": "ImageObject",
-      url: `${SITE.url}/brand-assets/og-image.jpg`,
-      width: 1200,
-      height: 630,
-    },
+    image: { "@id": `${SITE.url}/#logo` },
     sameAs: [
       "https://www.linkedin.com/company/guest-squad/",
       "https://www.crunchbase.com/organization/guest-squad",
@@ -148,6 +143,7 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE.url}/#website`,
     name: SITE.brand,
+    alternateName: "GuestSquad",
     url: `${SITE.url}/`,
     description: "Human-powered hospitality call center and guest support operations for hotels, hotel groups and vacation rental operators.",
     inLanguage: "en",
@@ -343,6 +339,7 @@ export function compactOrganizationSchema() {
         "@type": "WebSite",
         "@id": `${SITE.url}/#website`,
         name: SITE.brand,
+        alternateName: "GuestSquad",
         url: `${SITE.url}/`,
         publisher: { "@id": `${SITE.url}/#organization` },
       },

@@ -46,237 +46,131 @@ export const metadata: Metadata = buildMetadata({
 
 type Block =
   | { kind: "p"; text: string }
-  | { kind: "list"; intro?: string; items: string[] }
-  | { kind: "table"; headers: string[]; rows: string[][] };
+  | { kind: "table"; caption: string; headers: string[]; rows: string[][] };
 
-type Question = { id: string; heading: string; blocks: Block[] };
+type Question = { id: string; heading: string; blocks: Block[]; midCta?: boolean };
 
-const INTRO: string[] = [
-  "A hotel answering service does more than pick up the phone. Guests who call a hotel ask about rates, availability, check-in, parking, accessibility and booking changes, and the person answering has to understand how a hotel works to answer well. A general answering service can take a message. A hospitality-focused team is set up to handle the call.",
-  "Hotels also differ from one another. Each property has its own rooms, policies, property management system (PMS) and way of handling a late arrival or a locked-out guest. Whichever provider you choose needs to work inside your systems and follow your procedures rather than a generic script.",
-  "These eight questions help you test whether a provider can do that before you sign. Use them alongside our [hotel answering service](/services/hotel-answering-service) overview, then use the evaluation checklist near the end to compare providers side by side.",
-];
+const INTRO =
+  "A hotel answering service should do more than take messages. Guests call to check rates, book rooms and ask about check-in, and every unanswered call can be a lost booking. These eight questions help you choose a service that covers your hotel the way your own team would.";
 
 const QUESTIONS: Question[] = [
   {
-    id: "hospitality-training",
-    heading: "1. Do your agents have hospitality-specific training?",
+    id: "live-hospitality-agents",
+    heading: "1. Are the agents live, hospitality-trained people?",
     blocks: [
       {
         kind: "p",
-        text: "Guest calls are not generic customer service. A caller asking whether early check-in is possible, what the cancellation policy is or how to change a booking needs an answer that reflects hotel operations, delivered in a tone that fits guest service.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "What training do agents complete before they take hotel calls, and is it specific to hospitality?",
-          "Do the agents who answer your calls work with hotels regularly, or across unrelated industries?",
-          "Will the same team be assigned to your property, or do calls go to a rotating shared pool?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "Look for training that covers hotel terms and workflows, such as rate plans, room types, guarantees, check-in and check-out, and cancellation policies, plus a clear process for briefing agents on your property's procedures. Ask to see how the training is documented, not only how it is described.",
+        text: "Guests want an answer from a person who understands hotels, not a voicemail box or a script. Guest Squad's agents are live, hospitality-trained humans. If you are weighing automation, see how [human agents compare with AI voice](/resources/hotel-answering-service-vs-ai-voice).",
       },
     ],
   },
   {
-    id: "pms-access",
-    heading: "2. Can your agents work directly in our hotel PMS?",
+    id: "reservations",
+    heading: "2. Can they take reservations, not just messages?",
     blocks: [
       {
         kind: "p",
-        text: "Many calls end in a task: checking availability, quoting a rate, creating or changing a booking. A service that can only take messages leaves your team to follow up on every one of them. A team that can work in your PMS can complete more of those tasks during the call.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "Which PMS and booking tools do your agents work in, and will they use your live rates and availability?",
-          "What permissions would agents have in our system: view only, create reservations, or modify them?",
-          "How is access secured, and who manages the credentials?",
-          "Have your agents worked in systems like ours, such as Cloudbeds, Mews, Opera or Little Hotelier?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "Systems are named here as examples only. A mention does not imply a partnership or integration with any provider, so ask each service which systems its agents have actually worked in and what they would be permitted to do in yours. If reservations are a priority, look at how [reservation support](/services/reservation-support) works in practice: who quotes, who confirms, and what is recorded in your system.",
+        text: "A booking is easiest to win while the guest is still on the line. Look for agents who can quote rates, check availability and handle changes under your booking policies. Our [reservation support](/services/reservation-support) covers inbound booking calls and rate inquiries.",
       },
     ],
   },
   {
-    id: "property-knowledge",
-    heading: "3. How will agents learn our property's information?",
+    id: "messages-and-otas",
+    heading: "3. Do they cover guest messages and OTA inboxes too?",
     blocks: [
       {
         kind: "p",
-        text: "Agents can only answer accurately if they know your property. That includes amenities, room types, parking, pet and deposit policies, check-in procedures, nearby transport and any special instructions for your team.",
+        text: "Guests also write, through Booking.com, Expedia, email and text. A provider that only answers calls leaves those inboxes waiting. Check that one team covers [guest messaging](/services/guest-messaging) and [OTA inbox management](/services/ota-inbox-management) as well.",
       },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "How will the team be briefed, and is there a written knowledge base we can review and approve?",
-          "How are updates made when rates, policies or procedures change, and who owns that process?",
-          "What do agents do when a question is not covered: escalate, or guess?",
-        ],
-      },
+    ],
+  },
+  {
+    id: "existing-systems",
+    heading: "4. Will they work with our existing systems?",
+    blocks: [
       {
         kind: "p",
-        text: "Look for documentation you have approved, a clear update process and a firm rule that agents escalate rather than improvise answers about your hotel.",
+        text: "You should not have to replace your PMS or phone system. Ask how the service works with what you already use, whether that is forwarding calls from your current number or working in your reservation system. Access and permissions are agreed with you before coverage starts.",
       },
     ],
   },
   {
     id: "coverage-hours",
-    heading: "4. Can we customize our coverage hours?",
+    heading: "5. Can we choose our coverage hours?",
     blocks: [
       {
         kind: "p",
-        text: "Not every hotel needs the same coverage. Some need overnight and weekend cover, some need help only when the front desk is busy, some need seasonal support, and some want 24/7 coverage. Many properties begin by closing one gap and extend the hours once they have seen how the service runs.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "Can coverage be set to our schedule, and changed for peak seasons or events?",
-          "How are calls routed to you when the front desk is busy or unattended?",
-          "How are public holidays covered?",
-          "Are there minimum hours, volumes or contract terms?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "If your pressure points are busy check-in periods or staff breaks, look at [front desk overflow support](/resources/hotel-front-desk-overflow-support). If the gap is nights and weekends, compare how [after-hours hotel support](/services/after-hours-support) is set up and who handles guest requests while the property is unstaffed.",
-      },
-    ],
-  },
-  {
-    id: "urgent-requests",
-    heading: "5. How do you handle urgent guest requests?",
-    blocks: [
-      {
-        kind: "p",
-        text: "Urgent situations are where an answering service is tested: a guest locked out of a room, a maintenance problem, a noise complaint, a safety concern or a guest who is unwell. Agents should not diagnose problems or make promises on your behalf. They need a documented path to the right person.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "What counts as urgent, and who decides that?",
-          "Who is contacted first, and what happens if that person does not respond?",
-          "What instructions apply to emergencies that need emergency services?",
-          "How are incidents recorded and passed to your team the next morning?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "Look for a written escalation procedure agreed before go-live, with contact details your team has confirmed. Our [after-hours hotel front desk checklist](/resources/after-hours-hotel-support-checklist) can help you list the situations an overnight plan needs to cover.",
-      },
-    ],
-  },
-  {
-    id: "hotel-branding",
-    heading: "6. Will agents answer calls under our hotel brand?",
-    blocks: [
-      {
-        kind: "p",
-        text: "Guests calling your number expect to reach your hotel. A good provider answers on behalf of your property, with a greeting and tone you have approved, while remaining honest about its role if a guest asks.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "Can the greeting use our hotel name and the wording we approve?",
-          "Are calls forwarded from our own number, so guests see no change?",
-          "What tone and style guidelines will agents follow?",
-          "Do written replies, such as emails and messages, also go out in our brand voice?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "Consistency matters here. Guests should get the same experience from your own team and from the service covering for them.",
-      },
-    ],
-  },
-  {
-    id: "quality-performance",
-    heading: "7. How do you measure call quality and performance?",
-    blocks: [
-      {
-        kind: "p",
-        text: "Once calls are outsourced, you need visibility into what is happening. Without reporting you are relying on trust alone.",
-      },
-      {
-        kind: "list",
-        intro: "Ask the provider:",
-        items: [
-          "How are calls reviewed, scored and coached?",
-          "What do you report: call volumes, reasons for calling, bookings, escalations and unresolved items?",
-          "How often will we receive reports, and in what format?",
-          "How do you define and track response times?",
-          "Can we review call recordings or summaries ourselves?",
-        ],
-      },
-      {
-        kind: "p",
-        text: "Look for reports that are short enough to read quickly and detailed enough to show you what to change, along with a regular review conversation about the findings.",
-      },
-    ],
-  },
-  {
-    id: "pricing",
-    heading: "8. How does your pricing work?",
-    blocks: [
-      {
-        kind: "p",
-        text: "Providers price in different ways, and two quotes are only comparable when they cover the same workload. Ask every provider to price the same hours, call volume and tasks.",
+        text: "Not every hotel needs the same coverage. Guest Squad's [hotel answering service](/services/hotel-answering-service) can be set to the hours you need, so match the option to your gap:",
       },
       {
         kind: "table",
-        headers: ["Pricing model", "How it works", "Ask about"],
+        caption: "Hotel answering service coverage options",
+        headers: ["Coverage", "Best for", "How it works"],
         rows: [
-          ["Per minute", "You pay for the time agents spend on calls.", "Minimum billing per call, rounding and how long reservation calls run."],
-          ["Per call", "You pay a set amount for each call handled.", "What counts as a call, and the rate for calls above the allowance."],
-          ["Monthly plan", "A fixed fee covers an agreed scope, volume or set of hours.", "What happens when volume goes over the plan."],
-          ["Dedicated staffing", "Assigned agents cover a defined schedule for an agreed monthly fee.", "Hours covered, how absences are handled and what the agents may do in your systems."],
+          ["Overnight", "Hotels with no night staff", "Agents answer calls and guest requests while your front desk is closed."],
+          ["Overflow", "Busy check-ins and staff breaks", "Calls reach the team when your staff cannot get to the phone."],
+          ["24/7", "Hotels that want every call answered", "Live coverage around the clock, every day."],
         ],
       },
-      {
-        kind: "list",
-        intro: "Whichever model you compare, also ask about:",
-        items: [
-          "Setup or onboarding fees.",
-          "Contract length and cancellation terms.",
-          "Charges for system access or additional channels.",
-          "Reporting fees, taxes and telecom charges.",
-        ],
-      },
+    ],
+    midCta: true,
+  },
+  {
+    id: "property-knowledge",
+    heading: "6. Do agents know our property?",
+    blocks: [
       {
         kind: "p",
-        text: "For a closer look at the models and the fees that tend to appear after signing, read our guide to [hotel answering service pricing](/resources/hotel-answering-service-cost).",
+        text: "Callers ask about parking, pets, deposits and late arrival. Agents are briefed on your rooms, policies and escalation contacts, so answers match what your own front desk would say and urgent issues reach the right person. This matters most for [after-hours hotel support](/services/after-hours-support), when no one on site can step in.",
+      },
+    ],
+  },
+  {
+    id: "flexible-pricing",
+    heading: "7. Is the pricing flexible?",
+    blocks: [
+      {
+        kind: "p",
+        text: "Look for monthly coverage you can adjust as your needs change, not a long fixed commitment. Ask what the quote includes and how hours or channels can be changed later. Our guide to [hotel answering service pricing](/resources/hotel-answering-service-cost) explains the common models.",
+      },
+    ],
+  },
+  {
+    id: "visibility",
+    heading: "8. Will we see what is happening on our calls?",
+    blocks: [
+      {
+        kind: "p",
+        text: "Ask for regular summaries of calls handled, requests escalated and open items. They show what guests are asking and help you adjust coverage over time.",
       },
     ],
   },
 ];
 
-const CHECKLIST: { label: string; detail: string }[] = [
-  { label: "Hospitality-trained agents.", detail: "Training specific to hotel calls, documented and assigned to your property." },
-  { label: "Existing PMS and reservation workflows.", detail: "Clear permissions and a defined way of working in your booking system." },
-  { label: "Property-specific operational knowledge.", detail: "An approved knowledge base with an update process." },
-  { label: "Flexible coverage hours.", detail: "Overnight, overflow, seasonal or 24/7 cover set to your schedule." },
-  { label: "Documented escalation procedures.", detail: "Agreed contacts and steps for urgent guest situations." },
-  { label: "Hotel-branded communication.", detail: "Greetings and written replies in your hotel's name and tone." },
-  { label: "Performance reporting and quality monitoring.", detail: "Regular reports, call review and a feedback loop." },
-  { label: "Transparent pricing and service scope.", detail: "A written quote that states what is and is not included." },
+const CHECKLIST: string[] = [
+  "Live, hospitality-trained agents",
+  "Reservation handling",
+  "Guest messaging and OTA inbox coverage",
+  "Works with your existing systems",
+  "Overnight, overflow or 24/7 hours",
+  "Briefed on your property",
+  "Flexible monthly pricing",
+  "Regular activity summaries",
 ];
 
-const CHOOSING: string[] = [
-  "Start from your own gap rather than the provider's package. List the hours when calls go unanswered, the calls your team cannot handle during busy periods and the tasks that currently wait until someone is free. That list tells you whether you need overnight cover, overflow support or both.",
-  "Many properties begin with one gap, such as nights or peak check-in periods, and extend coverage once they have seen how the service runs. Whatever you choose, ask each provider to answer the eight questions in writing and to quote the same scope, so you are comparing like with like.",
-  "A provider that answers these questions clearly and specifically is easier to trust. If answers stay vague about systems, escalation or reporting, treat that as useful information before you commit.",
-];
+const MID_CTA = {
+  heading: "Only pay for the coverage your hotel needs.",
+  description: "Explore flexible overnight, overflow and 24/7 hotel support.",
+  label: "Explore Hotel Answering Service",
+};
+
+const FINAL_CTA = {
+  heading: "Let's Find the Right Coverage for Your Hotel",
+  description:
+    "Tell us about your property and the hours you need support. We'll recommend a coverage plan that fits your operations.",
+  button: "Get a Coverage Quote",
+  support: "Live human agents · Flexible monthly coverage · Your existing systems",
+};
 
 const RELATED_SLUGS = [
   "hotel-answering-service-cost",
@@ -294,28 +188,25 @@ function countWords(text: string) {
 }
 
 const ALL_TEXT = [
-  TITLE,
-  ...INTRO,
+  INTRO,
   ...QUESTIONS.flatMap((q) => [
     q.heading,
-    ...q.blocks.flatMap((b) => {
-      if (b.kind === "p") return [b.text];
-      if (b.kind === "list") return [b.intro ?? "", ...b.items];
-      return [...b.headers, ...b.rows.flat()];
-    }),
+    ...q.blocks.flatMap((b) => (b.kind === "p" ? [b.text] : [...b.headers, ...b.rows.flat()])),
   ]),
-  ...CHECKLIST.flatMap((c) => [c.label, c.detail]),
-  ...CHOOSING,
+  MID_CTA.heading,
+  MID_CTA.description,
+  "Quick Checklist: What to Look For",
+  ...CHECKLIST,
 ]
   .map(stripLinks)
   .join(" ");
 
-const READING_MINUTES = Math.max(1, Math.ceil(countWords(ALL_TEXT) / 220));
+const WORD_COUNT = countWords(ALL_TEXT);
+const READING_MINUTES = Math.max(1, Math.ceil(WORD_COUNT / 220));
 
 const TOC = [
   ...QUESTIONS.map((q) => ({ id: q.id, label: q.heading })),
-  { id: "evaluation-checklist", label: "Hotel Answering Service Evaluation Checklist" },
-  { id: "choosing-coverage", label: "Choosing the Right Coverage for Your Hotel" },
+  { id: "quick-checklist", label: "Quick Checklist: What to Look For" },
 ];
 
 function RichText({ text }: { text: string }) {
@@ -351,7 +242,7 @@ export default function HowToChooseHotelAnsweringServicePage() {
             datePublished: DATE_PUBLISHED,
             dateModified: DATE_MODIFIED,
             articleSection: "Buying Guides",
-            wordCount: countWords(ALL_TEXT),
+            wordCount: WORD_COUNT,
             timeRequired: `PT${READING_MINUTES}M`,
             about: { "@id": `${SITE.url}/services/hotel-answering-service#service` },
             author: AUTHOR,
@@ -400,7 +291,8 @@ export default function HowToChooseHotelAnsweringServicePage() {
               <Link href="/about" className="font-medium text-ink-soft underline underline-offset-4 hover:text-ink">
                 Khadija Khalid
               </Link>
-              , Co-founder · Published <time dateTime="2026-12-18">{DATE_LABEL}</time> · {READING_MINUTES} min read
+              , Co-founder · Published <time dateTime="2026-12-18">{DATE_LABEL}</time> · Updated{" "}
+              <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time> · {READING_MINUTES} min read
             </p>
           </div>
         </header>
@@ -434,13 +326,7 @@ export default function HowToChooseHotelAnsweringServicePage() {
               </ol>
             </nav>
 
-            <div className="mt-10">
-              {INTRO.map((p, i) => (
-                <p key={i} className="mb-5 text-base leading-relaxed text-ink-soft">
-                  <RichText text={p} />
-                </p>
-              ))}
-            </div>
+            <p className="mt-10 text-base leading-relaxed text-ink-soft">{INTRO}</p>
 
             {QUESTIONS.map((q) => (
               <section key={q.id} id={q.id} aria-labelledby={`${q.id}-heading`} className="mt-12 scroll-mt-24">
@@ -448,30 +334,15 @@ export default function HowToChooseHotelAnsweringServicePage() {
                   {q.heading}
                 </h2>
                 <div className="mt-4">
-                  {q.blocks.map((b, i) => {
-                    if (b.kind === "p") {
-                      return (
-                        <p key={i} className="mb-4 text-base leading-relaxed text-ink-soft">
-                          <RichText text={b.text} />
-                        </p>
-                      );
-                    }
-                    if (b.kind === "list") {
-                      return (
-                        <div key={i} className="mb-4">
-                          {b.intro && <p className="mb-2 text-base font-medium text-ink">{b.intro}</p>}
-                          <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft marker:text-gold-dark">
-                            {b.items.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      );
-                    }
-                    return (
+                  {q.blocks.map((b, i) =>
+                    b.kind === "p" ? (
+                      <p key={i} className="mb-4 text-base leading-relaxed text-ink-soft">
+                        <RichText text={b.text} />
+                      </p>
+                    ) : (
                       <div key={i} className="mb-4 overflow-x-auto">
                         <table className="w-full text-sm">
-                          <caption className="sr-only">Common hotel answering service pricing models</caption>
+                          <caption className="sr-only">{b.caption}</caption>
                           <thead>
                             <tr>
                               {b.headers.map((h) => (
@@ -504,42 +375,48 @@ export default function HowToChooseHotelAnsweringServicePage() {
                           </tbody>
                         </table>
                       </div>
-                    );
-                  })}
+                    ),
+                  )}
                 </div>
+
+                {q.midCta && (
+                  <aside
+                    aria-label={MID_CTA.heading}
+                    className="mt-6 flex flex-col gap-4 rounded-lg border border-gold/30 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div>
+                      <p className="text-base font-semibold text-ink">{MID_CTA.heading}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-ink-soft">{MID_CTA.description}</p>
+                    </div>
+                    <TrackedLink
+                      href="/services/hotel-answering-service"
+                      eventName="resource_commercial_link_click"
+                      eventParams={{
+                        resource_name: SLUG,
+                        link_location: "mid_article",
+                        service_name: "hotel-answering-service",
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold-dark hover:text-gold"
+                    >
+                      {MID_CTA.label} <ArrowUpRight className="h-4 w-4" />
+                    </TrackedLink>
+                  </aside>
+                )}
               </section>
             ))}
 
-            <section id="evaluation-checklist" aria-labelledby="evaluation-checklist-heading" className="mt-14 scroll-mt-24">
-              <h2 id="evaluation-checklist-heading" className="text-2xl font-medium leading-snug text-ink">
-                Hotel Answering Service Evaluation Checklist
+            <section id="quick-checklist" aria-labelledby="quick-checklist-heading" className="mt-14 scroll-mt-24">
+              <h2 id="quick-checklist-heading" className="text-2xl font-medium leading-snug text-ink">
+                Quick Checklist: What to Look For
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-ink-soft">
-                Use this checklist to compare providers on the same criteria. Each item should be a clear yes, backed by something you can see in writing.
-              </p>
-              <ul className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
+              <ul className="mt-6 grid gap-3 rounded-lg border border-line bg-paper p-6 sm:grid-cols-2">
                 {CHECKLIST.map((item) => (
-                  <li key={item.label} className="flex items-start gap-3 p-5">
-                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold-dark" />
-                    <p className="text-sm leading-relaxed text-ink-soft">
-                      <strong className="font-semibold text-ink">{item.label}</strong> {item.detail}
-                    </p>
+                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
+                    <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
+                    {item}
                   </li>
                 ))}
               </ul>
-            </section>
-
-            <section id="choosing-coverage" aria-labelledby="choosing-coverage-heading" className="mt-14 scroll-mt-24">
-              <h2 id="choosing-coverage-heading" className="text-2xl font-medium leading-snug text-ink">
-                Choosing the Right Coverage for Your Hotel
-              </h2>
-              <div className="mt-4">
-                {CHOOSING.map((p, i) => (
-                  <p key={i} className="mb-4 text-base leading-relaxed text-ink-soft">
-                    {p}
-                  </p>
-                ))}
-              </div>
             </section>
           </div>
         </Section>
@@ -548,24 +425,15 @@ export default function HowToChooseHotelAnsweringServicePage() {
       <section className="bg-ink py-16 md:py-22" aria-labelledby="buying-guide-cta-heading">
         <div className="container max-w-3xl text-center">
           <h2 id="buying-guide-cta-heading" className="text-3xl font-medium leading-tight text-paper md:text-4xl">
-            Find the Right Answering Service for Your Hotel
+            {FINAL_CTA.heading}
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-paper/65">
-            Guest Squad provides hospitality-trained teams that support guest calls, reservations, after-hours coverage and front desk overflow within your existing systems and approved property procedures.
-          </p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <CoverageReviewButton variant="gold" size="lg" ctaLocation="buying_guide_cta">
-              Get a Coverage Quote
+          <p className="mt-3 text-base leading-relaxed text-paper/65">{FINAL_CTA.description}</p>
+          <div className="mt-6 flex justify-center">
+            <CoverageReviewButton variant="gold" size="lg" ctaLocation="buying_guide_final_cta">
+              {FINAL_CTA.button}
             </CoverageReviewButton>
-            <TrackedLink
-              href="/services/hotel-answering-service"
-              eventName="resource_to_service_click"
-              eventParams={{ resource_name: SLUG, service_name: "hotel-answering-service" }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-paper hover:text-gold"
-            >
-              Explore Hotel Answering Service <ArrowUpRight className="h-4 w-4" />
-            </TrackedLink>
           </div>
+          <p className="mt-4 text-xs text-paper/55">{FINAL_CTA.support}</p>
         </div>
       </section>
 

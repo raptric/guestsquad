@@ -13,6 +13,7 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
     { "@id": "https://guestsquad.com/resources/hotel-answering-service-vs-ai-voice#article" },
     { "@id": "https://guestsquad.com/resources/hotel-front-desk-overflow-support#article" },
     { "@id": "https://guestsquad.com/resources/missed-booking-calculator#webapp" },
+    { "@id": "https://guestsquad.com/resources/how-to-choose-hotel-answering-service#article" },
   ],
   schemaAudienceTypes: [
     "Independent Hotel",

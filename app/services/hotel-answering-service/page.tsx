@@ -161,7 +161,7 @@ export default function HotelAnsweringServicePage() {
             "name": "24/7 Hotel Answering Service for Independent Hotels | Guest Squad",
             "description": d.description,
             "inLanguage": "en",
-            "dateModified": "2026-12-13",
+            "dateModified": "2026-12-18",
             "isPartOf": { "@id": `${SITE.url}/#website` },
             "about": { "@id": `${SITE.url}${PATH}#service` },
             "breadcrumb": { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -569,6 +569,13 @@ export default function HotelAnsweringServicePage() {
           title="Why Hotels Choose Guest Squad"
           description="Most answering services are built for offices, medical practices or general businesses. Guest Squad is built specifically for hospitality. The systems, the workflows and the expectations are different."
         />
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
+          Comparing providers? Read our guide on{" "}
+          <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-4 hover:text-gold">
+            how to choose a hotel answering service
+          </Link>{" "}
+          to understand what matters before outsourcing your front desk calls.
+        </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
@@ -625,9 +632,6 @@ export default function HotelAnsweringServicePage() {
               Get professional hotel front desk coverage without the overhead of expanding your in-house reception team. Monthly pricing is based on your coverage hours, call volumes, guest communication channels and operational requirements.{" "}
               <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
                 Hotel answering service costs →
-              </Link>{" "}
-              <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-                How to choose a provider →
               </Link>
             </p>
             <div className="mt-5 border-t border-line pt-5">

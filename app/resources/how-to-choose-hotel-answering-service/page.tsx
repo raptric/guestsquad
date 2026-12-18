@@ -5,8 +5,10 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section } from "@/components/site/section";
+import { CalendlyPopupButton } from "@/components/site/calendly-popup-button";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { TrackedLink } from "@/components/site/tracked-link";
+import { buttonVariants } from "@/components/ui/button";
 import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
 import { RESOURCES } from "@/lib/resource-content";
 import { SITE } from "@/lib/site-data";
@@ -21,8 +23,9 @@ const DESCRIPTION =
 const DATE_PUBLISHED = "2026-12-18T00:00:00+00:00";
 const DATE_MODIFIED = "2026-12-18T00:00:00+00:00";
 const DATE_LABEL = "18 December 2026";
+const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 const IMAGE_SRC = "/images/hotel-answering-service-buying-guide.webp";
-const IMAGE_ALT = "Hotel manager at a reception desk reviewing a checklist beside a video call with a support agent, with eight icons for the questions to ask before choosing a hotel answering service";
+const IMAGE_ALT = "Eight considerations for choosing a hotel answering service: live agents, reservations, guest messaging, existing systems, flexible coverage, property knowledge, pricing and reporting.";
 const OG_IMAGE = `${SITE.url}/brand-assets/hotel-answering-service-buying-guide-og.jpg`;
 
 const AUTHOR = {
@@ -51,7 +54,7 @@ type Block =
 type Question = { id: string; heading: string; blocks: Block[]; midCta?: boolean };
 
 const INTRO =
-  "A hotel answering service should do more than take messages. Guests call to check rates, book rooms and ask about check-in, and every unanswered call can be a lost booking. These eight questions help you choose a service that covers your hotel the way your own team would.";
+  "For independent hotels, a hotel answering service should do more than take messages. Guests call to check rates, book rooms and ask about check-in. Every unanswered reservation inquiry can be a missed booking opportunity. These eight questions help you choose a service that works as an extension of your front desk.";
 
 const QUESTIONS: Question[] = [
   {
@@ -70,7 +73,7 @@ const QUESTIONS: Question[] = [
     blocks: [
       {
         kind: "p",
-        text: "A booking is easiest to win while the guest is still on the line. Look for agents who can quote rates, check availability and handle changes under your booking policies. Our [reservation support](/services/reservation-support) covers inbound booking calls and rate inquiries.",
+        text: "When a guest calls during a busy check-in period to ask about tonight's availability, taking a message creates another task for your front desk. [Reservation support](/services/reservation-support) allows approved booking inquiries to be handled while the guest is still on the phone. Look for agents who can quote rates, check availability and assist with direct bookings and reservation changes under your hotel's approved policies. It covers inbound booking calls and rate inquiries.",
       },
     ],
   },
@@ -90,7 +93,7 @@ const QUESTIONS: Question[] = [
     blocks: [
       {
         kind: "p",
-        text: "You should not have to replace your PMS or phone system. Ask how the service works with what you already use, whether that is forwarding calls from your current number or working in your reservation system. Access and permissions are agreed with you before coverage starts.",
+        text: "You should not have to replace your property management system (PMS) or phone system. Ask how the service works with what you already use, whether that is forwarding calls from your current number or working in your reservation system. Access and permissions are agreed with you before coverage starts.",
       },
     ],
   },
@@ -107,7 +110,7 @@ const QUESTIONS: Question[] = [
         caption: "Hotel answering service coverage options",
         headers: ["Coverage", "Best for", "How it works"],
         rows: [
-          ["Overnight", "Hotels with no night staff", "Agents answer calls and guest requests while your front desk is closed."],
+          ["Overnight", "Hotels needing overnight telephone coverage", "Agents answer calls and guest requests while your front desk is closed."],
           ["Overflow", "Busy check-ins and staff breaks", "Calls reach the team when your staff cannot get to the phone."],
           ["24/7", "Hotels that want every call answered", "Live coverage around the clock, every day."],
         ],
@@ -121,7 +124,7 @@ const QUESTIONS: Question[] = [
     blocks: [
       {
         kind: "p",
-        text: "Callers ask about parking, pets, deposits and late arrival. Agents are briefed on your rooms, policies and escalation contacts, so answers match what your own front desk would say and urgent issues reach the right person. This matters most for [after-hours hotel support](/services/after-hours-support), when no one on site can step in.",
+        text: "Callers ask about parking, pets, deposits and late arrivals. Agents should be familiar with your rooms, policies, preferred greeting and escalation contacts, so guest communication remains consistent with your hotel brand. This is especially important during [after-hours coverage](/services/after-hours-support).",
       },
     ],
   },
@@ -159,17 +162,19 @@ const CHECKLIST: string[] = [
 ];
 
 const MID_CTA = {
-  heading: "Only pay for the coverage your hotel needs.",
-  description: "Explore flexible overnight, overflow and 24/7 hotel support.",
-  label: "Explore Hotel Answering Service",
+  heading: "Not sure which coverage option is right for your hotel?",
+  description:
+    "Every property operates differently. Talk to our hospitality team about your front desk workload, operating hours and guest support needs. We'll help you find the right coverage.",
+  button: "Talk to Our Team",
+  support: "No obligation. Just practical advice for your hotel.",
 };
 
 const FINAL_CTA = {
-  heading: "Let's Find the Right Coverage for Your Hotel",
+  heading: "Experience Guest Squad at Your Hotel",
   description:
-    "Tell us about your property and the hours you need support. We'll recommend a coverage plan that fits your operations.",
-  button: "Get a Coverage Quote",
-  support: "Live human agents · Flexible monthly coverage · Your existing systems",
+    "See how our hospitality-trained agents can support your front desk, handle reservation inquiries and assist your guests within your existing operations.",
+  primary: "Start Your Two-Week Pilot",
+  secondary: "Get a Coverage Quote",
 };
 
 const RELATED_SLUGS = [
@@ -195,6 +200,7 @@ const ALL_TEXT = [
   ]),
   MID_CTA.heading,
   MID_CTA.description,
+  MID_CTA.support,
   "Quick Checklist: What to Look For",
   ...CHECKLIST,
 ]
@@ -291,8 +297,13 @@ export default function HowToChooseHotelAnsweringServicePage() {
               <Link href="/about" className="font-medium text-ink-soft underline underline-offset-4 hover:text-ink">
                 Khadija Khalid
               </Link>
-              , Co-founder · Published <time dateTime="2026-12-18">{DATE_LABEL}</time> · Updated{" "}
-              <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time> · {READING_MINUTES} min read
+              , Co-founder · Published <time dateTime={DATE_PUBLISHED.slice(0, 10)}>{DATE_LABEL}</time>
+              {SHOW_UPDATED && (
+                <>
+                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time>
+                </>
+              )}{" "}
+              · {READING_MINUTES} min read
             </p>
           </div>
         </header>
@@ -387,19 +398,11 @@ export default function HowToChooseHotelAnsweringServicePage() {
                     <div>
                       <p className="text-base font-semibold text-ink">{MID_CTA.heading}</p>
                       <p className="mt-1 text-sm leading-relaxed text-ink-soft">{MID_CTA.description}</p>
+                      <p className="mt-2 text-xs text-ink-muted">{MID_CTA.support}</p>
                     </div>
-                    <TrackedLink
-                      href="/services/hotel-answering-service"
-                      eventName="resource_commercial_link_click"
-                      eventParams={{
-                        resource_name: SLUG,
-                        link_location: "mid_article",
-                        service_name: "hotel-answering-service",
-                      }}
-                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold-dark hover:text-gold"
-                    >
-                      {MID_CTA.label} <ArrowUpRight className="h-4 w-4" />
-                    </TrackedLink>
+                    <CalendlyPopupButton variant="gold" size="default" ctaLocation="buying_guide_mid_consultation" className="shrink-0">
+                      {MID_CTA.button}
+                    </CalendlyPopupButton>
                   </aside>
                 )}
               </section>
@@ -428,12 +431,24 @@ export default function HowToChooseHotelAnsweringServicePage() {
             {FINAL_CTA.heading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-paper/65">{FINAL_CTA.description}</p>
-          <div className="mt-6 flex justify-center">
-            <CoverageReviewButton variant="gold" size="lg" ctaLocation="buying_guide_final_cta">
-              {FINAL_CTA.button}
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <TrackedLink
+              href="/pilot"
+              eventName="pilot_cta_click"
+              eventParams={{ resource_name: SLUG, cta_location: "buying_guide_final_pilot" }}
+              className={buttonVariants({ variant: "gold", size: "lg" })}
+            >
+              {FINAL_CTA.primary}
+            </TrackedLink>
+            <CoverageReviewButton
+              variant="outline"
+              size="lg"
+              ctaLocation="buying_guide_final_quote"
+              className="border-paper/30 text-paper hover:border-paper/60 hover:text-paper"
+            >
+              {FINAL_CTA.secondary}
             </CoverageReviewButton>
           </div>
-          <p className="mt-4 text-xs text-paper/55">{FINAL_CTA.support}</p>
         </div>
       </section>
 

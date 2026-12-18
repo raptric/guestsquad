@@ -13,6 +13,9 @@ export function buildMetadata({
   noindex = false,
   ogImage: ogImageOverride,
   ogImageAlt,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
 }: {
   title: string;
   description: string;
@@ -20,6 +23,9 @@ export function buildMetadata({
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = path === "" || path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
   const ogImage = {
@@ -41,7 +47,13 @@ export function buildMetadata({
       description,
       url,
       siteName: SITE.brand,
-      type: "website",
+      ...(ogType === "article"
+        ? {
+            type: "article" as const,
+            ...(publishedTime && { publishedTime }),
+            ...(modifiedTime && { modifiedTime }),
+          }
+        : { type: "website" as const }),
       images: [ogImage],
     },
     twitter: {
@@ -363,6 +375,7 @@ export function articleSchema({
   audience,
   citation,
   author,
+  image,
 }: {
   headline: string;
   description: string;
@@ -378,6 +391,7 @@ export function articleSchema({
   audience?: { audienceType: string }[];
   citation?: { name: string; url: string }[];
   author?: { "@type": string; "@id"?: string; name: string; jobTitle?: string; url?: string };
+  image?: { url: string; width: number; height: number }[];
 }) {
   const url = `${SITE.url}${path}`;
   return {
@@ -396,26 +410,28 @@ export function articleSchema({
     isAccessibleForFree: true,
     ...(timeRequired && { timeRequired }),
     ...(wordCount && { wordCount }),
-    image: [
-      {
-        "@type": "ImageObject",
-        url: `${SITE.url}/brand-assets/og-image.jpg`,
-        width: 1200,
-        height: 630,
-      },
-      {
-        "@type": "ImageObject",
-        url: `${SITE.url}/brand-assets/og-image-square.jpg`,
-        width: 1200,
-        height: 1200,
-      },
-      {
-        "@type": "ImageObject",
-        url: `${SITE.url}/brand-assets/og-image-4x3.jpg`,
-        width: 1200,
-        height: 900,
-      },
-    ],
+    image: image
+      ? image.map((i) => ({ "@type": "ImageObject", ...i }))
+      : [
+          {
+            "@type": "ImageObject",
+            url: `${SITE.url}/brand-assets/og-image.jpg`,
+            width: 1200,
+            height: 630,
+          },
+          {
+            "@type": "ImageObject",
+            url: `${SITE.url}/brand-assets/og-image-square.jpg`,
+            width: 1200,
+            height: 1200,
+          },
+          {
+            "@type": "ImageObject",
+            url: `${SITE.url}/brand-assets/og-image-4x3.jpg`,
+            width: 1200,
+            height: 900,
+          },
+        ],
     author: author ?? {
       "@type": "Organization",
       "@id": `${SITE.url}/#organization`,

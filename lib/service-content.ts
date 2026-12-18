@@ -145,6 +145,7 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
     description: "Not sure where your call coverage gaps are? The Coverage Gap Assessment walks through your hours, channels, and escalation readiness so you know exactly what to fix first.",
   },
   assetLinks: [
+    { label: "How to Choose a Hotel Answering Service", href: "/resources/how-to-choose-hotel-answering-service" },
     { label: "Hotel Front Desk Overflow Support Guide", href: "/resources/hotel-front-desk-overflow-support" },
     { label: "Missed Booking Revenue Calculator", href: "/resources/missed-booking-calculator" },
     { label: "How Much Does a Hotel Answering Service Cost?", href: "/resources/hotel-answering-service-cost" },

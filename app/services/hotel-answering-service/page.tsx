@@ -625,6 +625,9 @@ export default function HotelAnsweringServicePage() {
               Get professional hotel front desk coverage without the overhead of expanding your in-house reception team. Monthly pricing is based on your coverage hours, call volumes, guest communication channels and operational requirements.{" "}
               <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
                 Hotel answering service costs →
+              </Link>{" "}
+              <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                How to choose a provider →
               </Link>
             </p>
             <div className="mt-5 border-t border-line pt-5">

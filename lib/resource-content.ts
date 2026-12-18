@@ -6,6 +6,7 @@ export type ResourceSummary = {
   shortTitle: string;
   description: string;
   type: "comparison" | "guide";
+  category?: string;
 };
 
 export const RESOURCES: ResourceSummary[] = [
@@ -64,6 +65,15 @@ export const RESOURCES: ResourceSummary[] = [
     description:
       "What a guest messaging SOP should include, plus a sample outline covering channels, response times, escalation rules and tone.",
     type: "guide",
+  },
+  {
+    slug: "how-to-choose-hotel-answering-service",
+    title: "How to Choose a Hotel Answering Service: 8 Questions to Ask",
+    shortTitle: "Buyer's Guide",
+    description:
+      "Eight questions to ask about PMS access, reservations, guest support, escalation, coverage and pricing before outsourcing your hotel's phones.",
+    type: "guide",
+    category: "Buying Guide",
   },
 ];
 
@@ -388,7 +398,7 @@ export const callCenterComparison: ResourceArticleData = {
     "How are urgent escalations handled, and what is the expected response time?",
   ],
   verdictClosure:
-    "A provider that can answer these questions clearly, with specific details about your property, is worth evaluating further.\n\nManaging multiple hotels? Guest Squad also provides a [hotel reservation call center](/services/central-reservations) for hotel groups that need centralised booking inquiries and reservation support across properties.\n\nIf OTA inboxes are part of your coverage gap, the [Booking.com and Expedia message support checklist](/resources/booking-com-message-support) is a practical starting point. If you are ready to see how a 24/7 hotel answering service works in practice, the [Guest Squad Hotel Answering Service](/services/hotel-answering-service) page covers what is included and how to start.",
+    "A provider that can answer these questions clearly, with specific details about your property, is worth evaluating further. For a fuller list of what to put to each provider, see our guide on [how to choose a hotel answering service](/resources/how-to-choose-hotel-answering-service).\n\nManaging multiple hotels? Guest Squad also provides a [hotel reservation call center](/services/central-reservations) for hotel groups that need centralised booking inquiries and reservation support across properties.\n\nIf OTA inboxes are part of your coverage gap, the [Booking.com and Expedia message support checklist](/resources/booking-com-message-support) is a practical starting point. If you are ready to see how a 24/7 hotel answering service works in practice, the [Guest Squad Hotel Answering Service](/services/hotel-answering-service) page covers what is included and how to start.",
   inlineAsset: {
     heading: "Not sure where your coverage gaps actually are? The Coverage Gap Assessment identifies your unprotected hours, channels, and escalation blind spots.",
     asset: "coverage-gap-assessment",
@@ -548,7 +558,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
       paragraphs: [
         "Guest Squad runs guest support operations for hotels, hotel groups and vacation rentals: a hospitality call center that answers calls, reservation inquiries and guest messages in your property's name.",
         "We quote per property rather than per minute. The quote depends on your coverage hours, the channels you want covered, the number of properties or listings, and your typical volume. Any setup fee depends on scope and is set out in your written proposal. Plans are month-to-month.",
-        "To see what's included, read about our [hotel answering service](/services/hotel-answering-service). For hotel groups, see our [hotel reservation call center](/services/central-reservations). Compare like for like: ask every provider to quote the same monthly call volume, hours and tasks.",
+        "To see what's included, read about our [hotel answering service](/services/hotel-answering-service). For hotel groups, see our [hotel reservation call center](/services/central-reservations). Compare like for like: ask every provider to quote the same monthly call volume, hours and tasks. Our guide on [how to choose a hotel answering service](/resources/how-to-choose-hotel-answering-service) lists the questions to put to each one.",
       ],
     },
   ],
@@ -583,7 +593,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
     },
   ],
   relatedServiceSlugs: ["hotel-answering-service", "central-reservations", "after-hours-support"],
-  relatedResourceSlugs: ["hotel-answering-service-vs-call-center", "hotel-answering-service-vs-ai-voice"],
+  relatedResourceSlugs: ["hotel-answering-service-vs-call-center", "hotel-answering-service-vs-ai-voice", "how-to-choose-hotel-answering-service"],
   inlineAsset: {
     heading: "While you're evaluating costs, find out which hours are actually unprotected at your property.",
     asset: "coverage-gap-assessment",
@@ -758,7 +768,7 @@ export const overflowSupportGuide: GuideArticleData = {
     {
       heading: "Overflow vs. full outsourcing",
       paragraphs: [
-        "Overflow is the lighter option: your team handles most calls and outside coverage fills genuine gaps. Routing every call, every hour, to an external team suits hotels with no dedicated phone role at all. Many hotels start with overflow and expand if the call data shows it's worth it.",
+        "Overflow is the lighter option: your team handles most calls and outside coverage fills genuine gaps. Routing every call, every hour, to an external team suits hotels with no dedicated phone role at all. Many hotels start with overflow and expand if the call data shows it's worth it. If you are comparing providers, our guide on [how to choose a hotel answering service](/resources/how-to-choose-hotel-answering-service) sets out the questions to ask.",
         "Find out which call volumes and hours are uncovered at your property right now.",
       ],
     },
@@ -798,7 +808,7 @@ export const overflowSupportGuide: GuideArticleData = {
     },
   ],
   relatedServiceSlugs: ["hotel-answering-service", "reservation-support", "after-hours-support"],
-  relatedResourceSlugs: ["hotel-answering-service-vs-call-center", "after-hours-hotel-support-checklist"],
+  relatedResourceSlugs: ["hotel-answering-service-vs-call-center", "after-hours-hotel-support-checklist", "how-to-choose-hotel-answering-service"],
   inlineAsset: {
     heading: "Find out which call volumes and hours are uncovered at your property right now.",
     asset: "coverage-gap-assessment",

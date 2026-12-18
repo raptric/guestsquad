@@ -14,12 +14,12 @@ const LAST_MODIFIED: Record<string, string> = {
   "": "2026-12-14",
   "/services": "2026-12-09",
   "/contact": "2026-11-14",
-  "/resources": "2026-11-14",
+  "/resources": "2026-12-18",
   "/about": "2026-12-03",
   "/privacy-policy": "2026-11-17",
   "/terms-of-service": "2026-11-17",
   // Service pages
-  "/services/hotel-answering-service": "2026-12-13",
+  "/services/hotel-answering-service": "2026-12-18",
   "/services/reservation-support": "2026-12-14",
   "/services/guest-messaging": "2026-12-14",
   "/services/central-reservations": "2026-12-14",
@@ -34,13 +34,14 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/restaurant-operations": "2026-12-14",
   // Resource articles
   "/resources/hotel-answering-service-vs-ai-voice": "2026-11-18",
-  "/resources/hotel-answering-service-vs-call-center": "2026-11-18",
-  "/resources/hotel-answering-service-cost": "2026-11-14",
+  "/resources/hotel-answering-service-vs-call-center": "2026-12-18",
+  "/resources/hotel-answering-service-cost": "2026-12-18",
   "/resources/after-hours-hotel-support-checklist": "2026-11-14",
-  "/resources/hotel-front-desk-overflow-support": "2026-11-18",
+  "/resources/hotel-front-desk-overflow-support": "2026-12-18",
   "/resources/booking-com-message-support": "2026-11-14",
   "/resources/hotel-guest-messaging-sop-template": "2026-11-14",
   "/resources/missed-booking-calculator": "2026-11-14",
+  "/resources/how-to-choose-hotel-answering-service": "2026-12-18",
 };
 
 const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];

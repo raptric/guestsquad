@@ -12,12 +12,17 @@ import { buildMetadata, faqSchema, webPageSchema, organizationSchema, websiteSch
 import { JsonLd } from "@/components/site/json-ld";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Hospitality Call Center & Guest Operations | Guest Squad",
-  description:
-    "Managed hospitality call center and outsourcing services for hotels and vacation rentals. 24/7 guest support, reservations, messaging and back office operations.",
-  path: "",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Hospitality Call Center & Guest Operations | Guest Squad",
+    description:
+      "Managed hospitality call center and outsourcing services for hotels and vacation rentals. 24/7 guest support, reservations, messaging and back office operations.",
+    path: "",
+  }),
+  other: {
+    "business-profile-verification": "_NqK7AdymdqB-hRtWbUbkM-JWaGh1jNfTBIo6vGA8i8",
+  },
+};
 
 const HOME_FAQS = [
   {

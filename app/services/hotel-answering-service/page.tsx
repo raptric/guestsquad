@@ -449,6 +449,13 @@ export default function HotelAnsweringServicePage() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-sm leading-relaxed text-ink-soft">
+          See{" "}
+          <Link href="/resources/what-does-a-hotel-answering-service-handle" className="text-gold-dark underline underline-offset-4 hover:text-gold">
+            how a hotel answering service handles 10 common hotel calls
+          </Link>
+          , from late arrivals to maintenance emergencies.
+        </p>
       </Section>
 
       {/* HOSPITALITY TEAM */}

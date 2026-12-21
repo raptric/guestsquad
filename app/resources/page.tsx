@@ -10,7 +10,7 @@ import { DownloadGate } from "@/components/site/download-gate";
 import { buildMetadata, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 import { RESOURCES } from "@/lib/resource-content";
-import { Calculator, FileText, ClipboardList, BarChart2, ArrowUpRight } from "lucide-react";
+import { Calculator, BookOpen, FileText, ClipboardList, BarChart2, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
   title: "Hotel Guest Coverage Guides & Checklists",
@@ -227,7 +227,7 @@ export default function ResourcesPage() {
           title="Use these to fix what you find."
           description="Once you know where the gaps are, these templates help you build or audit your guest operations."
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               icon: <FileText className="h-4 w-4 text-gold-dark" />,
@@ -248,6 +248,16 @@ export default function ResourcesPage() {
               asset: "after-hours-checklist",
               pdf: "/downloads/after-hours-checklist.pdf",
               cta: "Download PDF",
+            },
+            {
+              icon: <BookOpen className="h-4 w-4 text-gold-dark" />,
+              tag: "Operational Guide",
+              title: "What Does a Hotel Answering Service Handle?",
+              body: "Follow 10 guest calls from the first question to the final handover. See which requests a remote agent can resolve and when local staff need to step in.",
+              articleHref: "/resources/what-does-a-hotel-answering-service-handle",
+              asset: "",
+              pdf: "",
+              cta: "",
             },
             {
               icon: <ClipboardList className="h-4 w-4 text-gold-dark" />,
@@ -274,7 +284,7 @@ export default function ResourcesPage() {
                 <Link href={item.articleHref} className="text-xs font-medium text-gold-dark hover:text-gold">
                   Read the guide →
                 </Link>
-                <DownloadGate asset={item.asset} pdfHref={item.pdf} ctaLabel={item.cta} block />
+                {item.asset && <DownloadGate asset={item.asset} pdfHref={item.pdf} ctaLabel={item.cta} block />}
               </div>
             </div>
           ))}

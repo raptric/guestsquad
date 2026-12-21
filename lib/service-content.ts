@@ -14,6 +14,7 @@ export const hotelAnsweringServiceData: ServiceDetailData = {
     { "@id": "https://guestsquad.com/resources/hotel-front-desk-overflow-support#article" },
     { "@id": "https://guestsquad.com/resources/missed-booking-calculator#webapp" },
     { "@id": "https://guestsquad.com/resources/how-to-choose-hotel-answering-service#article" },
+    { "@id": "https://guestsquad.com/resources/what-does-a-hotel-answering-service-handle#article" },
   ],
   schemaAudienceTypes: [
     "Independent Hotel",

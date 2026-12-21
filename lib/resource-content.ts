@@ -75,6 +75,15 @@ export const RESOURCES: ResourceSummary[] = [
     type: "guide",
     category: "Buying Guide",
   },
+  {
+    slug: "what-does-a-hotel-answering-service-handle",
+    title: "What Does a Hotel Answering Service Handle?",
+    shortTitle: "Common Hotel Calls",
+    description:
+      "Follow 10 guest calls from the first question to the final handover. See which requests a remote agent can resolve and when local staff need to step in.",
+    type: "guide",
+    category: "Operational Guides",
+  },
 ];
 
 export type ArticleAssetCta = {

@@ -43,6 +43,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/missed-booking-calculator": "2026-11-14",
   "/resources/how-to-choose-hotel-answering-service": "2026-12-18",
   "/resources/what-does-a-hotel-answering-service-handle": "2026-12-21",
+  "/resources/best-hotel-answering-services": "2026-12-21",
 };
 
 const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];

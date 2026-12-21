@@ -420,6 +420,13 @@ export default function HowToChooseHotelAnsweringServicePage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-8 text-base leading-relaxed text-ink-soft">
+                Ready to build a shortlist?{" "}
+                <Link href="/resources/best-hotel-answering-services" className="text-gold-dark underline underline-offset-4 hover:text-gold">
+                  Compare six hotel answering services
+                </Link>{" "}
+                by call type, pricing and overnight support.
+              </p>
             </section>
           </div>
         </Section>

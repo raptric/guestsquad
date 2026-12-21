@@ -84,6 +84,15 @@ export const RESOURCES: ResourceSummary[] = [
     type: "guide",
     category: "Operational Guides",
   },
+  {
+    slug: "best-hotel-answering-services",
+    title: "6 Hotel Answering Services Compared",
+    shortTitle: "Provider Comparison",
+    description:
+      "Compare coverage and costs for six providers, then use three sample calls and a weighted scorecard to evaluate your finalists.",
+    type: "guide",
+    category: "Comparison Guide",
+  },
 ];
 
 export type ArticleAssetCta = {

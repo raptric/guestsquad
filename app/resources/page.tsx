@@ -45,6 +45,7 @@ const RESOURCES_FAQS = [
 export default function ResourcesPage() {
   const featuredComparison = RESOURCES.find((r) => r.slug === "hotel-answering-service-vs-call-center")!;
   const buyingGuide = RESOURCES.find((r) => r.slug === "how-to-choose-hotel-answering-service")!;
+  const providerComparison = RESOURCES.find((r) => r.slug === "best-hotel-answering-services")!;
   const supportingComparisons = RESOURCES.filter((r) =>
     ["hotel-answering-service-vs-ai-voice", "hotel-answering-service-cost", "hotel-front-desk-overflow-support"].includes(r.slug)
   );
@@ -329,6 +330,21 @@ export default function ResourcesPage() {
             </h3>
             <p className="max-w-xl text-sm leading-relaxed text-ink-soft">{buyingGuide.description}</p>
             <p className="mt-2 text-xs font-semibold text-gold-dark group-hover:text-gold">Read the buying guide →</p>
+          </Link>
+        </div>
+
+        {/* Provider comparison */}
+        <div className="mt-4">
+          <Link
+            href={`/resources/${providerComparison.slug}`}
+            className="group flex flex-col gap-2 rounded-xl border border-line bg-paper p-7 transition-colors hover:border-gold/50"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Comparison Guide</span>
+            <h3 className="text-base font-semibold text-ink transition-colors group-hover:text-gold-dark">
+              {providerComparison.title}
+            </h3>
+            <p className="max-w-xl text-sm leading-relaxed text-ink-soft">{providerComparison.description}</p>
+            <p className="mt-2 text-xs font-semibold text-gold-dark group-hover:text-gold">Compare providers →</p>
           </Link>
         </div>
 

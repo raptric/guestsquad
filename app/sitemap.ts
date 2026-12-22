@@ -42,7 +42,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/hotel-guest-messaging-sop-template": "2026-12-22",
   "/resources/missed-booking-calculator": "2026-12-22",
   "/resources/how-to-choose-hotel-answering-service": "2026-12-22",
-  "/resources/what-does-a-hotel-answering-service-handle": "2026-12-21",
+  "/resources/what-does-a-hotel-answering-service-handle": "2026-12-22",
   "/resources/best-hotel-answering-services": "2026-12-22",
 };
 

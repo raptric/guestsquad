@@ -20,8 +20,9 @@ const DESCRIPTION =
   "Learn how a hotel answering service handles 10 common guest calls, from reservations and late arrivals to lockouts, complaints and emergency escalation.";
 const CATEGORY = "Operational Guides";
 const DATE_PUBLISHED = "2026-12-21T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-21T00:00:00+00:00";
+const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
 const DATE_LABEL = "21 December 2026";
+const UPDATED_LABEL = "22 December 2026";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 
 const AUTHOR = {
@@ -77,7 +78,7 @@ const CALLS: Call[] = [
     paragraphs: [
       "A guest wants to stay another night. The hotel has a vacancy, but another guest is due to check into that particular room.",
       "Check availability for the guest’s current room before offering an extension. If a move is necessary, explain the price difference, when the second room will be ready and where the guest can leave luggage in the meantime.",
-      "For changes or cancellations, check the original booking channel and rate terms. If the booking platform must process the request, explain the steps and how the guest will know the change is confirmed.",
+      "For changes or cancellations, check the original booking channel and rate terms. If the booking platform must process the request, explain the steps and how the guest will know the change is confirmed. [Reservation support](/services/reservation-support) covers these changes within the permissions your hotel grants.",
     ],
   },
   {
@@ -140,7 +141,7 @@ const CALLS: Call[] = [
     paragraphs: [
       "A wedding organizer asks for “ten rooms for the weekend.” The group needs four rooms on Friday, all ten on Saturday and just two on Sunday.",
       "Collect the number of rooms needed **for each night**, along with room preferences, billing arrangements, the organizer’s contact details and the deadline for a decision. This gives the sales team enough information to check availability and prepare a quote.",
-      "Before ending the call, clarify whether the hotel has placed any rooms on hold. An organizer may otherwise assume the dates are secured.",
+      "Before ending the call, clarify whether the hotel has placed any rooms on hold. An organizer may otherwise assume the dates are secured. For groups that book across several properties, a [central reservations desk](/services/central-reservations) can handle these inquiries.",
     ],
   },
   {
@@ -168,7 +169,7 @@ const MATRIX = {
 const INFO = {
   id: "property-information",
   heading: "What information does the answering team need?",
-  lead: "Give the team a short property guide they can use while speaking with a guest. Include four essentials.",
+  lead: "Give the team a short property guide they can use while speaking with a guest. Include four essentials. A [guest messaging SOP](/resources/hotel-guest-messaging-sop-template) helps you record them.",
   items: [
     "**Property details.** List entrances, parking restrictions, reception hours, amenities and temporary closures.",
     "**System permissions.** Specify who can view reservations, change bookings, update room assignments and manage access.",
@@ -201,7 +202,7 @@ const TAKEAWAYS = {
     "That review tells you which calls you can delegate today and where your team needs better instructions or clearer authority.",
     "For help mapping those responsibilities to your property, explore Guest Squad’s [hotel answering service](/services/hotel-answering-service).",
   ],
-  cta: "Discuss your hotel’s coverage",
+  cta: "Get a Coverage Quote",
 };
 
 const COMMON_CALLS = { id: "common-calls", heading: "10 common hotel calls and how to handle them" };
@@ -373,7 +374,7 @@ export default function WhatDoesAHotelAnsweringServiceHandlePage() {
               , Co-founder · Published <time dateTime={DATE_PUBLISHED.slice(0, 10)}>{DATE_LABEL}</time>
               {SHOW_UPDATED && (
                 <>
-                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time>
+                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{UPDATED_LABEL}</time>
                 </>
               )}{" "}
               · {READING_MINUTES} min read

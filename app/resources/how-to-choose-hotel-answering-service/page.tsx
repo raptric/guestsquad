@@ -8,7 +8,6 @@ import { Section } from "@/components/site/section";
 import { CalendlyPopupButton } from "@/components/site/calendly-popup-button";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { buttonVariants } from "@/components/ui/button";
 import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
 import { RESOURCES } from "@/lib/resource-content";
 import { SITE } from "@/lib/site-data";
@@ -186,7 +185,6 @@ const FINAL_CTA = {
   heading: "Experience Guest Squad at Your Hotel",
   description:
     "See how our hospitality-trained agents can support your front desk, handle reservation inquiries and assist your guests within your existing operations.",
-  primary: "Start Your Two-Week Pilot",
   secondary: "Get a Coverage Quote",
 };
 
@@ -452,19 +450,10 @@ export default function HowToChooseHotelAnsweringServicePage() {
           </h2>
           <p className="mt-3 text-base leading-relaxed text-paper/65">{FINAL_CTA.description}</p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <TrackedLink
-              href="/pilot"
-              eventName="pilot_cta_click"
-              eventParams={{ resource_name: SLUG, cta_location: "buying_guide_final_pilot" }}
-              className={buttonVariants({ variant: "gold", size: "lg" })}
-            >
-              {FINAL_CTA.primary}
-            </TrackedLink>
             <CoverageReviewButton
-              variant="outline"
+              variant="gold"
               size="lg"
               ctaLocation="buying_guide_final_quote"
-              className="border-paper/30 text-paper hover:border-paper/60 hover:text-paper"
             >
               {FINAL_CTA.secondary}
             </CoverageReviewButton>

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DownloadGate } from "@/components/site/download-gate";
 import { buildMetadata } from "@/lib/seo";
@@ -14,15 +14,15 @@ import { faqSchema, breadcrumbSchema, webPageSchema } from "@/lib/seo";
 const FAQS = [
   {
     q: "How does missed booking analysis work?",
-    a: "Missed booking analysis estimates the revenue a property loses from unanswered calls and messages. You enter your monthly missed call volume, average booking value, and typical conversion rate. The calculator shows how much revenue those unanswered calls represent and what a realistic recovery looks like if each call had been answered by a trained person. It is a starting point for understanding whether a coverage gap is worth fixing.",
+    a: "Missed booking analysis estimates the booking revenue opportunity behind reservation inquiries you did not answer or help. You enter eligible missed reservation inquiries per month, average gross booking value, inquiry-to-booking conversion rate and an assumed recovery rate. The result is an illustrative estimate for judging whether a coverage gap is worth looking into.",
   },
   {
     q: "What counts as a missed call for this calculator?",
-    a: "Any inbound call that goes unanswered: rings out, reaches voicemail, or is abandoned by the caller before speaking to someone. This includes overnight calls, calls during busy check-in periods when your team is occupied, and calls during days your front desk is understaffed.",
+    a: "Count only eligible missed reservation inquiries: booking inquiries that rang out, reached voicemail, were abandoned or were not helped. Exclude spam and irrelevant calls, support calls about existing reservations, duplicate inquiries, guests who went on to complete their booking, and non-reservation inquiries.",
   },
   {
     q: "What should I use as my average booking value?",
-    a: "Use the average revenue per reservation at your property. For hotels, this is typically ADR multiplied by average length of stay. For short-term rentals, use your average booking payout after OTA commission. If you are unsure, start with your ADR as a conservative estimate.",
+    a: "Use average gross booking revenue per reservation. For hotels, this is typically ADR multiplied by average length of stay. For short-term rentals, use the gross booking value per stay, before OTA commission and other deductions.",
   },
   {
     q: "What is a realistic conversion rate for hotel reservation calls?",
@@ -30,26 +30,26 @@ const FAQS = [
   },
   {
     q: "How is the recovery estimate calculated?",
-    a: "The estimate assumes 70 percent of the missed revenue could be recovered once those calls are answered. The other 30 percent allows for callers who have already booked elsewhere, aren't serious inquiries, or call outside bookable hours. It's a planning assumption, not a guaranteed result.",
+    a: "Recoverable revenue is the monthly opportunity multiplied by the recovery rate you set. The default of 50% is an illustrative assumption, not an industry benchmark or a guaranteed result.",
   },
   {
     q: "How many calls does the average hotel actually miss?",
-    a: "It varies widely by property and staffing. With one person on the desk, a large share of calls can go unanswered at check-in peaks, and most do overnight if nobody covers the phone. Your phone system's call logs give you the real number.",
+    a: "Don't rely on an average. Review your own phone system's call logs by hour and day, then count the unanswered calls that were eligible reservation inquiries.",
   },
   {
     q: "Can I use this calculator for short-term rentals and vacation rentals?",
-    a: "Yes. Use your average booking payout per stay as the booking value, and adjust the conversion rate to reflect how often an answered inquiry turns into a confirmed booking at your property.",
+    a: "Yes. Enter the average gross booking value per stay, and set the conversion rate to reflect how often an answered inquiry becomes a confirmed booking.",
   },
   {
     q: "How do I compare this number with the cost of coverage?",
-    a: "Take the monthly figure to your coverage review. Your quote depends on coverage hours, channels and volume, so comparing the two shows whether closing the gap is worth it for your property.",
+    a: "Take the recoverable estimate to your coverage review and weigh it against the quote. It is booking revenue, not profit, and rests on the assumptions you entered.",
   },
 ];
 
 export const metadata: Metadata = buildMetadata({
   title: "Hotel Missed Call Revenue Calculator",
   description:
-    "Estimate how much revenue unanswered reservation calls are costing your hotel each month. Adjust call volume, booking value, and conversion rate.",
+    "Estimate the booking revenue opportunity behind missed reservation inquiries. Adjust inquiry volume, booking value, conversion and recovery rates.",
   path: "/resources/missed-booking-calculator",
 });
 
@@ -60,8 +60,9 @@ export default function CalculatorPage() {
         data={[
           webPageSchema({
             name: "Hotel Missed Call Revenue Calculator | Guest Squad",
-            description: "Estimate how much revenue unanswered reservation calls are costing your hotel each month. Adjust call volume, booking value, and conversion rate.",
+            description: "Estimate the booking revenue opportunity behind missed reservation inquiries. Adjust inquiry volume, booking value, conversion and recovery rates.",
             path: "/resources/missed-booking-calculator",
+            dateModified: "2026-12-22T00:00:00+00:00",
             primaryImageUrl: "https://guestsquad.com/brand-assets/og-image.jpg",
             primaryImageAlt: "Missed booking revenue calculator for hotels",
             about: { "@id": "https://guestsquad.com/services/reservation-support#service" },
@@ -90,7 +91,7 @@ export default function CalculatorPage() {
       <PageHero
         eyebrow="Revenue Calculator"
         title="How much are missed reservation inquiries costing you each month?"
-        description="Use this missed booking analysis to estimate how unanswered calls and messages are affecting your monthly and annual revenue. Adjust the inputs below for your property. No email required."
+        description="Use this missed booking analysis to estimate the monthly and annual booking revenue opportunity behind unanswered calls and messages. Adjust the inputs below for your property. No email required."
       />
 
       <Section>
@@ -101,24 +102,29 @@ export default function CalculatorPage() {
         <div className="mx-auto max-w-2xl">
           <h2 className="text-lg font-medium text-ink">How the calculator works</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-            Most hotel reservation calls that go unanswered are lost permanently. Callers searching for accommodation rarely leave voicemails and typically move to the next option within minutes. This calculator estimates the monthly and annual revenue impact of those unanswered calls based on three inputs you control.
+            A reservation inquiry that goes unanswered may or may not come back. This calculator estimates the monthly and annualized booking revenue opportunity behind those inquiries, and how much of it you assume could be recovered, using four inputs you control.
           </p>
           <div className="mt-6 flex flex-col gap-4">
             {[
               {
                 step: "01",
-                title: "Monthly missed reservation inquiries",
-                body: "The number of reservation inquiries that go unanswered, ring out, or reach voicemail during a typical month — calls or messages where a guest was asking about a booking and received no response or was not helped. This includes after-hours calls, peak-hour overflow, and calls missed while your team is with other guests.",
+                title: "Eligible missed reservation inquiries per month",
+                body: "Booking inquiries that got no response or no help in a typical month. Exclude spam and irrelevant calls, support calls about existing reservations, duplicates, guests who went on to book, and non-reservation inquiries.",
               },
               {
                 step: "02",
-                title: "Average booking value",
-                body: "The average revenue per reservation at your property. For hotels, this is typically ADR multiplied by average length of stay. For short-term rentals, use your average booking payout net of OTA commission.",
+                title: "Average gross booking value",
+                body: "Average gross booking revenue per reservation, typically ADR multiplied by average length of stay.",
               },
               {
                 step: "03",
-                title: "Conversion rate",
-                body: "The percentage of answered reservation calls that result in a confirmed booking. Use your property's measured figure if you track it; the default of 20% is an illustrative planning assumption.",
+                title: "Inquiry-to-booking conversion rate",
+                body: "The share of answered reservation inquiries that become confirmed bookings. Use your measured figure if you track it; 20% is an illustrative assumption.",
+              },
+              {
+                step: "04",
+                title: "Assumed opportunity recovery rate",
+                body: "The share of the opportunity you assume answering could recover. It is adjustable from 0% to 100%; 50% is an illustrative starting point.",
               },
             ].map((item) => (
               <div key={item.step} className="flex gap-4 rounded-lg border border-line bg-paper p-5">
@@ -131,7 +137,7 @@ export default function CalculatorPage() {
             ))}
           </div>
           <p className="mt-6 text-xs leading-relaxed text-ink-muted">
-            The recovery estimate uses a 70% capture rate as a starting assumption. Adjust both inputs to match your property&apos;s own data for a more accurate picture. Actual results depend on call type, time of day, and how inquiries are handled. This calculator is for estimation purposes only.{" "}
+            Monthly opportunity = eligible inquiries × gross booking value × conversion rate. Annualized = monthly × 12, assuming consistent monthly performance. Recoverable = monthly opportunity × recovery rate. All defaults are illustrative assumptions, not industry benchmarks.{" "}
             <Link href="/contact" className="text-gold-dark underline underline-offset-4 hover:text-gold">
               Talk to us for a property-specific assessment.
             </Link>
@@ -143,10 +149,10 @@ export default function CalculatorPage() {
         <div className="mx-auto max-w-2xl">
           <h2 className="text-lg font-medium text-ink">Why missed calls cost more than the call itself</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-            A guest who calls your property is already past the consideration stage. They have found you, chosen your property over an OTA search result, and picked up the phone. That is a high-intent action. When that call goes unanswered, the revenue cost is not just one missed booking. It is also the marketing spend, OTA commission savings, or organic visibility that got them to call in the first place.
+            A guest who calls about a booking is showing real interest. If nobody answers, you may lose the reservation, along with the effort that brought the guest to the phone.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-            For properties running lean front desk operations, overnight gaps, or peak-period overflow, the cumulative effect across a month adds up quickly. The calculator above makes that number visible so it can be weighed against the cost of coverage.
+            Review your own call logs to see how often calls go unanswered overnight, at peak periods or during overflow. The calculator above turns your figures into an estimate you can weigh against the cost of coverage.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
             Guest Squad is a hospitality call center for hotels and vacation rentals: we answer those calls in your property&apos;s name during the hours you choose.
@@ -219,7 +225,7 @@ export default function CalculatorPage() {
 
       <CtaSection
         title="Know your number. Now close the gap."
-        description="See which service fits your coverage gap, then book a coverage review for a quote scoped to your volume."
+        description="See which service fits your coverage gap, then request a quote scoped to your volume."
       />
     </>
   );

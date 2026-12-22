@@ -21,7 +21,7 @@ function FillLine({ label, wide }: { label: string; wide?: boolean }) {
 
 function CheckBox({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-3 py-1.5">
+    <div className="flex items-start gap-3 py-1.5 print:py-1">
       <span className="mt-0.5 shrink-0 h-4 w-4 rounded border-2 border-ink-muted" />
       <span className="text-sm text-ink-soft">{children}</span>
     </div>
@@ -30,8 +30,8 @@ function CheckBox({ children }: { children: React.ReactNode }) {
 
 function DocSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mt-8">
-      <h2 className="border-b-2 border-gold pb-2 text-sm font-semibold text-ink">{title}</h2>
+    <div className="mt-8 print:mt-3 print:break-inside-avoid">
+      <h2 className="break-after-avoid border-b-2 border-gold pb-2 text-sm font-semibold text-ink">{title}</h2>
       <div className="mt-3">{children}</div>
     </div>
   );
@@ -46,6 +46,7 @@ export default function GuestMessagingSopPage() {
       asset="guest-messaging-sop"
       downloadHref="/downloads/guest-messaging-sop.pdf"
     >
+      <div className="print:[zoom:0.9]">
       <p className="text-sm leading-relaxed text-ink-soft">
         Complete each section of this template to create a working guest messaging SOP for your property. A finished SOP gives any team member or external support partner enough context to handle guest communications consistently, on brand, and within your defined escalation rules.
       </p>
@@ -58,6 +59,9 @@ export default function GuestMessagingSopPage() {
           <FillLine label="Primary reservations contact" />
           <FillLine label="After-hours escalation contact" />
           <FillLine label="After-hours contact number" />
+          <FillLine label="Backup escalation contact" />
+          <FillLine label="Backup contact number" />
+          <FillLine label="Local emergency number and procedure" wide />
           <FillLine label="PMS in use" />
           <FillLine label="Channel manager / OTA tools" />
           <FillLine label="SOP owner (who maintains this document)" />
@@ -88,6 +92,7 @@ export default function GuestMessagingSopPage() {
       </DocSection>
 
       <DocSection title="Section 3 — Response Time Targets">
+        <p className="mb-3 text-xs text-ink-muted">Response-time targets should be adapted to the property&rsquo;s coverage arrangements, communication channels and urgency of guest requests. Unless a contract says otherwise, treat them as illustrative operational targets.</p>
         <div className="overflow-hidden rounded-lg border border-line">
           <table className="w-full text-sm">
             <thead>
@@ -139,6 +144,7 @@ export default function GuestMessagingSopPage() {
         </div>
         <div className="mt-4 rounded-lg border border-line bg-surface p-4">
           <p className="text-xs font-medium text-ink-muted mb-2">EXAMPLE MESSAGES (paste 2–3 real examples from your property)</p>
+          <p className="mb-3 text-xs text-ink-muted">Anonymize every example: remove guest names, contact details, booking references and any other personal information.</p>
           <div className="flex flex-col gap-3">
             <div><p className="text-xs text-ink-muted">Example 1 — reservation inquiry response:</p><div className="mt-1 min-h-[40px] rounded border border-line bg-paper px-3 py-2" /></div>
             <div><p className="text-xs text-ink-muted">Example 2 — late checkout response:</p><div className="mt-1 min-h-[40px] rounded border border-line bg-paper px-3 py-2" /></div>
@@ -173,15 +179,17 @@ export default function GuestMessagingSopPage() {
                 "Maintenance issue — non-urgent",
                 "Maintenance emergency",
                 "Medical / safety emergency",
+                "Security threat",
+                "Property damage — non-urgent",
                 "Special occasion / upgrade request",
                 "Lost property",
                 "Review / feedback question",
               ].map((sc, i, arr) => (
                 <tr key={sc} className={i < arr.length - 1 ? "border-b border-line" : ""}>
-                  <td className="px-3 py-2.5 text-ink-soft">{sc}</td>
-                  <td className="px-3 py-2.5"><span className="block w-16 border-b border-line" /></td>
-                  <td className="px-3 py-2.5"><span className="block w-20 border-b border-line" /></td>
-                  <td className="px-3 py-2.5"><span className="block w-32 border-b border-line" /></td>
+                  <td className="px-3 py-2.5 text-ink-soft print:py-1">{sc}</td>
+                  <td className="px-3 py-2.5 print:py-1"><span className="block w-16 border-b border-line" /></td>
+                  <td className="px-3 py-2.5 print:py-1"><span className="block w-20 border-b border-line" /></td>
+                  <td className="px-3 py-2.5 print:py-1"><span className="block w-32 border-b border-line" /></td>
                 </tr>
               ))}
             </tbody>
@@ -190,6 +198,7 @@ export default function GuestMessagingSopPage() {
       </DocSection>
 
       <DocSection title="Section 6 — Escalation Matrix">
+        <p className="mb-3 text-xs text-ink-muted">Urgent safety concerns follow emergency procedures immediately rather than waiting in a routine messaging queue. When local intervention is required, notify the designated, authorized local responder and follow the approved backup escalation process, without waiting for routine management approval. Remote support coordinates; physical intervention stays with authorized on-site personnel or emergency services. Times shown are illustrative. Maintenance response targets never apply to an immediate threat to safety: handle that as an emergency.</p>
         <div className="overflow-hidden rounded-lg border border-line">
           <table className="w-full text-sm">
             <thead>
@@ -202,19 +211,19 @@ export default function GuestMessagingSopPage() {
             </thead>
             <tbody>
               {[
-                { s: "Medical / safety emergency", method: "Call 911, then notify management", resp: "Immediate" },
-                { s: "Maintenance emergency", method: "Call / SMS", resp: "< 30 min" },
-                { s: "Serious guest complaint", method: "", resp: "" },
-                { s: "Rate dispute / refund request", method: "", resp: "" },
-                { s: "Media / press inquiry", method: "", resp: "" },
-                { s: "PMS / system access issue", method: "", resp: "" },
-                { s: "Other: ________________", method: "", resp: "" },
+                { s: "Medical / safety emergency", to: "Emergency services (911 in the US), then the designated local responder and management", method: "Call", resp: "Immediate" },
+                { s: "Maintenance emergency", to: "", method: "Call / SMS", resp: "e.g. < 30 min" },
+                { s: "Serious guest complaint", to: "", method: "", resp: "" },
+                { s: "Rate dispute / refund request", to: "", method: "", resp: "" },
+                { s: "Media / press inquiry", to: "", method: "", resp: "" },
+                { s: "PMS / system access issue", to: "", method: "", resp: "" },
+                { s: "Other: ________________", to: "", method: "", resp: "" },
               ].map((row, i, arr) => (
                 <tr key={row.s} className={i < arr.length - 1 ? "border-b border-line" : ""}>
-                  <td className="px-4 py-2.5 text-ink-soft">{row.s}</td>
-                  <td className="px-4 py-2.5"><span className="block w-28 border-b border-line">{row.method && <span className="text-xs text-ink-muted">{row.method}</span>}</span></td>
-                  <td className="px-4 py-2.5"><span className="block w-20 border-b border-line" /></td>
-                  <td className="px-4 py-2.5"><span className="block w-20 border-b border-line">{row.resp && <span className="text-xs text-ink-muted">{row.resp}</span>}</span></td>
+                  <td className="px-4 py-2.5 text-ink-soft print:py-1.5">{row.s}</td>
+                  <td className="px-4 py-2.5 print:py-1.5"><span className="block w-28 border-b border-line">{row.to && <span className="text-xs text-ink-muted">{row.to}</span>}</span></td>
+                  <td className="px-4 py-2.5 print:py-1.5"><span className="block w-20 border-b border-line">{row.method && <span className="text-xs text-ink-muted">{row.method}</span>}</span></td>
+                  <td className="px-4 py-2.5 print:py-1.5"><span className="block w-20 border-b border-line">{row.resp && <span className="text-xs text-ink-muted">{row.resp}</span>}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -223,7 +232,7 @@ export default function GuestMessagingSopPage() {
       </DocSection>
 
       <DocSection title="Section 7 — Logging and Reporting">
-        <p className="mb-3 text-xs text-ink-muted">Define what gets logged and how reporting works.</p>
+        <p className="mb-3 text-xs text-ink-muted">Define what gets logged and how reporting works. A sent reply does not resolve a request: where further action is needed, record the owner, current status, next action and expected follow-up time.</p>
         <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
           <FillLine label="Log location (shared sheet / PMS / email)" />
           <FillLine label="Who reviews the log" />
@@ -234,7 +243,7 @@ export default function GuestMessagingSopPage() {
         <div className="mt-4">
           <p className="text-xs text-ink-muted mb-2">Each log entry should include:</p>
           <div className="grid gap-x-8 sm:grid-cols-2">
-            {["Date and time", "Channel (call / SMS / OTA / email)", "Caller / guest name", "Contact number or platform ID", "Issue type", "Action taken", "Outcome", "Escalation triggered? (Y/N)", "Escalation contact notified", "Resolution status"].map((f) => (
+            {["Date and time", "Channel (call / SMS / OTA / email)", "Caller / guest name", "Contact number or platform ID", "Issue type", "Action taken", "Outcome", "Escalation triggered? (Y/N)", "Escalation contact notified", "Request status (open / pending / resolved)", "Assigned owner", "Next action", "Next update time", "Completion confirmation"].map((f) => (
               <CheckBox key={f}>{f}</CheckBox>
             ))}
           </div>
@@ -254,9 +263,10 @@ export default function GuestMessagingSopPage() {
         </div>
       </DocSection>
 
-      <div className="mt-10 rounded-lg border border-line bg-surface p-6 text-center">
+      <div className="mt-10 rounded-lg border border-line bg-surface p-6 text-center print:mt-3 print:break-inside-avoid print:p-3">
         <p className="text-sm font-medium text-ink">Need a team to work inside this SOP for your property?</p>
         <p className="mt-1 text-xs text-ink-soft">Guest Squad agents are briefed on your SOP before handling any guest interaction. guestsquad.com/contact</p>
+      </div>
       </div>
     </PrintLayout>
   );

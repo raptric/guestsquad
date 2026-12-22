@@ -166,7 +166,7 @@ export default function ResourcesPage() {
                 Missed Booking Revenue Calculator
               </h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
-                Enter your missed call volume, average booking value and conversion rate. The calculator shows the monthly and annual revenue at stake, and how many bookings a month that represents.
+                Enter eligible missed inquiries, booking value, conversion rate and an assumed recovery rate to estimate the monthly and annualized booking revenue opportunity.
               </p>
               <p className="mt-4 text-xs font-semibold text-gold-dark group-hover:text-gold">
                 Open calculator →

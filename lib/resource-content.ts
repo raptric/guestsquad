@@ -55,7 +55,7 @@ export const RESOURCES: ResourceSummary[] = [
     title: "Booking.com and Expedia Message Support: An OTA Inbox Checklist",
     shortTitle: "OTA Inbox Checklist",
     description:
-      "Why OTA response time affects bookings and rankings, and a practical checklist for keeping Booking.com and Expedia inboxes under control.",
+      "A practical checklist for managing Booking.com and Expedia guest messages and keeping both inboxes under control.",
     type: "guide",
   },
   {
@@ -164,11 +164,13 @@ export const aiVoiceComparison: ResourceArticleData = {
   metaDescription:
     "Compare human hotel answering services with AI voice agents for guest calls, reservations, OTA inboxes and after-hours support.",
   datePublished: "2026-06-26T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  dateModified: "2026-12-22T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Hotels comparing phone coverage may consider both human answering services and AI voice agents. Both can handle incoming guest calls and provide after-hours coverage, but their capabilities, integrations and operating requirements differ.",
+    "AI can answer your hotel phone. Guest Squad helps manage your guest operations.",
+    "Hotel guest operations extend beyond individual conversations. They can involve checking reservations, coordinating guest messages, applying property policies, assigning requests to local teams and following up when an issue remains unresolved.",
     "AI voice agents can answer guest inquiries and, with suitable system integrations, support reservations and call transfers. Human answering services provide trained agents who follow hotel procedures, communicate directly with guests and coordinate requests requiring additional assistance.",
     "This guide compares both approaches and explains what hotels should evaluate before choosing a provider.",
   ],
@@ -243,6 +245,8 @@ export const aiVoiceComparison: ResourceArticleData = {
     "Human answering services and AI voice agents can both support hotel phone operations. Their effectiveness depends on the provider's capabilities, system integrations and responsibilities included in the service.",
     "AI voice agents can handle guest inquiries, reservation requests and other supported workflows when properly configured. Human teams provide direct guest communication and can coordinate requests requiring additional assistance or decisions within approved procedures.",
     "Neither approach eliminates the need for accurate information, clear escalation rules and reliable handovers. Before choosing, evaluate how each provider handles your hotel's actual guest scenarios, what systems it can access and what the complete service includes.",
+    "When you compare providers, separate six things: answering a question, performing an authorized system action, coordinating an operational request, managing an exception, tracking an unresolved issue and confirming completion. A provider, whether AI or human, may cover some and not others, so ask who is responsible for each.",
+    "The right solution depends on whether your property needs routine questions answered or broader guest operations managed. Hotels requiring reservation support, multi-channel communications, operational coordination and ongoing follow-up should evaluate the responsibilities each provider can undertake, not simply how calls are answered.",
     "Before selecting a provider, consider these six questions:",
   ],
   verdictChecklist: [
@@ -254,7 +258,7 @@ export const aiVoiceComparison: ResourceArticleData = {
     "Does the solution cover OTA message inboxes, or phone calls only?",
   ],
   verdictClosure:
-    "Ask providers to demonstrate these capabilities using realistic hotel scenarios and evidence from relevant deployments. A defined trial period can help verify performance before committing to ongoing coverage. For properties choosing consistent human coverage across calls, OTA inboxes, and after-hours windows, the [hotel answering service](/services/hotel-answering-service) page covers what Guest Squad includes and how to start.",
+    "Ask providers to demonstrate these capabilities using realistic hotel scenarios and evidence from relevant deployments. A defined trial period can help verify performance before committing to ongoing coverage. For properties choosing consistent human coverage across calls, OTA inboxes, and after-hours windows, the [hotel answering service](/services/hotel-answering-service) page covers what Guest Squad includes and how to start.\n\nAlready using an AI system? Guest Squad can also act as an authorized [human escalation team](/services/ai-human-escalation) for the requests it hands off.",
   faqs: [
     {
       q: "What are AI voice agents for hotels?",
@@ -514,37 +518,50 @@ export const answeringServiceCostGuide: GuideArticleData = {
     "The pricing models answering services use, what moves the price, and the fees to ask about before you sign.",
   metaTitle: "Answering Service Cost for Hotels: Pricing Models Compared",
   metaDescription:
-    "Answering service cost for hotels: published plans run $49 to $1,725 a month, or $1.28 to $2.99 a minute. Pricing models and hidden fees compared.",
+    "What a hotel answering service costs: published per-minute, per-call and subscription prices, how billing models differ and what to ask before you sign.",
   datePublished: "2026-08-06T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  dateModified: "2026-12-22T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
-    "Published prices for live answering services in the US run from $49 a month (pay as you go, with every minute billed) to $1,725 a month for a 500-minute plan. Per-minute rates run from $1.28 to $2.99, and per-call plans charge $8.50 to $11.50 for each call over the allowance. These figures come from five providers' own pricing pages, read on 13 November 2026, in US dollars.",
+    "Published answering service prices in the US vary by billing model. In our examples, pay-as-you-go plans start at $49 a month plus $1.37 to $2.99 a minute, a 500-minute plan is listed at $759 a month, and per-call receptionist plans run from $300 a month for 30 calls to $2,100 for 300. These are published prices from individual providers, not industry-wide benchmarks, checked on 22 December 2026, in US dollars.",
     "What a hotel actually pays depends on the pricing model, the hours you need covered, your call and message volume, and what agents are allowed to do. A service that takes messages overnight is priced very differently from one that quotes your rates, makes bookings and answers your OTA inboxes. This guide explains each model, what pushes the price up or down, and the costs that tend to appear after you sign, so you can compare quotes on the same workload.",
   ],
   sections: [
     {
       heading: "Answering service pricing models compared",
-      paragraphs: ["Most providers use one of five models, sometimes blended."],
+      paragraphs: [
+        "Most providers use one of five models, sometimes blended. Per-minute plans charge for usage, per-call plans charge for calls above an allowance, and subscriptions bundle a set amount for a monthly fee.",
+        "Before comparing two quotes, check that each one states:",
+      ],
+      checklist: [
+        "Coverage hours.",
+        "Expected call and message volume.",
+        "Included communication channels.",
+        "Reservation and property management system (PMS) responsibilities.",
+        "Setup and onboarding charges.",
+        "Overage charges.",
+        "Booking commissions, where applicable.",
+        "Responsibilities your on-site staff keep.",
+      ],
       table: {
-        headers: ["Pricing model", "How you're billed", "Published range (US)", "Best fit for a hotel"],
+        headers: ["Pricing model", "How you're billed", "Published examples (USD)", "Best fit for a hotel"],
         rows: [
-          ["Pay as you go", "A small monthly fee plus every minute of talk time", "$49/month + $1.37–$2.99/min", "Very low or unpredictable call volume"],
-          ["Monthly plan with included minutes", "A fixed fee for a block of minutes, then an overage rate", "$99 for 50 min up to $1,725 for 500 min", "Steady, predictable call volume"],
-          ["Per call", "A fixed fee for a number of calls, then a rate per extra call", "$300 for 30 calls up to $2,100 for 300 calls; $8.50–$11.50 per extra call", "Calls that often run long, such as reservation inquiries"],
-          ["AI answering", "A monthly fee for a number of AI-handled calls", "Free (25 calls) to $500/month (300 calls)", "Routine inquiries where the provider's supported workflows, integrations and escalation arrangements meet the property's requirements"],
+          ["Pay as you go", "A monthly fee plus every minute of talk time", "PATLive: $49/month + $2.99/min. MAP Communications: $49/month + $1.37/min", "Very low or unpredictable call volume"],
+          ["Monthly plan with included minutes", "A subscription for a block of minutes, then an overage rate", "PATLive: $99/month for 50 minutes ($2.29 extra); $759 for 500 minutes ($1.79 extra). Abby: $164/month for 50 Abby minutes", "Steady, predictable call volume"],
+          ["Per call (human receptionists)", "A subscription for a number of calls, then a rate per extra call", "Smith.ai: $300/month for 30 calls ($11.50 extra); $810 for 90 ($10.50); $2,100 for 300 ($8.50)", "Calls that often run long, such as reservation inquiries"],
+          ["AI answering", "A subscription for a number of AI-handled calls, then a rate per extra call", "Smith.ai: $50/month for 25 calls ($3 extra); $150 for 75 ($2.50); $500 for 300 ($2.17)", "Routine inquiries where the provider's supported workflows, integrations and escalation arrangements meet the property's requirements"],
           ["Per property (scoped plan)", "A monthly fee per property, with an agreed workload", "Quoted by the provider", "Hotels that want reservations and guest requests handled, not just messages taken"],
         ],
       },
-      note: "Sources: published pricing pages of [PATLive](https://www.patlive.com/pricing/), [MAP Communications](https://www.mapcommunications.com/pricing/), [Ruby](https://www.ruby.com/pricing/), [Abby Connect](https://abbyconnect.com/pricing/) and [Smith.ai](https://smith.ai/pricing), read 13 November 2026. Prices change — check each provider's page before you compare. Taxes and telecom fees are usually extra. These are general business answering services; before comparing on price, check which actions their agents can complete in a hotel's booking system.",
+      note: "Sources: published pricing pages of [PATLive](https://www.patlive.com/pricing/), [MAP Communications](https://www.mapcommunications.com/pricing/), [Abby](https://www.abby.com/pricing/), [Smith.ai human receptionists](https://smith.ai/pricing/receptionists) and [Smith.ai AI receptionist](https://smith.ai/pricing/ai-receptionist), checked 22 December 2026. AI-handled calls on Abby draw down minutes differently from human-handled calls. Prices change, so check each provider's page before you compare. Taxes and telecom fees may be extra. These are general business answering services; confirm which actions their agents can complete in a hotel's booking system. For hotel-focused providers and worked examples, see [hotel answering services compared](/resources/best-hotel-answering-services).",
     },
     {
       heading: "What drives hotel answering service cost",
       paragraphs: [""],
       checklist: [
-        "Call volume and call length. Per-minute and per-call plans scale directly with both. Reservation calls usually run longer than message-taking.",
-        "Hours covered. After-hours or overflow coverage costs less than 24/7 coverage.",
+        "Call volume and call length. Per-minute billing depends on total billable minutes, while per-call billing depends mainly on the number of billable calls. Reservation calls usually run longer than message-taking.",
+        "Hours covered. Whether after-hours or overflow coverage costs less than 24/7 depends on the billing model: usage-based plans follow your minutes or calls, not the clock.",
         "What agents may do. Taking a message costs less than quoting rates, checking availability or changing a booking in your system.",
         "Channels. Phone only, or phone plus OTA inboxes, SMS, WhatsApp and email.",
         "Number of properties. Hotel groups are usually priced per property.",
@@ -574,8 +591,8 @@ export const answeringServiceCostGuide: GuideArticleData = {
     {
       heading: "How Guest Squad quotes",
       paragraphs: [
-        "Guest Squad runs guest support operations for hotels, hotel groups and vacation rentals: a hospitality call center that answers calls, reservation inquiries and guest messages in your property's name.",
-        "We quote per property rather than per minute. The quote depends on your coverage hours, the channels you want covered, the number of properties or listings, and your typical volume. Any setup fee depends on scope and is set out in your written proposal. Plans are month-to-month.",
+        "Guest Squad provides managed hospitality guest operations for hotels, hotel groups and vacation rentals, answering calls, reservation inquiries and guest messages in your property's name.",
+        "We quote per property rather than per minute. Guest Squad's Hotel Answering Service includes live phone answering, guest messaging and OTA inbox support within the agreed coverage hours, approved communication channels and workload allowance. Pricing is determined by the property's operational requirements, coverage model and anticipated workload. Any setup fee depends on scope and is set out in your written proposal. Plans are month-to-month.",
         "To see what's included, read about our [hotel answering service](/services/hotel-answering-service). For hotel groups, see our [hotel reservation call center](/services/central-reservations). Compare like for like: ask every provider to quote the same monthly call volume, hours and tasks. Our guide on [how to choose a hotel answering service](/resources/how-to-choose-hotel-answering-service) lists the questions to put to each one.",
       ],
     },
@@ -583,7 +600,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
   faqs: [
     {
       q: "Is a hotel answering service worth the cost?",
-      a: "It depends on how many calls you miss now and what a booking is worth to you. If reservation calls regularly ring out after hours or at busy times, the lost bookings can outweigh the cost of covering them. The [missed booking calculator](/resources/missed-booking-calculator) gives you that number for your property.",
+      a: "It depends on how many calls you miss now and what a booking is worth to you. If reservation calls regularly ring out after hours or at busy times, the lost bookings can outweigh the cost of covering them. The [missed booking calculator](/resources/missed-booking-calculator) estimates the potential revenue opportunity from your own assumptions; it does not measure bookings you have actually lost.",
     },
     {
       q: "Is per-minute or per-call pricing cheaper?",
@@ -591,7 +608,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
     },
     {
       q: "How much does an AI answering service cost?",
-      a: "Published AI plans run from free for 25 calls a month to about $500 a month for 300 calls (Smith.ai, read 13 November 2026). AI suits simple, repeatable questions; see [AI hotel answering service vs human agents](/resources/hotel-answering-service-vs-ai-voice) for where it fits.",
+      a: "As one published example, Smith.ai lists its AI receptionist at $50 a month for 25 calls ($3 per extra call), $150 for 75 and $500 for 300 (checked 22 December 2026). Other providers price differently. AI suits simple, repeatable questions; see [AI hotel answering service vs human agents](/resources/hotel-answering-service-vs-ai-voice) for where it fits.",
     },
     {
       q: "Can a general answering service take hotel reservations?",
@@ -603,7 +620,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
     },
     {
       q: "What is included: just calls, or messaging too?",
-      a: "It varies by provider. Many general services price phone calls only and sell messaging separately. With Guest Squad you choose the scope: calls only, or calls plus OTA inboxes, SMS, WhatsApp and email. The quote covers the channels you need.",
+      a: "It varies by provider, so ask whether messaging is included or sold separately. Guest Squad's Hotel Answering Service includes live phone answering, guest messaging and OTA inbox support within the agreed coverage hours, approved communication channels and workload allowance.",
     },
     {
       q: "Can we start small and expand later?",
@@ -634,8 +651,8 @@ export const afterHoursChecklistGuide: GuideArticleData = {
   metaDescription:
     "A practical checklist for after-hours hotel front desk and night audit phone coverage, including escalation rules and morning handoff.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  dateModified: "2026-12-22T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "\"After-hours coverage\" means different things to different hotels. For some it simply means the phone gets answered after 11pm. For others it includes night audit calls, emergency escalation and a handover report for the morning team. This checklist sets out what a complete setup covers, so you can audit yours before you change anything.",
@@ -644,48 +661,58 @@ export const afterHoursChecklistGuide: GuideArticleData = {
     {
       heading: "What counts as \"after hours\" for most hotels",
       paragraphs: [
-        "Most independent hotels define after hours as the time between the last front desk shift and the morning team arriving, typically somewhere between 11pm and 7am. Add weekends and holidays when staffing is thin. Night audit duties often fall in the same window.",
+        "After-hours coverage refers to periods when the property's normal reception or guest support team is unavailable or operating with limited capacity. The required coverage window varies by property.",
+        "For example, one hotel may need cover from 11pm to 7am, while another also needs weekends, holidays or busy evening periods.",
       ],
     },
     {
       heading: "The after-hours checklist",
-      paragraphs: ["A setup that holds up overnight should cover:"],
+      paragraphs: [
+        "Overnight guest support covers activities such as late arrivals, guest communications, reservation inquiries and operational escalation. Financial night audit is a separate hotel process involving transaction reconciliation, financial records and daily close procedures. These responsibilities should be explicitly agreed when defining outsourced coverage.",
+        "Remote guest support can coordinate an incident and notify the appropriate local responder, but physical intervention remains the responsibility of authorized on-site personnel or emergency services. Immediate threats to safety should not wait for routine management approval.",
+        "A setup that holds up overnight should cover:",
+      ],
       checklist: [
         "Live call answering for reservation and general guest questions, not a phone tree or voicemail.",
-        "Night audit phone questions: billing, late charges and audit queries.",
-        "Emergency escalation rules, agreed in advance: what counts as an emergency, who is on call, and how to reach them.",
+        "Billing and late-charge questions from guests, with clear limits on what can be answered and what waits for your accounts or night audit staff.",
+        "Emergency escalation rules, agreed in advance: what counts as an emergency.",
+        "A primary and a backup local responder, with approved contact methods.",
+        "Escalation timing: how long to wait before trying the backup.",
+        "The property address and verified local emergency procedures.",
+        "Who keeps the guest updated while the issue is open.",
+        "Follow-up when local intervention is required, including confirmation of what happened.",
         "Late-night requests: late checkout, early arrival, and coordinating help when a guest can't get in.",
         "Guest messages that arrive overnight, not just calls.",
         "A morning handover so the day team knows what happened before their shift starts.",
         "Weekend and holiday cover, not only weeknights.",
       ],
+      note: "Adapt emergency guidance to your jurisdiction. In the US, see [911.gov's questions about calling 911](https://www.911.gov/calling-911/frequently-asked-questions/).",
     },
     {
       heading: "The real risk of unanswered overnight calls",
       paragraphs: [
-        "Someone who calls at 11pm to book and gets voicemail rarely calls back. They book elsewhere, and the lost revenue never shows up in your reports. The same goes for a guest with an urgent problem: if nobody answers, the complaint often appears the next morning as a review instead of a call. The [missed booking calculator](/resources/missed-booking-calculator) estimates what unanswered calls may be costing you.",
+        "A caller who reaches voicemail at 11pm may book elsewhere or may not call back, and that lost opportunity is hard to see in your reports. A guest with an urgent problem who cannot reach anyone may raise it later, including in a review. Check your own call logs to see how often this happens. The [missed booking calculator](/resources/missed-booking-calculator) estimates the potential revenue opportunity from your own assumptions.",
       ],
     },
     {
       heading: "Build vs. outsource",
       paragraphs: [
-        "Hiring a dedicated overnight person is the traditional fix. But it's expensive for the overnight call volume most independent hotels get, and turnover on night shifts is high. A hospitality call center such as Guest Squad is scoped closer to your actual overnight volume, with a team briefed on your property that works from your procedures each night. See how our [after-hours hotel front desk support](/services/after-hours-support) works.",
-        "Use this checklist to audit your overnight setup before you put any coverage in place.",
+        "Hiring a dedicated overnight person is the traditional fix. Whether it makes sense depends on your local wages, overnight call volume and the on-site duties that need a person present. A managed service such as Guest Squad can be scoped to your overnight guest communications, with a team briefed on your property that works from your procedures. It does not replace on-site staff for physical tasks. See how our [after-hours hotel front desk support](/services/after-hours-support) works.",
       ],
     },
   ],
   faqs: [
     {
       q: "What is after-hours hotel front desk support?",
-      a: "After-hours hotel front desk support means a trained person covers guest calls and messages through the night and at weekends. They handle late check-ins and overnight questions and escalate genuine emergencies, without you hiring a full overnight shift.",
+      a: "After-hours hotel front desk support means a trained person covers guest calls and messages during the agreed hours when your own team is unavailable or stretched. They handle late arrivals and overnight questions and escalate urgent issues. Remote coverage can reduce how many staff you need overnight for guest communication, but it does not replace on-site personnel where the property needs them.",
     },
     {
       q: "Does after-hours coverage include night audit duties?",
-      a: "It can include night audit phone questions such as billing and late charges. The audit and reconciliation work itself is a separate service: [hotel night audit support](/services/back-office-operations).",
+      a: "Not automatically. Overnight guest support covers late arrivals, guest communications, reservation inquiries and escalation. Financial night audit, meaning transaction reconciliation, financial records and daily close, is a separate process: see [hotel night audit support](/services/back-office-operations). Agree explicitly what is included.",
     },
     {
       q: "What happens with a genuine emergency overnight?",
-      a: "Escalation rules are agreed before coverage starts. Genuine emergencies go to your on-call contact straight away instead of waiting for the morning handover.",
+      a: "Escalation rules are agreed before coverage starts. Immediate threats to safety go to emergency services without waiting for management approval, and your designated local responder is notified, with a backup if they cannot be reached. Remote support coordinates; on-site personnel or emergency services handle anything physical.",
     },
     {
       q: "Can we start with weekends only?",
@@ -701,11 +728,11 @@ export const afterHoursChecklistGuide: GuideArticleData = {
     },
     {
       q: "What should hotel night audit phone coverage include?",
-      a: "At minimum: live answering for billing and late-charge questions, clear escalation rules for emergencies, and a morning handover so your day team knows what happened.",
+      a: "Agree which billing and late-charge questions can be answered by phone and which wait for your staff, set clear escalation rules for emergencies, and require a morning handover. Phone coverage is not the financial night audit itself.",
     },
     {
       q: "How much does after-hours hotel support cost?",
-      a: "Coverage is quoted per property, based on your overnight hours and call volume. Any setup fee depends on scope and is confirmed in your written proposal. Book a coverage review for a quote.",
+      a: "Coverage is quoted per property, based on your overnight hours and call volume. Any setup fee depends on scope and is confirmed in your written proposal. Request a coverage quote for your property.",
     },
     {
       q: "Does this work for vacation rentals?",
@@ -852,48 +879,59 @@ export const otaInboxChecklistGuide: GuideArticleData = {
   slug: "booking-com-message-support",
   title: "Booking.com and Expedia Message Support: An OTA Inbox Checklist",
   description:
-    "Why OTA reply speed matters, and a practical checklist for keeping Booking.com and Expedia inboxes under control.",
+    "How to manage Booking.com and Expedia guest messages, with a practical checklist for keeping both inboxes under control.",
   metaTitle: "Booking.com & Expedia Message Checklist for Hotels",
   metaDescription:
-    "A practical checklist for managing Booking.com and Expedia guest messages, including response-time targets and common message types.",
+    "A practical checklist for managing Booking.com and Expedia guest messages, including example response targets and request types.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  dateModified: "2026-12-22T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
-    "OTA inboxes are easy to neglect. They don't ring in front of you, so messages can sit for hours. But a slow reply to a pre-booking question often means the guest books somewhere else, and Booking.com and Expedia both track how properties respond to guests. This checklist sets out an internal standard you can run with your own team or hand to a support partner.",
+    "OTA inboxes are easy to neglect. They don't ring in front of you, so messages can sit for hours while a guest waits for an answer about a booking, an arrival or a problem with the stay. This checklist sets out an internal standard you can run with your own team or hand to a support partner.",
   ],
   sections: [
     {
       heading: "Why OTA response time matters",
       paragraphs: [
-        "A pre-booking question left unanswered for hours is often a booking that goes to a competing property. After booking, slow replies to change requests or guest questions tend to show up in reviews. Booking.com shows partners how quickly they reply to guests, and the platforms treat responsiveness as part of property performance. Reply speed is one of the few things on these platforms that you control directly.",
+        "Prompt responses help properties address booking questions, resolve guest concerns and maintain communication continuity. Properties should establish response-time targets based on guest urgency, communication channels and available coverage.",
         "If you'd rather have these inboxes monitored and answered day to day, our [OTA inbox management](/services/ota-inbox-management) service does that inside each platform, so your team doesn't have to log in to every extranet.",
       ],
+      note: "Platform references: [How Booking.com works](https://www.booking.com/content/how_we_work.en-gb.html) and [Expedia Group's travel marketplace visibility guide](https://partner.expediagroup.com/en-gb/resources/blog/travel-marketplace-visibility-guide). These describe what influences property visibility. Neither sets a universal response-time threshold for guest messages.",
     },
     {
       heading: "Booking.com message centre basics",
       paragraphs: [
-        "Booking.com handles pre-booking questions, post-booking guest messages and automated requests (late checkout or special requests, for example) through its messaging tools. Properties are expected to reply inside the platform rather than moving guests to email or phone.",
+        "Booking.com guest messages can include pre-booking questions, messages about existing reservations and requests such as late check-out. Keep the conversation in the channel the guest used unless the platform's current partner terms allow otherwise, and check those terms before changing how you contact guests.",
       ],
     },
     {
       heading: "Expedia inbox specifics",
       paragraphs: [
-        "Expedia's Partner Central inbox carries a similar mix of pre-arrival questions and reservation messages, with its own response expectations and quick-reply templates. Running Booking.com and Expedia in parallel, on top of phone calls and direct messages, is where most hotels start to fall behind.",
+        "Expedia messages arrive through Partner Central and need their own access, templates and checks. Don't assume Booking.com procedures apply: confirm Expedia's current rules for changes, cancellations and guest contact. Running both inboxes on top of phone calls and direct messages is where coverage gaps tend to appear.",
       ],
     },
     {
       heading: "The OTA inbox checklist",
       paragraphs: ["A workable internal standard usually includes:"],
       checklist: [
-        "A response-time target for pre-booking inquiries, for example under 30 minutes.",
+        "A response-time target for pre-booking inquiries. Under 30 minutes is an illustrative internal target, not a verified platform requirement, ranking factor or conversion threshold.",
         "A named owner for checking each OTA inbox at set times, not \"whoever has time\".",
         "Reply templates for the most common questions, written to your property's actual policies.",
         "An escalation route for complaints and refund requests, instead of answering them inline.",
         "Coverage for evenings and weekends, when messages still arrive but the desk is busy or closed.",
-        "A regular review of the response metrics each platform reports back to you.",
+        "A regular review of any response metrics each platform reports back to you.",
       ],
+      table: {
+        headers: ["Request type", "Operational requirement"],
+        rows: [
+          ["Pre-booking inquiry", "Provide accurate property and reservation information"],
+          ["Existing reservation", "Follow the applicable booking terms and approved permissions"],
+          ["Booking modification", "Verify channel rules and property authorization"],
+          ["Cancellation or refund", "Follow platform procedures and approval requirements"],
+          ["Urgent in-stay issue", "Coordinate with the designated property contact"],
+        ],
+      },
     },
   ],
   faqs: [
@@ -903,19 +941,19 @@ export const otaInboxChecklistGuide: GuideArticleData = {
     },
     {
       q: "How fast should hotels respond to Booking.com messages?",
-      a: "A practical internal target is under 30 minutes for pre-booking inquiries. That's the window where an unanswered question most often ends with the guest booking a competitor.",
+      a: "Set a target based on guest urgency, the channel and the coverage you have. Under 30 minutes for pre-booking inquiries is an illustrative internal target, not a verified platform requirement, ranking factor or conversion threshold.",
     },
     {
       q: "Does slow OTA response time affect hotel performance?",
-      a: "It can. Slow replies cost individual bookings and show up in reviews, and both Booking.com and Expedia track how properties respond to guests. Check each platform's partner help pages for how they use those metrics.",
+      a: "Slow or missed replies can leave booking questions and guest concerns unresolved. We know of no platform guidance showing that answering messages within a set time directly improves search rankings. Check each platform's partner help pages for how it measures and uses messaging activity.",
     },
     {
       q: "Do you reply inside Booking.com and Expedia, or by email?",
-      a: "Inside the platforms' own messaging tools, where guests expect a reply and where response metrics are tracked.",
+      a: "We reply through the platforms' own messaging tools where you give us access. Anything outside them follows your instructions and the platform's current terms.",
     },
     {
       q: "Can you handle changes and cancellations, not just questions?",
-      a: "Yes. Date changes, special requests and cancellation messages can be included in the agreed scope.",
+      a: "They can be included in the agreed scope. Changes, cancellations and refunds follow each platform's procedures and your approval rules, and anything outside our authority goes to your team.",
     },
     {
       q: "What about Airbnb and Vrbo messages?",
@@ -927,11 +965,11 @@ export const otaInboxChecklistGuide: GuideArticleData = {
     },
     {
       q: "Can this help us win more direct bookings?",
-      a: "Where your OTA agreements allow, agents can mention your direct booking options for future stays. They follow each platform's rules.",
+      a: "That isn't the purpose of inbox support. Platforms may restrict promoting direct booking in guest messages, so check the current partner terms first. Agents only mention it where those terms and your instructions allow.",
     },
     {
       q: "How much does OTA inbox management cost?",
-      a: "Coverage is quoted per property, based on your OTA platforms and message volume. Any setup fee depends on scope and is confirmed in your written proposal. Book a coverage review for a quote.",
+      a: "Coverage is quoted per property, based on your OTA platforms and message volume. Any setup fee depends on scope and is confirmed in your written proposal. Request a coverage quote for your property.",
     },
   ],
   relatedServiceSlugs: ["ota-inbox-management", "guest-messaging"],
@@ -965,10 +1003,10 @@ export const messagingSopGuide: GuideArticleData = {
   metaDescription:
     "A hotel guest messaging SOP template: channels, response-time targets, escalation rules, tone and logging, with a sample outline your team can fill in.",
   eyebrow: "Template",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
+  dateModified: "2026-12-22T00:00:00+00:00",
   intro: [
     "A hotel guest messaging SOP is a short written standard for how your property handles guest messages: which channels are covered, who replies, how fast, in what tone, and what gets escalated. Most hotels run messaging on instinct. That works until a busy week, a new hire or an outside team needs to step in and there's nothing to brief them on. A short, specific SOP fixes that without becoming a manual nobody reads.",
   ],
@@ -981,23 +1019,40 @@ export const messagingSopGuide: GuideArticleData = {
     },
     {
       heading: "Core sections every SOP should have",
-      paragraphs: [],
+      paragraphs: [
+        "Response-time targets should be adapted to the property's coverage arrangements, communication channels and urgency of guest requests.",
+        "A guest message should not be considered operationally resolved simply because a reply has been sent. Where further action is required, record the request owner, current status, next action and expected follow-up time. The table below shows the fields to log.",
+      ],
       checklist: [
         "Channels in use: SMS, WhatsApp, email, OTA inboxes and in-app messaging, and who monitors each one.",
-        "Response-time targets per channel: for example, SMS within 15 minutes and pre-booking OTA messages within 30 minutes.",
+        "Response-time targets per channel: as illustrative operational targets rather than verified SLAs, SMS within 15 minutes and pre-booking OTA messages within 30 minutes.",
         "Escalation rules: what gets handled directly, what goes to a manager, and to whom.",
-        "Tone and brand voice: with two or three real example messages.",
+        "Tone and brand voice: with two or three real example messages, anonymized to remove guest names, contact details, booking references and other personal information.",
         "Common scenarios: short guidance for the questions that come up every week, such as late check-in, complaints, refund requests and special-occasion requests.",
         "Logging and handover: where conversations are recorded and how the next shift picks them up.",
       ],
+      table: {
+        headers: ["Field", "Purpose"],
+        rows: [
+          ["Guest request", "Record the reported issue"],
+          ["Request status", "Open, pending or resolved"],
+          ["Assigned owner", "Identify responsibility for the next action"],
+          ["Next action", "Define what must happen"],
+          ["Next update time", "Establish communication expectations"],
+          ["Completion confirmation", "Record the outcome where applicable"],
+        ],
+      },
     },
     {
       heading: "A sample SOP outline",
-      paragraphs: ["A simple structure to start from:"],
+      paragraphs: [
+        "Urgent safety concerns should follow the property's emergency procedures immediately rather than waiting in a routine messaging queue. When local intervention is required, notify the designated responder and follow the approved backup escalation process.",
+        "A simple structure to start from:",
+      ],
       checklist: [
         "1. Channels and owners: each channel, who monitors it, and when.",
         "2. Response-time targets: by channel and time of day, including evenings and weekends.",
-        "3. Tone and voice: how you greet, sign off and apologise, with example messages.",
+        "3. Tone and voice: how you greet, sign off and apologise, with anonymized example messages that contain no guest personal information.",
         "4. Common scenarios: the reply or action for each.",
         "5. Escalation path: what, when and to whom, with an on-call contact for urgent issues.",
         "6. Logging and reporting: where each conversation is recorded and what the morning or next-shift handover includes.",
@@ -1009,7 +1064,8 @@ export const messagingSopGuide: GuideArticleData = {
           ["Early check-in or late checkout request", "Within your set policy", "Front office manager for exceptions"],
           ["Noise or minor complaint", "Acknowledge, log, follow your protocol", "Duty manager if unresolved"],
           ["Refund or compensation request", "Acknowledge only", "Front office or general manager"],
-          ["Safety, security or damage", "Acknowledge only", "On-call contact, straight away"],
+          ["Immediate safety or security threat", "Start the emergency procedure; do not wait for management approval", "Emergency services, then the designated local responder"],
+          ["Non-urgent property damage", "Acknowledge and log", "Maintenance or duty manager, with an owner and next update time"],
         ],
       },
       note: "Fill it in with your own policies and contacts. The download includes a blank version.",
@@ -1018,7 +1074,6 @@ export const messagingSopGuide: GuideArticleData = {
       heading: "Keeping the SOP up to date",
       paragraphs: [
         "An SOP that's never revisited drifts out of date within a season: new rate structures, new channels, or recurring questions that deserve their own guidance. Treat it as a living document and review it at least quarterly.",
-        "Ready to put a standard in place? Download the template and fill in your channels, targets and escalation rules.",
       ],
     },
   ],
@@ -1033,7 +1088,7 @@ export const messagingSopGuide: GuideArticleData = {
     },
     {
       q: "What should a hotel messaging response-time target be?",
-      a: "A practical internal standard: SMS and WhatsApp within 15 minutes, pre-booking OTA messages within 30 minutes, and email within two hours. Pre-booking matters most, because an unanswered question at that stage often ends with the guest booking elsewhere. Set targets your team can actually hold.",
+      a: "There is no universal standard. As illustrative operational targets: SMS and WhatsApp within 15 minutes, pre-booking OTA messages within 30 minutes and email within two hours. Adapt them to your coverage arrangements, channels and the urgency of requests, and set targets your team can actually hold.",
     },
     {
       q: "Does the SOP need to cover OTA messages too?",
@@ -1045,7 +1100,7 @@ export const messagingSopGuide: GuideArticleData = {
     },
     {
       q: "How do we handle guest messages overnight without staff?",
-      a: "There are two options. An outside team can cover overnight messaging for you, or an auto-reply can set expectations and promise a reply by a specific time. The first protects pre-booking inquiries; the second is better than silence but can lose bookings to faster competitors.",
+      a: "There are two options. An outside team can cover overnight messaging for you, or an auto-reply can set expectations and promise a reply by a specific time. An auto-reply should also tell guests how to reach help for urgent safety concerns.",
     },
     {
       q: "Do you build the SOP for us, or do we need one already?",
@@ -1053,17 +1108,11 @@ export const messagingSopGuide: GuideArticleData = {
     },
     {
       q: "How much does hotel guest messaging support cost?",
-      a: "Coverage is quoted per property, based on your channels and message volume. Any setup fee depends on scope and is confirmed in your written proposal. Book a coverage review for a quote.",
+      a: "Coverage is quoted per property, based on your channels and message volume. Any setup fee depends on scope and is confirmed in your written proposal. Request a coverage quote for your property.",
     },
   ],
   relatedServiceSlugs: ["guest-messaging", "ota-inbox-management"],
   relatedResourceSlugs: ["booking-com-message-support"],
-  inlineAsset: {
-    heading: "Ready to put a standard in place? Download the SOP template and fill in your channels, targets, and escalation rules.",
-    asset: "guest-messaging-sop",
-    pdfHref: "/downloads/guest-messaging-sop.pdf",
-    ctaLabel: "Download the SOP Template",
-  },
   assetCta: {
     heading: "Download the Hotel Guest Messaging SOP Template to put this into practice.",
     asset: "guest-messaging-sop",

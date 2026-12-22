@@ -21,8 +21,9 @@ const META_TITLE = "How to Choose a Hotel Answering Service | Guest Squad";
 const DESCRIPTION =
   "Choosing a hotel answering service? Ask these eight questions about PMS access, reservations, guest support, escalation, coverage and pricing before outsourcing.";
 const DATE_PUBLISHED = "2026-12-18T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-18T00:00:00+00:00";
+const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
 const DATE_LABEL = "18 December 2026";
+const UPDATED_LABEL = "22 December 2026";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 const IMAGE_SRC = "/images/hotel-answering-service-buying-guide.webp";
 const IMAGE_ALT = "Eight considerations for choosing a hotel answering service: live agents, reservations, guest messaging, existing systems, flexible coverage, property knowledge, pricing and reporting.";
@@ -95,6 +96,10 @@ const QUESTIONS: Question[] = [
         kind: "p",
         text: "You should not have to replace your property management system (PMS) or phone system. Ask how the service works with what you already use, whether that is forwarding calls from your current number or working in your reservation system. Access and permissions are agreed with you before coverage starts.",
       },
+      {
+        kind: "p",
+        text: "Access to a property management system does not automatically authorize an agent to make every available change. Ask which reservation actions the team can perform independently, which require property approval and how individual permissions are managed. Changes involving refunds, fee waivers, room assignments or policy exceptions should follow clearly documented authorization rules.",
+      },
     ],
   },
   {
@@ -126,6 +131,10 @@ const QUESTIONS: Question[] = [
         kind: "p",
         text: "Callers ask about parking, pets, deposits and late arrivals. Agents should be familiar with your rooms, policies, preferred greeting and escalation contacts, so guest communication remains consistent with your hotel brand. This is especially important during [after-hours coverage](/services/after-hours-support).",
       },
+      {
+        kind: "p",
+        text: "Before coverage begins, test the answering team using realistic property scenarios, including a late arrival, an incomplete registration, a reservation amendment and an unavailable on-call contact. Agree on the expected actions, escalation responsibilities and readiness criteria before activating the service.",
+      },
     ],
   },
   {
@@ -145,6 +154,10 @@ const QUESTIONS: Question[] = [
       {
         kind: "p",
         text: "Ask for regular summaries of calls handled, requests escalated and open items. They show what guests are asking and help you adjust coverage over time.",
+      },
+      {
+        kind: "p",
+        text: "Reporting should identify unresolved guest requests, the person responsible for the next action, the expected follow-up time and whether the issue was subsequently resolved. This helps properties distinguish calls answered from guest requests successfully managed.",
       },
     ],
   },
@@ -300,7 +313,7 @@ export default function HowToChooseHotelAnsweringServicePage() {
               , Co-founder · Published <time dateTime={DATE_PUBLISHED.slice(0, 10)}>{DATE_LABEL}</time>
               {SHOW_UPDATED && (
                 <>
-                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time>
+                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{UPDATED_LABEL}</time>
                 </>
               )}{" "}
               · {READING_MINUTES} min read

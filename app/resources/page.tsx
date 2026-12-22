@@ -64,8 +64,8 @@ const GROUPS: Group[] = [
       { href: "/resources/how-to-choose-hotel-answering-service", type: "Buying Guide", topic: "Provider selection", title: "How to Choose a Hotel Answering Service: 8 Questions to Ask", body: "Questions on PMS access, reservations, escalation, coverage and pricing to put to any provider.", action: "Read the buying guide" },
       { href: "/resources/best-hotel-answering-services", type: "Comparison", topic: "Providers", title: "6 Hotel Answering Services Compared", body: "What six providers publish about reservations, channels, coverage and pricing, with sources.", action: "Compare providers" },
       { href: "/resources/hotel-answering-service-cost", type: "Guide", topic: "Pricing", title: "How Much Does an Answering Service Cost for a Hotel?", body: "Pricing models, published rates and the fees to ask about before you sign.", action: "Check the costs" },
-      { href: "/resources/hotel-answering-service-vs-call-center", type: "Comparison", topic: "Service models", title: "Hotel Answering Service vs. Generic Call Center", body: "How property-specific call handling differs from a shared, multi-industry operation.", action: "See the differences" },
-      { href: "/resources/hotel-answering-service-vs-ai-voice", type: "Comparison", topic: "AI and human support", title: "Hotel Answering Service vs. AI Voice Agent", body: "Which calls automation can take and where a person is still needed.", action: "Compare human and AI" },
+      { href: "/resources/hotel-answering-service-vs-call-center", type: "Comparison", topic: "Service models", title: "Hotel Answering Service vs. Generic Call Center", body: "Compare hotel answering services and call centers by hospitality training, property knowledge, system access and operational responsibilities.", action: "See the differences" },
+      { href: "/resources/hotel-answering-service-vs-ai-voice", type: "Comparison", topic: "AI and human support", title: "Hotel Answering Service vs. AI Voice Agent", body: "Compare human hotel answering services and AI voice agents by reservation handling, guest communication, system integrations, escalation and total operating cost.", action: "Compare human and AI" },
       { href: "/resources/what-does-a-hotel-answering-service-handle", type: "Guide", topic: "Call handling", title: "What Does a Hotel Answering Service Handle?", body: "Follow 10 guest calls to see what a remote agent can resolve and when local staff step in.", action: "See the call examples" },
     ],
   },
@@ -104,7 +104,7 @@ const GROUPS: Group[] = [
     service: [
     ],
     cards: [
-      { href: "/resources/missed-booking-calculator", type: "Calculator", topic: "Revenue", title: "Missed Booking Revenue Calculator", body: "Estimate the booking revenue opportunity behind missed reservation inquiries from your own figures.", action: "Open the calculator" },
+      { href: "/resources/missed-booking-calculator", type: "Calculator", topic: "Revenue", title: "Missed Booking Revenue Calculator", body: "Estimate potential booking revenue using missed reservation inquiries, average booking value, estimated conversion rate and assumed recovery rate.", action: "Open the calculator" },
       { href: "", type: "Assessment", topic: "Coverage", title: "Guest Coverage Gap Assessment", body: "A downloadable worksheet for finding uncovered hours, channels and escalation blind spots.", action: "", download: { asset: "coverage-gap-assessment", pdf: "/downloads/coverage-gap-assessment.pdf", label: "Download the assessment" } },
     ],
   },

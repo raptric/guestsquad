@@ -95,7 +95,7 @@ const WORKFLOWS = [
     label: "Hotel maintenance escalation",
     trigger: "Guest reports broken AC, plumbing, lighting or a door issue.",
     does: "Logs the issue in full, contacts the designated maintenance contact and tells the guest the expected response.",
-    boundary: "There is a safety or urgent concern. It is escalated at once per your emergency procedures.",
+    boundary: "There is a safety or urgent concern. Immediate safety emergencies follow your emergency procedures without waiting for routine management approval. Other urgent concerns are escalated at once.",
   },
   {
     label: "Reception shift handovers",
@@ -275,7 +275,7 @@ export default function HotelAnsweringServicePage() {
       <Section surface>
         <SectionHeading
           eyebrow="Why Hotels Choose Us"
-          title="Never miss another hotel reservation call."
+          title="Help capture more hotel reservation calls."
         />
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
           Missed reservation calls, busy reception desks and overnight staffing gaps can cost hotels valuable bookings. Our hotel answering service helps capture booking opportunities, reduce front desk workload and keep guests connected to your property.
@@ -291,7 +291,7 @@ export default function HotelAnsweringServicePage() {
               heading: "After-hours calls, answered live",
               body: "Booking inquiries do not stop when reception closes. Capture late-night reservation opportunities and assist guests arriving outside normal front desk hours.",
               href: "/resources/missed-booking-calculator",
-              linkLabel: "Estimate revenue lost from missed hotel calls",
+              linkLabel: "Estimate potential booking revenue from missed hotel calls",
             },
             {
               icon: (
@@ -320,7 +320,7 @@ export default function HotelAnsweringServicePage() {
                   <path d="M8 19V13h4v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               ),
-              heading: "Full coverage for staffless hotels",
+              heading: "Remote guest operations for staffless hotels",
               body: "Support contactless and owner-operated properties without maintaining a permanently staffed reception desk. Urgent matters are coordinated with your designated local contacts.",
             },
           ].map((card) => (
@@ -513,7 +513,7 @@ export default function HotelAnsweringServicePage() {
               tag: null,
               label: "Hotel Front Desk Overflow Support",
               hours: "During busy periods",
-              body: "Your desk answers first. When lines are busy or your team is with a guest, incoming calls route to us automatically during your agreed coverage hours.",
+              body: "Your desk answers first. When lines are busy or your team is with a guest, incoming calls route to us automatically during your agreed coverage hours, based on your telephone system and agreed routing configuration.",
               href: null,
               linkLabel: null,
             },
@@ -604,7 +604,7 @@ export default function HotelAnsweringServicePage() {
             },
             {
               label: "Month-to-Month Terms",
-              body: "Flexible monthly agreements with 30 days' notice and no long-term contract.",
+              body: "Initial pilot terms are agreed separately, with no automatic continuation. Ongoing coverage is month-to-month with 30 days' notice and no long-term contract.",
             },
           ].map((item) => (
             <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm" >

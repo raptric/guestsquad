@@ -494,7 +494,7 @@ const SECTIONS: Section[] = [
       { kind: "h3", id: "pause-decision", text: "When to pause the decision" },
       {
         kind: "p",
-        text: "Pause if an agent skips identity verification, changes a reservation without permission or leaves an urgent call with no responsible person. Ask for a corrected demonstration before considering the total score. A high score for clear pricing can’t resolve a failed lockout procedure.",
+        text: "Pause if an agent skips identity verification, changes a reservation without permission or leaves an urgent call with no responsible person. Routine identity checks for a lockout must never delay emergency assistance. Ask for a corrected demonstration before considering the total score. A high score for clear pricing can’t resolve a failed lockout procedure.",
       },
     ],
   },

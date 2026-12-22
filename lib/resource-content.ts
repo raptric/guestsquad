@@ -345,7 +345,7 @@ export const callCenterComparison: ResourceArticleData = {
     body: "If your hotel needs live guest call answering, reservation inquiry handling, after-hours coverage or front desk overflow, explore how Guest Squad works within your property's existing systems and procedures. Guest messaging and OTA inbox support are included in our Hotel Answering Service.",
     primaryLabel: "See Hotel Answering Service",
     primaryHref: "/services/hotel-answering-service",
-    secondaryLabel: "Request Coverage Review",
+    secondaryLabel: "Get a Coverage Quote",
     secondaryHref: "/contact",
   },
   columnA: "Hotel Answering Service",
@@ -384,7 +384,7 @@ export const callCenterComparison: ResourceArticleData = {
       c: "Call activity, outcomes, outstanding requests and escalations are documented and shared according to the agreed reporting arrangements.",
     },
     {
-      feature: "Escalation accuracy",
+      feature: "Escalation procedures",
       a: "May follow property-specific escalation rules and designated contacts when configured.",
       b: "Can follow customized escalation procedures when included in the service agreement.",
       c: "Urgent requests follow your property's approved escalation contacts and fallback procedures. Issues requiring physical assistance remain with your on-site team.",
@@ -438,7 +438,7 @@ export const callCenterComparison: ResourceArticleData = {
     },
     {
       q: "Do you require a long-term contract like some call centers do?",
-      a: "Guest Squad agrees the coverage scope, duration and fee before service begins. There is no automatic continuation. If you decide to continue, ongoing coverage is arranged under a separate agreement with the applicable payment and cancellation terms.",
+      a: "Guest Squad agrees the initial pilot scope, duration and fee before service begins. There is no automatic continuation. If you decide to continue, ongoing coverage is month-to-month with 30 days' notice.",
     },
     {
       q: "We already use a call center for overflow. Can you work alongside it?",

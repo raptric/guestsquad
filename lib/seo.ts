@@ -29,7 +29,7 @@ export function buildMetadata({
 }): Metadata {
   const url = path === "" || path === "/" ? `${SITE.url}/` : `${SITE.url}${path}`;
   const ogImage = {
-    url: ogImageOverride ?? `${SITE.url}/brand-assets/og-image.jpg`,
+    url: ogImageOverride ?? `${SITE.url}/brand-assets/guestsquad-og-default.jpg`,
     width: 1200,
     height: 630,
     alt: ogImageAlt ?? "Guest Squad — 24/7 human hotel guest support for calls, messages, OTA inboxes, and after-hours coverage.",
@@ -178,7 +178,7 @@ export function aboutPageSchema() {
     mainEntity: { "@id": `${SITE.url}/#organization` },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${SITE.url}/brand-assets/og-image.jpg`,
+      url: `${SITE.url}/brand-assets/guestsquad-og-default.jpg`,
       width: 1200,
       height: 630,
     },
@@ -415,7 +415,7 @@ export function articleSchema({
       : [
           {
             "@type": "ImageObject",
-            url: `${SITE.url}/brand-assets/og-image.jpg`,
+            url: `${SITE.url}/brand-assets/guestsquad-og-default.jpg`,
             width: 1200,
             height: 630,
           },

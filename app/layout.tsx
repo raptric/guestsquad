@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE.url}/brand-assets/og-image.jpg`,
+        url: `${SITE.url}/brand-assets/guestsquad-og-default.jpg`,
         width: 1200,
         height: 630,
         alt: "Guest Squad — 24/7 human hotel guest support for calls, messages, OTA inboxes, and after-hours coverage.",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "24/7 Hotel Guest Support & Reservation Services",
     description: "Never miss a guest. Never lose a booking.",
-    images: [`${SITE.url}/brand-assets/og-image.jpg`],
+    images: [`${SITE.url}/brand-assets/guestsquad-og-default.jpg`],
   },
   icons: {
     icon: [

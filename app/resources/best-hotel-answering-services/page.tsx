@@ -21,9 +21,9 @@ const DESCRIPTION =
   "Compare six hotel answering services by pricing, reservations, PMS access and overnight support. Use our practical scorecard to evaluate providers.";
 const CATEGORY = "Comparison Guide";
 const DATE_PUBLISHED = "2026-12-21T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
+const DATE_MODIFIED = "2026-12-23T00:00:00+00:00";
 const DATE_LABEL = "21 December 2026";
-const UPDATED_LABEL = "22 December 2026";
+const UPDATED_LABEL = "23 December 2026";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 
 const AUTHOR = {

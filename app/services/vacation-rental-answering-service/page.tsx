@@ -139,7 +139,7 @@ export default function VacationRentalAnsweringServicePage() {
             description:
               "Vacation rental answering service: trained agents cover guest calls, Airbnb and Vrbo messages, late check-ins and lockouts, scoped to your listings.",
             inLanguage: "en",
-            dateModified: "2026-12-14",
+            dateModified: "2026-12-23",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },

@@ -161,7 +161,7 @@ export default function HotelAnsweringServicePage() {
             "name": "24/7 Hotel Answering Service for Independent Hotels | Guest Squad",
             "description": d.description,
             "inLanguage": "en",
-            "dateModified": "2026-12-18",
+            "dateModified": "2026-12-23",
             "isPartOf": { "@id": `${SITE.url}/#website` },
             "about": { "@id": `${SITE.url}${PATH}#service` },
             "breadcrumb": { "@id": `${SITE.url}${PATH}#breadcrumb` },

@@ -23,10 +23,10 @@ const PMS = [
 const VR_PMS = [
   { src: "/images/platforms/guesty.ico",           name: "Guesty" },
   { src: "/images/platforms/hostaway.ico",         name: "Hostaway" },
-  { src: "/images/platforms/lodgify.png",          name: "Lodgify" },
-  { src: "/images/platforms/hospitable.png",       name: "Hospitable" },
+  { src: "/images/platforms/lodgify.ico",          name: "Lodgify" },
+  { src: "/images/platforms/hospitable.ico",       name: "Hospitable" },
   { src: "/images/platforms/ownerrez.ico",         name: "OwnerRez" },
-  { src: "/images/platforms/hostfully.png",        name: "Hostfully" },
+  { src: "/images/platforms/hostfully.ico",        name: "Hostfully" },
   { src: "/images/platforms/igms.ico",             name: "iGMS" },
 ];
 

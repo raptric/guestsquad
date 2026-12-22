@@ -7,6 +7,7 @@ const SERVICE_LABELS: Record<string, string> = {
   "marine-cruise": "Marine & Cruise",
   "ground-transportation": "Ground Transportation",
   "travel-agencies": "Travel Agencies & DMC",
+  "general": "General Travel Inquiry",
 };
 
 export async function POST(req: Request) {

@@ -81,13 +81,18 @@ export function PlatformLogos({
   heading = "Works inside the systems your team already uses",
   description = "OTA inboxes, PMS tools, and guest communication channels — without forcing your team into a new operating stack.",
   pmsFirst = false,
+  groups,
+  note,
 }: {
   channelsLabel?: string;
   heading?: string;
   description?: string;
   pmsFirst?: boolean;
+  /** Replaces the default platform groups for pages with their own list. */
+  groups?: { label: string; items: { src: string; name: string }[] }[];
+  note?: string;
 } = {}) {
-  const logoGroups = pmsFirst
+  const logoGroups = groups ?? (pmsFirst
     ? [
         { label: "Hotel Property Management Systems (PMS)", items: PMS },
         { label: "Vacation Rental Management Systems", items: VR_PMS },
@@ -97,7 +102,7 @@ export function PlatformLogos({
         { label: "Online Travel Agency (OTA) Platforms", items: OTA },
         { label: "Hotel Property Management Systems (PMS)", items: PMS },
         { label: "Vacation Rental Management Systems", items: VR_PMS },
-      ];
+      ]);
 
   return (
     <div className="border-b border-line bg-paper">
@@ -115,6 +120,7 @@ export function PlatformLogos({
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               {description}
             </p>
+            {note && <p className="mt-3 text-xs text-ink-muted">{note}</p>}
           </div>
 
           {/* Right — grouped logos */}

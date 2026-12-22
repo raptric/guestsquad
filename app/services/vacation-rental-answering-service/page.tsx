@@ -1,3 +1,4 @@
+import { PlatformLogos } from "@/components/site/platform-logos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -237,78 +238,42 @@ export default function VacationRentalAnsweringServicePage() {
       </div>
 
       {/* 3. SUPPORTED PLATFORMS */}
-      <div className="border-b border-line bg-paper">
-        <div className="container py-9">
-          <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12 md:items-start">
-            <div className="md:pt-0.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Channels and platforms we cover</p>
-              <h2 className="text-base font-semibold leading-snug text-ink">Supported Vacation Rental Systems and Channels</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Our guest support teams work within compatible vacation rental management systems, booking platforms and communication channels without requiring you to replace your existing technology.
-              </p>
-              <p className="mt-3 text-xs text-ink-muted">System compatibility, access permissions and supported workflows are confirmed during onboarding.</p>
-            </div>
-            <div className="flex flex-col gap-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Property management systems</p>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { name: "Guesty", ico: "/images/platforms/guesty.ico" },
-                    { name: "Hostaway", ico: "/images/platforms/hostaway.ico" },
-                    { name: "OwnerRez", ico: "/images/platforms/ownerrez.ico" },
-                    { name: "iGMS", ico: "/images/platforms/igms.ico" },
-                    { name: "Hospitable", ico: null },
-                    { name: "Lodgify", ico: null },
-                    { name: "Hostfully", ico: null },
-                  ].map((p) => (
-                    <span key={p.name} className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
-                      {p.ico && <img src={p.ico} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />}
-                      {p.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="border-t border-line/40" />
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">OTA platforms</p>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { name: "Airbnb", ico: "/images/platforms/airbnb.png" },
-                    { name: "Vrbo", ico: "/images/platforms/vrbo.ico" },
-                    { name: "Booking.com", ico: "/images/platforms/booking-com.svg" },
-                    { name: "Expedia", ico: "/images/platforms/expedia.ico" },
-                  ].map((p) => (
-                    <span key={p.name} className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
-                      {p.ico && <img src={p.ico} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />}
-                      {p.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="border-t border-line/40" />
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Operational coordination</p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">Turno</span>
-                  <span className="flex items-center gap-1.5 rounded border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft opacity-80">
-                    <img src="/images/platforms/breezeway.png" alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain" />
-                    Breezeway
-                  </span>
-                </div>
-              </div>
-              <div className="border-t border-line/40" />
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mb-2.5">Guest communication channels</p>
-                <div className="flex flex-wrap gap-x-5 gap-y-2">
-                  {["Phone", "SMS", "Email", "WhatsApp", "Live chat"].map((ch) => (
-                    <span key={ch} className="text-sm text-ink-soft opacity-60">{ch}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PlatformLogos
+        heading="Supported Vacation Rental Systems and Channels"
+        description="Our guest support teams work within compatible vacation rental management systems, booking platforms and communication channels without requiring you to replace your existing technology."
+        note="System compatibility, access permissions and supported workflows are confirmed during onboarding."
+        channelsLabel="Guest communication channels"
+        groups={[
+          {
+            label: "Property management systems",
+            items: [
+              { src: "/images/platforms/guesty.ico", name: "Guesty" },
+              { src: "/images/platforms/hostaway.ico", name: "Hostaway" },
+              { src: "/images/platforms/ownerrez.ico", name: "OwnerRez" },
+              { src: "/images/platforms/igms.ico", name: "iGMS" },
+              { src: "/images/platforms/hospitable.png", name: "Hospitable" },
+              { src: "/images/platforms/lodgify.png", name: "Lodgify" },
+              { src: "/images/platforms/hostfully.png", name: "Hostfully" },
+            ],
+          },
+          {
+            label: "OTA platforms",
+            items: [
+              { src: "/images/platforms/airbnb.png", name: "Airbnb" },
+              { src: "/images/platforms/vrbo.ico", name: "Vrbo" },
+              { src: "/images/platforms/booking-com.svg", name: "Booking.com" },
+              { src: "/images/platforms/expedia.ico", name: "Expedia" },
+            ],
+          },
+          {
+            label: "Operational coordination",
+            items: [
+              { src: "/images/platforms/turno.png", name: "Turno" },
+              { src: "/images/platforms/breezeway.png", name: "Breezeway" },
+            ],
+          },
+        ]}
+      />
 
       {/* 4. CAPABILITIES */}
       <Section id="capabilities">

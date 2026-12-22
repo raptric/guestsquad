@@ -57,7 +57,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
         eyebrow={data.eyebrow ?? "Guide"}
         title={data.title}
         description={data.description}
-        primaryCta="Book a Coverage Review"
+        primaryCta="Get a Coverage Quote"
       />
 
       <Section>
@@ -103,16 +103,20 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
                   <thead>
                     <tr>
                       {section.table.headers.map((h) => (
-                        <th key={h} className="border-b border-line pb-2 pr-5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted first:pl-0 last:pr-0">{h}</th>
+                        <th key={h} scope="col" className="border-b border-line pb-2 pr-5 text-left text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted first:pl-0 last:pr-0">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {section.table.rows.map((row, ri) => (
                       <tr key={ri} className="border-b border-line/40 last:border-0">
-                        {row.map((cell, ci) => (
-                          <td key={ci} className="py-3 pr-5 leading-relaxed text-ink-soft first:pl-0 first:font-medium first:text-ink last:pr-0">{cell}</td>
-                        ))}
+                        {row.map((cell, ci) =>
+                          ci === 0 ? (
+                            <th key={ci} scope="row" className="py-3 pr-5 text-left align-top font-medium leading-relaxed text-ink">{cell}</th>
+                          ) : (
+                            <td key={ci} className="py-3 pr-5 align-top leading-relaxed text-ink-soft last:pr-0">{cell}</td>
+                          ),
+                        )}
                       </tr>
                     ))}
                   </tbody>

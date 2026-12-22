@@ -1,4 +1,4 @@
-﻿import type { ComparisonRow } from "@/components/site/comparison-table";
+import type { ComparisonRow } from "@/components/site/comparison-table";
 
 export type ResourceSummary = {
   slug: string;
@@ -222,7 +222,7 @@ export const aiVoiceComparison: ResourceArticleData = {
       c: "Ask providers for their actual implementation timelines. The go-live date depends on the property's requirements, system access and testing scope.",
     },
     {
-      feature: "Cost at lower call volumes",
+      feature: "Total operating cost",
       a: "Pricing may depend on coverage hours, call volume, channels, staffing and responsibilities. Providers may use monthly retainers, usage charges or other arrangements.",
       b: "Pricing may be subscription-based, usage-based or a combination. Integration, onboarding, support and additional-channel charges vary by provider.",
       c: "Compare total monthly costs at your expected call volume, including setup, integrations, support, transfers and any additional guest communication channels.",
@@ -278,7 +278,7 @@ export const aiVoiceComparison: ResourceArticleData = {
     },
     {
       q: "What is the best AI voice for hotels?",
-      a: "Several platforms — including Canary Technologies, Retell AI, and others — offer hospitality-specific AI voice products. The more useful question is whether any of them handles your specific call mix reliably. Ask each vendor for a live demo using real hotel scenarios (a rate dispute, a complaint call, a group modification request), and ask what percentage of calls at their hotel deployments resolve without a human transfer.",
+      a: "Hospitality-focused platforms such as Canary Technologies and general-purpose voice AI platforms such as Retell AI offer different approaches to automated guest calls. The more useful question is whether any of them handles your specific call mix reliably. Ask each vendor for a live demo using real hotel scenarios (a rate dispute, a complaint call, a group modification request), and ask what percentage of calls at their hotel deployments resolve without a human transfer.",
     },
     {
       q: "What happens when AI voice cannot resolve a call?",
@@ -562,9 +562,9 @@ export const answeringServiceCostGuide: GuideArticleData = {
       checklist: [
         "Call volume and call length. Per-minute billing depends on total billable minutes, while per-call billing depends mainly on the number of billable calls. Reservation calls usually run longer than message-taking.",
         "Hours covered. Whether after-hours or overflow coverage costs less than 24/7 depends on the billing model: usage-based plans follow your minutes or calls, not the clock.",
-        "What agents may do. Taking a message costs less than quoting rates, checking availability or changing a booking in your system.",
+        "What agents may do. Pricing may vary depending on the complexity of reservation handling, system access and operational responsibilities.",
         "Channels. Phone only, or phone plus OTA inboxes, SMS, WhatsApp and email.",
-        "Number of properties. Hotel groups are usually priced per property.",
+        "Number of properties. Multi-property pricing may depend on the number of properties, combined workload and centralized coverage requirements.",
         "Contract length. Month-to-month plans keep you flexible; some providers discount longer commitments.",
       ],
     },
@@ -600,7 +600,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
   faqs: [
     {
       q: "Is a hotel answering service worth the cost?",
-      a: "It depends on how many calls you miss now and what a booking is worth to you. If reservation calls regularly ring out after hours or at busy times, the lost bookings can outweigh the cost of covering them. The [missed booking calculator](/resources/missed-booking-calculator) estimates the potential revenue opportunity from your own assumptions; it does not measure bookings you have actually lost.",
+      a: "It depends on how many calls you miss now and what a booking is worth to you. If reservation calls regularly ring out after hours or at busy times, the lost bookings can outweigh the cost of covering them. The [missed booking calculator](/resources/missed-booking-calculator) estimates the potential revenue opportunity from your own assumptions; it does not measure bookings you have actually lost. That figure is gross booking revenue, not profit, so allow for the costs of each stay before weighing it against the price of coverage.",
     },
     {
       q: "Is per-minute or per-call pricing cheaper?",
@@ -704,7 +704,7 @@ export const afterHoursChecklistGuide: GuideArticleData = {
   faqs: [
     {
       q: "What is after-hours hotel front desk support?",
-      a: "After-hours hotel front desk support means a trained person covers guest calls and messages during the agreed hours when your own team is unavailable or stretched. They handle late arrivals and overnight questions and escalate urgent issues. Remote coverage can reduce how many staff you need overnight for guest communication, but it does not replace on-site personnel where the property needs them.",
+      a: "After-hours hotel front desk support means a trained person covers guest calls and messages during the agreed hours when your own team is unavailable or stretched. They handle late arrivals and overnight questions and escalate urgent issues. Remote coverage can take on overnight guest communication, but it does not replace on-site personnel. Overnight staffing requirements depend on physical duties, property safety requirements and applicable regulations.",
     },
     {
       q: "Does after-hours coverage include night audit duties?",
@@ -741,12 +741,6 @@ export const afterHoursChecklistGuide: GuideArticleData = {
   ],
   relatedServiceSlugs: ["after-hours-support", "hotel-answering-service", "back-office-operations"],
   relatedResourceSlugs: ["hotel-front-desk-overflow-support", "hotel-answering-service-vs-ai-voice"],
-  inlineAsset: {
-    heading: "Use this checklist to audit your overnight setup before putting any coverage in place.",
-    asset: "after-hours-checklist",
-    pdfHref: "/downloads/after-hours-checklist.pdf",
-    ctaLabel: "Download After-Hours Checklist PDF",
-  },
   assetCta: {
     heading: "Download the After-Hours Guest Coverage Checklist to audit your overnight gaps.",
     asset: "after-hours-checklist",
@@ -769,97 +763,181 @@ export const overflowSupportGuide: GuideArticleData = {
     "How overflow call coverage works, the signs your hotel needs it, and how to set it up without disrupting the team you already have.",
   metaTitle: "Hotel Front Desk Overflow Support: When to Outsource",
   metaDescription:
-    "When to add overflow phone support at your hotel, how it works in practice, and how to set it up alongside your existing front desk team.",
+    "What hotel front desk overflow support covers, how call routing works, what stays on site, and what agents need before coverage begins.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-11-14T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 14 November 2026",
+  dateModified: "2026-12-22T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
-    "Hotel front desk overflow support is call coverage that takes over only when your team can't get to the phone. It doesn't replace your front desk. Your staff answer as normal, and the overflow team picks up calls that would otherwise ring out or go to voicemail. This guide covers when overflow makes sense, how it works day to day, and what to keep in-house.",
+    "Front desk overflow is not a replacement for your front desk. It is a controlled extension of your operating team for the periods when the people on duty cannot manage every incoming call and message. It works as a coverage model, with rules on what the outside team may do, not simply as call forwarding.",
   ],
   sections: [
     {
-      heading: "What overflow looks like",
+      heading: "What is hotel front desk overflow support?",
       paragraphs: [
-        "The overflow moments are predictable: check-in and check-out happening at once, group or event arrivals, one person covering the desk alone, or a burst of calls after an OTA promotion. Overflow coverage picks up the calls that would otherwise be missed in exactly those windows.",
+        "Hotel front desk overflow support is additional guest communication coverage activated when the property's normal reception team cannot handle incoming calls, reservation inquiries or guest messages within its operating requirements. Coverage can be scheduled for known busy periods or triggered by agreed call-routing and operating rules.",
+        "It helps to separate the pieces, because each needs its own rules: answering the telephone, handling reservation inquiries, replying to guest messages, taking authorized actions in your systems, coordinating work between departments, and the physical duties that stay at the desk.",
       ],
     },
     {
-      heading: "Signs your hotel needs it",
-      paragraphs: [""],
+      heading: "When overflow coverage is useful",
+      paragraphs: ["Common pressure points at a hotel include:"],
       checklist: [
-        "Calls regularly ring out during check-in and check-out.",
-        "Voicemails pile up faster than your team can return them.",
-        "Staff describe the phone as a distraction from guests at the desk.",
-        "You suspect calls go unanswered, but you can't prove how many.",
+        "Busy check-in and check-out periods.",
+        "Several reservation calls arriving at once.",
+        "Staff breaks, reduced staffing or an unexpected absence.",
+        "Seasonal demand, group arrivals, special events and weekend peaks.",
+        "Reception working through a guest complaint in person.",
       ],
+      note: "None of these automatically means lost bookings. Check your own call logs and guest messages for a few weeks and look for the hours and days where unanswered contacts repeat.",
     },
     {
-      heading: "How overflow coverage works",
-      paragraphs: [
-        "Calls ring at your front desk first. If nobody picks up within a set number of rings, or during hours you choose, the call routes to the overflow team. Your staff keep every call they can take; overflow only catches the rest.",
-        "With Guest Squad, overflow is part of our [hotel answering service](/services/hotel-answering-service). We're a hospitality call center, and agents answer in your hotel's name, using your rates, room types, policies and escalation contacts. They can handle reservation calls, not just take messages, within the scope you agree.",
-      ],
+      heading: "What can be outsourced?",
+      paragraphs: ["Exact responsibilities depend on system access, your property procedures and the agreed service scope."],
+      table: {
+        headers: ["Activity", "Remote overflow team", "On-site hotel team"],
+        rows: [
+          ["General property questions", "Answers using approved information", "Keeps property information accurate"],
+          ["Reservation inquiries", "Quotes rates and availability within authority", "Manages exceptions and inventory policies"],
+          ["Direct booking assistance", "Completes approved booking actions where enabled", "Defines rates, permissions and booking rules"],
+          ["Guest messages", "Replies and coordinates requests", "Performs any physical action needed"],
+          ["Late check-in coordination", "Gives approved instructions", "Provides physical help when required"],
+          ["Housekeeping request", "Logs, assigns and follows up", "Completes the housekeeping work"],
+          ["Maintenance request", "Triages and notifies designated staff", "Inspects and resolves the problem"],
+          ["Refund or compensation", "Acknowledges and escalates unless authorized", "Approves policy exceptions"],
+          ["Physical check-in", "Coordinates remotely where applicable", "Performs required on-site steps"],
+          ["Immediate safety emergency", "Follows the approved emergency procedure and notifies responders without waiting for routine management approval", "Provides authorized local intervention"],
+        ],
+      },
     },
     {
-      heading: "What to keep in-house",
-      paragraphs: ["Overflow works best when the line between your team and the overflow team is clear. Most hotels keep:"],
+      heading: "How overflow call routing works",
+      paragraphs: ["A typical call moves through these steps:"],
       checklist: [
-        "In-person guests and anything that needs someone on site.",
-        "VIP and group contacts your team already manages.",
-        "Decisions on refunds, compensation and exceptions to policy, which the overflow team escalates to you.",
+        "The guest calls the hotel's existing number.",
+        "The telephone system applies the agreed routing rule.",
+        "The call rings at the front desk first, or goes straight to the overflow team during scheduled periods.",
+        "An unanswered call can pass to the outside team after an agreed timeout, where the phone system supports it.",
+        "The overflow agent uses your greeting, information and procedures.",
+        "Authorized requests are completed and everything else is escalated.",
+        "The activity is logged and handed over to your team.",
       ],
     },
     {
-      heading: "Overflow vs. full outsourcing",
+      heading: "Routing arrangements to choose from",
+      paragraphs: ["Not every telephone system supports every option. Confirm what your carrier, PBX, VoIP or phone platform can do during onboarding, then test it before go-live."],
+      table: {
+        headers: ["Arrangement", "When the outside team receives the call"],
+        rows: [
+          ["No-answer forwarding", "The desk does not pick up within a set time"],
+          ["Busy forwarding", "The hotel line is already in use"],
+          ["Scheduled forwarding", "During set hours, such as the afternoon arrival window"],
+          ["Simultaneous ring", "Both teams ring together, where supported"],
+          ["Queue overflow", "Callers have waited past a queue limit, where supported"],
+          ["Manual activation", "Staff switch it on for an exceptional situation"],
+        ],
+      },
+    },
+    {
+      heading: "What agents need before coverage begins",
+      paragraphs: ["Access to a system and permission to perform an action are different things. Record both."],
+      checklist: [
+        "Property information, room types and amenities.",
+        "Reservation, cancellation and modification policies.",
+        "Access to current approved rates and availability.",
+        "Approved system permissions, listed action by action.",
+        "Property greeting and guest communication tone.",
+        "Escalation contacts and backup responders.",
+        "Phone-routing configuration and a test call.",
+        "Reporting requirements and who owns unresolved issues.",
+      ],
+    },
+    {
+      heading: "An illustrative example",
       paragraphs: [
-        "Overflow is the lighter option: your team handles most calls and outside coverage fills genuine gaps. Routing every call, every hour, to an external team suits hotels with no dedicated phone role at all. Many hotels start with overflow and expand if the call data shows it's worth it. If you are comparing providers, our guide on [how to choose a hotel answering service](/resources/how-to-choose-hotel-answering-service) sets out the questions to ask.",
-        "Find out which call volumes and hours are uncovered at your property right now.",
+        "Illustrative scenario, not a client result: a boutique hotel has many arrivals between 3 p.m. and 6 p.m. One receptionist is checking guests in while two callers ask about room availability and an in-house guest sends a message about parking.",
+        "The overflow team takes the routed reservation calls and answers the parking message from approved information. Reception stays with the arrivals. One caller asks for a rate exception the remote team cannot grant, so it is logged and assigned to the named property contact with a follow-up time. The request is only closed when someone confirms the guest has an answer.",
+      ],
+    },
+    {
+      heading: "When overflow is not enough",
+      paragraphs: ["Use the pattern of your gaps to decide what to evaluate. This is guidance, not a prescription."],
+      table: {
+        headers: ["Observed gap", "Coverage option to evaluate"],
+        rows: [
+          ["Calls missed during check-in peaks", "Overflow coverage"],
+          ["Unanswered overnight calls", "After-hours coverage"],
+          ["Gaps throughout the day", "Extended or 24/7 coverage"],
+          ["Reservation workload across several hotels", "Central reservations desk"],
+          ["Unanswered OTA messages", "OTA inbox management"],
+          ["High messaging workload", "Guest messaging"],
+        ],
+      },
+    },
+    {
+      heading: "The services that match each gap",
+      paragraphs: [
+        "See [after-hours support](/services/after-hours-support), [central reservations](/services/central-reservations), [OTA inbox management](/services/ota-inbox-management) and [guest messaging](/services/guest-messaging). For reservation handling, see [reservation support](/services/reservation-support). The [after-hours checklist](/resources/after-hours-hotel-support-checklist) covers overnight responsibilities in detail.",
+      ],
+    },
+    {
+      heading: "How to evaluate performance",
+      paragraphs: ["Activity measures show what was handled. Outcome measures show whether the guest's request was finished. Track both, and set targets from your own baseline."],
+      table: {
+        headers: ["Activity measures", "Outcome measures"],
+        rows: [
+          ["Eligible missed calls", "Authorized bookings completed"],
+          ["Call answer time", "Unresolved guest requests"],
+          ["Abandoned calls", "Follow-ups with an assigned owner"],
+          ["Reservation inquiries handled", "Requests resolved and confirmed complete"],
+          ["Requests escalated", "Escalations acknowledged and followed up"],
+        ],
+      },
+      note: "For a rough view of the booking revenue behind missed inquiries, use the missed booking calculator linked below.",
+    },
+    {
+      heading: "Keep your front desk focused on the guests standing in front of it.",
+      paragraphs: [
+        "Guest Squad can provide additional reservation and guest communication coverage during your busiest periods through our [hotel answering service](/services/hotel-answering-service). To estimate the opportunity first, try the [missed booking calculator](/resources/missed-booking-calculator). To compare charges, read [what a hotel answering service costs](/resources/hotel-answering-service-cost), and before choosing, see [how to choose a provider](/resources/how-to-choose-hotel-answering-service).",
       ],
     },
   ],
   faqs: [
     {
       q: "What is hotel front desk overflow support?",
-      a: "It routes calls to a trained external team only when your staff can't get to the phone: during check-in rushes, peak periods, or when one person is covering the desk alone. Your team handles what it can; overflow catches the rest.",
+      a: "It is extra guest communication coverage that activates when your reception team cannot handle incoming calls, reservation inquiries or messages. Your team handles what it can and overflow covers the rest, under rules you set.",
     },
     {
-      q: "Do we lose control of our phone line?",
-      a: "No. Your team keeps answering as normal. Overflow only takes the calls they can't reach, and you set the routing rules.",
+      q: "How does hotel overflow call forwarding work?",
+      a: "Your telephone system sends a call to the outside team when a rule is met, such as no answer, a busy line or a scheduled window. The available options depend on your phone system.",
     },
     {
-      q: "Can overflow handle reservations, or just take messages?",
-      a: "It can handle reservation calls within the scope you agree. Agents are briefed on your rates, room types and policies before coverage starts.",
+      q: "Can overflow agents take hotel reservations?",
+      a: "Yes, within the permissions you grant. With authorized system access, agents can complete agreed reservation actions. Otherwise they record the inquiry and hand it to your team to confirm.",
     },
     {
-      q: "Will overflow agents know our property details?",
-      a: "Yes. Agents work from a brief on your property (rates, room types, policies and escalation contacts) so callers get answers consistent with your own front desk.",
+      q: "Can overflow support cover guest messages?",
+      a: "Yes. Guest messages and OTA inboxes can be included where the channels and workload allowance are agreed.",
     },
     {
-      q: "When should a hotel consider overflow call coverage?",
-      a: "When calls regularly go unanswered at check-in and check-out, when voicemails pile up, or when staff see the phone as a distraction from guests at the desk.",
+      q: "Does the hotel need a new telephone system?",
+      a: "Usually not. Calls can often be forwarded from your existing number, but your carrier or phone platform must support the routing rule you want. This is checked during onboarding.",
     },
     {
-      q: "Can overflow cover after-hours calls too?",
-      a: "Yes. Many hotels start with daytime overflow and add overnight and weekend coverage later, using different routing rules for each window. See [after-hours hotel front desk support](/services/after-hours-support).",
+      q: "What responsibilities remain with the on-site team?",
+      a: "Physical work and authorized decisions: check-in steps that need a person, housekeeping and maintenance work, emergency intervention, and approval of refunds or policy exceptions.",
     },
     {
-      q: "How is overflow priced compared with full coverage?",
-      a: "Overflow usually handles fewer calls than full coverage, so it's often the more affordable starting point. Coverage is quoted per property, based on your peak windows and call volume. Any setup fee depends on scope and is confirmed in your written proposal.",
+      q: "Can overflow coverage be activated only during busy hours?",
+      a: "Yes. It can be scheduled for known busy windows, triggered only when calls go unanswered, or switched on manually, depending on your phone system.",
     },
     {
-      q: "How quickly can overflow coverage go live?",
-      a: "It depends on your routing setup and how much property detail agents need. Coverage starts once your brief, system access and escalation contacts are agreed, and the go-live date is set with you during the coverage review.",
+      q: "How much does hotel overflow support cost?",
+      a: "Guest Squad quotes per property, based on your coverage windows, channels and workload. Any setup fee depends on scope and is confirmed in your written proposal.",
     },
   ],
-  relatedServiceSlugs: ["hotel-answering-service", "reservation-support", "after-hours-support"],
-  relatedResourceSlugs: ["hotel-answering-service-vs-call-center", "after-hours-hotel-support-checklist", "how-to-choose-hotel-answering-service"],
-  inlineAsset: {
-    heading: "Find out which call volumes and hours are uncovered at your property right now.",
-    asset: "coverage-gap-assessment",
-    pdfHref: "/downloads/coverage-gap-assessment.pdf",
-    ctaLabel: "Download Coverage Gap Assessment",
-  },
+  relatedServiceSlugs: ["hotel-answering-service", "reservation-support", "after-hours-support", "guest-messaging", "ota-inbox-management", "central-reservations"],
+  relatedResourceSlugs: ["hotel-answering-service-cost", "after-hours-hotel-support-checklist", "how-to-choose-hotel-answering-service"],
   assetCta: {
     heading: "Find the specific coverage gaps your property has right now.",
     asset: "coverage-gap-assessment",
@@ -930,6 +1008,7 @@ export const otaInboxChecklistGuide: GuideArticleData = {
           ["Booking modification", "Verify channel rules and property authorization"],
           ["Cancellation or refund", "Follow platform procedures and approval requirements"],
           ["Urgent in-stay issue", "Coordinate with the designated property contact"],
+          ["Immediate safety emergency", "Take immediate emergency action and notify the designated local responder, without waiting for routine management approval"],
         ],
       },
     },
@@ -974,12 +1053,6 @@ export const otaInboxChecklistGuide: GuideArticleData = {
   ],
   relatedServiceSlugs: ["ota-inbox-management", "guest-messaging"],
   relatedResourceSlugs: ["hotel-guest-messaging-sop-template", "hotel-answering-service-vs-call-center"],
-  inlineAsset: {
-    heading: "Download the OTA Inbox Response Checklist to put a consistent standard in place for Booking.com, Expedia, and Airbnb.",
-    asset: "ota-inbox-response-checklist",
-    pdfHref: "/downloads/ota-inbox-response-checklist.pdf",
-    ctaLabel: "Download OTA Inbox Checklist",
-  },
   assetCta: {
     heading: "Download the OTA Inbox Response Checklist to standardize your inbox process.",
     asset: "ota-inbox-response-checklist",

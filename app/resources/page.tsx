@@ -9,13 +9,11 @@ import { CtaSection } from "@/components/site/cta-section";
 import { DownloadGate } from "@/components/site/download-gate";
 import { buildMetadata, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
-import { RESOURCES } from "@/lib/resource-content";
-import { Calculator, BookOpen, FileText, ClipboardList, BarChart2, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Hotel Guest Coverage Guides & Checklists",
+  title: "Hotel Guest Operations Resources",
   description:
-    "Guides, checklists and tools for hotel and vacation rental teams: guest support costs, overnight coverage, overflow, and OTA inbox standards.",
+    "Practical hotel guides, comparisons, a missed booking calculator, checklists and SOP templates for guest calls, messages and front desk coverage.",
   path: "/resources",
 });
 
@@ -33,8 +31,8 @@ const RESOURCES_FAQS = [
     a: "The [Booking.com and Expedia message checklist](/resources/booking-com-message-support) helps you set OTA response standards, reply types, escalation rules and inbox coverage.",
   },
   {
-    q: "Can these resources help before a coverage review?",
-    a: "Yes. They help you understand missed revenue, after-hours gaps, OTA inbox standards and messaging SOPs before you speak to us, so the review starts from your own numbers.",
+    q: "Can these resources help before requesting a quote?",
+    a: "Yes. They help you understand missed revenue, after-hours gaps, OTA inbox standards and messaging SOPs before you speak to us, so the conversation starts from your own numbers.",
   },
   {
     q: "Are the templates free?",
@@ -42,21 +40,99 @@ const RESOURCES_FAQS = [
   },
 ];
 
-export default function ResourcesPage() {
-  const featuredComparison = RESOURCES.find((r) => r.slug === "hotel-answering-service-vs-call-center")!;
-  const buyingGuide = RESOURCES.find((r) => r.slug === "how-to-choose-hotel-answering-service")!;
-  const providerComparison = RESOURCES.find((r) => r.slug === "best-hotel-answering-services")!;
-  const supportingComparisons = RESOURCES.filter((r) =>
-    ["hotel-answering-service-vs-ai-voice", "hotel-answering-service-cost", "hotel-front-desk-overflow-support"].includes(r.slug)
-  );
+type Card = {
+  href: string;
+  type: "Guide" | "Comparison" | "Buying Guide" | "Calculator" | "Checklist" | "Template" | "Assessment" | "Report";
+  topic: string;
+  title: string;
+  body: string;
+  action: string;
+  download?: { asset: string; pdf: string; label: string };
+};
 
+type Group = { id: string; heading: string; intro: string; service: { href: string; label: string }[]; cards: Card[] };
+
+const GROUPS: Group[] = [
+  {
+    id: "choosing",
+    heading: "Choosing a hotel answering service",
+    intro: "Work out what you need, what it costs and which providers to shortlist.",
+    service: [
+      { href: "/services/hotel-answering-service", label: "Hotel answering service" },
+    ],
+    cards: [
+      { href: "/resources/how-to-choose-hotel-answering-service", type: "Buying Guide", topic: "Provider selection", title: "How to Choose a Hotel Answering Service: 8 Questions to Ask", body: "Questions on PMS access, reservations, escalation, coverage and pricing to put to any provider.", action: "Read the buying guide" },
+      { href: "/resources/best-hotel-answering-services", type: "Comparison", topic: "Providers", title: "6 Hotel Answering Services Compared", body: "What six providers publish about reservations, channels, coverage and pricing, with sources.", action: "Compare providers" },
+      { href: "/resources/hotel-answering-service-cost", type: "Guide", topic: "Pricing", title: "How Much Does an Answering Service Cost for a Hotel?", body: "Pricing models, published rates and the fees to ask about before you sign.", action: "Check the costs" },
+      { href: "/resources/hotel-answering-service-vs-call-center", type: "Comparison", topic: "Service models", title: "Hotel Answering Service vs. Generic Call Center", body: "How property-specific call handling differs from a shared, multi-industry operation.", action: "See the differences" },
+      { href: "/resources/hotel-answering-service-vs-ai-voice", type: "Comparison", topic: "AI and human support", title: "Hotel Answering Service vs. AI Voice Agent", body: "Which calls automation can take and where a person is still needed.", action: "Compare human and AI" },
+      { href: "/resources/what-does-a-hotel-answering-service-handle", type: "Guide", topic: "Call handling", title: "What Does a Hotel Answering Service Handle?", body: "Follow 10 guest calls to see what a remote agent can resolve and when local staff step in.", action: "See the call examples" },
+    ],
+  },
+  {
+    id: "front-desk",
+    heading: "Improving hotel front desk coverage",
+    intro: "Cover busy periods, nights and weekends without losing track of open requests.",
+    service: [
+      { href: "/services/after-hours-support", label: "After-hours support" },
+      { href: "/services/reservation-support", label: "Reservation support" },
+      { href: "/services/central-reservations", label: "Central reservations" },
+    ],
+    cards: [
+      { href: "/resources/hotel-front-desk-overflow-support", type: "Guide", topic: "Overflow", title: "Hotel Front Desk Overflow: When to Outsource and What to Keep In-House", body: "Plan call routing, divide remote and on-site duties and decide what to measure.", action: "Plan overflow coverage" },
+      { href: "/resources/after-hours-hotel-support-checklist", type: "Checklist", topic: "After hours", title: "After-Hours Hotel Front Desk Support: A Practical Checklist", body: "Check your overnight call handling, emergency escalation and morning handover.", action: "Review your overnight setup" },
+    ],
+  },
+  {
+    id: "messaging",
+    heading: "Guest messaging and OTA operations",
+    intro: "Set ownership and standards for messages and OTA inboxes.",
+    service: [
+      { href: "/services/guest-messaging", label: "Guest messaging" },
+      { href: "/services/ota-inbox-management", label: "OTA inbox management" },
+      { href: "/services/vacation-rental-answering-service", label: "Vacation rental answering service" },
+    ],
+    cards: [
+      { href: "/resources/booking-com-message-support", type: "Checklist", topic: "OTA inboxes", title: "Booking.com and Expedia Message Support Checklist", body: "Set reply types, escalation rules and inbox ownership for OTA messages.", action: "Organize your OTA inboxes" },
+      { href: "/resources/hotel-guest-messaging-sop-template", type: "Template", topic: "Guest messaging", title: "Hotel Guest Messaging SOP Template", body: "Write down channels, response targets, tone, escalation and logging for your team.", action: "Build your messaging SOP" },
+    ],
+  },
+  {
+    id: "tools",
+    heading: "Calculators and assessments",
+    intro: "The calculator runs in your browser. The assessment is a PDF you complete yourself.",
+    service: [
+    ],
+    cards: [
+      { href: "/resources/missed-booking-calculator", type: "Calculator", topic: "Revenue", title: "Missed Booking Revenue Calculator", body: "Estimate the booking revenue opportunity behind missed reservation inquiries from your own figures.", action: "Open the calculator" },
+      { href: "", type: "Assessment", topic: "Coverage", title: "Guest Coverage Gap Assessment", body: "A downloadable worksheet for finding uncovered hours, channels and escalation blind spots.", action: "", download: { asset: "coverage-gap-assessment", pdf: "/downloads/coverage-gap-assessment.pdf", label: "Download the assessment" } },
+    ],
+  },
+  {
+    id: "downloads",
+    heading: "Downloadable operational resources",
+    intro: "Printable PDFs for your team. Some downloads ask for a short form first.",
+    service: [
+    ],
+    cards: [
+      { href: "", type: "Checklist", topic: "OTA inboxes", title: "OTA Inbox Response Checklist (PDF)", body: "A working checklist for inbox access, response ownership and escalation.", action: "", download: { asset: "ota-inbox-response-checklist", pdf: "/downloads/ota-inbox-response-checklist.pdf", label: "Download the OTA checklist" } },
+      { href: "", type: "Checklist", topic: "After hours", title: "After-Hours Guest Coverage Checklist (PDF)", body: "Record overnight contacts, emergency steps and the morning handover.", action: "", download: { asset: "after-hours-checklist", pdf: "/downloads/after-hours-checklist.pdf", label: "Download the after-hours checklist" } },
+      { href: "", type: "Template", topic: "Guest messaging", title: "Hotel Guest Messaging SOP (PDF)", body: "A fill-in SOP covering channels, brand voice, scenarios, escalation and logging.", action: "", download: { asset: "guest-messaging-sop", pdf: "/downloads/guest-messaging-sop.pdf", label: "Download the SOP" } },
+      { href: "", type: "Report", topic: "Reporting", title: "Sample Guest Operations Report (PDF)", body: "See a reporting format: calls handled, OTA replies, escalations and recommendations.", action: "", download: { asset: "sample-weekly-report", pdf: "/downloads/sample-weekly-report.pdf", label: "Download the sample report" } },
+    ],
+  },
+];
+
+const LINKED_CARDS = GROUPS.flatMap((g) => g.cards).filter((c) => c.href);
+
+export default function ResourcesPage() {
   return (
     <>
       <JsonLd
         data={[
           webPageSchema({
-            name: "Hotel Guest Coverage Guides & Checklists | Guest Squad",
-            description: "Guides, checklists and tools for hotel and vacation rental teams: what drives guest support costs, how to cover nights and overflow, and OTA inbox standards.",
+            name: "Hotel Guest Operations Resources | Guest Squad",
+            description: "Practical hotel guides, comparisons, a missed booking calculator, checklists and SOP templates for guest calls, messages and front desk coverage.",
             path: "/resources",
             pageType: "CollectionPage",
             primaryImageUrl: "https://guestsquad.com/brand-assets/og-image.jpg",
@@ -76,15 +152,12 @@ export default function ResourcesPage() {
             "@id": `${SITE.url}/resources#itemlist`,
             name: "Guest Squad Hotel Resources",
             url: `${SITE.url}/resources`,
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Missed Booking Revenue Calculator", url: `${SITE.url}/resources/missed-booking-calculator` },
-              ...RESOURCES.map((r, i) => ({
-                "@type": "ListItem",
-                position: i + 2,
-                name: r.title,
-                url: `${SITE.url}/resources/${r.slug}`,
-              })),
-            ],
+            itemListElement: LINKED_CARDS.map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: c.title,
+              url: `${SITE.url}${c.href}`,
+            })),
           },
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }]),
           faqSchema(RESOURCES_FAQS),
@@ -92,297 +165,62 @@ export default function ResourcesPage() {
       />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Resources", path: "/resources" }]} />
 
-      {/* 1 — Hero */}
+      {/* Hero */}
       <PageHero
         eyebrow="Resources"
-        title="Guides, Checklists and Tools for Hotel and Rental Guest Coverage"
-        description="Practical tools, templates and guides for hotel and vacation rental teams reviewing how guest calls and messages are covered."
+        title="Hotel Guest Operations Resources"
+        description="Practical guides, calculators, checklists and operating templates for hotel owners and hospitality teams evaluating guest communication, reservation support, front desk coverage and outsourced guest operations."
       />
 
-      {/* 2 — Quick path selector */}
-      <div className="border-b border-line bg-[#F4F3F1]">
-        <div className="container py-8">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
-            Start with the path that matches what you need right now
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              {
-                href: "#tools",
-                label: "Estimate missed revenue",
-                description: "See how much unanswered calls and messages are costing your property each month.",
-                icon: <Calculator className="h-4 w-4 text-gold-dark" />,
-              },
-              {
-                href: "#tools",
-                label: "Find your coverage gaps",
-                description: "Map uncovered hours, unmanned channels, and escalation blind spots.",
-                icon: <ClipboardList className="h-4 w-4 text-gold-dark" />,
-              },
-              {
-                href: "#comparisons",
-                label: "Compare support options",
-                description: "See how human answering services compare to AI voice agents and call centers.",
-                icon: <FileText className="h-4 w-4 text-gold-dark" />,
-              },
-            ].map((path) => (
-              <a
-                key={path.label}
-                href={path.href}
-                className="group flex flex-col gap-2 rounded-xl border border-[#E5E0D8] bg-paper p-5 transition-colors hover:border-gold/50 hover:bg-gold/5"
-              >
-                <div className="flex items-center justify-between">
-                  {path.icon}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-gold-dark opacity-0 transition-opacity group-hover:opacity-100" />
-                </div>
-                <p className="text-sm font-semibold text-ink">{path.label}</p>
-                <p className="text-xs leading-relaxed text-ink-soft">{path.description}</p>
+      <nav aria-label="Resource topics" className="border-b border-line bg-[#F4F3F1]">
+        <ul className="container flex flex-wrap gap-2 py-5">
+          {GROUPS.map((g) => (
+            <li key={g.id}>
+              <a href={`#${g.id}`} className="inline-block rounded-full border border-[#E5E0D8] bg-paper px-4 py-2 text-sm text-ink-soft hover:border-gold/50 hover:text-ink">
+                {g.heading}
               </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {GROUPS.map((g, i) => (
+        <Section key={g.id} id={g.id} compact className={i % 2 ? "bg-[#F4F3F1]" : undefined}>
+          <SectionHeading title={g.heading} description={g.intro} />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {g.cards.map((c) => (
+              <div key={c.title} className="flex flex-col rounded-lg border border-line bg-paper p-6">
+                <p className="flex items-center justify-between gap-2 text-xs">
+                  <span className="rounded bg-surface px-2 py-1 font-medium text-ink-muted">{c.type}</span>
+                  <span className="text-ink-muted">{c.topic}</span>
+                </p>
+                <h3 className="mt-4 text-sm font-medium text-ink">{c.title}</h3>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">{c.body}</p>
+                <div className="mt-5">
+                  {c.download ? (
+                    <DownloadGate asset={c.download.asset} pdfHref={c.download.pdf} ctaLabel={c.download.label} block />
+                  ) : (
+                    <Link href={c.href} className="text-sm font-medium text-gold-dark underline underline-offset-4 hover:text-gold">
+                      {c.action}
+                    </Link>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* 3 — Tools */}
-      <Section id="tools">
-        <SectionHeading
-          eyebrow="Start Here"
-          title="Start by finding the gap."
-          description="These tools give you the numbers before you make any decisions."
-        />
-
-        {/* Featured: Calculator */}
-        <div className="mt-8">
-          <Link
-            href="/resources/missed-booking-calculator"
-            className="group flex flex-col gap-5 rounded-xl border border-gold/30 bg-paper p-7 transition-colors hover:border-gold/60 sm:flex-row sm:items-start"
-          >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-gold/20 bg-gold/5">
-              <Calculator className="h-6 w-6 text-gold-dark" />
-            </div>
-            <div className="flex-1">
-              <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Featured Tool</span>
-              <h3 className="mt-1.5 text-base font-semibold text-ink transition-colors group-hover:text-gold-dark">
-                Missed Booking Revenue Calculator
-              </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
-                Enter eligible missed inquiries, booking value, conversion rate and an assumed recovery rate to estimate the monthly and annualized booking revenue opportunity.
-              </p>
-              <p className="mt-4 text-xs font-semibold text-gold-dark group-hover:text-gold">
-                Open calculator →
-              </p>
-            </div>
-          </Link>
-        </div>
-
-        {/* Secondary: Gap Assessment + Sample Report */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col rounded-lg border border-line bg-paper p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface">
-                <ClipboardList className="h-4 w-4 text-gold-dark" />
-              </div>
-              <span className="rounded bg-surface px-2 py-1 text-xs font-medium text-ink-muted">Assessment</span>
-            </div>
-            <h3 className="mt-4 text-sm font-medium text-ink">Guest Coverage Gap Assessment</h3>
-            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">
-              The calculator shows the cost. This shows the cause — uncovered hours, unmanned channels, and escalation blind spots.
+          {g.service.length > 0 && (
+            <p className="mt-6 text-sm text-ink-soft">
+              Related services:{" "}
+              {g.service.map((sv, n) => (
+                <span key={sv.href}>
+                  {n > 0 && ", "}
+                  <Link href={sv.href} className="text-gold-dark underline underline-offset-4 hover:text-gold">{sv.label}</Link>
+                </span>
+              ))}
             </p>
-            <div className="mt-5">
-              <DownloadGate
-                asset="coverage-gap-assessment"
-                pdfHref="/downloads/coverage-gap-assessment.pdf"
-                ctaLabel="Download Gap Assessment"
-                block
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col rounded-lg border border-line bg-paper p-6">
-            <div className="flex items-center justify-between">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface">
-                <BarChart2 className="h-4 w-4 text-gold-dark" />
-              </div>
-              <span className="rounded bg-surface px-2 py-1 text-xs font-medium text-ink-muted">Sample Report</span>
-            </div>
-            <h3 className="mt-4 text-sm font-medium text-ink">Sample Guest Operations Report</h3>
-            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">
-              See the reporting format before you commit: calls handled, OTA replies, escalations flagged and recommendations.
-            </p>
-            <div className="mt-5">
-              <DownloadGate
-                asset="sample-weekly-report"
-                pdfHref="/downloads/sample-weekly-report.pdf"
-                ctaLabel="Download Sample Report"
-                block
-              />
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* 4 — Templates */}
-      <Section className="bg-[#F4F3F1]">
-        <SectionHeading
-          eyebrow="Process Resources"
-          title="Use these to fix what you find."
-          description="Once you know where the gaps are, these templates help you build or audit your guest operations."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              icon: <FileText className="h-4 w-4 text-gold-dark" />,
-              tag: "SOP Template",
-              title: "Hotel Guest Messaging SOP Template",
-              body: "Channels, response-time targets, brand voice, scenario handling, escalation matrix, and logging process.",
-              articleHref: "/resources/hotel-guest-messaging-sop-template",
-              asset: "guest-messaging-sop",
-              pdf: "/downloads/guest-messaging-sop.pdf",
-              cta: "Download PDF",
-            },
-            {
-              icon: <ClipboardList className="h-4 w-4 text-gold-dark" />,
-              tag: "Checklist",
-              title: "After-Hours Hotel Front Desk Support Checklist",
-              body: "What a working overnight setup covers: call handling, night audit questions, emergency escalation and the morning handover.",
-              articleHref: "/resources/after-hours-hotel-support-checklist",
-              asset: "after-hours-checklist",
-              pdf: "/downloads/after-hours-checklist.pdf",
-              cta: "Download PDF",
-            },
-            {
-              icon: <BookOpen className="h-4 w-4 text-gold-dark" />,
-              tag: "Operational Guide",
-              title: "What Does a Hotel Answering Service Handle?",
-              body: "Follow 10 guest calls from the first question to the final handover. See which requests a remote agent can resolve and when local staff need to step in.",
-              articleHref: "/resources/what-does-a-hotel-answering-service-handle",
-              asset: "",
-              pdf: "",
-              cta: "",
-            },
-            {
-              icon: <ClipboardList className="h-4 w-4 text-gold-dark" />,
-              tag: "Checklist",
-              title: "Booking.com and Expedia Message Checklist",
-              body: "Response targets, inbox ownership and escalation rules for Booking.com, Expedia and Airbnb inboxes.",
-              articleHref: "/resources/booking-com-message-support",
-              asset: "ota-inbox-response-checklist",
-              pdf: "/downloads/ota-inbox-response-checklist.pdf",
-              cta: "Download PDF",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="flex flex-col rounded-lg border border-[#E5E0D8] bg-paper p-6"
-            >
-              <div className="flex items-center justify-between">
-                {item.icon}
-                <span className="rounded bg-[#F4F3F1] px-2 py-1 text-xs font-medium text-ink-muted">{item.tag}</span>
-              </div>
-              <h3 className="mt-4 text-sm font-medium text-ink">{item.title}</h3>
-              <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
-              <div className="mt-5 flex flex-col gap-2">
-                <Link href={item.articleHref} className="text-xs font-medium text-gold-dark hover:text-gold">
-                  Read the guide →
-                </Link>
-                {item.asset && <DownloadGate asset={item.asset} pdfHref={item.pdf} ctaLabel={item.cta} block />}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* 5 — Comparisons */}
-      <Section id="comparisons">
-        <SectionHeading
-          eyebrow="Evaluation Guides"
-          title="Compare your support options before you choose."
-          description="Straight comparisons to help you evaluate guest support options without a sales call."
-        />
-
-        {/* Featured comparison */}
-        <div className="mt-8">
-          <Link
-            href={`/resources/${featuredComparison.slug}`}
-            className="group flex flex-col gap-4 rounded-xl border border-line bg-paper p-7 transition-colors hover:border-gold/50 sm:flex-row sm:items-start"
-          >
-            <div className="flex-1">
-              <h3 className="text-base font-semibold text-ink transition-colors group-hover:text-gold-dark">
-                {featuredComparison.title}
-              </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">{featuredComparison.description}</p>
-              <p className="mt-4 text-xs font-semibold text-gold-dark group-hover:text-gold">
-                Read the comparison →
-              </p>
-            </div>
-          </Link>
-        </div>
-
-        {/* Buying guide */}
-        <div className="mt-4">
-          <Link
-            href={`/resources/${buyingGuide.slug}`}
-            className="group flex flex-col gap-2 rounded-xl border border-gold/30 bg-paper p-7 transition-colors hover:border-gold/60"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Buying Guide</span>
-            <h3 className="text-base font-semibold text-ink transition-colors group-hover:text-gold-dark">
-              {buyingGuide.title}
-            </h3>
-            <p className="max-w-xl text-sm leading-relaxed text-ink-soft">{buyingGuide.description}</p>
-            <p className="mt-2 text-xs font-semibold text-gold-dark group-hover:text-gold">Read the buying guide →</p>
-          </Link>
-        </div>
-
-        {/* Provider comparison */}
-        <div className="mt-4">
-          <Link
-            href={`/resources/${providerComparison.slug}`}
-            className="group flex flex-col gap-2 rounded-xl border border-line bg-paper p-7 transition-colors hover:border-gold/50"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-gold-dark">Comparison Guide</span>
-            <h3 className="text-base font-semibold text-ink transition-colors group-hover:text-gold-dark">
-              {providerComparison.title}
-            </h3>
-            <p className="max-w-xl text-sm leading-relaxed text-ink-soft">{providerComparison.description}</p>
-            <p className="mt-2 text-xs font-semibold text-gold-dark group-hover:text-gold">Compare providers →</p>
-          </Link>
-        </div>
-
-        {/* Supporting comparisons */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {supportingComparisons.map((r) => (
-            <Link
-              key={r.slug}
-              href={`/resources/${r.slug}`}
-              className="group flex flex-col justify-between rounded-lg border border-line bg-paper p-5 transition-colors hover:border-gold/50"
-            >
-              <div>
-                <h3 className="text-sm font-medium text-ink transition-colors group-hover:text-gold-dark">{r.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{r.description}</p>
-              </div>
-              <p className="mt-4 flex items-center gap-1 text-xs font-medium text-gold-dark group-hover:text-gold">
-                Read <ArrowUpRight className="h-3 w-3" />
-              </p>
-            </Link>
-          ))}
-        </div>
-
-        {/* Compact additional link */}
-        <div className="mt-4">
-          <Link
-            href="/resources/booking-com-message-support"
-            className="group flex items-center justify-between rounded-lg border border-line bg-surface px-5 py-3.5 transition-colors hover:border-gold/50"
-          >
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Checklist</span>
-              <p className="mt-0.5 text-sm font-medium text-ink group-hover:text-gold-dark">
-                Booking.com and Expedia Message Support Checklist
-              </p>
-            </div>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-gold-dark" />
-          </Link>
-        </div>
-      </Section>
+          )}
+        </Section>
+      ))}
 
       {/* 6 — Services link */}
       <div className="container py-6">
@@ -404,8 +242,8 @@ export default function ResourcesPage() {
       </Section>
 
       <CtaSection
-        title="Ready to book a coverage review?"
-        description="Tell us your volume and channels and we will walk through exactly what coverage your property needs."
+        title="Not sure where your guest coverage gaps are?"
+        description="Use our Coverage Gap Assessment or speak with our hospitality team about your property's operating requirements."
       />
     </>
   );

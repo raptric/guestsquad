@@ -14,7 +14,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "": "2026-12-14",
   "/services": "2026-12-09",
   "/contact": "2026-11-14",
-  "/resources": "2026-12-18",
+  "/resources": "2026-12-22",
   "/about": "2026-12-03",
   "/privacy-policy": "2026-11-17",
   "/terms-of-service": "2026-11-17",
@@ -37,13 +37,13 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/hotel-answering-service-vs-call-center": "2026-12-18",
   "/resources/hotel-answering-service-cost": "2026-12-22",
   "/resources/after-hours-hotel-support-checklist": "2026-12-22",
-  "/resources/hotel-front-desk-overflow-support": "2026-12-18",
+  "/resources/hotel-front-desk-overflow-support": "2026-12-22",
   "/resources/booking-com-message-support": "2026-12-22",
   "/resources/hotel-guest-messaging-sop-template": "2026-12-22",
   "/resources/missed-booking-calculator": "2026-12-22",
   "/resources/how-to-choose-hotel-answering-service": "2026-12-22",
   "/resources/what-does-a-hotel-answering-service-handle": "2026-12-21",
-  "/resources/best-hotel-answering-services": "2026-12-21",
+  "/resources/best-hotel-answering-services": "2026-12-22",
 };
 
 const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];

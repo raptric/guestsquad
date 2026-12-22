@@ -5,7 +5,9 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section } from "@/components/site/section";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
+import { FaqAccordion } from "@/components/site/faq-accordion";
+import { CoverageReviewButton } from "@/components/site/coverage-review-button";
+import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema, webPageSchema } from "@/lib/seo";
 import { RESOURCES } from "@/lib/resource-content";
 import { SITE } from "@/lib/site-data";
 
@@ -19,8 +21,9 @@ const DESCRIPTION =
   "Compare six hotel answering services by pricing, reservations, PMS access and overnight support. Use our practical scorecard to evaluate providers.";
 const CATEGORY = "Comparison Guide";
 const DATE_PUBLISHED = "2026-12-21T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-21T00:00:00+00:00";
+const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
 const DATE_LABEL = "21 December 2026";
+const UPDATED_LABEL = "22 December 2026";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 
 const AUTHOR = {
@@ -62,7 +65,8 @@ type Table = {
 type Block =
   | { kind: "p"; text: string }
   | { kind: "table"; table: Table }
-  | { kind: "h3"; id: string; text: string };
+  | { kind: "h3"; id: string; text: string }
+  | { kind: "ul"; items: string[] };
 
 const OPENING = [
   "A guest calls at 11:40 p.m. “I sent you a message through Booking.com. My flight was delayed. Can I still get into my room?”",
@@ -71,7 +75,7 @@ const OPENING = [
 ];
 
 const DISCLOSURE =
-  "**Disclosure.** Guest Squad publishes this guide and is one of the six providers. We reviewed public information for U.S. hotels on December 21, 2026. The comparisons below describe documented capabilities. We haven’t tested the providers’ calls or independently measured their response times, booking conversion or guest satisfaction.";
+  "**Disclosure.** Guest Squad publishes this comparison and is one of the providers included. The comparison is based on publicly available provider information and Guest Squad’s own documented service capabilities. We haven’t tested the providers’ calls or independently measured their performance. Hotels should confirm current pricing and operational requirements directly with each provider.";
 
 type Section = { id: string; heading: string; blocks: Block[] };
 
@@ -94,7 +98,7 @@ const T_PRICING: Table = {
   rows: [
     ["[Calling Inn](https://callinginn.com/)", "$47 per month plus $1.50 per minute", "How rounding, holds and transfers affect minutes"],
     ["[Hotel QA](https://www.hotelconsultingfirm.com/best-hotel-answering-services/)", "Monthly fee and usage. Its [FAQ](https://www.hotelconsultingfirm.com/faq/) also describes booking commission.", "Base fee, call rate, commission and treatment of cancellations"],
-    ["[Travel Outlook](https://traveloutlook.com/hotel-reservations-call-center-services/)", "Performance-based fees", "Which transactions count and when a fee is earned"],
+    ["[Travel Outlook](https://traveloutlook.com/hotel-reservations-call-center-services/)", "Not confirmed in this review", "The fee basis, which transactions count and when a fee is earned"],
     ["[Guest Squad](/resources/hotel-answering-service-cost)", "Monthly quote per property based on coverage, channels and volume", "Setup costs, scope, permissions and seasonal changes"],
     ["[ReceptionHQ](https://www.receptionhq.com/call-answering-service-terms/)", "MessageExpress pay-as-you-go starts at $25 per month plus $1.99 per answered call", "Included calls on alternative plans, transfers and overnight charges"],
     ["[Canary AI Voice](https://www.canarytechnologies.com/products/ai-voice-hotels)", "No rate verified on the product page reviewed", "Implementation, usage, integrations and handoff costs"],
@@ -168,6 +172,74 @@ const T_SCORECARD: Table = {
   ],
 };
 
+const T_RESERVATIONS: Table = {
+  caption: "Reservation support: what each provider publishes (checked 22 December 2026)",
+  headers: ["Provider", "Message taking", "Rates and availability", "Booking creation", "Booking changes", "Multi-property"],
+  rows: [
+    ["[Calling Inn](#calling-inn)", "Yes", "Through your online booking system where linked", "Takes reservations, or passes details to you", "Not publicly specified", "Not publicly specified"],
+    ["[Hotel QA](#hotel-qa)", "Yes", "Agents work in the hotel’s PMS", "Books in the PMS", "Changes and cancels in the PMS", "Not publicly specified"],
+    ["[Travel Outlook](#travel-outlook)", "Not publicly specified", "Confirm with provider", "Primary or overflow reservations department", "Confirm with provider", "Confirm with provider"],
+    ["[Guest Squad](#guest-squad)", "Yes", "Approved rate and availability information", "Agreed actions with authorized PMS access", "Agreed actions with authorized PMS access", "Through a [central reservations desk](/services/central-reservations)"],
+    ["[ReceptionHQ](#receptionhq)", "Yes", "Not publicly specified", "Not publicly specified", "Not publicly specified", "Not publicly specified"],
+    ["[Canary AI Voice](#canary-ai-voice)", "Not publicly specified", "Quotes rates", "Takes bookings", "Changes bookings", "Describes central reservations use"],
+  ],
+};
+
+const T_CHANNELS: Table = {
+  caption: "Channels, coverage and pricing (checked 22 December 2026)",
+  headers: ["Provider", "Service model", "Guest messaging / OTA", "Coverage options", "Pricing"],
+  rows: [
+    ["[Calling Inn](#calling-inn)", "Live receptionists, hospitality focus", "Not publicly specified", "Rollover after set rings; 24/7", "$47 a month plus $1.50 a minute"],
+    ["[Hotel QA](#hotel-qa)", "Live agents, optional AI receptionist, independent hotels", "Guest messages on approved services; OTA management sold as a standalone service", "Rollover, set hours or 24/7", "Handled call time plus booking commission; rate not published"],
+    ["[Travel Outlook](#travel-outlook)", "Hotel reservations call center", "Not publicly specified", "Primary or overflow", "Not confirmed in this review"],
+    ["[Guest Squad](#guest-squad)", "Human-led managed guest operations", "Agreed messaging channels and OTA inboxes", "Overflow, after-hours or 24/7", "Quoted per property"],
+    ["[ReceptionHQ](#receptionhq)", "General business live receptionists", "Not publicly specified", "Overflow, after-hours; 24/7 upgrade on some plans", "From $25 a month plus $1.99 a call (MessageExpress)"],
+    ["[Canary AI Voice](#canary-ai-voice)", "AI phone agent for hotels with staff handoff", "Canary sells guest messaging separately", "Overflow, after-hours, around the clock", "Not publicly specified"],
+  ],
+};
+
+const T_FIT: Table = {
+  caption: "Where to start by operating requirement",
+  headers: ["Operating requirement", "Providers with documented fit", "Confirm before choosing"],
+  rows: [
+    ["Basic message taking", "ReceptionHQ, Calling Inn", "Who returns the call, and when"],
+    ["Live reservation handling", "Hotel QA, Travel Outlook, Guest Squad, Calling Inn", "Which actions are completed during the call"],
+    ["Overnight communication gaps", "Hotel QA, Guest Squad, Calling Inn", "The local backup when a guest is locked out"],
+    ["Phone plus OTA inbox coverage", "Guest Squad; ask Hotel QA about its standalone OTA service", "The exact inboxes in the written quote"],
+    ["Centralized reservations for a hotel group", "Guest Squad", "How each property’s rates and policies are kept apart"],
+    ["AI-based automation", "Canary AI Voice, Hotel QA’s AI option", "Where a call goes when the AI hands it back"],
+    ["Dedicated remote staffing", "Guest Squad’s [dedicated staffing](/services/dedicated-staffing) is a separate service", "Whether agents are dedicated or shared under your plan"],
+  ],
+};
+
+const CHECKLIST = [
+  "Can agents access live rates and availability?",
+  "Which reservation actions can they complete, and which need hotel approval?",
+  "Which communication channels are included?",
+  "How are unresolved requests tracked, and who owns them?",
+  "What happens if the local escalation contact is unavailable?",
+  "What happens during an immediate safety emergency?",
+  "What are the onboarding and testing requirements?",
+  "Are setup fees, overages or integration costs additional?",
+  "How does the provider measure whether a request was actually resolved?",
+];
+
+const FAQS = [
+  { q: "What are the best answering services for hotels?", a: "It depends on the job left after the phone rings. For message taking, a general receptionist service may be enough. For bookings and overnight problems, shortlist providers that document hotel-specific reservation and escalation work." },
+  { q: "How do hospitality answering services differ from general answering services?", a: "Hospitality services describe work around bookings, property systems and guest access. General services focus on taking messages and transferring calls. Confirm the scope in writing either way." },
+  { q: "Which providers can handle hotel reservations?", a: "Calling Inn, Hotel QA, Travel Outlook, Guest Squad and Canary AI Voice each describe some reservation handling. The actions differ, so check the reservation table and ask for a demonstration." },
+  { q: "Can one provider handle phone calls and OTA messages?", a: "Guest Squad includes agreed OTA inboxes alongside phone coverage. Hotel QA describes guest messaging on approved services and sells OTA management separately." },
+  { q: "How much does a hotel answering service cost?", a: "Published entry prices here start at $25 a month plus $1.99 a call for message taking, and $47 a month plus $1.50 a minute for a hospitality service. Several providers quote individually. These prices cover different work." },
+  { q: "Can hotels outsource only after-hours coverage?", a: "Yes. Several providers describe after-hours or scheduled routing. Set the hours and the local backup before go-live." },
+  { q: "What should independent hotels look for in an answering service?", a: "Booking permissions, escalation with a backup contact, a written handover and an itemized quote for a quiet month and a busy month." },
+  { q: "Should hotels choose human answering or AI voice agents?", a: "Automation suits repeated, well-defined questions. Calls needing judgment, exceptions or local coordination need a person. Many hotels evaluate a mix." },
+];
+
+const PROVIDERS = [
+  ["Calling Inn", "calling-inn"], ["Hotel QA", "hotel-qa"], ["Travel Outlook", "travel-outlook"],
+  ["Guest Squad", "guest-squad"], ["ReceptionHQ", "receptionhq"], ["Canary AI Voice", "canary-ai-voice"],
+];
+
 const SECTIONS: Section[] = [
   {
     id: "comparison",
@@ -177,16 +249,14 @@ const SECTIONS: Section[] = [
       { kind: "h3", id: "methodology", text: "How we selected and compared the six providers" },
       {
         kind: "p",
-        text: "We chose services that illustrate different ways an independent hotel can cover the front desk. For each, we looked for four things in its service pages, FAQs and terms. Who answers? What can they change in the hotel’s systems? Who takes responsibility when a call remains open? What drives the bill?",
+        text: "Providers are evaluated using publicly available information about their service models, hotel relevance, reservation handling, communication channels, coverage options and published pricing. Service scope and pricing may vary by property and should be confirmed directly with each provider.",
       },
       {
         kind: "p",
-        text: "We also checked third-party review coverage. The Hotel Tech Report pages we could access showed 67 reviews for [Canary AI Voice](https://hoteltechreport.com/operations/voice-call-center-software/canary-ai-voice) and none on its [Travel Outlook listing](https://hoteltechreport.com/operations/voice-call-center-software/travel-outlook). That gap tells us how much feedback was available on one site. It gives us little basis for ranking service quality across all six.",
+        text: "We chose six services that illustrate different ways to cover a front desk, and we list no scores or rank order. “Not publicly specified” means we did not find a statement on the pages we checked, not that the service lacks the capability. Sources were checked on December 22, 2026, except where noted for Travel Outlook.",
       },
-      {
-        kind: "p",
-        text: "We’ve grouped the providers by use case and left performance scores for your own demonstrations. A feature that needs confirmation may be available under a different plan.",
-      },
+      { kind: "table", table: T_RESERVATIONS },
+      { kind: "table", table: T_CHANNELS },
     ],
   },
   {
@@ -224,6 +294,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** A traveler wants the last room for tonight. At the end of the call, does the guest have a confirmation number, or does the innkeeper have a message to return? Have the receptionist show what appears in your booking system.",
       },
+      { kind: "p", text: "**Key capabilities.** Live answering 24/7, reservations, message taking, live transfers, rollover, and urgent escalation by warm transfer, email or text. It says setup takes five business days after your property profile is complete." },
+      { kind: "p", text: "**Pricing.** $47 a month plus $1.50 a minute, month to month." },
+      { kind: "p", text: "**Sources.** [Calling Inn website](https://callinginn.com/), checked December 22, 2026." },
       { kind: "h3", id: "hotel-qa", text: "Hotel QA for late arrivals and lockouts" },
       {
         kind: "p",
@@ -237,6 +310,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** Give the team a verified guest whose code is valid but whose door won’t open. Have the primary on-call contact miss the first call. Watch how the agent reaches the backup and keeps the guest informed.",
       },
+      { kind: "p", text: "**Key capabilities.** Live agents for calls and guest messages, PMS reservations, lockout handling, escalation to an on-call manager and an optional AI receptionist." },
+      { kind: "p", text: "**Pricing.** Billed on handled call time plus a commission on reservations booked. No rate is published on the FAQ." },
+      { kind: "p", text: "**Sources.** [Hotel QA FAQ](https://www.hotelconsultingfirm.com/faq/), checked December 22, 2026." },
       { kind: "h3", id: "travel-outlook", text: "Travel Outlook for reservation sales and overflow" },
       {
         kind: "p",
@@ -244,7 +320,7 @@ const SECTIONS: Section[] = [
       },
       {
         kind: "p",
-        text: "[Travel Outlook](https://traveloutlook.com/hotel-reservations-call-center-services/) offers a primary or overflow reservations department and describes a performance-based fee model.",
+        text: "[Travel Outlook](https://traveloutlook.com/hotel-reservations-call-center-services/) offers a primary or overflow reservations department.",
       },
       {
         kind: "p",
@@ -254,6 +330,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** Request a sample report separating new sales opportunities from changes to existing bookings. Have the provider walk through a booking that’s later canceled, including what happens to the fee.",
       },
+      { kind: "p", text: "**Key capabilities.** A primary or overflow reservations department for hotels." },
+      { kind: "p", text: "**Pricing.** We could not confirm the current fee model. Request it in writing." },
+      { kind: "p", text: "**Sources.** [Travel Outlook reservations page](https://traveloutlook.com/hotel-reservations-call-center-services/), reviewed December 21, 2026. It could not be re-checked on December 22." },
       { kind: "h3", id: "guest-squad", text: "Guest Squad for calls and guest inboxes" },
       {
         kind: "p",
@@ -261,7 +340,7 @@ const SECTIONS: Section[] = [
       },
       {
         kind: "p",
-        text: "[Guest Squad’s hotel answering service](/services/hotel-answering-service) combines live calls with agreed messaging channels, including Booking.com and Expedia. Depending on permissions, agents can check availability, complete reservation tasks and log issues for the next shift.",
+        text: "Guest Squad is a human-led managed hospitality guest operations provider. AI can answer your hotel phone. Guest Squad helps manage your guest operations. [Its hotel answering service](/services/hotel-answering-service) combines live calls with agreed messaging channels, including Booking.com and Expedia. Depending on permissions, agents can check availability, complete reservation tasks and log issues for the next shift.",
       },
       {
         kind: "p",
@@ -271,6 +350,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** Give the team the delayed traveler’s message and an incomplete registration. Request the handover record. It should show what the guest still needs to do, who owns the next step and when the guest will hear back. Confirm that your specific inboxes are in the written quote.",
       },
+      { kind: "p", text: "**Key capabilities.** Live call answering, reservation inquiry handling and approved reservation support, guest messaging, OTA inbox management, overflow, after-hours and 24/7 options, property-specific procedures, escalation coordination, and reporting and handovers, within agreed hours, channels, responsibilities and workload allowances." },
+      { kind: "p", text: "**Pricing.** Quoted per property or agreed service requirements. Any setup fee is confirmed in the written proposal." },
+      { kind: "p", text: "**Sources.** [Hotel answering service](/services/hotel-answering-service), Guest Squad’s own description of its service." },
       { kind: "h3", id: "receptionhq", text: "ReceptionHQ for routing calls to an available team" },
       {
         kind: "p",
@@ -284,6 +366,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** Have the night manager decline a transfer. Can the receptionist try another staff member, explain the next step to the guest and leave a record of both attempts?",
       },
+      { kind: "p", text: "**Key capabilities.** Message taking, warm transfers on ReceptionistPlus, custom greetings, and overflow and after-hours answering. It states that overnight calls are handled by its team in Australia." },
+      { kind: "p", text: "**Pricing.** MessageExpress pay-as-you-go is $25 a month plus $1.99 a call, with a $0.20 after-hours surcharge per call." },
+      { kind: "p", text: "**Sources.** [Pay-per-call page](https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering/) and [terms](https://www.receptionhq.com/call-answering-service-terms/), checked December 22, 2026." },
       { kind: "h3", id: "canary-ai-voice", text: "Canary AI Voice for recurring questions" },
       {
         kind: "p",
@@ -301,6 +386,9 @@ const SECTIONS: Section[] = [
         kind: "p",
         text: "**Ask for a demonstration.** Start with a question about parking. Then explain that the garage is closed and the car is blocking the entrance. Ask for a person. Check where the call goes and whether the recipient knows what the caller already explained.",
       },
+      { kind: "p", text: "**Key capabilities.** An AI phone agent that answers questions, quotes rates, takes or changes bookings, sends secure links, connects to PMS, CRS and booking engine, and hands off to staff." },
+      { kind: "p", text: "**Pricing.** Not publicly specified on the product page." },
+      { kind: "p", text: "**Sources.** [Canary AI Voice](https://www.canarytechnologies.com/products/ai-voice-hotels), checked December 22, 2026." },
     ],
   },
   {
@@ -368,6 +456,19 @@ const SECTIONS: Section[] = [
     ],
   },
   {
+    id: "best-fit",
+    heading: "Best fit by operating requirement",
+    blocks: [{ kind: "table", table: T_FIT }],
+  },
+  {
+    id: "questions",
+    heading: "Questions to ask any provider",
+    blocks: [
+      { kind: "ul", items: CHECKLIST },
+      { kind: "p", text: "The guide to [choosing a hotel answering service](/resources/how-to-choose-hotel-answering-service) covers each of these in more depth." },
+    ],
+  },
+  {
     id: "demo",
     heading: "How to compare two finalists in a 15-minute demo",
     blocks: [
@@ -417,7 +518,12 @@ const SECTIONS: Section[] = [
   },
 ];
 
-const RELATED_SLUGS = ["hotel-answering-service-cost", "after-hours-hotel-support-checklist"];
+const RELATED_SLUGS = [
+  "hotel-answering-service-cost",
+  "after-hours-hotel-support-checklist",
+  "hotel-answering-service-vs-call-center",
+  "hotel-answering-service-vs-ai-voice",
+];
 
 /* ------------------------------------------------------------------ */
 /* Derived values                                                      */
@@ -437,7 +543,9 @@ const ALL_TEXT = [
         ? [b.text]
         : b.kind === "h3"
           ? [b.text]
-          : [b.table.caption, ...b.table.headers, ...b.table.rows.flat()],
+          : b.kind === "ul"
+            ? b.items
+            : [b.table.caption, ...b.table.headers, ...b.table.rows.flat()],
     ),
   ]),
 ]
@@ -627,6 +735,15 @@ export default function BestHotelAnsweringServicesPage() {
             { name: "Resources", path: "/resources" },
             { name: SHORT_TITLE, path: PATH },
           ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "@id": `${PAGE_URL}#providers`,
+            name: "Hotel answering service providers compared",
+            itemListOrder: "https://schema.org/ItemListUnordered",
+            itemListElement: PROVIDERS.map(([name, id], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${PAGE_URL}#${id}` })),
+          },
+          faqSchema(FAQS),
         ]}
       />
 
@@ -651,7 +768,7 @@ export default function BestHotelAnsweringServicesPage() {
               , Co-founder · Published <time dateTime={DATE_PUBLISHED.slice(0, 10)}>{DATE_LABEL}</time>
               {SHOW_UPDATED && (
                 <>
-                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{DATE_LABEL}</time>
+                  {" "}· Updated <time dateTime={DATE_MODIFIED.slice(0, 10)}>{UPDATED_LABEL}</time>
                 </>
               )}{" "}
               · {READING_MINUTES} min read
@@ -715,6 +832,14 @@ export default function BestHotelAnsweringServicesPage() {
                           {b.text}
                         </h3>
                       );
+                    if (b.kind === "ul")
+                      return (
+                        <ul key={i} className="mb-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+                          {b.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      );
                     return <DataTable key={i} table={b.table} />;
                   })}
                 </div>
@@ -723,6 +848,22 @@ export default function BestHotelAnsweringServicesPage() {
           </div>
         </Section>
       </article>
+
+      <Section compact>
+        <div className="mx-auto max-w-3xl">
+          <h2 className={H2_CLASS}>Frequently asked questions</h2>
+          <div className="mt-6">
+            <FaqAccordion items={FAQS} defaultOpenCount={2} />
+          </div>
+          <div className="mt-10 rounded-lg border border-line bg-surface p-6">
+            <p className="text-base font-medium text-ink">Need calls and guest inboxes covered?</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              See what Guest Squad’s <Link href="/services/hotel-answering-service" className={LINK_CLASS}>hotel answering service</Link> covers, or estimate the opportunity with the <Link href="/resources/missed-booking-calculator" className={LINK_CLASS}>missed booking calculator</Link>.
+            </p>
+            <CoverageReviewButton className="mt-4" />
+          </div>
+        </div>
+      </Section>
 
       <Section surface>
         <h2 className="text-2xl font-medium text-ink">Related reading</h2>

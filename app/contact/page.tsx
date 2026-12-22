@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/site/contact-form";
 import { CalendlyInlineWidget } from "@/components/site/calendly-inline-widget";
@@ -13,7 +13,7 @@ import { BoFuTrustBlock } from "@/components/site/bofu-trust-block";
 import { PostBookingSteps } from "@/components/site/post-booking-steps";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact | Book a Coverage Review",
+  title: "Contact | Get a Coverage Quote",
   description:
     "Book a 30-minute coverage review or send your property details. Guest Squad responds within one business day.",
   path: "/contact",
@@ -70,7 +70,7 @@ export default function ContactPage() {
               Let&rsquo;s talk about your property.
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Book a coverage review directly in the calendar, or fill in the form and we&rsquo;ll
+              Get a Coverage Quote directly in the calendar, or fill in the form and we&rsquo;ll
               reach out within one business day.
             </p>
             <p className="mt-3 text-sm text-ink-soft">
@@ -87,7 +87,7 @@ export default function ContactPage() {
             {/* Left — Calendly inline widget */}
             <div>
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                Book a Coverage Review
+                Get a Coverage Quote
               </p>
               <CalendlyInlineWidget />
             </div>

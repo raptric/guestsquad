@@ -61,7 +61,7 @@ export function ContactForm() {
         <h3 className="text-xl font-medium text-ink">Message received.</h3>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
           We&rsquo;ll review your details and follow up within one business day.
-          Need a faster answer? Book a coverage review directly on the calendar.
+          Need a faster answer? Get a Coverage Quote directly on the calendar.
         </p>
       </div>
     );

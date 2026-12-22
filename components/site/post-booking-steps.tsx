@@ -10,7 +10,7 @@ export function PostBookingSteps() {
   return (
     <div className="rounded-lg border border-line bg-paper p-8">
       <h2 className="text-xl font-medium text-ink">
-        What happens after you book a coverage review
+        What happens after you Get a Coverage Quote
       </h2>
       <ol className="mt-5 flex flex-col gap-4">
         {STEPS.map((step, i) => (

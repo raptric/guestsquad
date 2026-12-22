@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 const ASSET_LABELS: Record<string, string> = {
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
               </p>
               <p style="margin-top:24px;font-size:13px;color:#666">
                 If you have questions about how Guest Squad can cover the gaps your property has,
-                <a href="https://guestsquad.com/contact" style="color:#9C7E33">book a coverage review</a>.
+                <a href="https://guestsquad.com/contact" style="color:#9C7E33">Get a Coverage Quote</a>.
               </p>
               <p style="margin-top:32px;font-size:12px;color:#aaa">Guest Squad &middot; guestsquad.com</p>
             </div>

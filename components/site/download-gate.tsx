@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, useEffect } from "react";
 import { Download, X, Loader2 } from "lucide-react";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
@@ -25,11 +25,11 @@ const ASSET_TITLES: Record<string, string> = {
 const ASSET_POST_DOWNLOAD: Record<string, { body: string; cta: string }> = {
   "coverage-gap-assessment": {
     body: "Ready to close the gaps you just found? Book a review and we will walk through your property's specific blind spots and what it takes to cover them.",
-    cta: "Book a Coverage Review",
+    cta: "Get a Coverage Quote",
   },
   "after-hours-checklist": {
     body: "Want us to cover the overnight gaps on your checklist? Book a review and we will show you exactly how Guest Squad handles your after-hours calls and messages.",
-    cta: "Book a Coverage Review",
+    cta: "Get a Coverage Quote",
   },
   "guest-messaging-sop": {
     body: "Want us to run this SOP for your property? Book a review and we will show you how Guest Squad handles your messaging channels so guests always get a reply.",
@@ -37,11 +37,11 @@ const ASSET_POST_DOWNLOAD: Record<string, { body: string; cta: string }> = {
   },
   "ota-inbox-response-checklist": {
     body: "Ready to hand your OTA inboxes to a trained team? Book a review and we will show you how Guest Squad keeps Booking.com, Expedia, and Airbnb inboxes under control.",
-    cta: "Book a Coverage Review",
+    cta: "Get a Coverage Quote",
   },
   "sample-weekly-report": {
     body: "This is what you get every week as a Guest Squad client. Book a review and we will walk through what coverage would look like for your property.",
-    cta: "Book a Coverage Review",
+    cta: "Get a Coverage Quote",
   },
 };
 
@@ -120,7 +120,7 @@ export function DownloadGate({ asset, pdfHref, ctaLabel = "Download PDF", block,
   const assetTitle = ASSET_TITLES[asset] ?? "this resource";
   const postDownload = ASSET_POST_DOWNLOAD[asset] ?? {
     body: "If this exposed a real coverage gap, book a review and we will help you prioritize what to fix first.",
-    cta: "Book a Coverage Review",
+    cta: "Get a Coverage Quote",
   };
 
   return (

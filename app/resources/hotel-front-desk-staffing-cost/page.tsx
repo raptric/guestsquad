@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GuideArticle } from "@/components/site/guide-article";
+import { LongreadArticle } from "@/components/site/longread-article";
 import { buildMetadata } from "@/lib/seo";
 import { staffingCostGuide } from "@/lib/resource-content";
 
@@ -13,5 +13,5 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function HotelFrontDeskStaffingCostPage() {
-  return <GuideArticle data={staffingCostGuide} />;
+  return <LongreadArticle data={staffingCostGuide} />;
 }

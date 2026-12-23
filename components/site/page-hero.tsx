@@ -6,6 +6,7 @@ export function PageHero({
   title,
   description,
   primaryCta,
+  primaryCtaLocation = "page_hero",
   primaryHref = "/contact",
   secondaryCta,
   secondaryHref,
@@ -15,6 +16,7 @@ export function PageHero({
   title: string;
   description: string;
   primaryCta?: string;
+  primaryCtaLocation?: string;
   primaryHref?: string;
   secondaryCta?: string;
   secondaryHref?: string;
@@ -39,7 +41,7 @@ export function PageHero({
         {primaryCta && (
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             {primaryIsPopup ? (
-              <CoverageReviewButton variant="gold" size="lg" ctaLocation="page_hero">
+              <CoverageReviewButton variant="gold" size="lg" ctaLocation={primaryCtaLocation}>
                 {primaryCta}
               </CoverageReviewButton>
             ) : (

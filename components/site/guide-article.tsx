@@ -14,6 +14,17 @@ import { RESOURCES, type GuideArticleData } from "@/lib/resource-content";
 import { INSIGHTS } from "@/lib/insights-content";
 import { SERVICES } from "@/lib/site-data";
 
+/** Renders [text](href) links and **bold** runs. */
+function rich(text: string, linkClass = "text-gold-dark underline underline-offset-4 hover:text-gold") {
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/).map((part, k) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) return <Link key={k} href={link[2]} className={linkClass}>{link[1]}</Link>;
+    const bold = part.match(/^\*\*(.+)\*\*$/);
+    if (bold) return <strong key={k} className="font-semibold">{rich(bold[1], linkClass)}</strong>;
+    return part;
+  });
+}
+
 export function GuideArticle({ data }: { data: GuideArticleData }) {
   const path = `/resources/${data.slug}`;
   const relatedResources = data.relatedResourceSlugs
@@ -58,6 +69,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
         title={data.title}
         description={data.description}
         primaryCta="Get a Coverage Quote"
+        primaryCtaLocation={data.heroCtaLocation}
       />
 
       <Section>
@@ -67,7 +79,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
           )}
           {data.intro.map((p, i) => (
             <p key={i} className="mb-5 text-sm leading-relaxed text-ink-soft">
-              {p}
+              {rich(p)}
             </p>
           ))}
         </div>
@@ -80,10 +92,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
             <div className="mt-6">
               {section.paragraphs.map((p, j) => (
                 <p key={j} className="mb-4 text-sm leading-relaxed text-ink-soft">
-                  {p.split(/(\[[^\]]+\]\([^)]+\))/).map((part, k) => {
-                    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-                    return m ? <Link key={k} href={m[2]} className="text-gold-dark underline underline-offset-4 hover:text-gold">{m[1]}</Link> : part;
-                  })}
+                  {rich(p)}
                 </p>
               ))}
             </div>
@@ -92,7 +101,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
                 {section.checklist.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-ink-soft">
                     <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-dark" />
-                    {item}
+                    <span>{rich(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -131,9 +140,47 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
                 })}
               </p>
             )}
+            {section.after && (
+              <div className="mt-5">
+                {section.after.map((p, j) => (
+                  <p key={j} className="mb-4 text-sm leading-relaxed text-ink-soft">{rich(p)}</p>
+                ))}
+              </div>
+            )}
+            {section.cta && (
+              <div className="mt-8 rounded-lg border border-line bg-paper p-6">
+                <p className="text-lg font-medium text-ink">{section.cta.heading}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{section.cta.body}</p>
+                <CoverageReviewButton className="mt-4 w-full" ctaLocation={section.cta.location} />
+              </div>
+            )}
           </div>
         </Section>
       ))}
+
+      {data.closing && (
+        <section className="bg-ink py-16">
+          <div className="container">
+            <div className="mx-auto max-w-2xl">
+              <h2 className="text-2xl font-medium leading-tight text-paper md:text-3xl">{data.closing.heading}</h2>
+              <div className="mt-5 space-y-4 text-sm leading-relaxed text-paper/75">
+                {data.closing.paragraphs.map((p, i) => <p key={i}>{rich(p, "text-gold underline underline-offset-4")}</p>)}
+                <ul className="space-y-2">
+                  {data.closing.checklist.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {data.closing.after.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+              <CoverageReviewButton size="lg" className="mt-6 w-full" ctaLocation={data.closing.location} />
+              <p className="mt-4 text-sm leading-relaxed text-paper/65">{data.closing.note}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {data.inlineAsset && data.inlineAsset.asset && data.inlineAsset.pdfHref && (
         <div className="container py-6">
@@ -164,6 +211,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
 
           {/* Sticky sidebar right column */}
           <div className="flex flex-col gap-6 lg:sticky lg:top-8">
+            {!data.closing && (
             <div className="rounded-lg border border-line bg-paper p-6">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Next Step</p>
               <p className="mb-4 text-sm leading-relaxed text-ink-soft">
@@ -171,6 +219,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
               </p>
               <CoverageReviewButton className="w-full" />
             </div>
+            )}
 
             {relatedResources.length > 0 && (
               <div className="rounded-lg border border-line bg-paper p-6">
@@ -273,7 +322,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
         </Section>
       )}
 
-      <CtaSection />
+      {!data.closing && <CtaSection />}
     </>
   );
 }

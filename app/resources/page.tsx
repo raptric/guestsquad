@@ -79,6 +79,7 @@ const GROUPS: Group[] = [
       { href: "/services/central-reservations", label: "Central reservations" },
     ],
     cards: [
+      { href: "/resources/hotel-front-desk-staffing-cost", type: "Guide", topic: "Staffing costs", title: "How Much Does It Cost to Staff a Hotel Front Desk 24/7?", body: "Compare reception wages, employment expenses and overnight staffing costs with outsourced guest support.", action: "Read guide" },
       { href: "/resources/hotel-front-desk-overflow-support", type: "Guide", topic: "Overflow", title: "Hotel Front Desk Overflow: When to Outsource and What to Keep In-House", body: "Plan call routing, divide remote and on-site duties and decide what to measure.", action: "Plan overflow coverage" },
       { href: "/resources/after-hours-hotel-support-checklist", type: "Checklist", topic: "After hours", title: "After-Hours Hotel Front Desk Support: A Practical Checklist", body: "Check your overnight call handling, emergency escalation and morning handover.", action: "Review your overnight setup" },
     ],

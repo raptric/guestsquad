@@ -11,6 +11,14 @@ export type ResourceSummary = {
 
 export const RESOURCES: ResourceSummary[] = [
   {
+    slug: "hotel-front-desk-staffing-cost",
+    title: "How Much Does It Cost to Staff a Hotel Front Desk 24/7?",
+    shortTitle: "Front Desk Staffing Cost",
+    description:
+      "Compare reception wages, employment expenses and overnight staffing costs with outsourced guest support.",
+    type: "guide",
+  },
+  {
     slug: "hotel-answering-service-vs-ai-voice",
     title: "Hotel Answering Service vs. AI Voice Agent",
     shortTitle: "Human vs. AI Voice",
@@ -486,6 +494,9 @@ export type GuideSection = {
   checklist?: string[];
   table?: { headers: string[]; rows: string[][] };
   note?: string;
+  /** Paragraphs shown after the list, table and note. */
+  after?: string[];
+  cta?: { heading: string; body: string; location: string };
 };
 
 export type GuideArticleData = {
@@ -509,6 +520,9 @@ export type GuideArticleData = {
   schemaAbout?: Record<string, string>;
   schemaMentions?: Record<string, string>[];
   insightSlugs?: string[];
+  heroCtaLocation?: string;
+  /** Article-specific final commercial section; replaces the generic closing and sidebar CTAs. */
+  closing?: { heading: string; paragraphs: string[]; checklist: string[]; after: string[]; note: string; location: string };
 };
 
 export const answeringServiceCostGuide: GuideArticleData = {
@@ -586,6 +600,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
       paragraphs: [
         "Covering one desk every night of the year takes about 2,920 paid hours (8 hours × 365 nights), before holiday cover, sick days and turnover. Multiply that by your local hourly wage and add employer costs to get the yearly cost of one overnight position.",
         "An answering service is scoped to the calls and messages you actually get. It can't do on-site tasks, so compare it with the guest-facing part of the night shift: calls, late check-ins and guest questions. If the same person also runs your night audit, that needs covering separately, for example with [hotel night audit support](/services/back-office-operations). Our [after-hours front desk checklist](/resources/after-hours-hotel-support-checklist) helps you list what overnight coverage needs to include before you compare.",
+        "For wage figures and employer expenses, see the [full cost of staffing a hotel front desk](/resources/hotel-front-desk-staffing-cost).",
       ],
     },
     {
@@ -698,6 +713,7 @@ export const afterHoursChecklistGuide: GuideArticleData = {
       heading: "Build vs. outsource",
       paragraphs: [
         "Hiring a dedicated overnight person is the traditional fix. Whether it makes sense depends on your local wages, overnight call volume and the on-site duties that need a person present. A managed service such as Guest Squad can be scoped to your overnight guest communications, with a team briefed on your property that works from your procedures. It does not replace on-site staff for physical tasks. See how our [after-hours hotel front desk support](/services/after-hours-support) works.",
+        "To budget for the in-house option, see our guide to [overnight reception staffing costs](/resources/hotel-front-desk-staffing-cost).",
       ],
     },
   ],
@@ -789,6 +805,7 @@ export const overflowSupportGuide: GuideArticleData = {
         "Seasonal demand, group arrivals, special events and weekend peaks.",
         "Reception working through a guest complaint in person.",
       ],
+      after: ["Before scheduling extra staff, work out the [cost of adding another receptionist](/resources/hotel-front-desk-staffing-cost)."],
       note: "None of these automatically means lost bookings. Check your own call logs and guest messages for a few weeks and look for the hours and days where unanswered contacts repeat.",
     },
     {
@@ -1200,12 +1217,364 @@ export const messagingSopGuide: GuideArticleData = {
   ],
 };
 
+export const staffingCostGuide: GuideArticleData = {
+  "slug": "hotel-front-desk-staffing-cost",
+  "title": "How Much Does It Cost to Staff a Hotel Front Desk 24/7?",
+  "description": "What hotels actually spend on reception staffing, how overnight coverage affects payroll, and when outsourced guest support makes financial sense.",
+  "metaTitle": "Cost to Staff a Hotel Front Desk 24/7",
+  "metaDescription": "What 24/7 hotel front desk staffing costs in wages and employer expenses, how overnight coverage affects payroll, and when outsourced support makes sense.",
+  "datePublished": "2026-12-24T00:00:00+00:00",
+  "dateModified": "2026-12-24T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "author": {
+    "@type": "Person",
+    "@id": "https://guestsquad.com/about#khadija-khalid",
+    "name": "Khadija Khalid",
+    "jobTitle": "Co-founder",
+    "url": "https://guestsquad.com/about"
+  },
+  "heroCtaLocation": "a04_hero",
+  "intro": [
+    "Staffing one hotel front desk position 24 hours a day requires 8,760 hours of annual coverage. At the national median hourly wage of $16.86 for hotel, motel and resort desk clerks, according to [2025 US Bureau of Labor Statistics wage data published by O*NET](https://www.onetonline.org/link/localwages/43-4081.00), that amounts to approximately **$147,694 a year in base wages alone**.",
+    "With an illustrative allowance for employer expenses and replacement coverage, the annual cost rises to approximately $197,000.",
+    "For many independent hotels, the decision is not whether to employ receptionists or outsource the entire front desk. It is whether every guest call, reservation inquiry and overnight message requires another employee on the payroll.",
+    "Guest Squad helps hotels separate responsibilities that require physical presence from those that can be handled by a [managed remote guest operations team](/services/hotel-answering-service).",
+    "Understanding that distinction can help you control staffing costs while maintaining reliable guest coverage."
+  ],
+  "sections": [
+    {
+      "heading": "How many employees does a 24/7 hotel front desk need?",
+      "paragraphs": [
+        "One continuously staffed reception position requires 168 hours of coverage every week.",
+        "A full-time employee working 40 hours a week covers less than one-quarter of those hours."
+      ],
+      "table": {
+        "headers": [
+          "Daily reception coverage",
+          "Annual coverage hours",
+          "Full-time staffing equivalents"
+        ],
+        "rows": [
+          [
+            "8 hours",
+            "2,920",
+            "1.40"
+          ],
+          [
+            "12 hours",
+            "4,380",
+            "2.11"
+          ],
+          [
+            "16 hours",
+            "5,840",
+            "2.81"
+          ],
+          [
+            "24 hours",
+            "8,760",
+            "4.21"
+          ]
+        ]
+      },
+      "note": "Source: Guest Squad calculations based on a 365-day operating year and 2,080 paid hours per full-time employee.",
+      "after": [
+        "With an illustrative assumption that 10% of paid staff time is unavailable for desk coverage due to leave, training or other absences, continuous reception requires approximately 4.68 full-time equivalents.",
+        "That could mean five full-time employees or a combination of full-time, part-time and relief staff, before adding extra receptionists for busy periods.",
+        "If your existing receptionists already handle physical check-ins effectively but struggle with simultaneous telephone calls and guest messages, additional remote coverage may be worth evaluating before adding another staffed position."
+      ]
+    },
+    {
+      "heading": "Hotel front desk staffing costs in the United States",
+      "paragraphs": [
+        "According to [O*NET's national wage data for hotel, motel and resort desk clerks](https://www.onetonline.org/link/localwages/43-4081.00), sourced from the US Bureau of Labor Statistics, the median hourly wage in 2025 was $16.86. The 25th and 75th percentile wages were $14.33 and $18.32, respectively.",
+        "Actual wages vary by location, experience and employment requirements.",
+        "Here is what continuous reception coverage costs at different hourly rates."
+      ],
+      "table": {
+        "headers": [
+          "Hourly wage",
+          "Annual base wages",
+          "Monthly base wages"
+        ],
+        "rows": [
+          [
+            "$14.33",
+            "$125,531",
+            "$10,461"
+          ],
+          [
+            "$16.86",
+            "$147,694",
+            "$12,308"
+          ],
+          [
+            "$18.32",
+            "$160,483",
+            "$13,374"
+          ],
+          [
+            "$22.00",
+            "$192,720",
+            "$16,060"
+          ]
+        ]
+      },
+      "note": "Source: Guest Squad calculations using [2025 BLS occupational wage data](https://www.onetonline.org/link/localwages/43-4081.00). The $22 hourly rate is an additional illustrative scenario.",
+      "after": [
+        "These figures represent wages for one staffed position operating 24 hours a day. They exclude employer expenses, replacement coverage and overtime premiums."
+      ]
+    },
+    {
+      "heading": "The hidden costs of hotel front desk staffing",
+      "paragraphs": [
+        "Hourly pay is only part of your reception staffing budget.",
+        "According to the [US Bureau of Labor Statistics' September 2026 employer compensation data](https://www.bls.gov/news.release/archives/ecec_12162026.htm), employers in the accommodation and food services industry spent an average of $20.13 per hour worked on employee compensation, including $16.24 in wages and $3.89 in benefits.",
+        "Benefits accounted for approximately 19.3% of total compensation in this broader industry dataset. These figures are not specific to hotel receptionists.",
+        "When calculating your property's staffing costs, consider the following additional expenses:"
+      ],
+      "checklist": [
+        "**Employer payroll taxes:** The [Internal Revenue Service (IRS)](https://www.irs.gov/taxtopics/tc751) states that employers generally contribute 6.2% of applicable wages toward Social Security and 1.45% toward Medicare.",
+        "**Insurance and benefits:** Unemployment insurance, workers' compensation, health insurance and other applicable employee benefits.",
+        "**Paid leave and replacement coverage:** Additional staffing when employees are on paid vacation, sick leave or attending training.",
+        "**Overtime:** According to the [US Department of Labor's overtime pay requirements](https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay), covered nonexempt employees generally receive at least 1.5 times their regular pay for hours worked beyond 40 in a workweek. State requirements may differ.",
+        "**Recruitment and supervision:** Hiring, onboarding, scheduling, training and managing front desk employees."
+      ],
+      "after": [
+        "Use your actual payroll and employment expenses wherever possible. Published employer compensation benchmarks may already include paid leave and supplemental pay, so avoid counting those costs twice.",
+        "With managed guest support, hotels purchase an agreed coverage arrangement rather than recruiting and supervising another dedicated receptionist for those responsibilities. The provider manages its workforce within the contracted service scope."
+      ]
+    },
+    {
+      "heading": "How much does overnight hotel reception cost?",
+      "paragraphs": [
+        "Overnight reception is often a practical starting point when reviewing hotel staffing costs.",
+        "An eight-hour overnight shift requires 2,920 hours of annual coverage.",
+        "At the [2025 national median hourly wage of $16.86](https://www.onetonline.org/link/localwages/43-4081.00), that represents approximately $49,231 in annual base wages.",
+        "The following comparison adds an illustrative 20% employer-cost allowance and assumes 10% of paid staff hours are unavailable for reception coverage."
+      ],
+      "table": {
+        "headers": [
+          "Daily staffed coverage",
+          "Annual estimated cost",
+          "Monthly estimated cost"
+        ],
+        "rows": [
+          [
+            "8 hours",
+            "$65,642",
+            "$5,470"
+          ],
+          [
+            "12 hours",
+            "$98,462",
+            "$8,205"
+          ],
+          [
+            "16 hours",
+            "$131,283",
+            "$10,940"
+          ],
+          [
+            "24 hours",
+            "$196,925",
+            "$16,410"
+          ]
+        ]
+      },
+      "note": "Source: Guest Squad calculations based on [2025 BLS occupational wage data](https://www.onetonline.org/link/localwages/43-4081.00). Calculation: annual coverage hours ÷ 0.90 × $16.86 × 1.20.",
+      "after": [
+        "The 20% employer-cost and 10% paid non-coverage allowances are illustrative planning assumptions, not published industry averages.",
+        "The employer-cost allowance excludes paid absences already accounted for in the calculation. Additional overtime premiums, recruitment and management expenses are not included.",
+        "**Before hiring another overnight receptionist, review what your hotel actually needs covered.**",
+        "If your overnight workload primarily consists of telephone calls, late-arrival questions, reservation inquiries and guest messages, you may not need another dedicated employee to handle those responsibilities.",
+        "Guest Squad's [after-hours hotel support](/services/after-hours-support) provides live guest assistance during agreed coverage hours while your property retains the necessary local response arrangements.",
+        "For workload-based staffing estimates, the [HotelCadence Hotel Staffing Calculator](https://hotelcadence.com/tools/hotel-staffing-calculator) and the [Digital Room Service Staffing Calculator](https://digitalroomservice.com/tools/hotel-staffing-calculator/) provide additional workforce planning tools."
+      ]
+    },
+    {
+      "heading": "In-house reception vs. outsourced guest support",
+      "paragraphs": [
+        "The financial question is not whether you can replace every receptionist with a remote team. It is whether some of the responsibilities currently assigned to your reception staff can be handled more efficiently elsewhere."
+      ],
+      "table": {
+        "headers": [
+          "Responsibility",
+          "Remote guest support",
+          "Retained property responsibility"
+        ],
+        "rows": [
+          [
+            "Incoming telephone calls",
+            "Live answering",
+            "As required"
+          ],
+          [
+            "Reservation inquiries",
+            "Rates and availability assistance",
+            "Policies and approvals"
+          ],
+          [
+            "Direct bookings",
+            "Authorized booking assistance",
+            "Inventory and commercial control"
+          ],
+          [
+            "Guest messaging and OTA inboxes",
+            "Communication and coordination",
+            "Physical guest requests"
+          ],
+          [
+            "Late check-in assistance",
+            "Approved instructions and coordination",
+            "Physical assistance when required"
+          ],
+          [
+            "Maintenance requests",
+            "Triage and escalation",
+            "Inspection and repairs"
+          ],
+          [
+            "Security and emergencies",
+            "Notification and escalation",
+            "Appropriate local response"
+          ],
+          [
+            "Financial night audit",
+            "Not assumed within answering service scope",
+            "Separately assigned by the property"
+          ]
+        ]
+      },
+      "after": [
+        "Guest Squad can support the remote responsibilities shown above within agreed coverage, system permissions and property procedures.",
+        "A hotel can maintain its existing reception hours and outsource overflow calls during busy periods. Alternatively, properties with suitable local arrangements may outsource guest communication outside staffed reception hours.",
+        "Read our guide to [hotel front desk overflow support](/resources/hotel-front-desk-overflow-support) for more on combining on-site reception with remote coverage."
+      ]
+    },
+    {
+      "heading": "When does outsourcing make financial sense?",
+      "paragraphs": [
+        "Compare the staffing costs that can genuinely be avoided through outsourcing, not the entire cost of running your front desk.",
+        "Consider an independent hotel spending approximately $5,470 per month on overnight reception under the illustrative staffing model above.",
+        "After reviewing its operating requirements, suppose the hotel identifies $3,000 in monthly staffing expenses that could genuinely be avoided."
+      ],
+      "table": {
+        "headers": [
+          "Monthly cost consideration",
+          "Illustrative amount"
+        ],
+        "rows": [
+          [
+            "Avoidable staffing expenses",
+            "$3,000"
+          ],
+          [
+            "Additional local response arrangements",
+            "−$700"
+          ],
+          [
+            "Additional technology costs",
+            "−$150"
+          ],
+          [
+            "Available budget for outsourced coverage before break-even",
+            "$2,150"
+          ]
+        ]
+      },
+      "note": "Source: Guest Squad illustrative financial comparison. Figures are hypothetical and do not represent actual customer savings or service quotations.",
+      "after": [
+        "In this scenario, an outsourced service priced below $2,150 per month could reduce operating expenses, assuming equivalent required coverage and no other additional costs.",
+        "If physical overnight staffing must remain in place, outsourcing may still provide additional capacity without requiring another receptionist.",
+        "For published provider prices and billing arrangements, see our [hotel answering service cost guide](/resources/hotel-answering-service-cost)."
+      ],
+      "cta": {
+        "heading": "Could your hotel reduce its staffing costs?",
+        "body": "Compare your existing reception expenses with a managed guest support arrangement tailored to your property's coverage requirements, communication volumes and operational responsibilities.",
+        "location": "a04_mid_article"
+      }
+    },
+    {
+      "heading": "Signs your hotel should review its front desk staffing model",
+      "paragraphs": [
+        "Outsourced guest support is worth considering when:"
+      ],
+      "checklist": [
+        "Receptionists regularly miss calls while assisting guests in person.",
+        "Managers cover guest calls and messages outside their working hours.",
+        "Overnight reception has limited physical activity but guests still require assistance.",
+        "Seasonal demand makes additional permanent staffing difficult to justify.",
+        "Your team struggles to manage telephone calls, reservations and OTA messages simultaneously."
+      ],
+      "after": [
+        "Review your call records, guest messages, arrival patterns and staffing schedules before deciding which coverage model is appropriate.",
+        "Always consider applicable legal, insurance, brand, security and local response requirements before reducing physical reception hours."
+      ]
+    }
+  ],
+  "closing": {
+    "heading": "Extend your hotel's guest coverage without automatically increasing your payroll",
+    "paragraphs": [
+      "Controlling staffing costs does not have to mean reducing guest availability.",
+      "Guest Squad provides a human-led managed team that handles agreed hotel calls, reservation inquiries, guest messages and operational coordination, without requiring you to recruit, schedule and supervise another dedicated receptionist for those responsibilities.",
+      "Our [hotel answering service](/services/hotel-answering-service) supports:"
+    ],
+    "checklist": [
+      "Live telephone answering.",
+      "Reservation inquiries and authorized booking assistance.",
+      "Guest messaging and OTA inbox management.",
+      "Late-arrival and check-in coordination.",
+      "Guest request handling and escalation."
+    ],
+    "after": [
+      "Whether you need overnight coverage, front desk overflow or broader guest support, we can help you evaluate an arrangement that complements your existing team.",
+      "Your property retains its operational policies, decision authority and necessary on-site responsibilities."
+    ],
+    "note": "Share your current reception hours, guest communication workload and coverage requirements. We'll help you determine where outsourced guest support could fit into your hotel's operating model.",
+    "location": "a04_final"
+  },
+  "faqs": [
+    {
+      "q": "How much does a 24/7 hotel front desk cost?",
+      "a": "At the 2025 US median hourly wage of $16.86 reported by [O*NET using BLS wage data](https://www.onetonline.org/link/localwages/43-4081.00), continuous reception costs approximately $147,694 annually in base wages. With the illustrative employer expenses and replacement coverage assumptions used in this guide, the estimate increases to approximately $196,925 annually."
+    },
+    {
+      "q": "How many receptionists does a hotel need for 24/7 coverage?",
+      "a": "One continuously staffed position requires approximately 4.21 full-time equivalents before paid absences and relief coverage. With a 10% paid non-coverage assumption, this increases to approximately 4.68."
+    },
+    {
+      "q": "Is outsourcing hotel guest support cheaper than hiring another receptionist?",
+      "a": "It can be, depending on required coverage, service fees and genuinely avoidable staffing expenses. Compare the total cost of both operating models rather than their headline prices."
+    },
+    {
+      "q": "Can a hotel answering service replace overnight reception?",
+      "a": "It can handle agreed remote calls, guest messages, reservations and arrival coordination. Physical assistance, security and emergency response must remain appropriately covered."
+    },
+    {
+      "q": "Can I outsource guest support without reducing my existing reception staff?",
+      "a": "Yes. Hotels can use outsourced overflow or after-hours support to manage additional communication demands while maintaining their existing on-site team."
+    }
+  ],
+  "relatedServiceSlugs": [
+    "hotel-answering-service",
+    "after-hours-support"
+  ],
+  "relatedResourceSlugs": [
+    "hotel-answering-service-cost",
+    "hotel-front-desk-overflow-support",
+    "how-to-choose-hotel-answering-service",
+    "after-hours-hotel-support-checklist"
+  ]
+};
+
 export const RESOURCE_ARTICLES: Record<string, ResourceArticleData> = {
   "hotel-answering-service-vs-ai-voice": aiVoiceComparison,
   "hotel-answering-service-vs-call-center": callCenterComparison,
 };
 
 export const GUIDE_ARTICLES: Record<string, GuideArticleData> = {
+  "hotel-front-desk-staffing-cost": staffingCostGuide,
   "hotel-answering-service-cost": answeringServiceCostGuide,
   "after-hours-hotel-support-checklist": afterHoursChecklistGuide,
   "hotel-front-desk-overflow-support": overflowSupportGuide,

@@ -689,6 +689,9 @@ export default function AfterHoursSupportPage() {
               Your overnight coverage is priced around your hotel&apos;s operating hours, expected call and message volumes, communication channels and agreed operational responsibilities.{" "}
               <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
                 Hotel answering service costs →
+              </Link>{" "}
+              <Link href="/resources/hotel-front-desk-staffing-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
+                Cost of staffing overnight reception →
               </Link>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">

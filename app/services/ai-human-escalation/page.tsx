@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "How much does human escalation cost?",
-    a: "The Starter plan is $29 per month plus $1.49 per text escalation and $2.99 per voice escalation. The Resolution Desk plan is $99 per month plus $0.99 per text escalation and $2.49 per voice escalation. Additional active handling beyond the included time per case is billed at $0.50 per minute. A one-time setup fee applies and is confirmed in your quote. There is no minimum usage and no long-term commitment required.",
+    a: "The Starter plan is $29 per month plus $1.49 per text escalation and $2.99 per voice escalation. The Resolution Desk plan is $59 per month plus $0.99 per text escalation and $2.49 per voice escalation. A one-time setup fee applies and is confirmed in your quote. There is no minimum usage and no long-term commitment required.",
   },
   {
     q: "How do I connect my AI platform?",
@@ -148,7 +148,7 @@ const PLANS = [
   {
     id: "shared" as const,
     name: "Resolution Desk",
-    price: "$99",
+    price: "$59",
     period: "/month",
     textRate: "$0.99 per text escalation",
     voiceRate: "$2.49 per voice escalation",
@@ -229,7 +229,7 @@ const schema = {
         {
           "@type": "Offer",
           name: "Starter — base monthly subscription plus usage charges",
-          description: "Base subscription $29/month, for FAQs and simple inquiries. Text escalations $1.49 each. Voice escalations $2.99 each. Additional handling $0.50/min. No minimum usage.",
+          description: "Base subscription $29/month, for FAQs and simple inquiries. Text escalations $1.49 each. Voice escalations $2.99 each. No minimum usage.",
           price: "29",
           priceCurrency: "USD",
           priceSpecification: { "@type": "UnitPriceSpecification", price: "29", priceCurrency: "USD", unitCode: "MON" },
@@ -237,7 +237,7 @@ const schema = {
         {
           "@type": "Offer",
           name: "Resolution Desk — base monthly subscription plus usage charges",
-          description: "Base subscription $99/month, for lockouts, troubleshooting and complex cases. Text escalations $0.99 each. Voice escalations $2.49 each. Additional handling $0.50/min. No minimum usage.",
+          description: "Base subscription $59/month, for lockouts, troubleshooting and complex cases. Text escalations $0.99 each. Voice escalations $2.49 each. No minimum usage.",
           price: "59",
           priceCurrency: "USD",
           priceSpecification: { "@type": "UnitPriceSpecification", price: "59", priceCurrency: "USD", unitCode: "MON" },

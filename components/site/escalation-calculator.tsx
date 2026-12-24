@@ -12,14 +12,12 @@ const CONFIG = {
     monthlyFeeCents: 2900,
     textCents: 149,
     voiceCents: 299,
-    handlingCents: 50,
   },
   shared: {
     label: "Resolution Desk",
-    monthlyFeeCents: 9900,
+    monthlyFeeCents: 5900,
     textCents: 99,
     voiceCents: 249,
-    handlingCents: 50,
   },
 };
 
@@ -31,21 +29,20 @@ function clampInt(val: number): number {
   return Math.max(0, Math.floor(isNaN(val) ? 0 : val));
 }
 
-function calcTotal(plan: Plan, text: number, voice: number, minutes: number): number {
+function calcTotal(plan: Plan, text: number, voice: number): number {
   const c = CONFIG[plan];
-  return c.monthlyFeeCents + text * c.textCents + voice * c.voiceCents + minutes * c.handlingCents;
+  return c.monthlyFeeCents + text * c.textCents + voice * c.voiceCents;
 }
 
 export interface EscalationCalculatorProps {
   initialPlan?: Plan;
-  onGetStarted?: (plan: Plan, text: number, voice: number, minutes: number) => void;
+  onGetStarted?: (plan: Plan, text: number, voice: number) => void;
 }
 
 export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCalculatorProps) {
   const [plan, setPlan] = useState<Plan>(initialPlan ?? "starter");
   const [text, setText] = useState(50);
   const [voice, setVoice] = useState(25);
-  const [minutes, setMinutes] = useState(0);
   const [tracked, setTracked] = useState(false);
 
   useEffect(() => {
@@ -69,11 +66,11 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
     };
   }
 
-  const currentTotal = calcTotal(plan, text, voice, minutes);
+  const currentTotal = calcTotal(plan, text, voice);
 
   function handleGetStarted() {
-    trackEvent("escalation_get_started_clicked", { plan, text_cases: text, voice_calls: voice, extra_minutes: minutes });
-    onGetStarted?.(plan, text, voice, minutes);
+    trackEvent("escalation_get_started_clicked", { plan, text_cases: text, voice_calls: voice });
+    onGetStarted?.(plan, text, voice);
   }
 
   const c = CONFIG[plan];
@@ -165,25 +162,6 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
             />
           </div>
 
-          {/* Additional minutes */}
-          <div className="mb-2">
-            <label htmlFor="calc-minutes" className={labelClass}>
-              Additional handling minutes{" "}
-              <span className="font-normal text-ink-muted">(optional)</span>
-            </label>
-            <input
-              id="calc-minutes"
-              type="number"
-              min={0}
-              step={1}
-              value={minutes}
-              onChange={handleInput(setMinutes)}
-              className={inputClass}
-            />
-            <p className="mt-1 text-[11px] text-ink-muted">
-              Billed at $0.50/min beyond included handling time per case.
-            </p>
-          </div>
         </div>
 
         {/* Right — bill */}
@@ -205,12 +183,6 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
               <span>Voice escalations ({voice} × {formatUSD(c.voiceCents)})</span>
               <span>{formatUSD(voice * c.voiceCents)}</span>
             </div>
-            {minutes > 0 && (
-              <div className="flex justify-between text-ink-soft">
-                <span>Additional handling ({minutes} min × $0.50)</span>
-                <span>{formatUSD(minutes * c.handlingCents)}</span>
-              </div>
-            )}
             <div className="mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink">
               <span>Estimated monthly total</span>
               <span aria-live="polite" aria-atomic="true">{formatUSD(currentTotal)}</span>
@@ -220,7 +192,7 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
 
           <p className="mt-4 text-[11px] leading-relaxed text-ink-muted">
             This estimate is based on your selected package and expected usage. Your actual bill
-            depends on actual escalations and additional handling time. Taxes excluded.
+            depends on actual escalations. Taxes excluded.
           </p>
 
           <button

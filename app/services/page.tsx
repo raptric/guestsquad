@@ -150,7 +150,7 @@ export default function ServicesPage() {
               },
               {
                 title: "AI Human Escalation Desk",
-                description: "Human fallback for hotel AI receptionists, chatbots and voice agents. Hospitality-trained agents handle the guest exceptions your AI cannot — from $29/month.",
+                description: "Human fallback for hotel AI receptionists, chatbots and voice agents. Hospitality-trained agents handle the guest exceptions your AI cannot — from $59/month.",
                 href: "/services/ai-human-escalation",
               },
             ].map((svc) => (

@@ -9,14 +9,14 @@ type Plan = "starter" | "shared";
 const CONFIG = {
   starter: {
     label: "Starter",
-    monthlyFeeCents: 2900,
+    monthlyFeeCents: 5900,
     textCents: 149,
     voiceCents: 299,
     handlingCents: 50,
   },
   shared: {
     label: "Shared Desk",
-    monthlyFeeCents: 5900,
+    monthlyFeeCents: 9900,
     textCents: 99,
     voiceCents: 249,
     handlingCents: 50,

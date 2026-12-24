@@ -208,7 +208,7 @@ const T_FIT: Table = {
     ["Phone plus OTA inbox coverage", "Guest Squad; ask Hotel QA about its standalone OTA service", "The exact inboxes in the written quote"],
     ["Centralized reservations for a hotel group", "Guest Squad", "How each property’s rates and policies are kept apart"],
     ["AI-based automation", "Canary AI Voice, Hotel QA’s AI option", "Where a call goes when the AI hands it back"],
-    ["Dedicated remote staffing", "Guest Squad’s [dedicated staffing](/services/dedicated-staffing) is a separate service", "Whether agents are dedicated or shared under your plan"],
+    ["Dedicated remote staffing", "Guest Squad’s [dedicated staffing](/services/dedicated-staffing) is a separate service; see [dedicated staffing versus managed guest operations](/resources/dedicated-hotel-staff-vs-managed-operations)", "Whether agents are dedicated or shared under your plan"],
   ],
 };
 

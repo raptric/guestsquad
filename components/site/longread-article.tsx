@@ -7,7 +7,7 @@ import { TrackedLink } from "@/components/site/tracked-link";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { rich } from "@/components/site/rich-text";
-import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
+import { articleSchema, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
 import { RESOURCES, type GuideArticleData } from "@/lib/resource-content";
 
 const H2 = "text-2xl font-medium leading-snug text-ink";
@@ -27,11 +27,14 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
     ...data.sections.map((s) => s.heading),
     "Frequently asked questions",
   ];
+
   const words = [
     ...data.intro,
     ...data.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.checklist ?? []), ...(s.after ?? []), ...(s.table?.rows.flat() ?? [])]),
+    ...(data.closing ? [data.closing.heading, ...data.closing.paragraphs] : []),
     ...data.faqs.flatMap((f) => [f.q, f.a]),
   ].join(" ").split(/\s+/).length;
+  const minutes = Math.ceil(words / 220);
 
   return (
     <>
@@ -44,6 +47,18 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             datePublished: data.datePublished,
             dateModified: data.dateModified,
             author: data.author,
+            about: data.schemaAbout,
+            wordCount: words,
+            timeRequired: `PT${minutes}M`,
+          }),
+          webPageSchema({
+            name: data.metaTitle ?? data.title,
+            description: data.metaDescription ?? data.description,
+            path,
+            inLanguage: "en-US",
+            dateModified: data.dateModified,
+            about: data.schemaAbout,
+            mainEntityId: `https://guestsquad.com${path}#article`,
           }),
           breadcrumbSchema(crumbs),
           faqSchema(data.faqs),
@@ -59,7 +74,14 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             <h1 className="text-4xl font-medium leading-[1.1] tracking-tight text-ink md:text-5xl">{data.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">{data.description}</p>
             <p className="mt-5 text-xs text-ink-muted">
-              {data.byline} · {Math.ceil(words / 220)} min read
+              {data.byline?.split(/(Khadija Khalid)/).map((part) =>
+                part === "Khadija Khalid" ? (
+                  <Link key={part} href="/about" className="font-medium text-ink-soft underline underline-offset-4 hover:text-ink">{part}</Link>
+                ) : (
+                  part
+                ),
+              )}{" "}
+              · {minutes} min read
             </p>
             <CoverageReviewButton size="lg" className="mt-6" ctaLocation={data.heroCtaLocation} />
           </div>
@@ -154,7 +176,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
 
       <Section surface>
         <h2 className="text-2xl font-medium text-ink">Related resources</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={`mt-8 grid gap-4 sm:grid-cols-2 ${related.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {related.map((r) => (
             <li key={r.slug}>
               <TrackedLink

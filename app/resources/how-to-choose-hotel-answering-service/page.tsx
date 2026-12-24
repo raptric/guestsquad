@@ -142,7 +142,7 @@ const QUESTIONS: Question[] = [
     blocks: [
       {
         kind: "p",
-        text: "Look for monthly coverage you can adjust as your needs change, not a long fixed commitment. Ask what the quote includes and how hours or channels can be changed later. Our guide to [hotel answering service pricing](/resources/hotel-answering-service-cost) explains the common models. You can also [compare in-house staffing and outsourced coverage costs](/resources/hotel-front-desk-staffing-cost).",
+        text: "Look for monthly coverage you can adjust as your needs change, not a long fixed commitment. Ask what the quote includes and how hours or channels can be changed later. Our guide to [hotel answering service pricing](/resources/hotel-answering-service-cost) explains the common models. You can also [compare in-house staffing and outsourced coverage costs](/resources/hotel-front-desk-staffing-cost). If you are still deciding between extra staff and a service, start with [choosing the right outsourcing model](/resources/dedicated-hotel-staff-vs-managed-operations).",
       },
     ],
   },

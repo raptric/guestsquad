@@ -656,6 +656,12 @@ export default function DedicatedStaffingPage() {
             />
             <div className="mt-8">
               <FaqAccordion items={FAQS} defaultOpenCount={1} />
+              <p className="mt-6 text-sm text-ink-soft">
+                Still deciding? Read{" "}
+                <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-4 hover:text-gold">
+            Dedicated staffing vs. managed guest operations
+          </Link>.
+              </p>
             </div>
           </div>
           <div className="lg:sticky lg:top-24">

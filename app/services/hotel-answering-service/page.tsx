@@ -581,7 +581,10 @@ export default function HotelAnsweringServicePage() {
           <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-4 hover:text-gold">
             how to choose a hotel answering service
           </Link>{" "}
-          to understand what matters before outsourcing your front desk calls.
+          to understand what matters before outsourcing your front desk calls. Weighing an extra hire? See{" "}
+          <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-4 hover:text-gold">
+            remote staffing versus managed guest coverage
+          </Link>.
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[

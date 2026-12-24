@@ -31,6 +31,12 @@ const FLAGSHIP_LINKS = [
   },
 ];
 
+const AI_LINK = {
+  label: "AI Human Escalation Desk",
+  href: "/services/ai-human-escalation",
+  description: "Human fallback for hotel AI receptionists and chatbots",
+};
+
 const CAMPAIGN_PATHS = ["/pilot"];
 
 export function Nav() {
@@ -116,6 +122,17 @@ export function Nav() {
                           <p className="mt-0.5 text-xs text-ink-muted">{fl.description}</p>
                         </Link>
                       ))}
+                      <p className="mt-1 border-t border-line px-3 pb-1 pt-3 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
+                        AI support
+                      </p>
+                      <Link
+                        href={AI_LINK.href}
+                        onClick={() => setServicesOpen(false)}
+                        className="block rounded-lg px-3 py-2.5 hover:bg-surface"
+                      >
+                        <p className="text-sm font-medium text-ink">{AI_LINK.label}</p>
+                        <p className="mt-0.5 text-xs text-ink-muted">{AI_LINK.description}</p>
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -176,7 +193,7 @@ export function Nav() {
                   <p className="px-2 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.12em] text-ink-muted">
                     Services
                   </p>
-                  {FLAGSHIP_LINKS.map((fl) => (
+                  {[...FLAGSHIP_LINKS, AI_LINK].map((fl) => (
                     <Link
                       key={fl.href}
                       href={fl.href}

@@ -1557,9 +1557,9 @@ export const staffingModelsGuide: GuideArticleData = {
   "metaDescription": "Compare dedicated remote hotel staffing with managed guest operations. Evaluate costs, coverage and supervision to choose the right outsourcing model.",
   "eyebrow": "Buying Guide",
   "schemaAbout": { "@id": "https://guestsquad.com/services/hotel-answering-service#service" },
-  "datePublished": "2026-12-24T00:00:00+00:00",
-  "dateModified": "2026-12-24T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "datePublished": "2026-12-25T00:00:00+00:00",
+  "dateModified": "2026-12-25T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 25 December 2026",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -1807,9 +1807,9 @@ export const airbnbModelsGuide: GuideArticleData = {
   "schemaAbout": {
     "@id": "https://guestsquad.com/services/vacation-rental-answering-service#service"
   },
-  "datePublished": "2026-12-24T00:00:00+00:00",
-  "dateModified": "2026-12-24T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "datePublished": "2026-12-26T00:00:00+00:00",
+  "dateModified": "2026-12-26T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 26 December 2026",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",

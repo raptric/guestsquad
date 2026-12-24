@@ -25,7 +25,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
   const related = (data.relatedResourceSlugs ?? []).flatMap((slug) => RESOURCES.filter((r) => r.slug === slug));
   const toc = [
     ...data.sections.map((s) => s.heading),
-    "Frequently asked questions",
+    ...(data.faqs.length ? ["Frequently asked questions"] : []),
   ];
 
   const words = [
@@ -61,7 +61,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             mainEntityId: `https://guestsquad.com${path}#article`,
           }),
           breadcrumbSchema(crumbs),
-          faqSchema(data.faqs),
+          ...(data.faqs.length ? [faqSchema(data.faqs)] : []),
         ]}
       />
 
@@ -83,7 +83,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
               )}{" "}
               · {minutes} min read
             </p>
-            <CoverageReviewButton size="lg" className="mt-6" ctaLocation={data.heroCtaLocation} />
+            <CoverageReviewButton size="lg" className="mt-6" ctaLocation={data.heroCtaLocation}>{data.ctaLabel}</CoverageReviewButton>
           </div>
         </header>
 
@@ -115,6 +115,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                   {s.table && (
                     <div className="mt-6 overflow-x-auto">
                       <table className="w-full text-sm">
+                        {s.table.caption && <caption className="sr-only">{s.table.caption}</caption>}
                         <thead>
                           <tr>
                             {s.table.headers.map((h) => (
@@ -124,10 +125,10 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                         </thead>
                         <tbody>
                           {s.table.rows.map((row) => (
-                            <tr key={row[0]} className="border-b border-line/40 last:border-0">
-                              <th scope="row" className="py-3 pr-5 text-left align-top font-medium leading-relaxed text-ink">{row[0]}</th>
+                            <tr key={row[0]} className={`border-b border-line/40 last:border-0 ${row[0] === s.table?.highlight ? "bg-gold/10 font-semibold" : ""}`}>
+                              <th scope="row" className="py-3 pr-5 text-left align-top font-medium leading-relaxed text-ink">{rich(row[0])}</th>
                               {row.slice(1).map((cell, i) => (
-                                <td key={i} className="py-3 pr-5 align-top leading-relaxed text-ink-soft last:pr-0">{cell}</td>
+                                <td key={i} className="py-3 pr-5 align-top leading-relaxed text-ink-soft last:pr-0">{rich(cell)}</td>
                               ))}
                             </tr>
                           ))}
@@ -137,11 +138,16 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                   )}
                   {s.note && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{rich(s.note, "underline underline-offset-2 hover:text-ink-soft")}</p>}
                   {s.after && <div className="mt-5">{s.after.map((p) => <p key={p} className={P}>{rich(p)}</p>)}</div>}
-                  {s.cta && (
+                  {s.cta && !s.cta.heading && (
+                    <div className="my-6">
+                      <CoverageReviewButton ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
+                    </div>
+                  )}
+                  {s.cta?.heading && (
                     <aside className="my-8 rounded-lg border border-gold/30 bg-surface p-6">
                       <p className="text-lg font-medium text-ink">{s.cta.heading}</p>
                       <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.cta.body}</p>
-                      <CoverageReviewButton className="mt-4" ctaLocation={s.cta.location} />
+                      <CoverageReviewButton className="mt-4" ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
                     </aside>
                   )}
                 </div>
@@ -151,14 +157,16 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
         </Section>
       </article>
 
-      <Section compact>
-        <div id={toId("Frequently asked questions")} className="mx-auto max-w-3xl scroll-mt-24">
-          <h2 className={H2}>Frequently asked questions</h2>
-          <div className="mt-6">
-            <FaqAccordion items={data.faqs} defaultOpenCount={2} />
+      {data.faqs.length > 0 && (
+        <Section compact>
+          <div id={toId("Frequently asked questions")} className="mx-auto max-w-3xl scroll-mt-24">
+            <h2 className={H2}>Frequently asked questions</h2>
+            <div className="mt-6">
+              <FaqAccordion items={data.faqs} defaultOpenCount={2} />
+            </div>
           </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       {data.closing && (
         <section className="bg-ink py-16 md:py-22">
@@ -167,8 +175,16 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             {data.closing.paragraphs.map((p) => (
               <p key={p} className="mt-3 text-base leading-relaxed text-paper/65">{rich(p, "text-gold underline underline-offset-4")}</p>
             ))}
+            {data.closing.checklist && (
+              <ul className="mt-4 space-y-1 text-base text-paper/65">
+                {data.closing.checklist.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            )}
+            {data.closing.after?.map((p) => (
+              <p key={p} className="mt-3 text-base leading-relaxed text-paper/65">{rich(p, "text-gold underline underline-offset-4")}</p>
+            ))}
             <div className="mt-6 flex justify-center">
-              <CoverageReviewButton size="lg" ctaLocation={data.closing.location} />
+              <CoverageReviewButton size="lg" ctaLocation={data.closing.location}>{data.ctaLabel}</CoverageReviewButton>
             </div>
           </div>
         </section>

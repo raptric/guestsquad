@@ -12,6 +12,7 @@ const ASSET_ROUTES = [
 const HELD_FROM_SITEMAP = [
   "/resources/dedicated-hotel-staff-vs-managed-operations", // 25 Dec 2026
   "/resources/airbnb-virtual-assistant-vs-managed-guest-support", // 26 Dec 2026
+  "/resources/vacation-rental-answering-service-cost", // date to be agreed
 ];
 
 // Update these dates whenever meaningful content changes are made to a page
@@ -42,6 +43,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/storage-operations": "2026-12-14",
   "/services/restaurant-operations": "2026-12-14",
   // Resource articles
+  "/resources/vacation-rental-answering-service-cost": "2026-12-24",
   "/resources/hotel-answering-service-vs-ai-voice": "2026-12-22",
   "/resources/hotel-answering-service-vs-call-center": "2026-12-23",
   "/resources/hotel-answering-service-cost": "2026-12-22",

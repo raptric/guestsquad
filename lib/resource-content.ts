@@ -11,6 +11,14 @@ export type ResourceSummary = {
 
 export const RESOURCES: ResourceSummary[] = [
   {
+    slug: "vacation-rental-answering-service-cost",
+    title: "How Much Does a Vacation Rental Answering Service Cost?",
+    shortTitle: "Vacation Rental Answering Cost",
+    description:
+      "Compare pricing models, per-listing fees and fixed monthly guest support for your rental portfolio.",
+    type: "guide",
+  },
+  {
     slug: "airbnb-virtual-assistant-vs-managed-guest-support",
     title: "Airbnb Virtual Assistant vs. Managed Guest Support: Which Is Right for Your Business?",
     shortTitle: "Airbnb VA vs. Managed Support",
@@ -508,11 +516,12 @@ export type GuideSection = {
   heading: string;
   paragraphs: string[];
   checklist?: string[];
-  table?: { headers: string[]; rows: string[][] };
+  table?: { headers: string[]; rows: string[][]; caption?: string; highlight?: string };
   note?: string;
   /** Paragraphs shown after the list, table and note. */
   after?: string[];
-  cta?: { heading: string; body: string; location: string };
+  /** Without a heading, only the button is shown. */
+  cta?: { heading?: string; body?: string; location: string };
 };
 
 export type GuideArticleData = {
@@ -538,7 +547,9 @@ export type GuideArticleData = {
   insightSlugs?: string[];
   heroCtaLocation?: string;
   /** Article-specific final commercial section; replaces the generic closing and sidebar CTAs. */
-  closing?: { heading: string; paragraphs: string[]; location: string };
+  closing?: { heading: string; paragraphs: string[]; checklist?: string[]; after?: string[]; location: string };
+  /** Replaces the default quote button label. */
+  ctaLabel?: string;
 };
 
 export const answeringServiceCostGuide: GuideArticleData = {
@@ -1955,6 +1966,7 @@ export const airbnbModelsGuide: GuideArticleData = {
       "after": [
         "For example, eight hours of daily guest support requires 56 hours per week. Continuous 24/7 availability requires 168 hours — three times the coverage hours, even if guest communication volumes remain unchanged.",
         "For operators with irregular overnight demand, managed coverage may be more economical than purchasing exclusive personnel capacity across multiple shifts.",
+        "For pricing models and published rates, see [how much a vacation rental answering service costs](/resources/vacation-rental-answering-service-cost).",
         "Guest Squad prepares coverage quotations based on your listing count, communication volumes, operating hours and service requirements."
       ]
     },
@@ -2054,13 +2066,193 @@ export const airbnbModelsGuide: GuideArticleData = {
     "ota-inbox-management"
   ],
   "relatedResourceSlugs": [
+    "vacation-rental-answering-service-cost",
     "dedicated-hotel-staff-vs-managed-operations",
     "hotel-front-desk-staffing-cost",
     "hotel-answering-service-cost"
   ]
 };
 
+export const strCostGuide: GuideArticleData = {
+  "slug": "vacation-rental-answering-service-cost",
+  "title": "How Much Does a Vacation Rental Answering Service Cost?",
+  "description": "Compare pricing models, per-listing fees and fixed monthly guest support for your rental portfolio.",
+  "metaTitle": "Vacation Rental Answering Service Cost | Guest Squad",
+  "metaDescription": "Compare vacation rental answering service pricing, per-listing fees and fixed monthly guest support. Find the right coverage for your rental portfolio.",
+  "eyebrow": "Buying Guide",
+  "schemaAbout": {
+    "@id": "https://guestsquad.com/services/vacation-rental-answering-service#service"
+  },
+  "datePublished": "2026-12-24T00:00:00+00:00",
+  "dateModified": "2026-12-24T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "author": {
+    "@type": "Person",
+    "@id": "https://guestsquad.com/about#khadija-khalid",
+    "name": "Khadija Khalid",
+    "jobTitle": "Co-founder",
+    "url": "https://guestsquad.com/about"
+  },
+  "ctaLabel": "Get My Portfolio Quote",
+  "heroCtaLocation": "str01_hero",
+  "intro": [
+    "Vacation rental answering services are priced using several models, including telephone usage, per-listing subscriptions and custom monthly service fees. Published plans start at $75 per 28 days for telephone answering, while broader guest support packages can start at $80 per listing per month. These are examples of different services, not a market-wide price range.",
+    "Guest Squad’s [vacation rental answering service](/services/vacation-rental-answering-service) offers a fixed monthly fee based on agreed coverage, anticipated workload and operational responsibilities rather than a standard charge for every listing."
+  ],
+  "sections": [
+    {
+      "heading": "Vacation rental answering service pricing comparison",
+      "paragraphs": [],
+      "table": {
+        "headers": [
+          "Provider",
+          "Published pricing (USD)",
+          "Service model"
+        ],
+        "rows": [
+          [
+            "[CallNET](https://callnetansweringservice.com/rental-property-answering-service/)",
+            "$75–$999 per 28 days; $50 setup and refundable deposit equal to one plan rate",
+            "Minute-based telephone answering and dispatch; 50–1,000 included minutes"
+          ],
+          [
+            "[StayCierge](https://staycierge.io/service/airbnb-guest-communication/)",
+            "From $80/listing/month",
+            "Virtual assistant plan including guest communication"
+          ],
+          [
+            "[Properly](https://getproperly.com/co-host-owners)",
+            "$149/listing/month; $249 one-time onboarding",
+            "Cohost for Owners, including guest communication and limited turnover support"
+          ],
+          [
+            "Guest Squad",
+            "Custom fixed monthly fee",
+            "Managed guest support within agreed operational scope"
+          ]
+        ],
+        "caption": "Published vacation rental answering and guest support prices by provider"
+      },
+      "note": "Published provider prices checked December 24, 2026. Plans, included services and billing terms differ. Properly's example is its owner/small-host plan, not its professional property manager offering. Prices may change."
+    },
+    {
+      "heading": "Should you pay for every vacation rental listing?",
+      "paragraphs": [
+        "Per-listing pricing is straightforward, but listing count alone does not determine the workload of a guest support team.",
+        "Consider two hypothetical vacation rental operators:"
+      ],
+      "table": {
+        "headers": [
+          "Operational requirement",
+          "Operator A",
+          "Operator B"
+        ],
+        "rows": [
+          [
+            "Properties",
+            "20",
+            "40"
+          ],
+          [
+            "Monthly guest calls",
+            "100",
+            "100"
+          ],
+          [
+            "Monthly guest messages",
+            "500",
+            "500"
+          ],
+          [
+            "Required coverage",
+            "After-hours",
+            "After-hours"
+          ],
+          [
+            "Illustrative monthly fee at $80/listing",
+            "$1,600",
+            "$3,200"
+          ]
+        ],
+        "caption": "Illustrative per-listing billing for two hypothetical operators",
+        "highlight": "Illustrative monthly fee at $80/listing"
+      },
+      "after": [
+        "Both operators have the same assumed contact volumes and coverage hours, despite different portfolio sizes. Property complexity and escalation requirements may still differ. This is an illustration of per-listing billing, not a provider quote or a prediction of Guest Squad pricing or savings.",
+        "A portfolio’s support workload depends on more than its property count. Reservation frequency, guest turnover, self-check-in arrangements, property access systems and the availability of local maintenance teams can all influence the level of remote support required.",
+        "Guest Squad considers operational workload alongside portfolio size when preparing a coverage proposal."
+      ],
+      "cta": {
+        "location": "str01_inline"
+      }
+    },
+    {
+      "heading": "What determines your vacation rental guest support cost?",
+      "paragraphs": [],
+      "checklist": [
+        "**Coverage hours:** After-hours, weekends, overflow or continuous 24/7 support.",
+        "**Communication workload:** Expected guest calls, Airbnb messages, Vrbo inquiries and other agreed channels.",
+        "**Operational responsibilities:** Reservation assistance, check-in support, access troubleshooting and maintenance coordination.",
+        "**Property complexity:** Listing-specific procedures, access systems and escalation arrangements."
+      ],
+      "after": [
+        "For [after-hours support](/services/after-hours-support), maintaining availability is an important part of the service, even when guest contact volumes are low."
+      ]
+    },
+    {
+      "heading": "Shared support or a dedicated team?",
+      "paragraphs": [
+        "**Shared support pods:** Suitable for operators who require guest coverage without the workload necessary to justify a dedicated team. Agents support multiple portfolios using property-specific procedures.",
+        "**Dedicated teams:** Suitable for operators with larger or more consistent workloads who require allocated operational resources and portfolio-specific workflows.",
+        "The staffing recommendation is based on operational requirements, not an arbitrary listing threshold."
+      ]
+    },
+    {
+      "heading": "What does Guest Squad's monthly fee cover?",
+      "paragraphs": [
+        "Depending on the agreed scope, supported systems and approved permissions, coverage can include:"
+      ],
+      "checklist": [
+        "Guest telephone answering.",
+        "[Airbnb guest support](/services/airbnb-guest-support), Vrbo and other [OTA inbox management](/services/ota-inbox-management).",
+        "Reservation inquiries and booking assistance.",
+        "Late check-in and property access support.",
+        "Maintenance coordination and escalation.",
+        "Guest communication reporting and operational handovers."
+      ],
+      "after": [
+        "You retain control of your properties, policies and local service providers while Guest Squad manages the agreed remote guest support responsibilities."
+      ]
+    }
+  ],
+  "closing": {
+    "heading": "What would guest support cost for your portfolio?",
+    "paragraphs": [
+      "Receive a fixed monthly proposal based on your properties, coverage hours and guest support requirements."
+    ],
+    "checklist": [
+      "Shared or dedicated support teams.",
+      "After-hours or 24/7 coverage.",
+      "Agreed operational responsibilities."
+    ],
+    "after": [
+      "Share your property count, required coverage hours and estimated guest communication volumes with Guest Squad. We will assess your requirements and recommend an appropriate staffing arrangement.",
+      "[Explore our Vacation Rental Answering Service](/services/vacation-rental-answering-service)"
+    ],
+    "location": "str01_final"
+  },
+  "faqs": [],
+  "relatedServiceSlugs": [
+    "vacation-rental-answering-service",
+    "after-hours-support"
+  ],
+  "relatedResourceSlugs": [
+    "airbnb-virtual-assistant-vs-managed-guest-support"
+  ]
+};
+
 export const GUIDE_ARTICLES: Record<string, GuideArticleData> = {
+  "vacation-rental-answering-service-cost": strCostGuide,
   "airbnb-virtual-assistant-vs-managed-guest-support": airbnbModelsGuide,
   "dedicated-hotel-staff-vs-managed-operations": staffingModelsGuide,
   "hotel-front-desk-staffing-cost": staffingCostGuide,

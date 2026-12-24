@@ -479,7 +479,7 @@ export default function VacationRentalAnsweringServicePage() {
           ))}
         </div>
         <p className="mt-5 text-sm text-ink-soft">
-          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.
+          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.{" "}Weighing a hire instead? Read{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">Airbnb virtual assistant vs. managed guest support</Link>.
         </p>
         <p className="mt-3 text-sm text-ink-soft">
           <span className="font-medium text-ink">Phone calls and inboxes work differently.</span>{" "}

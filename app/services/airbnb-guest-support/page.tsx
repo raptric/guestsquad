@@ -391,7 +391,7 @@ export default function AirbnbGuestSupportPage() {
           <p>
             For operators who need a dedicated team trained exclusively on their portfolio, see{" "}
             <Link href="/services/dedicated-staffing" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated staffing</Link>
-            {" "}as an alternative to hiring and supervising an individual Airbnb virtual assistant.
+            {" "}as an alternative to hiring and supervising an individual Airbnb virtual assistant.{" "}{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">Compare virtual assistants and managed guest support</Link>.
           </p>
         </div>
       </Section>

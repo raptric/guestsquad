@@ -15,6 +15,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services": "2026-12-09",
   "/contact": "2026-12-23",
   "/resources": "2026-12-24",
+  "/resources/airbnb-virtual-assistant-vs-managed-guest-support": "2026-12-24",
   "/resources/dedicated-hotel-staff-vs-managed-operations": "2026-12-24",
   "/resources/hotel-front-desk-staffing-cost": "2026-12-24",
   "/about": "2026-12-03",

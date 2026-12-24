@@ -552,7 +552,7 @@ export default function AfterHoursSupportPage() {
           <Link href="/resources/hotel-front-desk-overflow-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">
             Hotel front desk overflow support
           </Link>{" "}
-          is also available for busy daytime periods.
+          is also available for busy daytime periods.{" "}Vacation rental operators can compare{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">managed after-hours support versus dedicated personnel</Link>.
         </p>
       </Section>
 

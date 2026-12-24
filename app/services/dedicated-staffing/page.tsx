@@ -660,7 +660,7 @@ export default function DedicatedStaffingPage() {
                 Still deciding? Read{" "}
                 <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-4 hover:text-gold">
             Dedicated staffing vs. managed guest operations
-          </Link>.
+          </Link>. For rentals, see{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">dedicated staffing options for vacation rental operators</Link>.
               </p>
             </div>
           </div>

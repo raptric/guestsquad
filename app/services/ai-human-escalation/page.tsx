@@ -13,7 +13,6 @@ import {
   Inbox,
   Mail,
   Webhook,
-  ChevronDown,
 } from "lucide-react";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
@@ -49,11 +48,11 @@ const FAQS = [
   },
   {
     q: "How much does human escalation cost?",
-    a: "The Starter plan is $29 per month plus $1.49 per text escalation and $2.99 per voice escalation. The Shared Desk plan is $59 per month plus $0.99 per text escalation and $2.49 per voice escalation. Additional active handling beyond the included time per case is billed at $0.50 per minute. Standard onboarding is free. There is no minimum usage and no long-term commitment required.",
+    a: "The Starter plan is $29 per month plus $1.49 per text escalation and $2.99 per voice escalation. The Shared Desk plan is $59 per month plus $0.99 per text escalation and $2.49 per voice escalation. Additional active handling beyond the included time per case is billed at $0.50 per minute. A one-time setup fee applies and is confirmed in your quote. There is no minimum usage and no long-term commitment required.",
   },
   {
     q: "How do I connect my AI platform?",
-    a: "During onboarding you provide your property information, escalation procedures and authorized contacts. You then configure your AI platform to route eligible escalations to Guest Squad using your agreed method — call forwarding, shared inbox, ticket routing or webhook. Guest Squad supports routing tests before go-live. Service activation is subject to completed onboarding and successful routing tests.",
+    a: "Our expert works with you during onboarding. We agree how your AI hands guests to our team, such as call forwarding, email or access to your shared inbox. To talk it through, write to us at info@guestsquad.com or book a meeting with our experts.",
   },
   {
     q: "Do you offer white-label human support?",
@@ -137,10 +136,11 @@ const PLANS = [
     features: [
       "24/7 shared human fallback",
       "Voice and messaging support",
+      "FAQs and simple inquiries",
       "No minimum usage",
       "Monthly reporting",
-      "Free standard onboarding",
       "Month-to-month subscription",
+      "One-time setup fee, confirmed in your quote",
     ],
     cta: "Select Starter",
     featured: false,
@@ -154,11 +154,12 @@ const PLANS = [
     voiceRate: "$2.49 per voice escalation",
     features: [
       "All Starter capabilities",
+      "Lockouts, troubleshooting and complex cases",
       "Lower interaction rates",
       "Weekly reporting",
       "Standard integration assistance",
-      "Free standard onboarding",
       "Month-to-month subscription",
+      "One-time setup fee, confirmed in your quote",
     ],
     cta: "Select Shared Desk",
     featured: true,
@@ -176,6 +177,7 @@ const PLANS = [
       "Agreed service levels",
       "Custom technical onboarding",
       "Escalation reporting",
+      "One-time setup fee, confirmed in your quote",
     ],
     cta: "Become a Partner",
     featured: false,
@@ -187,19 +189,6 @@ const INTEGRATION_METHODS = [
   { icon: Inbox, label: "Shared inboxes and agent consoles" },
   { icon: Mail, label: "Email and ticket routing" },
   { icon: Webhook, label: "API and webhooks, subject to technical assessment" },
-];
-
-const BILLING_TERMS = [
-  "Text escalation includes up to 3 minutes of active agent handling.",
-  "Voice escalation includes up to 5 minutes of active agent handling.",
-  "Additional active handling is billed at $0.50 per minute.",
-  "Multiple messages relating to the same issue are treated as one case within agreed billing rules.",
-  "A reopened case concerning the same issue within 24 hours does not incur another base case charge; additional handling charges may apply.",
-  "Unattended waiting time is not billed.",
-  "Standard onboarding is free during launch.",
-  "Custom integrations are separately quoted.",
-  "Monthly subscriptions renew until cancelled.",
-  "Actual usage charges are billed separately.",
 ];
 
 const breadcrumbs = [
@@ -240,7 +229,7 @@ const schema = {
         {
           "@type": "Offer",
           name: "Starter — base monthly subscription plus usage charges",
-          description: "Base subscription $29/month. Text escalations $1.49 each. Voice escalations $2.99 each. Additional handling $0.50/min. No minimum usage.",
+          description: "Base subscription $29/month, for FAQs and simple inquiries. Text escalations $1.49 each. Voice escalations $2.99 each. Additional handling $0.50/min. No minimum usage.",
           price: "29",
           priceCurrency: "USD",
           priceSpecification: { "@type": "UnitPriceSpecification", price: "29", priceCurrency: "USD", unitCode: "MON" },
@@ -248,7 +237,7 @@ const schema = {
         {
           "@type": "Offer",
           name: "Shared Desk — base monthly subscription plus usage charges",
-          description: "Base subscription $59/month. Text escalations $0.99 each. Voice escalations $2.49 each. Additional handling $0.50/min. No minimum usage.",
+          description: "Base subscription $59/month, for lockouts, troubleshooting and complex cases. Text escalations $0.99 each. Voice escalations $2.49 each. Additional handling $0.50/min. No minimum usage.",
           price: "59",
           priceCurrency: "USD",
           priceSpecification: { "@type": "UnitPriceSpecification", price: "59", priceCurrency: "USD", unitCode: "MON" },
@@ -504,10 +493,6 @@ export default function AiHumanEscalationPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-ink-muted">
-          Text escalation includes up to 3 minutes of active agent handling. Voice escalation includes up to 5 minutes.
-          Additional active handling is $0.50/min. No long-term contract required.
-        </p>
       </Section>
 
       {/* Calculator */}
@@ -521,21 +506,6 @@ export default function AiHumanEscalationPage() {
           <EscalationCalculator />
         </div>
 
-        {/* Billing terms */}
-        <details className="mt-6 rounded-xl border border-line bg-paper">
-          <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-medium text-ink hover:text-gold-dark">
-            How Usage Billing Works
-            <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted transition-transform [[open]_&]:rotate-180" />
-          </summary>
-          <ul className="space-y-2 px-5 pb-5 pt-1">
-            {BILLING_TERMS.map((t) => (
-              <li key={t} className="flex items-start gap-2 text-sm text-ink-soft">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-dark" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </details>
       </Section>
 
       {/* Review strip */}

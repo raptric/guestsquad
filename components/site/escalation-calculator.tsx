@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowRight, RefreshCw } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 type Plan = "starter" | "shared";
@@ -69,18 +69,7 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
     };
   }
 
-  const starterTotal = calcTotal("starter", text, voice, minutes);
-  const sharedTotal = calcTotal("shared", text, voice, minutes);
-  const currentTotal = plan === "starter" ? starterTotal : sharedTotal;
-  const altPlan: Plan = plan === "starter" ? "shared" : "starter";
-  const altTotal = plan === "starter" ? sharedTotal : starterTotal;
-  const savings = currentTotal - altTotal;
-  const showSwitch = savings > 0;
-
-  function handleSwitch() {
-    setPlan(altPlan);
-    trackEvent("escalation_recommended_plan_switched", { switched_to: altPlan });
-  }
+  const currentTotal = calcTotal(plan, text, voice, minutes);
 
   function handleGetStarted() {
     trackEvent("escalation_get_started_clicked", { plan, text_cases: text, voice_calls: voice, extra_minutes: minutes });
@@ -222,33 +211,12 @@ export function EscalationCalculator({ initialPlan, onGetStarted }: EscalationCa
                 <span>{formatUSD(minutes * c.handlingCents)}</span>
               </div>
             )}
-            <div className="flex justify-between text-ink-soft">
-              <span>Standard onboarding</span>
-              <span className="text-gold-dark">Free</span>
-            </div>
             <div className="mt-3 flex justify-between border-t border-line pt-3 text-base font-semibold text-ink">
               <span>Estimated monthly total</span>
               <span aria-live="polite" aria-atomic="true">{formatUSD(currentTotal)}</span>
             </div>
           </div>
 
-          {/* Plan recommendation */}
-          {showSwitch && (
-            <div className="mt-4 rounded-lg border border-gold-dark/30 bg-gold-dark/5 px-4 py-3">
-              <p className="text-xs text-ink-soft">
-                You could save{" "}
-                <span className="font-semibold text-ink">{formatUSD(savings)}/month</span> with the{" "}
-                <span className="font-semibold text-ink">{CONFIG[altPlan].label}</span> plan.
-              </p>
-              <button
-                onClick={handleSwitch}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-gold-dark hover:text-gold"
-              >
-                <RefreshCw className="h-3 w-3" />
-                Switch to {CONFIG[altPlan].label}
-              </button>
-            </div>
-          )}
 
           <p className="mt-4 text-[11px] leading-relaxed text-ink-muted">
             This estimate is based on your selected package and expected usage. Your actual bill

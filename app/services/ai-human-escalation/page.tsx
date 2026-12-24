@@ -462,7 +462,7 @@ export default function AiHumanEscalationPage() {
             >
               {plan.featured && (
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-                  For Higher Volumes
+                  Most Popular
                 </p>
               )}
               <h3 className="text-xl font-medium text-ink">{plan.name}</h3>

@@ -462,15 +462,15 @@ export default function HotelAnsweringServicePage() {
       <Section surface id="our-team">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">The Team</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Your remote front desk</p>
             <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
-              Live Hotel Call Center for Independent Hotels
+              Hotel-Trained Agents Who Answer as Your Property
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink-soft">
-              Our remote front desk agents complete hospitality-specific training before supporting your property. They learn your room types, approved rates, reservation procedures, guest communication standards and escalation contacts using a property-specific runbook.
+              Before supporting your property, our remote front desk agents complete hospitality-specific training. They then learn your room types, approved rates, reservation procedures, guest communication standards and escalation contacts from a runbook built for your property.
             </p>
             <p className="mt-4 text-base leading-relaxed text-ink-soft">
-              Our virtual front desk service is designed for independent hotels, boutique hotels, small hotels, motels, inns, bed and breakfasts, and serviced apartments that need reliable guest support without maintaining a fully staffed reception desk around the clock.
+              Our virtual front desk service is built for independent and boutique hotels, motels, inns and serviced apartments that need reliable phone coverage without staffing reception around the clock.
             </p>
             <Link href="/resources/hotel-answering-service-vs-call-center" className="mt-5 inline-block text-sm text-gold-dark underline underline-offset-2 hover:text-gold">
               Hotel answering service vs. traditional call center →

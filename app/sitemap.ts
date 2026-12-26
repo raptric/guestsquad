@@ -10,8 +10,6 @@ const ASSET_ROUTES = [
 
 // Live but held out of the sitemap until its publish date: delete the line on that day
 const HELD_FROM_SITEMAP = [
-  "/resources/dedicated-hotel-staff-vs-managed-operations", // 25 Dec 2026
-  "/resources/airbnb-virtual-assistant-vs-managed-guest-support", // 26 Dec 2026
   "/resources/vacation-rental-answering-service-cost", // date to be agreed
 ];
 
@@ -29,7 +27,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/privacy-policy": "2026-11-17",
   "/terms-of-service": "2026-11-17",
   // Service pages
-  "/services/hotel-answering-service": "2026-12-23",
+  "/services/hotel-answering-service": "2026-12-26",
   "/services/reservation-support": "2026-12-14",
   "/services/guest-messaging": "2026-12-14",
   "/services/central-reservations": "2026-12-14",

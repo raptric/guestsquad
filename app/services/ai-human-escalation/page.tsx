@@ -248,7 +248,7 @@ const schema = {
       name: "Human Fallback for Hospitality AI & Escalation Services | Guest Squad",
       description: "Add 24/7 human fallback to your hotel AI receptionist, chatbot or voice agent. Managed guest escalations, live agent handoff and white-label support.",
       path: PATH,
-      dateModified: "2026-12-14",
+      dateModified: "2026-12-24",
       mainEntityId: `${SITE.url}${PATH}#service`,
     }),
     breadcrumbSchema(breadcrumbs),

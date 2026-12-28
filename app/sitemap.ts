@@ -8,11 +8,6 @@ const ASSET_ROUTES = [
   "/services/dedicated-staffing",
 ];
 
-// Live but held out of the sitemap until its publish date: delete the line on that day
-const HELD_FROM_SITEMAP = [
-  "/resources/vacation-rental-answering-service-cost", // date to be agreed
-];
-
 // Update these dates whenever meaningful content changes are made to a page
 const LAST_MODIFIED: Record<string, string> = {
   // Static pages
@@ -36,12 +31,12 @@ const LAST_MODIFIED: Record<string, string> = {
   "/services/back-office-operations": "2026-12-14",
   "/services/airbnb-guest-support": "2026-12-14",
   "/services/vacation-rental-answering-service": "2026-12-23",
-  "/services/ai-human-escalation": "2026-12-14",
-  "/services/dedicated-staffing": "2026-12-14",
+  "/services/ai-human-escalation": "2026-12-24",
+  "/services/dedicated-staffing": "2026-12-24",
   "/services/storage-operations": "2026-12-14",
   "/services/restaurant-operations": "2026-12-14",
   // Resource articles
-  "/resources/vacation-rental-answering-service-cost": "2026-12-24",
+  "/resources/vacation-rental-answering-service-cost": "2026-12-28",
   "/resources/hotel-answering-service-vs-ai-voice": "2026-12-22",
   "/resources/hotel-answering-service-vs-call-center": "2026-12-28",
   "/resources/hotel-answering-service-cost": "2026-12-22",
@@ -61,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = STATIC_ROUTES;
   const serviceRoutes = SERVICES.map((s) => `/services/${s.slug}`);
   const resourceRoutes = RESOURCES.map((r) => `/resources/${r.slug}`);
-  return [...staticRoutes, ...serviceRoutes, ...resourceRoutes, ...ASSET_ROUTES].filter((route) => !HELD_FROM_SITEMAP.includes(route)).map((route) => ({
+  return [...staticRoutes, ...serviceRoutes, ...resourceRoutes, ...ASSET_ROUTES].map((route) => ({
     url: `${SITE.url}${route}`,
     lastModified: new Date(LAST_MODIFIED[route] ?? "2026-08-11"),
   }));

@@ -268,7 +268,7 @@ export default function DedicatedStaffingPage() {
         description:
           "Hire dedicated remote hospitality staff and virtual assistants for hotels and vacation rentals. Front desk, reservations, guest support and operations personnel.",
         path: PATH,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-24",
         mainEntityId: `${SITE.url}${PATH}#service`,
       }),
       breadcrumbSchema(breadcrumbs),

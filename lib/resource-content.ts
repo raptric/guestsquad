@@ -2083,9 +2083,9 @@ export const strCostGuide: GuideArticleData = {
   "schemaAbout": {
     "@id": "https://guestsquad.com/services/vacation-rental-answering-service#service"
   },
-  "datePublished": "2026-12-24T00:00:00+00:00",
-  "dateModified": "2026-12-24T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "datePublished": "2026-12-28T00:00:00+00:00",
+  "dateModified": "2026-12-28T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 28 December 2026",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",

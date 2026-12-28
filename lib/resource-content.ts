@@ -356,12 +356,12 @@ export const callCenterComparison: ResourceArticleData = {
   metaDescription:
     "Compare a hotel answering service with a call center: training, property knowledge, OTA coverage, reporting and cost. See which fits your hotel.",
   datePublished: "2026-06-26T00:00:00+00:00",
-  dateModified: "2026-12-23T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 23 December 2026",
+  dateModified: "2026-12-28T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 28 December 2026",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Hotels exploring outsourced phone support often compare answering services with traditional call centers. Both can handle incoming calls, but their staffing models, training, system access and responsibilities may differ.",
-    "A hotel answering service typically focuses on guest calls, reservation inquiries and front desk coverage. A call center may provide similar support alongside broader customer service or centralized operations.",
+    "A [hotel answering service](/services/hotel-answering-service) typically focuses on guest calls, reservation inquiries and front desk coverage. A call center may provide similar support alongside broader customer service or centralized operations.",
     "This guide compares the two approaches, explains their differences and helps hotel operators evaluate which model best fits their needs.",
   ],
   postIntroCta: {

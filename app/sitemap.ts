@@ -27,7 +27,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/privacy-policy": "2026-11-17",
   "/terms-of-service": "2026-11-17",
   // Service pages
-  "/services/hotel-answering-service": "2026-12-26",
+  "/services/hotel-answering-service": "2026-12-28",
   "/services/reservation-support": "2026-12-14",
   "/services/guest-messaging": "2026-12-14",
   "/services/central-reservations": "2026-12-14",
@@ -43,7 +43,7 @@ const LAST_MODIFIED: Record<string, string> = {
   // Resource articles
   "/resources/vacation-rental-answering-service-cost": "2026-12-24",
   "/resources/hotel-answering-service-vs-ai-voice": "2026-12-22",
-  "/resources/hotel-answering-service-vs-call-center": "2026-12-23",
+  "/resources/hotel-answering-service-vs-call-center": "2026-12-28",
   "/resources/hotel-answering-service-cost": "2026-12-22",
   "/resources/after-hours-hotel-support-checklist": "2026-12-22",
   "/resources/hotel-front-desk-overflow-support": "2026-12-22",

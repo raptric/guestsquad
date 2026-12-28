@@ -479,7 +479,7 @@ export default function HotelAnsweringServicePage() {
           <div className="flex flex-col gap-4">
             {[
               { stat: "24/7", label: "Coverage available every day of the year" },
-              { stat: "< 3 rings", label: "Average answer time during covered hours" },
+              { stat: "< 3 rings", label: "Our target answer time during covered hours" },
               { stat: "100%", label: "Calls logged with outcome and next action" },
               { stat: "Your name", label: "Every call answered as your hotel" },
             ].map((item) => (
@@ -489,6 +489,27 @@ export default function HotelAnsweringServicePage() {
               </div>
             ))}
           </div>
+        </div>
+      </Section>
+
+      {/* EXAMPLE CALL */}
+      <Section id="example-call">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-2xl font-medium text-ink">Example: a late-night arrival call</h2>
+          <p className="mt-2 text-sm text-ink-muted">An illustration of how a call can be handled, not a record of a real guest.</p>
+          <dl className="mt-6 space-y-4">
+            {[
+              ["The call", "At 11:40 p.m., a guest whose flight was delayed asks how to get in and where to park."],
+              ["What the agent does", "Answers in your hotel's name, confirms the reservation where system access allows, and explains your approved late-arrival and parking instructions."],
+              ["If the instructions don't cover it", "The agent contacts your on-call person using your escalation procedure and tells the guest what happens next."],
+              ["What your team sees in the morning", "A logged record of the call, its outcome and any action still needed."],
+            ].map(([term, detail]) => (
+              <div key={term} className="rounded-lg border border-line bg-paper px-6 py-4">
+                <dt className="text-sm font-semibold text-ink">{term}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-ink-soft">{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 

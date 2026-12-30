@@ -2285,8 +2285,8 @@ export const reservationModelsGuide: GuideArticleData = {
     "@id": "https://guestsquad.com/services/central-reservations#service"
   },
   "datePublished": "2026-12-30T00:00:00+00:00",
-  "dateModified": "2026-12-31T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026 · Updated 31 December 2026",
+  "dateModified": "2026-12-30T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",

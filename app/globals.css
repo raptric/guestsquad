@@ -26,3 +26,48 @@
   body { background: white !important; }
   .no-print { display: none !important; }
 }
+
+/* Resources article call to action */
+.gs-resource-cta{
+  container:gs-cta / inline-size;
+  margin:32px 0;
+  font-family:Arial,Helvetica,sans-serif;
+  text-align:left;
+  width:100%;
+}
+.gs-resource-cta,.gs-resource-cta *{box-sizing:border-box}
+.gs-resource-cta .gs-resource-cta__panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  padding:22px;
+  border-radius:14px;
+  background:repeating-radial-gradient(ellipse 138px 170px at 102% 145%,transparent 0 11px,rgba(199,155,60,.16) 11.5px 12px,transparent 12.5px 16px) right bottom / 155px 100% no-repeat,#142338;
+  overflow-wrap:anywhere;
+}
+.gs-resource-cta .gs-resource-cta__title{
+  color:#fff;margin:0;padding:0;font:700 22px/1.22 Arial,Helvetica,sans-serif;
+  letter-spacing:-.45px;text-wrap:balance;
+}
+.gs-resource-cta .gs-resource-cta__text{
+  color:#DFE7F1;margin:8px 0 0;padding:0;font:400 16px/1.48 Arial,Helvetica,sans-serif;
+  text-wrap:pretty;
+}
+/* One gold action for every placement */
+.gs-resource-action{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:13px 22px;border-radius:8px;
+  background:#C79B3C;color:#142338;border:0;text-decoration:none;
+  font:700 15px/1.35 Arial,Helvetica,sans-serif;text-align:center;cursor:pointer;
+}
+.gs-resource-action:visited{color:#142338}
+.gs-resource-action:hover{background:#DAB462;color:#142338;text-decoration:none}
+.gs-resource-action:active{background:#C4983B}
+.gs-resource-action:focus-visible{outline:3px solid #456690;outline-offset:4px}
+.gs-resource-cta .gs-resource-cta__action{width:100%}
+.gs-resource-cta .gs-resource-action:focus-visible,.bg-ink .gs-resource-action:focus-visible{outline-color:#fff}
+@container gs-cta (min-width:640px){
+  .gs-resource-cta .gs-resource-cta__panel{grid-template-columns:minmax(0,1fr) fit-content(268px);padding:28px;gap:24px}
+  .gs-resource-cta .gs-resource-cta__action{width:auto;max-width:268px}
+}

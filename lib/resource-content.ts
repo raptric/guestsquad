@@ -1,4 +1,6 @@
 import type { ComparisonRow } from "@/components/site/comparison-table";
+import type { ResourceCtaData } from "@/components/site/resource-cta";
+import type { ResourceEndingData } from "@/components/site/resource-ending";
 
 export type ResourceSummary = {
   slug: string;
@@ -522,8 +524,7 @@ export const callCenterComparison: ResourceArticleData = {
 };
 
 export type GuideSection = {
-  /** Numbers the checklist. */
-  ordered?: boolean;
+  resourceCta?: ResourceCtaData;
   /** Image shown under the section's table. */
   figure?: { src: string; alt: string; width: number; height: number };
   heading: string;
@@ -563,8 +564,13 @@ export type GuideArticleData = {
   closing?: { heading: string; paragraphs: string[]; checklist?: string[]; after?: string[]; location: string };
   /** Replaces the default quote button label. */
   ctaLabel?: string;
-  /** Sends the article's buttons to a page instead of opening the quote form. */
-  ctaHref?: string;
+  /** Keeps the description out of the header. */
+  hideDeck?: boolean;
+  /** Larger body text, striped tables and collapsible contents. */
+  readingLayout?: boolean;
+  takeaways?: string[];
+  /** Replaces the FAQ block and related grid with the shared Resources ending. */
+  ending?: ResourceEndingData;
   /** Article image for structured data and social sharing. */
   image?: { url: string; width: number; height: number };
 };
@@ -2271,16 +2277,16 @@ export const strCostGuide: GuideArticleData = {
 export const reservationModelsGuide: GuideArticleData = {
   "slug": "outsourced-hotel-reservation-vs-in-house",
   "title": "In-House vs. Outsourced Hotel Reservations: Which Model Fits Your Hotel in 2027?",
-  "description": "A practical guide for hotel owners and reservation managers deciding who should handle booking inquiries, direct reservations and peak-period demand.",
+  "description": "Compare in-house, outsourced and hybrid hotel reservations. Learn what to delegate, how to assess coverage costs and which model fits your hotel.",
   "metaTitle": "In-House vs. Outsourced Hotel Reservations (2027 Guide)",
-  "metaDescription": "Compare in-house, outsourced and hybrid hotel reservations for 2027. See which booking tasks to delegate, what to keep and how to measure results.",
+  "metaDescription": "Compare in-house, outsourced and hybrid hotel reservations. Learn what to delegate, how to assess coverage costs and which model fits your hotel.",
   "eyebrow": "Buying Guide",
   "schemaAbout": {
     "@id": "https://guestsquad.com/services/central-reservations#service"
   },
   "datePublished": "2026-12-30T00:00:00+00:00",
-  "dateModified": "2026-12-30T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026",
+  "dateModified": "2026-12-31T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026 · Updated 31 December 2026",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -2293,209 +2299,122 @@ export const reservationModelsGuide: GuideArticleData = {
     "width": 1200,
     "height": 630
   },
-  "ctaLabel": "Discuss Your Hotel’s Reservation Coverage",
-  "ctaHref": "/contact",
-  "heroCtaLocation": "cr03_hero",
   "intro": [
-    "Imagine it’s New Year’s Eve. Your last available room for tonight is gone. The lobby is full. The phone rings.",
-    "The caller wants to book a three-night stay in February.",
-    "Your receptionist has a guest standing at the desk and asks the caller to try again tomorrow. The hotel has rooms to sell in February, but nobody is available to sell them at that moment.",
-    "That is a reservation coverage problem worth solving in 2027."
+    "Imagine your hotel is sold out on New Year’s Eve. The lobby is full, the phone rings, and a family wants two rooms for three nights in February. Your receptionist is checking in another guest. Who can quote a rate and confirm the future stay?",
+    "Keep reservations in-house if your team can handle inquiries when they arrive. Consider outsourced hotel reservations if coverage gaps recur across shifts or properties. A hybrid model can help when demand exceeds your team's capacity during predictable periods.",
+    "The best choice depends on when guests call, what agents are authorized to complete and how much additional coverage costs."
   ],
   "sections": [
     {
-      "heading": "Should your hotel keep reservations in-house or outsource them?",
-      "paragraphs": [
-        "Keep reservations in-house when your team has enough time, property expertise and capacity to handle demand. Use outsourced hotel reservation support when booking inquiries regularly arrive beyond the hours or workload your staff can manage. A hybrid model is worth testing if the gap is concentrated in evenings, weekends, holidays or busy check-in periods.",
-        "The decision comes down to three things: when guests want to book, which booking actions your team can delegate, and what happens to inquiries when reception is occupied."
-      ]
-    },
-    {
-      "heading": "Why the reservation desk deserves attention in 2027",
-      "paragraphs": [
-        "Direct booking channels give hotels a way to build a relationship with travelers before they arrive. [SiteMinder’s 2025 booking data](https://www.siteminder.com/hotel-booking-trends/) reported an average booking value of US$516 through hotel websites, compared with US$312 through online travel agencies (OTAs).",
-        "Those are website booking averages across SiteMinder’s data, so they cannot tell you the value or conversion rate of your hotel’s phone inquiries. They do underline why a hotel should pay attention to how its own direct channels perform.",
-        "You may have a fully booked hotel tonight and still have substantial inventory available in the coming months. The travelers asking about those future stays deserve the same attention as the guests arriving now."
-      ]
-    },
-    {
-      "heading": "Three ways to run hotel reservations",
+      "heading": "How do the three reservation models compare?",
       "paragraphs": [],
+      "resourceCta": {
+        "heading": "Busy check-in shift?",
+        "text": "See how a reservations team can quote rates and confirm bookings while your staff welcome arrivals.",
+        "label": "Explore reservation support",
+        "href": "/services/reservation-support",
+        "slot": "inline-model"
+      },
       "table": {
         "headers": [
           "Model",
-          "Who handles inquiries?",
-          "When it makes sense"
+          "Best suited to",
+          "Main trade-off"
         ],
         "rows": [
           [
             "In-house",
-            "Your hotel or group employs and manages its own reservation staff.",
-            "Steady booking demand, specialist knowledge or complex arrangements that benefit from close internal coordination."
+            "Hotels with sufficient staff and complex property-specific bookings",
+            "Direct control, but the hotel manages staffing and absences"
           ],
           [
             "Outsourced",
-            "A managed reservation team handles the agreed workload using your approved procedures and systems.",
-            "You need ongoing backup across channels, shifts or several properties and have clearly defined booking authority."
+            "Hotels or groups with recurring coverage gaps and standardized booking procedures",
+            "Additional capacity, but requires training and oversight"
           ],
           [
             "Hybrid",
-            "Your own staff retain selected responsibilities. The outside team handles the agreed periods or inquiry types.",
-            "Your team is effective during the day but struggles with peaks, late calls or limited weekend coverage."
+            "Hotels with capable daytime teams and predictable evening or weekend peaks",
+            "Flexible coverage, but requires clear handovers"
           ]
         ],
-        "caption": "Three ways to run hotel reservations"
+        "caption": "Comparison of the three reservation models"
       },
       "after": [
-        "In-house teams can build deep knowledge of repeat guests, complex packages and local events. They also need relief coverage when staff are absent or busy. A managed team can add capacity, but its performance depends on the property knowledge, permissions and escalation support you give it.",
-        "A hybrid arrangement has another advantage. You can start with a defined workload, such as Saturday evenings, and review the results before changing the rest of your operation."
+        "An independent hotel with a dedicated reservationist and reliable backup may have no reason to outsource. A hotel where reception regularly handles arrivals, guest requests and booking calls at the same time may benefit from additional coverage. A group with several properties may prefer a [central reservations desk](/services/central-reservations)."
       ]
     },
     {
-      "heading": "Do you need a hotel answering service or a reservation desk?",
+      "heading": "One booking inquiry, three ways to handle it",
       "paragraphs": [
-        "These responsibilities overlap, but your coverage plan should reflect what guests actually need."
+        "Return to the family calling about February. They ask whether breakfast is included for their child. Assume rooms are available and the hotel has an approved child policy."
       ],
       "table": {
         "headers": [
-          "Your main requirement",
-          "Coverage to explore"
+          "Model",
+          "What happens to the same inquiry?"
         ],
         "rows": [
           [
-            "Answer incoming hotel calls, guide arrivals and help in-house guests as well as callers looking to book.",
-            "A [hotel answering service](/services/hotel-answering-service) covering agreed guest operations."
+            "In-house",
+            "A hotel reservationist checks availability, explains the policy and confirms the booking if the caller agrees. If staff are busy, someone must own the callback."
           ],
           [
-            "Check live availability, quote approved rates, create eligible reservations and coordinate changes.",
-            "[Hotel reservation support](/services/reservation-support) focused on booking workflows."
+            "Outsourced",
+            "A trained agent uses approved rates, policies and booking access to complete the reservation. An unclear policy is escalated rather than guessed."
           ],
           [
-            "Handle reservation inquiries across several hotels with different room types, rates and local policies.",
-            "A [central reservations desk](/services/central-reservations) serving the portfolio."
+            "Hybrid",
+            "The hotel team handles normal daytime bookings; an external agent covers the agreed busy shift and records any unresolved questions for the next team."
           ]
         ],
-        "caption": "Coverage to explore by main requirement"
+        "caption": "The same booking inquiry under each model"
       },
       "after": [
-        "A central reservation system (CRS) is software that supports booking and inventory workflows. A managed central reservations desk provides people to carry out agreed work within those systems. Hotels may use both."
+        "The important distinction is not who answers the phone, but whether that person can finish the booking accurately. A message-taking service can capture an inquiry, but it cannot necessarily quote live availability or create a reservation."
       ]
     },
     {
-      "heading": "What happens to a booking when nobody is free to answer?",
+      "heading": "What should a hotel delegate — and what should it retain?",
       "paragraphs": [
-        "Imagine the February caller from New Year’s Eve calls again. They need two rooms, are traveling with a child and want to know if their bookings include breakfast.",
-        "The table shows how different arrangements could handle the same request. This is an illustrative example, not a measured comparison between providers."
-      ],
-      "table": {
-        "headers": [
-          "Arrangement",
-          "What happens to the inquiry"
-        ],
-        "rows": [
-          [
-            "In-house with available capacity",
-            "Your reservationist checks availability, quotes the correct package and confirms the booking if the traveler agrees."
-          ],
-          [
-            "Message-taking overflow",
-            "An agent collects the dates and phone number. Your team must return the call and complete the quote."
-          ],
-          [
-            "Managed reservation overflow",
-            "An authorized agent checks the same live availability, explains the breakfast package and completes the eligible booking if the traveler agrees."
-          ]
-        ],
-        "caption": "How different arrangements could handle the same request"
-      },
-      "after": [
-        "There is a place for message taking, especially when a request requires an expert decision. But if routine inquiries regularly become callbacks, measure how much of your booking work has simply been moved to the next shift."
+        "A managed reservation team can handle routine work within agreed permissions: checking availability, quoting approved rates, creating eligible bookings, sending confirmations and processing permitted changes.",
+        "The hotel should retain control of revenue strategy, rate overrides, group contracts, exceptional refunds and policy exceptions unless specific authority has been formally delegated. Access to a property management system (PMS) does not automatically grant authority to make those decisions.",
+        "Before outsourcing, document room types, taxes, child and cancellation policies, payment procedures, escalation contacts and the handover process. Give agents only the system permissions they need and use approved secure payment workflows."
       ]
     },
     {
-      "heading": "The reservation authority table: what should the hotel retain?",
+      "heading": "How much coverage does your hotel actually need?",
       "paragraphs": [
-        "A reservation agent can be given access to the hotel's property management system (PMS) and still have limited decision-making powers.",
-        "Set authority action by action. For example, [Cloudbeds’ PMS permissions documentation](https://myfrontdesk.cloudbeds.com/hc/en-us/articles/19300997644443-Role-privileges-and-permissions-in-Cloudbeds-PMS) distinguishes creating direct reservations, editing reservations, altering rates and processing refunds. Your own system may organize permissions differently."
+        "Start with one normal week of reservation inquiries. Here is an illustrative example, not Guest Squad performance data:"
       ],
       "table": {
         "headers": [
-          "Reservation action",
-          "Suggested responsibility"
+          "When inquiries arrive",
+          "Number"
         ],
         "rows": [
           [
-            "Check availability and quote a published rate",
-            "Delegate with access to current inventory and approved terms."
+            "Staff available",
+            "45"
           ],
           [
-            "Create a direct booking at an approved rate",
-            "Delegate when payment, identity and confirmation procedures are agreed."
+            "Staff occupied",
+            "27"
           ],
           [
-            "Extend a stay or change dates",
-            "Delegate eligible changes within the booking terms and available inventory."
-          ],
-          [
-            "Change an OTA reservation",
-            "Follow channel rules, written authority and any required platform action. Escalate restricted requests."
-          ],
-          [
-            "Override a rate or agree to a refund or fee waiver",
-            "Retain with the designated manager unless specific limits have been authorized."
-          ],
-          [
-            "Change revenue strategy or negotiate corporate and group contracts",
-            "Retain with management or revenue and sales teams. Agents can collect and pass on the inquiry."
-          ]
-        ],
-        "caption": "Suggested responsibility for each reservation action"
-      },
-      "after": [
-        "Never promise a booking or modification before the approved system or responsible employee confirms it. Use the property’s authorized payment process and keep card details out of ordinary call notes."
-      ]
-    },
-    {
-      "heading": "Compare the three models using your own reservation workload",
-      "paragraphs": [
-        "Before choosing a model, pull one representative week of reservation inquiries from your phone, email and booking channels. Include a weekend. If New Year’s week was unusually busy, compare it with a normal week before committing to permanent coverage.",
-        "Separate inquiries from service requests and avoid counting a traveler twice when they call back or send an email about the same stay.",
-        "Here is an illustrative example for an independent hotel. The figures describe workload only. They do not predict additional bookings."
-      ],
-      "table": {
-        "headers": [
-          "Reservation demand in one week",
-          "Unique inquiries",
-          "Share"
-        ],
-        "rows": [
-          [
-            "During staffed hours, with capacity to respond",
-            "45",
-            "50%"
-          ],
-          [
-            "During staffed hours, while the team is occupied",
-            "27",
-            "30%"
-          ],
-          [
-            "Outside staffed reservation hours",
-            "18",
-            "20%"
+            "Outside staffed hours",
+            "18"
           ],
           [
             "Total",
-            "90",
-            "100%"
+            "90"
           ]
         ],
         "caption": "Illustrative week of reservation inquiries"
       },
       "after": [
-        "In this example, 45 of 90 inquiries arrive when the reservation team is busy or unavailable. Some may still be converted through callbacks or online booking. Review the outcomes before treating any as lost opportunities.",
-        "For this property, a hybrid trial covering the busy windows and after-hours demand would be a sensible option to evaluate. Compare that with the cost of adding the same hours internally. Include pay, relief coverage, supervision, provider charges, retained callback work and any setup costs.",
-        "Use your own eligible missed-inquiry data in our [missed booking revenue calculator](/resources/missed-booking-calculator) to explore the possible gross booking revenue opportunity. The result is an estimate based on assumptions."
+        "Half the inquiries arrive when staff are occupied or unavailable. That does not mean 45 bookings were lost. Check whether each caller received a quote, booked later, declined or remained unresolved.",
+        "If most inquiries are resolved promptly, improve the callback process first. If a recurring evening window leaves guests without quotes, test backup for that shift. If multiple hotels face the same gap, compare a shared desk with extending local staffing."
       ],
       "figure": {
         "src": "/images/hotel-reservation-coverage.webp",
@@ -2505,90 +2424,48 @@ export const reservationModelsGuide: GuideArticleData = {
       }
     },
     {
-      "heading": "How should you judge whether outsourcing is working?",
+      "heading": "Is outsourcing hotel reservations cheaper?",
       "paragraphs": [
-        "Ask for a weekly review that follows reservation inquiries to their outcome within an agreed time window."
+        "Not necessarily. Compare the same coverage hours, channels, expected volume and booking authority. For in-house coverage, count additional payroll, relief staffing, training and supervision. For outsourced coverage, count provider fees, excess usage, setup and retained hotel oversight. Separate one-time setup costs from monthly costs.",
+        "For example, suppose additional coverage costs $600 per month and an incremental booking contributes $150 after variable costs. Four additional bookings would cover that monthly expense. This is a hypothetical break-even calculation, not a forecast. Do not count bookings that would have happened anyway or assume existing payroll disappears."
       ],
-      "table": {
-        "headers": [
-          "Measure",
-          "What it tells you"
-        ],
-        "rows": [
-          [
-            "Eligible inquiries received",
-            "The booking demand the team had an opportunity to handle."
-          ],
-          [
-            "Confirmed bookings from those inquiries",
-            "How many unique eligible inquiries became confirmed reservations."
-          ],
-          [
-            "Open inquiries and owner",
-            "Which opportunities still need a quote, approval or callback."
-          ],
-          [
-            "Errors and guest corrections",
-            "Whether reservations were made accurately."
-          ],
-          [
-            "Cancellations and realized revenue",
-            "Whether the confirmed reservations ultimately contributed to business results."
-          ]
-        ],
-        "caption": "Measures for reviewing reservation outcomes"
-      },
-      "after": [
-        "Compare like-for-like periods. A change in room availability, pricing or event demand can affect conversion even if the team answers every call promptly. Keep rate decisions and booking performance visible to your revenue team."
+      "resourceCta": {
+        "heading": "What else will callers need?",
+        "text": "Check whether your quote also covers late arrivals, guest requests and urgent calls.",
+        "label": "See answering services",
+        "href": "/services/hotel-answering-service",
+        "slot": "inline-cost"
+      }
+    },
+    {
+      "heading": "How do you know the model is working?",
+      "paragraphs": [
+        "Measure the same indicators before and during a defined trial: eligible booking inquiries, answered calls, completed reservations, unresolved callbacks, booking errors and escalations. Compare similar shifts and demand periods. Review net incremental contribution against additional coverage costs, not just gross booking revenue."
       ]
     },
     {
-      "heading": "A New Year decision checklist for your reservation desk",
+      "heading": "Choose coverage before the next busy shift",
       "paragraphs": [
-        "Before the first busy weekend of 2027, ask your team these five questions."
-      ],
-      "checklist": [
-        "When is our next booking inquiry most likely to compete with another task?",
-        "Can the person who answers check live availability and confirm an authorized reservation?",
-        "Which bookings, changes and financial exceptions must still go to our manager?",
-        "If a booking cannot be completed immediately, who owns the callback and when is it due?",
-        "Can we compare the cost and actual outcomes of internal, outsourced and hybrid coverage?"
-      ],
-      "ordered": true,
-      "after": [
-        "If the answers point to a short window of recurring demand, start with that window. If the gap runs across several properties, assess a shared reservation desk with property-specific rules. Review the results before making the next staffing decision."
+        "If that family called tonight, who could confirm their February stay? Start with your busiest hours and three anonymized inquiries. Decide which tasks your hotel should retain and where backup could help."
       ]
     }
   ],
-  "closing": {
-    "heading": "Give every booking inquiry an owner",
-    "paragraphs": [
-      "A full lobby is a good problem. Letting future reservation inquiries sit unanswered while your team welcomes today’s guests is a separate problem you can address.",
-      "Guest Squad provides human-led guest operations and managed reservation coverage within your existing, compatible systems. For independent hotels, we can review gaps in your phone and booking workflow. For hotel groups, we can discuss a central reservations arrangement across your properties.",
-      "Bring your busiest hours, booking channels and three typical inquiries to a coverage review. We can help you decide which reservation tasks belong with your team and which could be handled by an authorized extension of it."
-    ],
-    "location": "cr03_final"
-  },
   "faqs": [
     {
-      "q": "Can outsourced reservation agents make direct hotel bookings?",
-      "a": "Yes, when the hotel authorizes the required booking actions, provides compatible system access and defines its reservation and payment procedures. Agents should confirm rates and inventory before making a booking."
+      "q": "Can outsourced agents make reservations directly?",
+      "a": "Yes, when the hotel provides approved booking access, current policies and explicit authority. Otherwise, agents should capture or escalate the request."
     },
     {
-      "q": "Will we lose control of our room rates?",
-      "a": "Hotels can retain control over pricing, restrictions, rate exceptions and revenue strategy. Agents use approved rates and authority limits. Agree on those boundaries before coverage starts."
+      "q": "Can a hotel outsource only evenings and weekends?",
+      "a": "A hybrid arrangement can cover selected periods if the provider offers that scope and handovers are agreed."
     },
     {
-      "q": "Is outsourcing hotel reservations cheaper than hiring?",
-      "a": "It depends on the required hours, workload, provider fees and local employment costs. Compare the cost of covering the same work, including management time and any tasks still handled by your staff."
+      "q": "Is a hotel answering service the same as a reservations desk?",
+      "a": "Not always. An answering service may cover broader guest calls, while a reservations desk focuses on booking workflows. Confirm the actual scope before choosing."
     },
     {
-      "q": "Can we outsource only nights and weekends?",
-      "a": "Yes, when the provider and your routing or messaging systems support the agreed schedule. Start with the periods where your existing team needs help and test the handover."
-    },
-    {
-      "q": "What is the difference between outsourced reservations and a hotel answering service?",
-      "a": "Reservation support concentrates on booking inquiries and authorized booking actions. A hotel answering service can cover a wider range of guest communication, such as late arrivals, parking questions and requests requiring local staff."
+      "q": "What about multiple properties?",
+      "a": "A shared reservations desk can support several hotels if agents have accurate property-specific information and appropriate system access."
     }
   ],
   "relatedServiceSlugs": [
@@ -2596,10 +2473,53 @@ export const reservationModelsGuide: GuideArticleData = {
     "reservation-support",
     "hotel-answering-service"
   ],
-  "relatedResourceSlugs": [
-    "how-to-choose-hotel-answering-service",
-    "hotel-front-desk-overflow-support"
-  ]
+  "hideDeck": true,
+  "readingLayout": true,
+  "takeaways": [
+    "In-house reservations offer direct control and property knowledge but require reliable staffing and relief coverage.",
+    "Outsourcing adds managed capacity; booking quality depends on training, system access and clear authority.",
+    "Hybrid coverage lets hotels test a specific gap before committing to a broader change."
+  ],
+  "ending": {
+    "nextStep": {
+      "text": "Manage several hotels? See how one reservations team can support your portfolio.",
+      "label": "Explore central reservations",
+      "href": "/services/central-reservations"
+    },
+    "guides": [
+      {
+        "label": "Hotel Answering Service Cost",
+        "href": "/resources/hotel-answering-service-cost"
+      },
+      {
+        "label": "How to Choose a Hotel Answering Service",
+        "href": "/resources/how-to-choose-hotel-answering-service"
+      },
+      {
+        "label": "Hotel Front Desk Overflow Support",
+        "href": "/resources/hotel-front-desk-overflow-support"
+      }
+    ],
+    "services": [
+      {
+        "label": "Reservation Support",
+        "href": "/services/reservation-support"
+      },
+      {
+        "label": "Central Reservations Desk",
+        "href": "/services/central-reservations"
+      },
+      {
+        "label": "Hotel Answering Service",
+        "href": "/services/hotel-answering-service"
+      }
+    ],
+    "closing": {
+      "heading": "Who will confirm your next booking?",
+      "text": "Tell us when your team misses booking calls. We'll show you which hours and tasks we can cover.",
+      "label": "Review reservation coverage"
+    }
+  }
 };
 
 export const GUIDE_ARTICLES: Record<string, GuideArticleData> = {

@@ -76,7 +76,7 @@ export default function HomePage() {
         <div className="container grid items-center gap-10 py-16 md:grid-cols-2 md:py-22">
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">
-              Managed Hospitality Outsourcing
+              Guest Squad · Managed Hospitality Outsourcing
             </p>
             <h1 className="text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-5xl">
               24/7 Hospitality Call Center &amp; Guest Operations
@@ -95,7 +95,7 @@ export default function HomePage() {
                 href="#solutions"
                 className="inline-flex items-center justify-center rounded-lg border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surface"
               >
-                Explore Our Services
+                Explore Guest Squad Services
               </a>
             </div>
             <p className="mt-6 text-xs font-medium tracking-wide text-ink-muted">Your brand. Your systems. Our people.</p>

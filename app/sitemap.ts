@@ -14,7 +14,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "": "2026-12-14",
   "/services": "2026-12-09",
   "/contact": "2026-12-23",
-  "/resources": "2026-12-24",
+  "/resources": "2026-12-30",
   "/resources/airbnb-virtual-assistant-vs-managed-guest-support": "2026-12-26",
   "/resources/dedicated-hotel-staff-vs-managed-operations": "2026-12-25",
   "/resources/hotel-front-desk-staffing-cost": "2026-12-24",
@@ -50,12 +50,15 @@ const LAST_MODIFIED: Record<string, string> = {
   "/resources/best-hotel-answering-services": "2026-12-23",
 };
 
+// Published but not listed in the sitemap yet
+const HELD_FROM_SITEMAP = ["outsourced-hotel-reservation-vs-in-house"];
+
 const STATIC_ROUTES = ["", "/services", "/contact", "/resources", "/about", "/privacy-policy", "/terms-of-service"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = STATIC_ROUTES;
   const serviceRoutes = SERVICES.map((s) => `/services/${s.slug}`);
-  const resourceRoutes = RESOURCES.map((r) => `/resources/${r.slug}`);
+  const resourceRoutes = RESOURCES.filter((r) => !HELD_FROM_SITEMAP.includes(r.slug)).map((r) => `/resources/${r.slug}`);
   return [...staticRoutes, ...serviceRoutes, ...resourceRoutes, ...ASSET_ROUTES].map((route) => ({
     url: `${SITE.url}${route}`,
     lastModified: new Date(LAST_MODIFIED[route] ?? "2026-08-11"),

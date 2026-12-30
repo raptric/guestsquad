@@ -61,6 +61,7 @@ const GROUPS: Group[] = [
       { href: "/services/hotel-answering-service", label: "Hotel answering service" },
     ],
     cards: [
+      { href: "/resources/outsourced-hotel-reservation-vs-in-house", type: "Buying Guide", topic: "Reservations", title: "In-House vs. Outsourced Hotel Reservations", body: "Compare three ways to manage reservation demand, booking permissions and coverage.", action: "Read the guide" },
       { href: "/resources/how-to-choose-hotel-answering-service", type: "Buying Guide", topic: "Provider selection", title: "How to Choose a Hotel Answering Service: 8 Questions to Ask", body: "Questions on PMS access, reservations, escalation, coverage and pricing to put to any provider.", action: "Read the buying guide" },
       { href: "/resources/best-hotel-answering-services", type: "Comparison", topic: "Providers", title: "6 Hotel Answering Services Compared", body: "What six providers publish about reservations, channels, coverage and pricing, with sources.", action: "Compare providers" },
       { href: "/resources/vacation-rental-answering-service-cost", type: "Buying Guide", topic: "Vacation rentals", title: "How Much Does a Vacation Rental Answering Service Cost?", body: "Compare published prices, per-listing fees and fixed monthly guest support.", action: "Check the costs" },

@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Section } from "@/components/site/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
@@ -36,6 +39,20 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
   ].join(" ").split(/\s+/).length;
   const minutes = Math.ceil(words / 220);
 
+  const cta = (location: string | undefined, className?: string, size?: "lg") =>
+    data.ctaHref ? (
+      <TrackedLink
+        href={data.ctaHref}
+        eventName="book_coverage_review_click"
+        eventParams={{ cta_location: location ?? "unspecified" }}
+        className={cn(buttonVariants({ variant: "gold", size }), "h-auto min-h-11 whitespace-normal py-3 text-center", className)}
+      >
+        {data.ctaLabel}
+      </TrackedLink>
+    ) : (
+      <CoverageReviewButton size={size} className={className} ctaLocation={location}>{data.ctaLabel}</CoverageReviewButton>
+    );
+
   return (
     <>
       <JsonLd
@@ -47,6 +64,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             datePublished: data.datePublished,
             dateModified: data.dateModified,
             author: data.author,
+            image: data.image ? [data.image] : undefined,
             about: data.schemaAbout,
             wordCount: words,
             timeRequired: `PT${minutes}M`,
@@ -83,7 +101,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
               )}{" "}
               · {minutes} min read
             </p>
-            <CoverageReviewButton size="lg" className="mt-6" ctaLocation={data.heroCtaLocation}>{data.ctaLabel}</CoverageReviewButton>
+            {cta(data.heroCtaLocation, "mt-6", "lg")}
           </div>
         </header>
 
@@ -102,18 +120,20 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
               </ul>
             </nav>
 
-            {data.sections.map((s) => (
+            {data.sections.map((s) => {
+              const List = s.ordered ? "ol" : "ul";
+              return (
               <section key={s.heading} id={toId(s.heading)} className="mt-12 scroll-mt-24">
                 <h2 className={H2}>{s.heading}</h2>
                 <div className="mt-4">
                   {s.paragraphs.map((p) => <p key={p} className={P}>{rich(p)}</p>)}
                   {s.checklist && (
-                    <ul className="mb-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
+                    <List className={`mb-4 ${s.ordered ? "list-decimal" : "list-disc"} space-y-2 pl-5 text-base leading-relaxed text-ink-soft`}>
                       {s.checklist.map((item) => <li key={item}>{rich(item)}</li>)}
-                    </ul>
+                    </List>
                   )}
                   {s.table && (
-                    <div className="mt-6 overflow-x-auto">
+                    <div className="mt-6 overflow-x-auto" role="region" aria-label={s.table.caption ?? s.heading} tabIndex={0}>
                       <table className="w-full text-sm">
                         {s.table.caption && <caption className="sr-only">{s.table.caption}</caption>}
                         <thead>
@@ -136,23 +156,27 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                       </table>
                     </div>
                   )}
+                  {s.figure && (
+                    <Image src={s.figure.src} alt={s.figure.alt} width={s.figure.width} height={s.figure.height} sizes="(min-width: 768px) 768px, 100vw" className="mt-6 h-auto w-full rounded-lg" />
+                  )}
                   {s.note && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{rich(s.note, "underline underline-offset-2 hover:text-ink-soft")}</p>}
                   {s.after && <div className="mt-5">{s.after.map((p) => <p key={p} className={P}>{rich(p)}</p>)}</div>}
                   {s.cta && !s.cta.heading && (
                     <div className="my-6">
-                      <CoverageReviewButton ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
+                      {cta(s.cta.location)}
                     </div>
                   )}
                   {s.cta?.heading && (
                     <aside className="my-8 rounded-lg border border-gold/30 bg-surface p-6">
                       <p className="text-lg font-medium text-ink">{s.cta.heading}</p>
                       <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.cta.body}</p>
-                      <CoverageReviewButton className="mt-4" ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
+                      {cta(s.cta.location, "mt-4")}
                     </aside>
                   )}
                 </div>
               </section>
-            ))}
+              );
+            })}
           </div>
         </Section>
       </article>
@@ -184,7 +208,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
               <p key={p} className="mt-3 text-base leading-relaxed text-paper/65">{rich(p, "text-gold underline underline-offset-4")}</p>
             ))}
             <div className="mt-6 flex justify-center">
-              <CoverageReviewButton size="lg" ctaLocation={data.closing.location}>{data.ctaLabel}</CoverageReviewButton>
+              {cta(data.closing.location, undefined, "lg")}
             </div>
           </div>
         </section>

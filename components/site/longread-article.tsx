@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/site/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { TrackedLink } from "@/components/site/tracked-link";
 import { CoverageReviewButton } from "@/components/site/coverage-review-button";
-import { FaqAccordion } from "@/components/site/faq-accordion";
+import { ResourceEnding } from "@/components/site/resource-ending";
+import { ResourceClose } from "@/components/site/resource-close";
 import { rich } from "@/components/site/rich-text";
 import { ResourceCta } from "@/components/site/resource-cta";
-import { ResourceEnding } from "@/components/site/resource-ending";
-import { articleSchema, breadcrumbSchema, faqSchema, webPageSchema } from "@/lib/seo";
-import { RESOURCES, type GuideArticleData } from "@/lib/resource-content";
+import { articleSchema, breadcrumbSchema, webPageSchema } from "@/lib/seo";
+import { type GuideArticleData } from "@/lib/resource-content";
 
 const H2 = "text-2xl font-medium leading-snug text-ink";
 const toId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -27,18 +26,14 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
     { name: "Resources", path: "/resources" },
     { name: data.title, path },
   ];
-  const related = (data.relatedResourceSlugs ?? []).flatMap((slug) => RESOURCES.filter((r) => r.slug === slug));
-  const toc = [
-    ...data.sections.map((s) => s.heading),
-    ...(data.faqs.length ? [data.ending ? "Common questions" : "Frequently asked questions"] : []),
-  ];
+  const toc = [...data.sections.map((s) => s.heading), ...(data.ending ? ["Common questions"] : [])];
 
   const words = [
     ...data.intro,
     ...(data.takeaways ?? []),
     ...data.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.checklist ?? []), ...(s.after ?? []), ...(s.table?.rows.flat() ?? [])]),
     ...(data.closing ? [data.closing.heading, ...data.closing.paragraphs] : []),
-    ...data.faqs.flatMap((f) => [f.q, f.a]),
+    ...(data.ending ? data.faqs.flatMap((f) => [f.q, f.a]) : []),
   ].join(" ").split(/\s+/).length;
   const minutes = Math.ceil(words / 220);
 
@@ -68,7 +63,6 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             mainEntityId: `https://guestsquad.com${path}#article`,
           }),
           breadcrumbSchema(crumbs),
-          ...(data.faqs.length && !data.ending ? [faqSchema(data.faqs)] : []),
         ]}
       />
 
@@ -160,18 +154,6 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                   {s.note && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{rich(s.note, "underline underline-offset-2 hover:text-ink-soft")}</p>}
                   {s.after && <div className="mt-5">{s.after.map((p) => <p key={p} className={P}>{rich(p)}</p>)}</div>}
                   {s.resourceCta && <ResourceCta {...s.resourceCta} article={data.slug} />}
-                  {s.cta && !s.cta.heading && (
-                    <div className="my-6">
-                      <CoverageReviewButton ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
-                    </div>
-                  )}
-                  {s.cta?.heading && (
-                    <aside className="my-8 rounded-lg border border-gold/30 bg-surface p-6">
-                      <p className="text-lg font-medium text-ink">{s.cta.heading}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.cta.body}</p>
-                      <CoverageReviewButton className="mt-4" ctaLocation={s.cta.location}>{data.ctaLabel}</CoverageReviewButton>
-                    </aside>
-                  )}
                 </div>
               </section>
             ))}
@@ -179,65 +161,15 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
         </Section>
       </article>
 
-      {data.faqs.length > 0 && !data.ending && (
-        <Section compact>
-          <div id={toId("Frequently asked questions")} className="mx-auto max-w-3xl scroll-mt-24">
-            <h2 className={H2}>Frequently asked questions</h2>
-            <div className="mt-6">
-              <FaqAccordion items={data.faqs} defaultOpenCount={2} />
-            </div>
-          </div>
-        </Section>
-      )}
+      {data.ending && <ResourceEnding {...data.ending} faqs={data.faqs} article={data.slug} />}
 
       {data.closing && (
-        <section className="bg-ink py-16 md:py-22">
-          <div className="container max-w-3xl text-center">
-            <h2 className="text-3xl font-medium leading-tight text-paper md:text-4xl">{data.closing.heading}</h2>
-            {data.closing.paragraphs.map((p) => (
-              <p key={p} className="mt-3 text-base leading-relaxed text-paper/65">{rich(p, "text-gold underline underline-offset-4")}</p>
-            ))}
-            {data.closing.checklist && (
-              <ul className="mt-4 space-y-1 text-base text-paper/65">
-                {data.closing.checklist.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            )}
-            {data.closing.after?.map((p) => (
-              <p key={p} className="mt-3 text-base leading-relaxed text-paper/65">{rich(p, "text-gold underline underline-offset-4")}</p>
-            ))}
-            <div className="mt-6 flex justify-center">
-              <CoverageReviewButton size="lg" ctaLocation={data.closing.location}>{data.ctaLabel}</CoverageReviewButton>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {data.ending ? (
-        <ResourceEnding {...data.ending} faqs={data.faqs} article={data.slug} />
-      ) : (
-        <Section surface>
-          <h2 className="text-2xl font-medium text-ink">Related resources</h2>
-          <ul className={`mt-8 grid gap-4 sm:grid-cols-2 ${related.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-            {related.map((r) => (
-              <li key={r.slug}>
-                <TrackedLink
-                  href={`/resources/${r.slug}`}
-                  eventName="related_resource_click"
-                  eventParams={{ resource_name: data.slug, related_resource: r.slug }}
-                  className="group flex h-full flex-col justify-between rounded-lg border border-line bg-paper p-5 transition-colors hover:border-gold/50"
-                >
-                  <span>
-                    <span className="block text-sm font-medium text-ink group-hover:text-gold-dark">{r.title}</span>
-                    <span className="mt-1.5 block text-sm leading-relaxed text-ink-soft">{r.description}</span>
-                  </span>
-                  <span className="mt-4 flex items-center gap-1 text-xs font-medium text-gold-dark">
-                    Read <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </TrackedLink>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <ResourceClose
+          article={data.slug}
+          related={data.relatedResourceSlugs ?? []}
+          closing={data.closing}
+          label={data.ctaLabel}
+        />
       )}
     </>
   );

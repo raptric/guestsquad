@@ -3,25 +3,17 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { CtaSection } from "@/components/site/cta-section";
 import { DownloadGate } from "@/components/site/download-gate";
+import { ResourceCta } from "@/components/site/resource-cta";
+import { ResourceClose } from "@/components/site/resource-close";
 import { JsonLd } from "@/components/site/json-ld";
-import { TrackedLink } from "@/components/site/tracked-link";
-import { CoverageReviewButton } from "@/components/site/coverage-review-button";
-import { FaqAccordion } from "@/components/site/faq-accordion";
 import { rich } from "@/components/site/rich-text";
-import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
-import { RESOURCES, type GuideArticleData } from "@/lib/resource-content";
+import { articleSchema, breadcrumbSchema } from "@/lib/seo";
+import { type GuideArticleData } from "@/lib/resource-content";
 import { INSIGHTS } from "@/lib/insights-content";
-import { SERVICES } from "@/lib/site-data";
 
 export function GuideArticle({ data }: { data: GuideArticleData }) {
   const path = `/resources/${data.slug}`;
-  const relatedResources = data.relatedResourceSlugs
-    ? RESOURCES.filter((r) => data.relatedResourceSlugs!.includes(r.slug))
-        .sort((a, b) => data.relatedResourceSlugs!.indexOf(a.slug) - data.relatedResourceSlugs!.indexOf(b.slug))
-    : RESOURCES.filter((r) => r.slug !== data.slug).slice(0, 2);
-  const relatedServices = SERVICES.filter((s) => data.relatedServiceSlugs.includes(s.slug));
 
   return (
     <>
@@ -42,7 +34,6 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
             { name: "Resources", path: "/resources" },
             { name: data.title, path },
           ]),
-          faqSchema(data.faqs),
         ]}
       />
 
@@ -123,10 +114,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
             )}
             {section.note && (
               <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-                {section.note.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
-                  const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-                  return m ? <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink-soft">{m[1]}</a> : part;
-                })}
+                {rich(section.note, "underline underline-offset-2 hover:text-ink-soft")}
               </p>
             )}
             {section.after && (
@@ -136,6 +124,7 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
                 ))}
               </div>
             )}
+            {section.resourceCta && <ResourceCta {...section.resourceCta} />}
           </div>
         </Section>
       ))}
@@ -155,70 +144,6 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
           </div>
         </div>
       )}
-
-      <Section surface>
-        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start">
-          {/* FAQ left column */}
-          <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Questions</p>
-            <h2 className="text-2xl font-medium text-ink">Common questions.</h2>
-            <div className="mt-6">
-              <FaqAccordion items={data.faqs} defaultOpenCount={2} />
-            </div>
-          </div>
-
-          {/* Sticky sidebar right column */}
-          <div className="flex flex-col gap-6 lg:sticky lg:top-8">
-            <div className="rounded-lg border border-line bg-paper p-6">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Next Step</p>
-              <p className="mb-4 text-sm leading-relaxed text-ink-soft">
-                See how coverage works for your property before requesting a quote.
-              </p>
-              <CoverageReviewButton className="w-full" />
-            </div>
-
-            {relatedResources.length > 0 && (
-              <div className="rounded-lg border border-line bg-paper p-6">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Related Guides</p>
-                <ul className="space-y-3">
-                  {relatedResources.map((r) => (
-                    <li key={r.slug}>
-                      <Link
-                        href={`/resources/${r.slug}`}
-                        className="group flex items-start gap-2 text-sm leading-snug text-ink-soft hover:text-ink"
-                      >
-                        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-dark" />
-                        {r.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {relatedServices.length > 0 && (
-              <div className="rounded-lg border border-line bg-paper p-6">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Related Services</p>
-                <ul className="space-y-3">
-                  {relatedServices.map((s) => (
-                    <li key={s.slug}>
-                      <TrackedLink
-                        href={`/services/${s.slug}`}
-                        eventName="resource_to_service_click"
-                        eventParams={{ resource_name: data.slug, service_name: s.slug }}
-                        className="group flex items-start gap-2 text-sm leading-snug text-ink-soft hover:text-ink"
-                      >
-                        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-dark" />
-                        {s.title}
-                      </TrackedLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </div>
-      </Section>
 
       {data.insightSlugs && data.insightSlugs.length > 0 && (
         <Section surface>
@@ -278,7 +203,12 @@ export function GuideArticle({ data }: { data: GuideArticleData }) {
         </Section>
       )}
 
-      <CtaSection />
+      <ResourceClose
+        article={data.slug}
+        related={data.relatedResourceSlugs ?? []}
+        closing={data.closing!}
+        label={data.ctaLabel}
+      />
     </>
   );
 }

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ResourceCta } from "@/components/site/resource-cta";
+import { ResourceClose } from "@/components/site/resource-close";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section } from "@/components/site/section";
 import { TrackedLink } from "@/components/site/tracked-link";
-import { buttonVariants } from "@/components/ui/button";
 import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
-import { RESOURCES } from "@/lib/resource-content";
 import { SITE } from "@/lib/site-data";
 
 const SLUG = "what-does-a-hotel-answering-service-handle";
@@ -69,7 +68,7 @@ const CALLS: Call[] = [
     paragraphs: [
       "At 12:20 a.m. on Saturday, a traveler asks, “Do you have a room for tonight?”",
       "Ask when they plan to arrive and when they expect to check out. Someone who needs a bed right away may accidentally book a Saturday afternoon check-in.",
-      "Check the property management system (PMS) for a room the hotel can release immediately. Confirm the correct stay dates, total price, checkout time and after-hours entry arrangements. If the hotel requires approval for overnight bookings, get it before promising a room.",
+      "Check the property management system (PMS) for a room the hotel can release immediately. Confirm the correct stay dates, total price, checkout time and [after-hours entry arrangements](/services/after-hours-support). If the hotel requires approval for overnight bookings, get it before promising a room.",
     ],
   },
   {
@@ -221,6 +220,10 @@ const TOC = [
   { id: TAKEAWAYS.id, label: TAKEAWAYS.heading },
 ];
 
+const MID_CTA = {"heading": "More calls than your team can take?", "text": "Tell us what guests call about. We'll show you which requests our [hotel answering service](/services/hotel-answering-service) can handle.", "label": "Discuss your guest calls", "slot": "resource_mid"};
+
+const CLOSING = { heading: "Which calls would you hand over first?", paragraphs: ["Tell us what your team answers most. We'll show you which calls and messages we can take on."], location: "resource_closing" };
+
 const RELATED_SLUGS = ["how-to-choose-hotel-answering-service", "after-hours-hotel-support-checklist"];
 
 function strip(text: string) {
@@ -248,7 +251,6 @@ const ALL_TEXT = [
   ...ESCALATION.handover,
   TAKEAWAYS.heading,
   ...TAKEAWAYS.paragraphs,
-  TAKEAWAYS.cta,
 ]
   .map(strip)
   .join(" ");
@@ -316,10 +318,6 @@ function List({ items }: { items: string[] }) {
 const H2_CLASS = "text-2xl font-medium leading-snug text-ink";
 
 export default function WhatDoesAHotelAnsweringServiceHandlePage() {
-  const related = RELATED_SLUGS.map((slug) => RESOURCES.find((r) => r.slug === slug)).filter(
-    (r): r is NonNullable<typeof r> => Boolean(r),
-  );
-
   return (
     <>
       <JsonLd
@@ -439,6 +437,8 @@ export default function WhatDoesAHotelAnsweringServiceHandlePage() {
               ))}
             </section>
 
+            <ResourceCta {...MID_CTA} />
+
             <section id={REMOTE.id} aria-labelledby={`${REMOTE.id}-heading`} className="mt-12 scroll-mt-24">
               <h2 id={`${REMOTE.id}-heading`} className={H2_CLASS}>
                 {REMOTE.heading}
@@ -524,43 +524,18 @@ export default function WhatDoesAHotelAnsweringServiceHandlePage() {
                 {TAKEAWAYS.paragraphs.map((t) => (
                   <P key={t} text={t} />
                 ))}
-                <TrackedLink
-                  href="/contact"
-                  eventName="article_cta_click"
-                  eventParams={{ article_slug: SLUG, placement: "article_close", destination: "/contact" }}
-                  className={`${buttonVariants({ variant: "gold", size: "lg" })} mt-2`}
-                >
-                  {TAKEAWAYS.cta}
-                </TrackedLink>
               </div>
             </section>
           </div>
         </Section>
       </article>
 
-      <Section surface>
-        <h2 className="text-2xl font-medium text-ink">Related resources</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {related.map((r) => (
-            <li key={r.slug}>
-              <TrackedLink
-                href={`/resources/${r.slug}`}
-                eventName="related_resource_click"
-                eventParams={{ resource_name: SLUG, related_resource: r.slug }}
-                className="group flex h-full flex-col justify-between rounded-lg border border-line bg-paper p-5 transition-colors hover:border-gold/50"
-              >
-                <span>
-                  <span className="block text-sm font-medium text-ink transition-colors group-hover:text-gold-dark">{r.title}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-ink-soft">{r.description}</span>
-                </span>
-                <span className="mt-4 flex items-center gap-1 text-xs font-medium text-gold-dark group-hover:text-gold">
-                  Read <ArrowUpRight className="h-3 w-3" />
-                </span>
-              </TrackedLink>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <ResourceClose
+        article={SLUG}
+        related={RELATED_SLUGS}
+        closing={CLOSING}
+        label="Review your call coverage"
+      />
     </>
   );
 }

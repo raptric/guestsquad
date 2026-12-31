@@ -1,5 +1,6 @@
 import type { ComparisonRow } from "@/components/site/comparison-table";
 import type { ResourceCtaData } from "@/components/site/resource-cta";
+import type { ResourceClosing } from "@/components/site/resource-close";
 import type { ResourceEndingData } from "@/components/site/resource-ending";
 
 export type ResourceSummary = {
@@ -149,6 +150,10 @@ export type ArticleAssetCta = {
 };
 
 export type ResourceArticleData = {
+  midCta: ResourceCtaData;
+  closing: ResourceClosing;
+  ctaLabel: string;
+  relatedResourceSlugs: string[];
   slug: string;
   title: string;
   description: string;
@@ -174,22 +179,6 @@ export type ResourceArticleData = {
   heroPrimaryHref?: string;
   heroSecondaryCta?: string;
   heroSecondaryHref?: string;
-  postIntroCta?: {
-    heading: string;
-    body: string;
-    primaryLabel: string;
-    primaryHref: string;
-    secondaryLabel?: string;
-    secondaryHref?: string;
-  };
-  postTableCta?: {
-    heading: string;
-    body: string;
-    primaryLabel: string;
-    primaryHref: string;
-    secondaryLabel?: string;
-    secondaryHref?: string;
-  };
   inlineAsset?: ArticleAssetCta;
   assetCta?: ArticleAssetCta;
   schemaAbout?: Record<string, string>;
@@ -198,7 +187,11 @@ export type ResourceArticleData = {
 };
 
 export const aiVoiceComparison: ResourceArticleData = {
+  midCta: {"heading": "Some calls need a person", "text": "Tell us about your calls. We'll show you which ones our [hotel answering service](/services/hotel-answering-service) can handle.", "label": "Discuss your calls", "slot": "resource_mid"},
   slug: "hotel-answering-service-vs-ai-voice",
+  closing: { heading: "Not sure whether AI or a person should answer?", paragraphs: ["Tell us the calls your hotel receives. We'll help you decide which ones need a person."], location: "resource_closing" },
+  ctaLabel: "Review your call types",
+  relatedResourceSlugs: ["how-to-choose-hotel-answering-service", "hotel-answering-service-cost", "hotel-answering-service-vs-call-center"],
   relatedServiceSlugs: ["hotel-answering-service", "after-hours-support", "vacation-rental-answering-service"],
   title: "Hotel Answering Service vs. AI Voice Agent: Which Is Right for You?",
   description:
@@ -217,12 +210,6 @@ export const aiVoiceComparison: ResourceArticleData = {
     "AI voice agents can answer guest inquiries and, with suitable system integrations, support reservations and call transfers. Human answering services provide trained agents who follow hotel procedures, communicate directly with guests and coordinate requests requiring additional assistance.",
     "This guide compares both approaches and explains what hotels should evaluate before choosing a provider.",
   ],
-  postIntroCta: {
-    heading: "Reviewing your property's coverage needs?",
-    body: "See how Guest Squad provides live guest call answering, reservation inquiry handling, after-hours coverage and included guest messaging and OTA inbox support.",
-    primaryLabel: "See Hotel Answering Service",
-    primaryHref: "/services/hotel-answering-service",
-  },
   columnA: "Human Answering Service",
   columnB: "AI Voice Agent",
   columnC: "What this means for hotels",
@@ -277,19 +264,13 @@ export const aiVoiceComparison: ResourceArticleData = {
       c: "Both approaches may be suitable for different operating requirements. Compare demonstrated capabilities, channel coverage, oversight and total service costs.",
     },
   ],
-  postTableCta: {
-    heading: "Explore Human Hotel Answering Coverage",
-    body: "See how Guest Squad provides live guest call answering, reservation inquiry handling, after-hours coverage and included guest messaging and OTA inbox support.",
-    primaryLabel: "See Hotel Answering Service",
-    primaryHref: "/services/hotel-answering-service",
-  },
   verdictHeading: "How to make the right call for your property",
   verdictParagraphs: [
     "Human answering services and AI voice agents can both support hotel phone operations. Their effectiveness depends on the provider's capabilities, system integrations and responsibilities included in the service.",
     "AI voice agents can handle guest inquiries, reservation requests and other supported workflows when properly configured. Human teams provide direct guest communication and can coordinate requests requiring additional assistance or decisions within approved procedures.",
     "Neither approach eliminates the need for accurate information, clear escalation rules and reliable handovers. Before choosing, evaluate how each provider handles your hotel's actual guest scenarios, what systems it can access and what the complete service includes.",
     "When you compare providers, separate six things: answering a question, performing an authorized system action, coordinating an operational request, managing an exception, tracking an unresolved issue and confirming completion. A provider, whether AI or human, may cover some and not others, so ask who is responsible for each.",
-    "The right solution depends on whether your property needs routine questions answered or broader guest operations managed. Hotels requiring reservation support, multi-channel communications, operational coordination and ongoing follow-up should evaluate the responsibilities each provider can undertake, not simply how calls are answered.",
+    "The right solution depends on whether your property needs routine questions answered or broader guest operations managed. Hotels requiring [reservation support](/services/reservation-support), multi-channel communications, operational coordination and ongoing follow-up should evaluate the responsibilities each provider can undertake, not simply how calls are answered.",
     "Before selecting a provider, consider these six questions:",
   ],
   verdictChecklist: [
@@ -358,7 +339,11 @@ export const aiVoiceComparison: ResourceArticleData = {
 };
 
 export const callCenterComparison: ResourceArticleData = {
+  midCta: {"heading": "Need agents who know your hotel?", "text": "Tell us about your property. We'll explain how our [hotel answering service](/services/hotel-answering-service) would learn it.", "label": "Discuss your property", "slot": "resource_mid"},
   slug: "hotel-answering-service-vs-call-center",
+  closing: { heading: "Do your callers need someone who knows your hotel?", paragraphs: ["Tell us what guests call about. We'll show you how a team briefed on your property would handle it."], location: "resource_closing" },
+  ctaLabel: "Review your call handling",
+  relatedResourceSlugs: ["how-to-choose-hotel-answering-service", "hotel-answering-service-cost", "hotel-answering-service-vs-ai-voice"],
   relatedServiceSlugs: ["hotel-answering-service", "central-reservations", "reservation-support"],
   title: "Hotel Answering Service vs Call Center: Key Differences for Hotels",
   description:
@@ -375,22 +360,6 @@ export const callCenterComparison: ResourceArticleData = {
     "A [hotel answering service](/services/hotel-answering-service) typically focuses on guest calls, reservation inquiries and front desk coverage. A call center may provide similar support alongside broader customer service or centralized operations.",
     "This guide compares the two approaches, explains their differences and helps hotel operators evaluate which model best fits their needs.",
   ],
-  postIntroCta: {
-    heading: "Not sure if you need a hotel answering service or a call center?",
-    body: "Review your current guest coverage gaps before choosing a provider.",
-    primaryLabel: "See Hotel Answering Service",
-    primaryHref: "/services/hotel-answering-service",
-    secondaryLabel: "Download Coverage Gap Assessment",
-    secondaryHref: "/resources/coverage-gap-assessment",
-  },
-  postTableCta: {
-    heading: "Which one actually fits your situation",
-    body: "If your hotel needs live guest call answering, reservation inquiry handling, after-hours coverage or front desk overflow, explore how Guest Squad works within your property's existing systems and procedures. Guest messaging and OTA inbox support are included in our Hotel Answering Service.",
-    primaryLabel: "See Hotel Answering Service",
-    primaryHref: "/services/hotel-answering-service",
-    secondaryLabel: "Get a Coverage Quote",
-    secondaryHref: "/contact",
-  },
   columnA: "Hotel Answering Service",
   columnB: "Generic Call Center",
   columnC: "Guest Squad Approach",
@@ -448,7 +417,7 @@ export const callCenterComparison: ResourceArticleData = {
   ],
   verdictHeading: "Which Fits Your Hotel: An Answering Service or a Call Center?",
   verdictParagraphs: [
-    "The distinction between a hotel answering service and a call center is not always clear-cut. Both can answer guest calls, manage reservation inquiries and provide after-hours coverage.",
+    "The distinction between a hotel answering service and a call center is not always clear-cut. Both can answer guest calls, manage reservation inquiries and provide [after-hours coverage](/services/after-hours-support).",
     "What matters is how the service operates. Some providers focus on answering calls and recording messages, while others offer hospitality-trained agents who work within hotel systems, follow established procedures and assist with guest requests.",
     "When comparing providers, look beyond the service label. Evaluate their hospitality experience, system access, agent training, escalation procedures and ability to work alongside your existing front desk.",
     "Before choosing a provider, consider these seven questions:",
@@ -535,7 +504,6 @@ export type GuideSection = {
   /** Paragraphs shown after the list, table and note. */
   after?: string[];
   /** Without a heading, only the button is shown. */
-  cta?: { heading?: string; body?: string; location: string };
 };
 
 export type GuideArticleData = {
@@ -561,7 +529,9 @@ export type GuideArticleData = {
   insightSlugs?: string[];
   heroCtaLocation?: string;
   /** Article-specific final commercial section; replaces the generic closing and sidebar CTAs. */
-  closing?: { heading: string; paragraphs: string[]; checklist?: string[]; after?: string[]; location: string };
+  closing?: ResourceClosing;
+  /** FAQ block and link cards; used only by the reservation models guide, which keeps its original ending. */
+  ending?: ResourceEndingData;
   /** Replaces the default quote button label. */
   ctaLabel?: string;
   /** Keeps the description out of the header. */
@@ -569,14 +539,14 @@ export type GuideArticleData = {
   /** Larger body text, striped tables and collapsible contents. */
   readingLayout?: boolean;
   takeaways?: string[];
-  /** Replaces the FAQ block and related grid with the shared Resources ending. */
-  ending?: ResourceEndingData;
   /** Article image for structured data and social sharing. */
   image?: { url: string; width: number; height: number };
 };
 
 export const answeringServiceCostGuide: GuideArticleData = {
   slug: "hotel-answering-service-cost",
+  closing: { heading: "What would answering coverage cost for your hotel?", paragraphs: ["Tell us your call volume and the hours you need covered. We'll send a quote for your property."], location: "resource_closing" },
+  ctaLabel: "Request a coverage quote",
   title: "How Much Does an Answering Service Cost for a Hotel?",
   description:
     "The pricing models answering services use, what moves the price, and the fees to ask about before you sign.",
@@ -589,7 +559,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Published answering service prices in the US vary by billing model. In our examples, pay-as-you-go plans start at $49 a month plus $1.37 to $2.99 a minute, a 500-minute plan is listed at $759 a month, and per-call receptionist plans run from $300 a month for 30 calls to $2,100 for 300. These are published prices from individual providers, not industry-wide benchmarks, checked on 22 December 2026, in US dollars.",
-    "What a hotel actually pays depends on the pricing model, the hours you need covered, your call and message volume, and what agents are allowed to do. A service that takes messages overnight is priced very differently from one that quotes your rates, makes bookings and answers your OTA inboxes. This guide explains each model, what pushes the price up or down, and the costs that tend to appear after you sign, so you can compare quotes on the same workload.",
+    "What a hotel actually pays depends on the pricing model, the hours you need covered, your call and message volume, and what agents are allowed to do. A service that takes messages overnight is priced very differently from one that quotes your rates, makes bookings and answers your OTA inboxes. This guide explains each model, what pushes the price up or down, and the costs that tend to appear after you sign, so you can compare quotes on the same workload. [Get a coverage review](#coverage-review) to see what applies to you.",
   ],
   sections: [
     {
@@ -625,7 +595,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
       paragraphs: [""],
       checklist: [
         "Call volume and call length. Per-minute billing depends on total billable minutes, while per-call billing depends mainly on the number of billable calls. Reservation calls usually run longer than message-taking.",
-        "Hours covered. Whether after-hours or overflow coverage costs less than 24/7 depends on the billing model: usage-based plans follow your minutes or calls, not the clock.",
+        "Hours covered. Whether [after-hours or overflow coverage](/services/after-hours-support) costs less than 24/7 depends on the billing model: usage-based plans follow your minutes or calls, not the clock.",
         "What agents may do. Pricing may vary depending on the complexity of reservation handling, system access and operational responsibilities.",
         "Channels. Phone only, or phone plus OTA inboxes, SMS, WhatsApp and email.",
         "Number of properties. Multi-property pricing may depend on the number of properties, combined workload and centralized coverage requirements.",
@@ -633,6 +603,7 @@ export const answeringServiceCostGuide: GuideArticleData = {
       ],
     },
     {
+      resourceCta: {"heading": "Comparing answering quotes?", "text": "Tell us your call volume and hours. We'll quote our [hotel answering service](/services/hotel-answering-service) so you can compare.", "label": "Get a quote to compare", "slot": "resource_mid"},
       heading: "Hidden costs to ask about before you sign",
       paragraphs: [""],
       checklist: [
@@ -710,6 +681,8 @@ export const answeringServiceCostGuide: GuideArticleData = {
 
 export const afterHoursChecklistGuide: GuideArticleData = {
   slug: "after-hours-hotel-support-checklist",
+  closing: { heading: "Who handles your calls after hours?", paragraphs: ["Tell us which checklist items your night shift cannot cover. We'll show you which ones our team can take on."], location: "resource_closing" },
+  ctaLabel: "Review after-hours coverage",
   title: "After-Hours Hotel Front Desk Support: A Practical Checklist",
   description:
     "What a working after-hours setup covers, from overnight calls and night audit phone questions to emergency escalation and the morning handover.",
@@ -732,6 +705,7 @@ export const afterHoursChecklistGuide: GuideArticleData = {
       ],
     },
     {
+      resourceCta: {"heading": "Short-staffed overnight?", "text": "Tell us your overnight hours. We'll show you what our [after-hours support](/services/after-hours-support) can handle.", "label": "Review overnight coverage", "slot": "resource_mid"},
       heading: "The after-hours checklist",
       paragraphs: [
         "Overnight guest support covers activities such as late arrivals, guest communications, reservation inquiries and operational escalation. Financial night audit is a separate hotel process involving transaction reconciliation, financial records and daily close procedures. These responsibilities should be explicitly agreed when defining outsourced coverage.",
@@ -825,6 +799,8 @@ export const afterHoursChecklistGuide: GuideArticleData = {
 
 export const overflowSupportGuide: GuideArticleData = {
   slug: "hotel-front-desk-overflow-support",
+  closing: { heading: "Missing calls when the front desk is busy?", paragraphs: ["Tell us your busiest hours. We'll show you how overflow calls can be answered while your team stays with guests."], location: "resource_closing" },
+  ctaLabel: "Review overflow coverage",
   title: "Hotel Front Desk Overflow: When to Outsource and What to Keep In-House",
   description:
     "How overflow call coverage works, the signs your hotel needs it, and how to set it up without disrupting the team you already have.",
@@ -857,7 +833,7 @@ export const overflowSupportGuide: GuideArticleData = {
         "Reception working through a guest complaint in person.",
       ],
       after: ["Before scheduling extra staff, work out the [cost of hiring another receptionist](/resources/hotel-front-desk-staffing-cost)."],
-      note: "None of these automatically means lost bookings. Check your own call logs and guest messages for a few weeks and look for the hours and days where unanswered contacts repeat.",
+      note: "None of these automatically means lost bookings. Check your own call logs and guest messages for a few weeks and look for the hours and days where unanswered contacts repeat. [Ask us to review](#coverage-review) your busiest hours with you.",
     },
     {
       heading: "What can be outsourced?",
@@ -907,6 +883,7 @@ export const overflowSupportGuide: GuideArticleData = {
       },
     },
     {
+      resourceCta: {"heading": "Phone ringing during check-in?", "text": "Tell us when calls overlap with arrivals. We'll show you how our [hotel answering service](/services/hotel-answering-service) can take them.", "label": "Review busy-hour coverage", "slot": "resource_mid"},
       heading: "What agents need before coverage begins",
       paragraphs: ["Access to a system and permission to perform an action are different things. Record both."],
       checklist: [
@@ -1023,6 +1000,8 @@ export const overflowSupportGuide: GuideArticleData = {
 
 export const otaInboxChecklistGuide: GuideArticleData = {
   slug: "booking-com-message-support",
+  closing: { heading: "Are Booking.com messages waiting too long?", paragraphs: ["Tell us when messages pile up. We'll show you which replies our team can handle under your rules."], location: "resource_closing" },
+  ctaLabel: "Review messaging coverage",
   title: "Booking.com and Expedia Message Support: An OTA Inbox Checklist",
   description:
     "How to manage Booking.com and Expedia guest messages, with a practical checklist for keeping both inboxes under control.",
@@ -1046,9 +1025,10 @@ export const otaInboxChecklistGuide: GuideArticleData = {
       note: "Platform references: [How Booking.com works](https://www.booking.com/content/how_we_work.en-gb.html) and [Expedia Group's travel marketplace visibility guide](https://partner.expediagroup.com/en-gb/resources/blog/travel-marketplace-visibility-guide). These describe what influences property visibility. Neither sets a universal response-time threshold for guest messages.",
     },
     {
+      resourceCta: {"heading": "Guest messages piling up?", "text": "Tell us which inboxes you use. We'll show you what our [OTA inbox management](/services/ota-inbox-management) can handle.", "label": "Review your inboxes", "slot": "resource_mid"},
       heading: "Booking.com message centre basics",
       paragraphs: [
-        "Booking.com guest messages can include pre-booking questions, messages about existing reservations and requests such as late check-out. Keep the conversation in the channel the guest used unless the platform's current partner terms allow otherwise, and check those terms before changing how you contact guests.",
+        "Booking.com guest messages can include pre-booking questions, [messages about existing reservations](/services/reservation-support) and requests such as late check-out. Keep the conversation in the channel the guest used unless the platform's current partner terms allow otherwise, and check those terms before changing how you contact guests.",
       ],
     },
     {
@@ -1137,6 +1117,8 @@ export const otaInboxChecklistGuide: GuideArticleData = {
 
 export const messagingSopGuide: GuideArticleData = {
   slug: "hotel-guest-messaging-sop-template",
+  closing: { heading: "Need someone to run your messaging SOP?", paragraphs: ["Share your reply rules and coverage hours. We'll show you how our team can follow them for your property."], location: "resource_closing" },
+  ctaLabel: "Discuss guest messaging support",
   title: "Hotel Guest Messaging SOP Template",
   description:
     "What a guest messaging SOP should include, plus a sample outline covering channels, response times, escalation rules and tone.",
@@ -1159,13 +1141,14 @@ export const messagingSopGuide: GuideArticleData = {
       ],
     },
     {
+      resourceCta: {"heading": "Too many messages for your team?", "text": "Tell us your channels and hours. We'll show you how our [guest messaging team](/services/guest-messaging) can follow your rules.", "label": "Review your channels", "slot": "resource_mid"},
       heading: "Core sections every SOP should have",
       paragraphs: [
         "Response-time targets should be adapted to the property's coverage arrangements, communication channels and urgency of guest requests.",
         "A guest message should not be considered operationally resolved simply because a reply has been sent. Where further action is required, record the request owner, current status, next action and expected follow-up time. The table below shows the fields to log.",
       ],
       checklist: [
-        "Channels in use: SMS, WhatsApp, email, OTA inboxes and in-app messaging, and who monitors each one.",
+        "Channels in use: SMS, WhatsApp, email, [OTA inboxes](/services/ota-inbox-management) and in-app messaging, and who monitors each one.",
         "Response-time targets per channel: as illustrative operational targets rather than verified SLAs, SMS within 15 minutes and pre-booking OTA messages within 30 minutes.",
         "Escalation rules: what gets handled directly, what goes to a manager, and to whom.",
         "Tone and brand voice: with two or three real example messages, anonymized to remove guest names, contact details, booking references and other personal information.",
@@ -1288,7 +1271,7 @@ export const staffingCostGuide: GuideArticleData = {
   "intro": [
     "Staffing one hotel front desk around the clock can cost approximately **$147,694 a year in base wages alone**, using the 2025 US median hourly wage of $16.86 reported by [O*NET and the Bureau of Labor Statistics](https://www.onetonline.org/link/localwages/43-4081.00).",
     "With illustrative allowances for employer expenses and replacement coverage, that figure rises to approximately $197,000.",
-    "But does every guest call, reservation inquiry or overnight message require someone physically sitting at your front desk?",
+    "But does every guest call, [reservation inquiry](/services/reservation-support) or overnight message require someone physically sitting at your front desk?",
     "Guest Squad helps hotels separate responsibilities that require on-site personnel from those that can be handled by a [managed guest operations team](/services/hotel-answering-service)."
   ],
   "sections": [
@@ -1426,7 +1409,7 @@ export const staffingCostGuide: GuideArticleData = {
       "note": "Source: Guest Squad calculations using [2025 BLS wage data](https://www.onetonline.org/link/localwages/43-4081.00). Formula: annual coverage hours ÷ 0.90 × $16.86 × 1.20.",
       "after": [
         "The allowances are illustrative planning assumptions, not published industry averages. The 20% employer-cost allowance excludes paid absences already accounted for in the model. Additional overtime, recruitment and management costs are excluded.",
-        "**Before hiring another overnight receptionist, consider what actually happens at your property during those hours.**",
+        "**Before hiring another overnight receptionist, consider what actually happens at your property during those hours.** [Request a coverage review](#coverage-review) of your overnight shift.",
         "If most overnight work consists of telephone calls, reservation inquiries, late-arrival questions and guest messages, Guest Squad's [after-hours hotel support](/services/after-hours-support) may provide a suitable alternative for those responsibilities while your property retains appropriate local response arrangements."
       ]
     },
@@ -1520,11 +1503,7 @@ export const staffingCostGuide: GuideArticleData = {
         "In this example, outsourced coverage costing less than $2,150 per month could reduce operating expenses, assuming equivalent required coverage and no other additional costs.",
         "For provider pricing and billing models, see our [hotel answering service cost guide](/resources/hotel-answering-service-cost)."
       ],
-      "cta": {
-        "heading": "Could your hotel reduce staffing costs without reducing guest availability?",
-        "body": "Share your reception hours, communication volumes and current staffing arrangements. Our team can help you evaluate where outsourced coverage makes financial sense.",
-        "location": "a04_mid_article"
-      }
+      "resourceCta": {"heading": "Hard shift to fill?", "text": "Tell us which hours are hard to staff. We'll show you what our [after-hours support](/services/after-hours-support) can cover.", "label": "Review your shifts", "slot": "a04_mid_article"}
     },
     {
       "heading": "When should you review your front desk staffing model?",
@@ -1545,12 +1524,11 @@ export const staffingCostGuide: GuideArticleData = {
     }
   ],
   "closing": {
-    "heading": "Extend your hotel's coverage without automatically increasing payroll",
+    "heading": "Need more coverage without another hire?",
     "paragraphs": [
-      "Guest Squad provides human-led managed guest operations covering live calls, reservation assistance, guest messaging, OTA inboxes and operational coordination.",
-      "Whether you need overnight support, additional capacity during busy periods or broader guest coverage, our [hotel answering service](/services/hotel-answering-service) works around your existing team and property procedures.",
-      "You retain control of your hotel. We manage the agreed remote guest support responsibilities."
+      "Tell us the shifts that are hard to staff. We'll show you what our team can cover."
     ],
+    "label": "Review your coverage gaps",
     "location": "a04_final"
   },
   "faqs": [
@@ -1603,7 +1581,7 @@ export const staffingModelsGuide: GuideArticleData = {
   },
   "heroCtaLocation": "a02_hero",
   "intro": [
-    "Your reception team is missing reservation calls during check-in, your guest inboxes need attention, and your manager is still answering messages after working hours.",
+    "Your reception team is missing reservation calls during check-in, your [guest inboxes need attention](/services/guest-messaging), and your manager is still answering messages after working hours.",
     "Should you hire another employee or outsource guest support?",
     "**Dedicated remote staffing gives you additional personnel to manage. Managed guest operations gives you a team responsible for delivering agreed guest support functions.**",
     "Guest Squad offers both models, allowing hotels to choose an arrangement based on their workload, operating hours and management capacity."
@@ -1768,11 +1746,7 @@ export const staffingModelsGuide: GuideArticleData = {
         ]
       },
       "note": "Source: Guest Squad operating-model guidance. The examples illustrate typical requirements rather than actual customer case studies.",
-      "cta": {
-        "heading": "Do you need another employee or better guest coverage?",
-        "body": "Tell us about your current team, communication volumes and operating hours. We'll help you evaluate the right arrangement for your property.",
-        "location": "a02_mid_article"
-      }
+      "resourceCta": {"heading": "Want your own remote team member?", "text": "Tell us the work they would handle. We'll explain how [dedicated staffing](/services/dedicated-staffing) would fit.", "label": "Discuss dedicated staffing", "slot": "a02_mid_article"}
     },
     {
       "heading": "Can hotels combine both models?",
@@ -1785,14 +1759,11 @@ export const staffingModelsGuide: GuideArticleData = {
     }
   ],
   "closing": {
-    "heading": "Extend your hotel team with Guest Squad",
+    "heading": "Dedicated staff or a managed team?",
     "paragraphs": [
-      "Whether you need additional remote personnel or a managed team to handle guest operations, Guest Squad provides both options.",
-      "Choose dedicated staffing when you need people working within your existing management structure.",
-      "Choose managed guest operations when you need reliable guest coverage without taking on the daily supervision of another employee for those responsibilities.",
-      "We'll help you determine which model fits your hotel's workload, budget and operating requirements.",
-      "Managing short-term rentals instead? See [staffing and managed support for vacation rental operators](/resources/airbnb-virtual-assistant-vs-managed-guest-support)."
+      "Tell us your workload and hours. We'll show you which model fits your hotel."
     ],
+    "label": "Compare your options",
     "location": "a02_final"
   },
   "faqs": [
@@ -1822,7 +1793,8 @@ export const staffingModelsGuide: GuideArticleData = {
     "hotel-answering-service-cost",
     "hotel-front-desk-staffing-cost",
     "hotel-front-desk-overflow-support",
-    "best-hotel-answering-services"
+    "best-hotel-answering-services",
+    "airbnb-virtual-assistant-vs-managed-guest-support"
   ]
 };
 
@@ -1853,7 +1825,7 @@ export const airbnbModelsGuide: GuideArticleData = {
   },
   "heroCtaLocation": "a18_hero",
   "intro": [
-    "Your vacation rental portfolio is growing. Guests are messaging across multiple booking platforms, late check-ins are interrupting your evenings, and your property managers are spending more time answering questions than managing properties.",
+    "Your vacation rental portfolio is growing. Guests are [messaging across multiple booking platforms](/services/ota-inbox-management), late check-ins are interrupting your evenings, and your property managers are spending more time answering questions than managing properties.",
     "Should you hire an Airbnb virtual assistant or outsource guest support?",
     "**A dedicated virtual assistant provides additional working capacity. Managed guest support provides a team responsible for delivering agreed guest communication and operational coverage.**",
     "Guest Squad offers both models, helping vacation rental businesses choose an arrangement based on their portfolio, workload and operating hours."
@@ -1990,7 +1962,7 @@ export const airbnbModelsGuide: GuideArticleData = {
         "For example, eight hours of daily guest support requires 56 hours per week. Continuous 24/7 availability requires 168 hours — three times the coverage hours, even if guest communication volumes remain unchanged.",
         "For operators with irregular overnight demand, managed coverage may be more economical than purchasing exclusive personnel capacity across multiple shifts.",
         "For pricing models and published rates, see [how much a vacation rental answering service costs](/resources/vacation-rental-answering-service-cost).",
-        "Guest Squad prepares coverage quotations based on your listing count, communication volumes, operating hours and service requirements."
+        "Guest Squad prepares coverage quotations based on your listing count, communication volumes, operating hours and service requirements. [Request a coverage review](#coverage-review) for your portfolio."
       ]
     },
     {
@@ -2029,11 +2001,7 @@ export const airbnbModelsGuide: GuideArticleData = {
         ]
       },
       "note": "Source: Guest Squad operating-model guidance. These are illustrative purchasing scenarios, not customer case studies.",
-      "cta": {
-        "heading": "Growing your portfolio without increasing your management workload?",
-        "body": "Tell us about your listings, booking platforms, guest communication volumes and coverage requirements. We'll help you evaluate a suitable support arrangement.",
-        "location": "a18_mid_article"
-      }
+      "resourceCta": {"heading": "Guest messages taking over your day?", "text": "Tell us your listings and busiest hours. We'll show you what our [Airbnb guest support](/services/airbnb-guest-support) can take on.", "label": "Review your messaging load", "slot": "a18_mid_article"}
     },
     {
       "heading": "What happens when your vacation rental portfolio grows?",
@@ -2055,13 +2023,11 @@ export const airbnbModelsGuide: GuideArticleData = {
     }
   ],
   "closing": {
-    "heading": "Grow your vacation rental business with Guest Squad",
+    "heading": "Need more help with your guests?",
     "paragraphs": [
-      "Whether you manage independent holiday homes, serviced apartments or a growing portfolio of short-term rentals, Guest Squad provides dedicated hospitality staffing and human-led managed guest support.",
-      "Choose dedicated staffing when you need additional personnel working within your existing team.",
-      "Choose managed guest support when you need reliable guest coverage without taking on the daily supervision of another employee for those responsibilities.",
-      "Your team focuses on managing properties. We manage the agreed guest support responsibilities."
+      "Tell us your property count and busiest hours. We'll suggest dedicated staff or managed support."
     ],
+    "label": "Review your guest support",
     "location": "a18_final"
   },
   "faqs": [
@@ -2205,9 +2171,7 @@ export const strCostGuide: GuideArticleData = {
         "A portfolio’s support workload depends on more than its property count. Reservation frequency, guest turnover, self-check-in arrangements, property access systems and the availability of local maintenance teams can all influence the level of remote support required.",
         "Guest Squad considers operational workload alongside portfolio size when preparing a coverage proposal."
       ],
-      "cta": {
-        "location": "str01_inline"
-      }
+      "resourceCta": {"heading": "What does your portfolio need?", "text": "Tell us your property count and coverage hours. We'll suggest a [vacation rental answering](/services/vacation-rental-answering-service) setup.", "label": "Check your portfolio", "slot": "str01_inline"}
     },
     {
       "heading": "What determines your vacation rental guest support cost?",
@@ -2251,16 +2215,7 @@ export const strCostGuide: GuideArticleData = {
   "closing": {
     "heading": "What would guest support cost for your portfolio?",
     "paragraphs": [
-      "Receive a fixed monthly proposal based on your properties, coverage hours and guest support requirements."
-    ],
-    "checklist": [
-      "Shared or dedicated support teams.",
-      "After-hours or 24/7 coverage.",
-      "Agreed operational responsibilities."
-    ],
-    "after": [
-      "Share your property count, required coverage hours and estimated guest communication volumes with Guest Squad. We will assess your requirements and recommend an appropriate staffing arrangement.",
-      "[Explore our Vacation Rental Answering Service](/services/vacation-rental-answering-service)"
+      "Share your property count and coverage hours. We'll send a monthly proposal."
     ],
     "location": "str01_final"
   },

@@ -1,14 +1,12 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ResourceCta } from "@/components/site/resource-cta";
+import { ResourceClose } from "@/components/site/resource-close";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section } from "@/components/site/section";
-import { TrackedLink } from "@/components/site/tracked-link";
-import { FaqAccordion } from "@/components/site/faq-accordion";
-import { CoverageReviewButton } from "@/components/site/coverage-review-button";
-import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema, webPageSchema } from "@/lib/seo";
-import { RESOURCES } from "@/lib/resource-content";
+import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
 import { SITE } from "@/lib/site-data";
 
 const SLUG = "best-hotel-answering-services";
@@ -222,17 +220,6 @@ const CHECKLIST = [
   "What are the onboarding and testing requirements?",
   "Are setup fees, overages or integration costs additional?",
   "How does the provider measure whether a request was actually resolved?",
-];
-
-const FAQS = [
-  { q: "What are the best answering services for hotels?", a: "It depends on the job left after the phone rings. For message taking, a general receptionist service may be enough. For bookings and overnight problems, shortlist providers that document hotel-specific reservation and escalation work." },
-  { q: "How do hospitality answering services differ from general answering services?", a: "Hospitality services describe work around bookings, property systems and guest access. General services focus on taking messages and transferring calls. Confirm the scope in writing either way." },
-  { q: "Which providers can handle hotel reservations?", a: "Calling Inn, Hotel QA, Travel Outlook, Guest Squad and Canary AI Voice each describe some reservation handling. The actions differ, so check the reservation table and ask for a demonstration." },
-  { q: "Can one provider handle phone calls and OTA messages?", a: "Guest Squad includes agreed OTA inboxes alongside phone coverage. Hotel QA describes guest messaging on approved services and sells OTA management separately." },
-  { q: "How much does a hotel answering service cost?", a: "Published entry prices here start at $25 a month plus $1.99 a call for message taking, and $47 a month plus $1.50 a minute for a hospitality service. Several providers quote individually. These prices cover different work." },
-  { q: "Can hotels outsource only after-hours coverage?", a: "Yes. Several providers describe after-hours or scheduled routing. Set the hours and the local backup before go-live." },
-  { q: "What should independent hotels look for in an answering service?", a: "Booking permissions, escalation with a backup contact, a written handover and an itemized quote for a quiet month and a busy month." },
-  { q: "Should hotels choose human answering or AI voice agents?", a: "Automation suits repeated, well-defined questions. Calls needing judgment, exceptions or local coordination need a person. Many hotels evaluate a mix." },
 ];
 
 const PROVIDERS = [
@@ -518,6 +505,10 @@ const SECTIONS: Section[] = [
   },
 ];
 
+const MID_CTA = {"heading": "Want coverage built around your hotel?", "text": "Tell us your call types and hours. We'll show you how our [hotel answering service](/services/hotel-answering-service) would handle them.", "label": "Discuss your coverage", "slot": "resource_mid"};
+
+const CLOSING = { heading: "Adding Guest Squad to your shortlist?", paragraphs: ["Tell us your coverage hours and call types. We'll show you what we can handle and send a quote."], location: "resource_closing" };
+
 const RELATED_SLUGS = [
   "hotel-answering-service-cost",
   "after-hours-hotel-support-checklist",
@@ -701,10 +692,6 @@ const H3_CLASS = "mt-10 text-xl font-medium leading-snug text-ink scroll-mt-24";
 /* ------------------------------------------------------------------ */
 
 export default function BestHotelAnsweringServicesPage() {
-  const related = RELATED_SLUGS.map((slug) => RESOURCES.find((r) => r.slug === slug)).filter(
-    (r): r is NonNullable<typeof r> => Boolean(r),
-  );
-
   return (
     <>
       <JsonLd
@@ -743,7 +730,6 @@ export default function BestHotelAnsweringServicesPage() {
             itemListOrder: "https://schema.org/ItemListUnordered",
             itemListElement: PROVIDERS.map(([name, id], i) => ({ "@type": "ListItem", position: i + 1, name, url: `${PAGE_URL}#${id}` })),
           },
-          faqSchema(FAQS),
         ]}
       />
 
@@ -818,8 +804,10 @@ export default function BestHotelAnsweringServicesPage() {
               </ul>
             </nav>
 
-            {SECTIONS.map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-heading`} className="mt-12 scroll-mt-24">
+            {SECTIONS.map((s, index) => (
+              <Fragment key={s.id}>
+              {index === Math.floor(SECTIONS.length / 2) && <ResourceCta {...MID_CTA} />}
+              <section id={s.id} aria-labelledby={`${s.id}-heading`} className="mt-12 scroll-mt-24">
                 <h2 id={`${s.id}-heading`} className={H2_CLASS}>
                   {s.heading}
                 </h2>
@@ -844,50 +832,18 @@ export default function BestHotelAnsweringServicesPage() {
                   })}
                 </div>
               </section>
+              </Fragment>
             ))}
           </div>
         </Section>
       </article>
 
-      <Section compact>
-        <div className="mx-auto max-w-3xl">
-          <h2 className={H2_CLASS}>Frequently asked questions</h2>
-          <div className="mt-6">
-            <FaqAccordion items={FAQS} defaultOpenCount={2} />
-          </div>
-          <div className="mt-10 rounded-lg border border-line bg-surface p-6">
-            <p className="text-base font-medium text-ink">Need calls and guest inboxes covered?</p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-              See what Guest Squad’s <Link href="/services/hotel-answering-service" className={LINK_CLASS}>hotel answering service</Link> covers, or estimate the opportunity with the <Link href="/resources/missed-booking-calculator" className={LINK_CLASS}>missed booking calculator</Link>.
-            </p>
-            <CoverageReviewButton className="mt-4" />
-          </div>
-        </div>
-      </Section>
-
-      <Section surface>
-        <h2 className="text-2xl font-medium text-ink">Related reading</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {related.map((r) => (
-            <li key={r.slug}>
-              <TrackedLink
-                href={`/resources/${r.slug}`}
-                eventName="related_resource_click"
-                eventParams={{ resource_name: SLUG, related_resource: r.slug }}
-                className="group flex h-full flex-col justify-between rounded-lg border border-line bg-paper p-5 transition-colors hover:border-gold/50"
-              >
-                <span>
-                  <span className="block text-sm font-medium text-ink transition-colors group-hover:text-gold-dark">{r.title}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-ink-soft">{r.description}</span>
-                </span>
-                <span className="mt-4 flex items-center gap-1 text-xs font-medium text-gold-dark group-hover:text-gold">
-                  Read <ArrowUpRight className="h-3 w-3" />
-                </span>
-              </TrackedLink>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <ResourceClose
+        article={SLUG}
+        related={RELATED_SLUGS}
+        closing={CLOSING}
+        label="Request a coverage quote"
+      />
     </>
   );
 }

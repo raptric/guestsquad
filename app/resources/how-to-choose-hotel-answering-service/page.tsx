@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ResourceCta } from "@/components/site/resource-cta";
+import { ResourceClose } from "@/components/site/resource-close";
+import { Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { Section } from "@/components/site/section";
-import { CalendlyPopupButton } from "@/components/site/calendly-popup-button";
-import { CoverageReviewButton } from "@/components/site/coverage-review-button";
-import { TrackedLink } from "@/components/site/tracked-link";
 import { articleSchema, breadcrumbSchema, buildMetadata, webPageSchema } from "@/lib/seo";
-import { RESOURCES } from "@/lib/resource-content";
 import { SITE } from "@/lib/site-data";
 
 const SLUG = "how-to-choose-hotel-answering-service";
@@ -173,20 +171,9 @@ const CHECKLIST: string[] = [
   "Regular activity summaries",
 ];
 
-const MID_CTA = {
-  heading: "Not sure which coverage option is right for your hotel?",
-  description:
-    "Every property operates differently. Talk to our hospitality team about your front desk workload, operating hours and guest support needs. We'll help you find the right coverage.",
-  button: "Talk to Our Team",
-  support: "No obligation. Just practical advice for your hotel.",
-};
+const MID_CTA = {"heading": "Testing providers?", "text": "Tell us what you need to check about our [hotel answering service](/services/hotel-answering-service). We'll answer for your property.", "label": "Ask us your questions", "slot": "buying_guide_mid_consultation"};
 
-const FINAL_CTA = {
-  heading: "Experience Guest Squad at Your Hotel",
-  description:
-    "See how our hospitality-trained agents can support your front desk, handle reservation inquiries and assist your guests within your existing operations.",
-  secondary: "Get a Coverage Quote",
-};
+const CLOSING = { heading: "Ready to test us against your checklist?", paragraphs: ["Bring your questions and coverage hours. We'll answer each one for your property."], location: "resource_closing" };
 
 const RELATED_SLUGS = [
   "hotel-answering-service-cost",
@@ -210,8 +197,7 @@ const ALL_TEXT = [
     ...q.blocks.flatMap((b) => (b.kind === "p" ? [b.text] : [...b.headers, ...b.rows.flat()])),
   ]),
   MID_CTA.heading,
-  MID_CTA.description,
-  MID_CTA.support,
+  MID_CTA.text,
   "Quick Checklist: What to Look For",
   ...CHECKLIST,
 ]
@@ -244,10 +230,6 @@ function RichText({ text }: { text: string }) {
 }
 
 export default function HowToChooseHotelAnsweringServicePage() {
-  const related = RELATED_SLUGS.map((slug) => RESOURCES.find((r) => r.slug === slug)).filter(
-    (r): r is NonNullable<typeof r> => Boolean(r),
-  );
-
   return (
     <>
       <JsonLd
@@ -401,21 +383,7 @@ export default function HowToChooseHotelAnsweringServicePage() {
                   )}
                 </div>
 
-                {q.midCta && (
-                  <aside
-                    aria-label={MID_CTA.heading}
-                    className="mt-6 flex flex-col gap-4 rounded-lg border border-gold/30 bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div>
-                      <p className="text-base font-semibold text-ink">{MID_CTA.heading}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-soft">{MID_CTA.description}</p>
-                      <p className="mt-2 text-xs text-ink-muted">{MID_CTA.support}</p>
-                    </div>
-                    <CalendlyPopupButton variant="gold" size="default" ctaLocation="buying_guide_mid_consultation" className="shrink-0">
-                      {MID_CTA.button}
-                    </CalendlyPopupButton>
-                  </aside>
-                )}
+                {q.midCta && <ResourceCta {...MID_CTA} />}
               </section>
             ))}
 
@@ -443,47 +411,12 @@ export default function HowToChooseHotelAnsweringServicePage() {
         </Section>
       </article>
 
-      <section className="bg-ink py-16 md:py-22" aria-labelledby="buying-guide-cta-heading">
-        <div className="container max-w-3xl text-center">
-          <h2 id="buying-guide-cta-heading" className="text-3xl font-medium leading-tight text-paper md:text-4xl">
-            {FINAL_CTA.heading}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-paper/65">{FINAL_CTA.description}</p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <CoverageReviewButton
-              variant="gold"
-              size="lg"
-              ctaLocation="buying_guide_final_quote"
-            >
-              {FINAL_CTA.secondary}
-            </CoverageReviewButton>
-          </div>
-        </div>
-      </section>
-
-      <Section surface>
-        <h2 className="text-2xl font-medium text-ink">Related resources</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {related.map((r) => (
-            <li key={r.slug}>
-              <TrackedLink
-                href={`/resources/${r.slug}`}
-                eventName="related_resource_click"
-                eventParams={{ resource_name: SLUG, related_resource: r.slug }}
-                className="group flex h-full flex-col justify-between rounded-lg border border-line bg-paper p-5 transition-colors hover:border-gold/50"
-              >
-                <span>
-                  <span className="block text-sm font-medium text-ink transition-colors group-hover:text-gold-dark">{r.title}</span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-ink-soft">{r.description}</span>
-                </span>
-                <span className="mt-4 flex items-center gap-1 text-xs font-medium text-gold-dark group-hover:text-gold">
-                  Read <ArrowUpRight className="h-3 w-3" />
-                </span>
-              </TrackedLink>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <ResourceClose
+        article={SLUG}
+        related={RELATED_SLUGS}
+        closing={CLOSING}
+        label="Get a Coverage Quote"
+      />
     </>
   );
 }

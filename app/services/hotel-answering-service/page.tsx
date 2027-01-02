@@ -269,16 +269,69 @@ export default function HotelAnsweringServicePage() {
       </section>
 
       {/* TRUST STRIP */}
-      <PlatformLogos />
+      <PlatformLogos hideVacationRental />
+
+      {/* COVERAGE OPTIONS */}
+      <Section id="coverage-options">
+        <SectionHeading
+          eyebrow="How We Cover Your Hotel"
+          title="Hotel Answering Service Coverage Options"
+          description="Choose after-hours, front desk overflow or full 24/7 coverage. Keep your existing hotel telephone number and route calls to our team during your agreed coverage hours."
+        />
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[
+            {
+              tag: null,
+              label: "After-Hours Hotel Answering Service",
+              hours: "Evening & overnight",
+              body: "Calls forward to Guest Squad outside your front-desk hours. Your daytime team handles everything as normal. We take over when they leave.",
+              href: "/services/after-hours-support",
+              linkLabel: "Learn about after-hours coverage",
+            },
+            {
+              tag: null,
+              label: "Hotel Front Desk Overflow Support",
+              hours: "During busy periods",
+              body: "Your desk answers first. When lines are busy or your team is with a guest, incoming calls route to us automatically during your agreed coverage hours, based on your telephone system and agreed routing configuration.",
+              href: null,
+              linkLabel: null,
+            },
+            {
+              tag: null,
+              label: "24/7 Hotel Answering Service",
+              hours: "Round the clock",
+              body: "Complete coverage across all hours, weekends and public holidays. Ideal for staffless hotels or properties without on-site reception.",
+              href: null,
+              linkLabel: null,
+            },
+          ].map((opt) => (
+            <div key={opt.label} className="relative rounded-lg border border-line bg-paper px-5 py-5">
+              {opt.tag && (
+                <span className="mb-3 inline-block rounded-full bg-gold-dark/10 px-2.5 py-0.5 text-xs font-medium text-gold-dark">
+                  {opt.tag}
+                </span>
+              )}
+              <p className="text-xs font-medium uppercase tracking-widest text-ink-muted">{opt.hours}</p>
+              <h3 className="mt-1 text-sm font-semibold text-ink">{opt.label}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
+              {opt.href && (
+                <Link href={opt.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
+                  {opt.linkLabel} →
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+      </Section>
 
       {/* BUSINESS VALUE */}
       <Section surface>
         <SectionHeading
-          eyebrow="Why Hotels Choose Us"
+          eyebrow="Bookings and Workload"
           title="Help capture more hotel reservation calls."
         />
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Missed reservation calls, busy reception desks and overnight staffing gaps can cost hotels valuable bookings. Our hotel answering service helps capture booking opportunities, reduce front desk workload and keep guests connected to your property.
+          Guest Squad's hotel answering service captures missed reservation opportunities, covers overnight staffing gaps and reduces front desk workload.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -289,7 +342,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "After-hours calls, answered live",
-              body: "Booking inquiries do not stop when reception closes. Capture late-night reservation opportunities and assist guests arriving outside normal front desk hours.",
+              body: "Capture late-night reservation inquiries and assist guests arriving outside reception hours.",
               href: "/resources/missed-booking-calculator",
               linkLabel: "Estimate potential booking revenue from missed hotel calls",
             },
@@ -300,7 +353,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "Live Front Desk Overflow Coverage",
-              body: "When your team is assisting guests at the desk, incoming calls can go unanswered. Overflow coverage helps manage busy periods without interrupting your on-site team's work.",
+              body: "Handle incoming calls during busy periods without interrupting your on-site reception team.",
               href: "/resources/hotel-front-desk-overflow-support",
               linkLabel: "Hotel front desk overflow support",
             },
@@ -311,7 +364,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "Give Your Reception Team More Time With Guests",
-              body: "Reduce interruptions from routine guest messages and administrative inquiries, allowing your on-site team to focus on arrivals, departures and the in-person guest experience.",
+              body: "Handle routine guest messages and administrative inquiries while your reception team manages arrivals and departures.",
             },
             {
               icon: (
@@ -321,7 +374,7 @@ export default function HotelAnsweringServicePage() {
                 </svg>
               ),
               heading: "Remote guest operations for staffless hotels",
-              body: "Support contactless and owner-operated properties without maintaining a permanently staffed reception desk. Urgent matters are coordinated with your designated local contacts.",
+              body: "Support contactless and owner-operated properties without a permanently staffed reception desk. Coordinate urgent issues with designated local contacts.",
             },
           ].map((card) => (
             <div key={card.heading} className="rounded-lg border border-line bg-paper p-6">
@@ -361,7 +414,7 @@ export default function HotelAnsweringServicePage() {
       {/* SERVICE CAPABILITIES */}
       <Section id="hotel-call-center">
         <SectionHeading
-          eyebrow="What We Handle"
+          eyebrow="Services Included"
           title="What Our Hotel Answering Service Handles"
           description="From reservation inquiries to guest requests and shift handovers, our team manages remote front desk tasks within your approved procedures."
         />
@@ -462,7 +515,7 @@ export default function HotelAnsweringServicePage() {
       <Section surface id="our-team">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Your remote front desk</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Our Team</p>
             <h2 className="mt-3 text-3xl font-medium leading-tight tracking-tight text-ink md:text-4xl">
               Hotel-Trained Agents Who Answer as Your Property
             </h2>
@@ -480,7 +533,7 @@ export default function HotelAnsweringServicePage() {
             {[
               { stat: "24/7", label: "Coverage available every day of the year" },
               { stat: "< 3 rings", label: "Our target answer time during covered hours" },
-              { stat: "100%", label: "Calls logged with outcome and next action" },
+              { stat: "99%", label: "Calls logged with outcome and next action" },
               { stat: "Your name", label: "Every call answered as your hotel" },
             ].map((item) => (
               <div key={item.stat} className="flex items-center gap-5 rounded-lg border border-line bg-paper px-6 py-5">
@@ -513,65 +566,12 @@ export default function HotelAnsweringServicePage() {
         </div>
       </Section>
 
-      {/* COVERAGE OPTIONS */}
-      <Section id="coverage-options">
-        <SectionHeading
-          eyebrow="How We Cover Your Hotel"
-          title="Hotel Answering Service Coverage Options"
-          description="Choose after-hours, front desk overflow or full 24/7 coverage. Keep your existing hotel telephone number and route calls to our team during your agreed coverage hours."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[
-            {
-              tag: null,
-              label: "After-Hours Hotel Answering Service",
-              hours: "Evening & overnight",
-              body: "Calls forward to Guest Squad outside your front-desk hours. Your daytime team handles everything as normal. We take over when they leave.",
-              href: "/services/after-hours-support",
-              linkLabel: "Learn about after-hours coverage",
-            },
-            {
-              tag: null,
-              label: "Hotel Front Desk Overflow Support",
-              hours: "During busy periods",
-              body: "Your desk answers first. When lines are busy or your team is with a guest, incoming calls route to us automatically during your agreed coverage hours, based on your telephone system and agreed routing configuration.",
-              href: null,
-              linkLabel: null,
-            },
-            {
-              tag: null,
-              label: "24/7 Hotel Answering Service",
-              hours: "Round the clock",
-              body: "Complete coverage across all hours, weekends and public holidays. Ideal for staffless hotels or properties without on-site reception.",
-              href: null,
-              linkLabel: null,
-            },
-          ].map((opt) => (
-            <div key={opt.label} className="relative rounded-lg border border-line bg-paper px-5 py-5">
-              {opt.tag && (
-                <span className="mb-3 inline-block rounded-full bg-gold-dark/10 px-2.5 py-0.5 text-xs font-medium text-gold-dark">
-                  {opt.tag}
-                </span>
-              )}
-              <p className="text-xs font-medium uppercase tracking-widest text-ink-muted">{opt.hours}</p>
-              <h3 className="mt-1 text-sm font-semibold text-ink">{opt.label}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{opt.body}</p>
-              {opt.href && (
-                <Link href={opt.href} className="mt-3 inline-block text-xs text-gold-dark underline underline-offset-2 hover:text-gold">
-                  {opt.linkLabel} →
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-      </Section>
-
       {/* MID-PAGE CTA */}
       <section className="border-y border-line bg-ink">
         <div className="container py-12 md:py-14">
           <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Find the Right Coverage</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Next Step</p>
               <p className="mt-2 text-xl font-medium text-paper md:text-2xl">After-hours, overflow or 24/7.</p>
               <p className="mt-1.5 text-sm leading-relaxed text-paper/65">Get a plan built around your property. Scoped, priced and confirmed in writing.</p>
             </div>
@@ -586,43 +586,29 @@ export default function HotelAnsweringServicePage() {
 
       {/* WHY GUEST SQUAD */}
       <Section surface id="why-guest-squad">
-        <SectionHeading
-          eyebrow="Why Guest Squad"
-          title="Why Hotels Choose Guest Squad"
-          description="Most answering services are built for offices, medical practices or general businesses. Guest Squad is built specifically for hospitality. The systems, the workflows and the expectations are different."
-        />
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft">
-          Comparing providers? Read our guide on{" "}
-          <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-4 hover:text-gold">
-            how to choose a hotel answering service
-          </Link>{" "}
-          to understand what matters before outsourcing your front desk calls. Weighing an extra hire? See{" "}
-          <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-4 hover:text-gold">
-            remote staffing versus managed guest coverage
-          </Link>. If your portfolio also includes short-term rentals, <Link href="/resources/best-hotel-and-vacation-rental-answering-services" className="text-gold-dark underline underline-offset-4 hover:text-gold">compare answering services that cover both property types</Link>.
-        </p>
+        <SectionHeading title="Why Hotels Choose Guest Squad" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              label: "Built Specifically for Hospitality",
-              body: "Our operating procedures are designed around hotel reservation workflows, property management systems, guest communication and front desk operations rather than generic office answering.",
+              label: "Hospitality Specialists",
+              body: "Our hotel answering service combines hospitality-trained agents with expertise in hotel reservation workflows, property management systems, guest communication and front desk operations.",
             },
             {
-              label: "Your Rules, Your Service Standards",
-              body: "You define the greetings, guest communication standards, policies, permissions and escalation procedures. Our team follows your approved requirements and coordinates local action with your designated contacts.",
+              label: "Your Hotel, Your Procedures",
+              body: "We follow your hotel's greetings, service standards, policies, system permissions and escalation procedures.",
             },
             {
-              label: "Flexible coverage without additional staffing",
-              body: "Extend your reception hours without recruiting, training and scheduling additional front desk employees for every shift. Adjust your monthly coverage as your operational needs change.",
+              label: "Flexible Coverage Without Additional Staffing",
+              body: "Extend reception hours without recruiting, training or scheduling additional staff. Adjust monthly coverage as needed.",
             },
             {
-              label: "Human agents, not AI",
-              body: "Every call is answered by a real person. No voice bots, no automated menus. Just a trained hospitality agent who can handle nuance.",
+              label: "Human Agents, Not AI",
+              body: "Hospitality-trained human agents answer calls in your hotel's name, without AI voice bots.",
               href: "/resources/hotel-answering-service-vs-ai-voice",
             },
             {
               label: "Month-to-Month Terms",
-              body: "Initial pilot terms are agreed separately, with no automatic continuation. Ongoing coverage is month-to-month with 30 days' notice and no long-term contract.",
+              body: "Monthly coverage with 30 days' notice and no long-term contract. Pilot terms are agreed separately, with no automatic continuation.",
             },
           ].map((item) => (
             <div key={item.label} className="flex gap-4 rounded-xl border border-line bg-paper px-6 py-5 shadow-sm" >
@@ -651,16 +637,10 @@ export default function HotelAnsweringServicePage() {
       <Section id="price">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-lg border border-line bg-paper p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Pricing</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">What You Pay</p>
             <h2 className="mt-3 text-2xl font-medium text-ink">Hotel Answering Service Pricing</h2>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Get professional hotel front desk coverage without the overhead of expanding your in-house reception team. Monthly pricing is based on your coverage hours, call volumes, guest communication channels and operational requirements.{" "}
-              <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-                Hotel answering service costs →
-              </Link>{" "}
-              <Link href="/resources/hotel-front-desk-staffing-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">
-                Hotel front desk staffing costs →
-              </Link>
+              Monthly hotel answering service pricing is based on coverage hours, call volumes, guest communication channels and operational requirements. Your service scope, monthly fee and workload allowance are agreed before coverage begins.
             </p>
             <div className="mt-5 border-t border-line pt-5">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">What&apos;s included</p>
@@ -724,6 +704,26 @@ export default function HotelAnsweringServicePage() {
                     </div>
                   </div>
                 ))}
+              </div>
+              <div className="mt-5 border-t border-line pt-5">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark">Related resources</p>
+                <ul className="flex flex-col gap-2 text-sm">
+                  <li>
+                    <Link href="/resources/how-to-choose-hotel-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">How to choose a hotel answering service</Link>
+                  </li>
+                  <li>
+                    <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-2 hover:text-gold">Remote staffing versus managed guest coverage</Link>
+                  </li>
+                  <li>
+                    <Link href="/resources/best-hotel-and-vacation-rental-answering-services" className="text-gold-dark underline underline-offset-2 hover:text-gold">Compare hotel and vacation rental answering services</Link>
+                  </li>
+                  <li>
+                    <Link href="/resources/hotel-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel answering service costs</Link>
+                  </li>
+                  <li>
+                    <Link href="/resources/hotel-front-desk-staffing-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">Hotel front desk staffing costs</Link>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>

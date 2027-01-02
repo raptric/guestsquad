@@ -81,6 +81,7 @@ export function PlatformLogos({
   heading = "Works inside the systems your team already uses",
   description = "OTA inboxes, PMS tools, and guest communication channels — without forcing your team into a new operating stack.",
   pmsFirst = false,
+  hideVacationRental = false,
   groups,
   note,
 }: {
@@ -88,11 +89,13 @@ export function PlatformLogos({
   heading?: string;
   description?: string;
   pmsFirst?: boolean;
+  /** Leaves out the vacation rental systems row on hotel-only pages. */
+  hideVacationRental?: boolean;
   /** Replaces the default platform groups for pages with their own list. */
   groups?: { label: string; items: { src: string; name: string }[] }[];
   note?: string;
 } = {}) {
-  const logoGroups = groups ?? (pmsFirst
+  const allGroups = groups ?? (pmsFirst
     ? [
         { label: "Hotel Property Management Systems (PMS)", items: PMS },
         { label: "Vacation Rental Management Systems", items: VR_PMS },
@@ -103,6 +106,7 @@ export function PlatformLogos({
         { label: "Hotel Property Management Systems (PMS)", items: PMS },
         { label: "Vacation Rental Management Systems", items: VR_PMS },
       ]);
+  const logoGroups = hideVacationRental ? allGroups.filter((g) => g.items !== VR_PMS) : allGroups;
 
   return (
     <div className="border-b border-line bg-paper">

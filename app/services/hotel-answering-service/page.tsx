@@ -331,7 +331,7 @@ export default function HotelAnsweringServicePage() {
           title="Help capture more hotel reservation calls."
         />
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Guest Squad's hotel answering service captures missed reservation opportunities, covers overnight staffing gaps and reduces front desk workload.
+          Guest Squad&apos;s hotel answering service captures missed reservation opportunities, covers overnight staffing gaps and reduces front desk workload.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[

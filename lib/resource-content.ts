@@ -1,6 +1,7 @@
 import type { ComparisonRow } from "@/components/site/comparison-table";
 import type { ResourceCtaData } from "@/components/site/resource-cta";
 import type { ResourceClosing } from "@/components/site/resource-close";
+import type { ResourceCard } from "@/components/site/resource-close";
 import type { ResourceEndingData } from "@/components/site/resource-ending";
 
 export type ResourceSummary = {
@@ -13,6 +14,24 @@ export type ResourceSummary = {
 };
 
 export const RESOURCES: ResourceSummary[] = [
+  {
+    slug: "how-to-choose-hotel-reservation-call-center",
+    title: "How to Choose a Hotel Reservation Call Center in 2027",
+    shortTitle: "Reservation Call Center Tests",
+    description:
+      "Five practical tests for accurate rates, direct bookings, cross-property coverage, exceptions and reporting.",
+    type: "guide",
+    category: "Buying Guide",
+  },
+  {
+    slug: "best-hotel-and-vacation-rental-answering-services",
+    title: "6 Best Hotel and Vacation Rental Answering Services",
+    shortTitle: "Hotel and Rental Providers",
+    description:
+      "Compare providers for mixed hospitality portfolios by calls, bookings, guest messaging and pricing.",
+    type: "guide",
+    category: "Comparison Guide",
+  },
   {
     slug: "outsourced-hotel-reservation-vs-in-house",
     title: "In-House vs. Outsourced Hotel Reservations",
@@ -200,8 +219,8 @@ export const aiVoiceComparison: ResourceArticleData = {
   metaDescription:
     "Compare human hotel answering services with AI voice agents for guest calls, reservations, OTA inboxes and after-hours support.",
   datePublished: "2026-06-26T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Hotels comparing phone coverage may consider both human answering services and AI voice agents. Both can handle incoming guest calls and provide after-hours coverage, but their capabilities, integrations and operating requirements differ.",
@@ -352,8 +371,8 @@ export const callCenterComparison: ResourceArticleData = {
   metaDescription:
     "Compare a hotel answering service with a call center: training, property knowledge, OTA coverage, reporting and cost. See which fits your hotel.",
   datePublished: "2026-06-26T00:00:00+00:00",
-  dateModified: "2026-12-28T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 28 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Hotels exploring outsourced phone support often compare answering services with traditional call centers. Both can handle incoming calls, but their staffing models, training, system access and responsibilities may differ.",
@@ -493,6 +512,9 @@ export const callCenterComparison: ResourceArticleData = {
 };
 
 export type GuideSection = {
+  id?: string;
+  /** H3 blocks under the section heading, listed in the contents. */
+  subsections?: { id: string; heading: string; paragraphs: string[] }[];
   resourceCta?: ResourceCtaData;
   /** Image shown under the section's table. */
   figure?: { src: string; alt: string; width: number; height: number };
@@ -507,6 +529,10 @@ export type GuideSection = {
 };
 
 export type GuideArticleData = {
+  hero?: { src: string; alt: string; width: number; height: number };
+  hideHeroButton?: boolean;
+  /** Related cards with their own wording; replaces relatedResourceSlugs. */
+  relatedCards?: ResourceCard[];
   slug: string;
   title: string;
   description: string;
@@ -554,8 +580,8 @@ export const answeringServiceCostGuide: GuideArticleData = {
   metaDescription:
     "What a hotel answering service costs: published per-minute, per-call and subscription prices, how billing models differ and what to ask before you sign.",
   datePublished: "2026-08-06T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Published answering service prices in the US vary by billing model. In our examples, pay-as-you-go plans start at $49 a month plus $1.37 to $2.99 a minute, a 500-minute plan is listed at $759 a month, and per-call receptionist plans run from $300 a month for 30 calls to $2,100 for 300. These are published prices from individual providers, not industry-wide benchmarks, checked on 22 December 2026, in US dollars.",
@@ -690,8 +716,8 @@ export const afterHoursChecklistGuide: GuideArticleData = {
   metaDescription:
     "A practical checklist for after-hours hotel front desk and night audit phone coverage, including escalation rules and morning handoff.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "\"After-hours coverage\" means different things to different hotels. For some it simply means the phone gets answered after 11pm. For others it includes night audit calls, emergency escalation and a handover report for the morning team. This checklist sets out what a complete setup covers, so you can audit yours before you change anything.",
@@ -808,8 +834,8 @@ export const overflowSupportGuide: GuideArticleData = {
   metaDescription:
     "What hotel front desk overflow support covers, how call routing works, what stays on site, and what agents need before coverage begins.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "Front desk overflow is not a replacement for your front desk. It is a controlled extension of your operating team for the periods when the people on duty cannot manage every incoming call and message. It works as a coverage model, with rules on what the outside team may do, not simply as call forwarding.",
@@ -1009,8 +1035,8 @@ export const otaInboxChecklistGuide: GuideArticleData = {
   metaDescription:
     "A practical checklist for managing Booking.com and Expedia guest messages, including example response targets and request types.",
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  dateModified: "2027-01-02T00:00:00+00:00",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   intro: [
     "OTA inboxes are easy to neglect. They don't ring in front of you, so messages can sit for hours while a guest waits for an answer about a booking, an arrival or a problem with the stay. This checklist sets out an internal standard you can run with your own team or hand to a support partner.",
@@ -1126,10 +1152,10 @@ export const messagingSopGuide: GuideArticleData = {
   metaDescription:
     "A hotel guest messaging SOP template: channels, response-time targets, escalation rules, tone and logging, with a sample outline your team can fill in.",
   eyebrow: "Template",
-  byline: "By Khadija Khalid, Co-founder · Updated 22 December 2026",
+  byline: "By Khadija Khalid, Co-founder · Updated 2 January 2027",
   author: { "@type": "Person", "@id": "https://guestsquad.com/about#khadija-khalid", name: "Khadija Khalid", jobTitle: "Co-founder", url: "https://guestsquad.com/about" },
   datePublished: "2026-06-29T00:00:00+00:00",
-  dateModified: "2026-12-22T00:00:00+00:00",
+  dateModified: "2027-01-02T00:00:00+00:00",
   intro: [
     "A hotel guest messaging SOP is a short written standard for how your property handles guest messages: which channels are covered, who replies, how fast, in what tone, and what gets escalated. Most hotels run messaging on instinct. That works until a busy week, a new hire or an outside team needs to step in and there's nothing to brief them on. A short, specific SOP fixes that without becoming a manual nobody reads.",
   ],
@@ -1258,8 +1284,8 @@ export const staffingCostGuide: GuideArticleData = {
   "metaTitle": "Hotel Front Desk Staffing Cost: In-House vs. Outsourced",
   "metaDescription": "What 24/7 hotel front desk staffing costs in wages and employer expenses, how overnight coverage affects payroll, and when outsourced support makes sense.",
   "datePublished": "2026-12-24T00:00:00+00:00",
-  "dateModified": "2026-12-24T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 24 December 2026 · Updated 2 January 2027",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -1570,8 +1596,8 @@ export const staffingModelsGuide: GuideArticleData = {
   "eyebrow": "Buying Guide",
   "schemaAbout": { "@id": "https://guestsquad.com/services/hotel-answering-service#service" },
   "datePublished": "2026-12-25T00:00:00+00:00",
-  "dateModified": "2026-12-25T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 25 December 2026",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 25 December 2026 · Updated 2 January 2027",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -1814,8 +1840,8 @@ export const airbnbModelsGuide: GuideArticleData = {
     "@id": "https://guestsquad.com/services/vacation-rental-answering-service#service"
   },
   "datePublished": "2026-12-26T00:00:00+00:00",
-  "dateModified": "2026-12-26T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 26 December 2026",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 26 December 2026 · Updated 2 January 2027",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -2073,8 +2099,8 @@ export const strCostGuide: GuideArticleData = {
     "@id": "https://guestsquad.com/services/vacation-rental-answering-service#service"
   },
   "datePublished": "2026-12-28T00:00:00+00:00",
-  "dateModified": "2026-12-28T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 28 December 2026",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 28 December 2026 · Updated 2 January 2027",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -2240,8 +2266,8 @@ export const reservationModelsGuide: GuideArticleData = {
     "@id": "https://guestsquad.com/services/central-reservations#service"
   },
   "datePublished": "2026-12-30T00:00:00+00:00",
-  "dateModified": "2026-12-30T00:00:00+00:00",
-  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 30 December 2026 · Updated 2 January 2027",
   "author": {
     "@type": "Person",
     "@id": "https://guestsquad.com/about#khadija-khalid",
@@ -2394,6 +2420,9 @@ export const reservationModelsGuide: GuideArticleData = {
     },
     {
       "heading": "How do you know the model is working?",
+      "after": [
+        "If outsourcing is the right fit, use these five tests to [evaluate a hotel reservation call center](/resources/how-to-choose-hotel-reservation-call-center)."
+      ],
       "paragraphs": [
         "Measure the same indicators before and during a defined trial: eligible booking inquiries, answered calls, completed reservations, unresolved callbacks, booking errors and escalations. Compare similar shifts and demand periods. Review net incremental contribution against additional coverage costs, not just gross booking revenue."
       ]
@@ -2477,7 +2506,445 @@ export const reservationModelsGuide: GuideArticleData = {
   }
 };
 
+export const mixedPortfolioGuide: GuideArticleData = {
+  "slug": "best-hotel-and-vacation-rental-answering-services",
+  "title": "Best Answering Services for Hotels and Vacation Rentals in 2027: 6 Providers Compared",
+  "description": "Compare six hospitality answering services by live call coverage, reservation handling, guest messaging, pricing and support for mixed accommodation portfolios.",
+  "metaTitle": "Best Hotel & Vacation Rental Answering Services 2027",
+  "metaDescription": "Compare six answering services for hotels and vacation rentals in 2027. Explore live agents, reservations, guest messaging, pricing and portfolio coverage.",
+  "eyebrow": "Comparison Guide",
+  "datePublished": "2027-01-02T00:00:00+00:00",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 2 January 2027",
+  "author": {
+    "@type": "Person",
+    "@id": "https://guestsquad.com/about#khadija-khalid",
+    "name": "Khadija Khalid",
+    "jobTitle": "Co-founder",
+    "url": "https://guestsquad.com/about"
+  },
+  "faqs": [],
+  "relatedServiceSlugs": [],
+  "hideHeroButton": true,
+  "intro": [
+    "A guest at your hotel calls to reserve a room. At the same time, a guest at one of your vacation rentals cannot open the front door. A third guest is waiting for a reply on Airbnb.",
+    "Can one provider manage all three situations using the correct property information, booking policies and escalation contacts?",
+    "The best answering service for a hotel and vacation rental portfolio depends on how much responsibility you want to outsource. Guest Squad and RealVoice are worth shortlisting for broader hospitality operations and reservations; Conci offers a hybrid AI and human concierge model; MAP Communications, Apollo and Clementine offer live receptionist alternatives.",
+    "All six advertise services for both hotels and vacation rentals.",
+    "**Editorial disclosure:** Guest Squad publishes this guide and is one of the providers compared. We reviewed public service descriptions and available pricing on January 1, 2027. We did not independently test the providers' calls, measure response times or verify customer outcomes. The recommendations reflect documented service fit, not performance rankings."
+  ],
+  "sections": [
+    {
+      "id": "six-providers",
+      "heading": "Six hospitality answering services at a glance",
+      "paragraphs": [],
+      "table": {
+        "caption": "Six hospitality answering services at a glance",
+        "headers": [
+          "Provider",
+          "24/7 answering model",
+          "Reservations and guest support",
+          "Published pricing reference (USD)"
+        ],
+        "rows": [
+          [
+            "**[Guest Squad](#guest-squad)**",
+            "Human agents",
+            "Reservation support, agreed OTA inboxes, access and escalation",
+            "Custom monthly proposal"
+          ],
+          [
+            "**[RealVoice](#realvoice)**",
+            "Human agents",
+            "Reservation handling, texts, emails, access support and dispatch",
+            "Request quote"
+          ],
+          [
+            "**[Conci](#conci)**",
+            "AI and live agents",
+            "Guest calls, messages, concierge requests and ticketing",
+            "Confirm directly"
+          ],
+          [
+            "**[MAP Communications](#map-communications)**",
+            "Live receptionists",
+            "Booking assistance, property information and guest calls",
+            "$49/month + $1.37/min"
+          ],
+          [
+            "**[Apollo Answering Service](#apollo)**",
+            "Live receptionists",
+            "Reservation instructions, calls, transfers and on-call alerts",
+            "$119/28 days, 100 min"
+          ],
+          [
+            "**[Clementine Live Answering](#clementine)**",
+            "Live receptionists",
+            "Customized call scripts, intake and transfers",
+            "$47/month + $1.37/min"
+          ]
+        ]
+      },
+      "after": [
+        "These are advertised capabilities and selected public entry plans, not equivalent quotes. Confirm what is included for both property types. In particular, a receptionist's text or email notification to staff is not the same as responding to guests in an OTA inbox."
+      ]
+    },
+    {
+      "id": "provider-comparison",
+      "heading": "Which provider fits your hospitality business?",
+      "paragraphs": [],
+      "subsections": [
+        {
+          "id": "guest-squad",
+          "heading": "1. Guest Squad — for managed guest operations across a mixed portfolio",
+          "paragraphs": [
+            "Guest Squad offers separate [hotel answering](/services/hotel-answering-service) and [vacation rental answering](/services/vacation-rental-answering-service) services, with trained people handling calls according to each property's procedures. Reservation assistance, [Airbnb guest messaging](/services/airbnb-guest-support), OTA inboxes and local-team coordination can form part of the agreed coverage.",
+            "Its custom monthly proposal takes operational workload, property count and coverage requirements into account ([pricing approach](/resources/vacation-rental-answering-service-cost)).",
+            "**Best fit:** Operators who want a remote team to own agreed guest communication tasks rather than simply forward calls.",
+            "**Confirm:** Included channels, booking permissions, shared or dedicated staffing, coverage hours and escalation ownership for each property."
+          ]
+        },
+        {
+          "id": "realvoice",
+          "heading": "2. RealVoice — for reservation-focused hospitality support",
+          "paragraphs": [
+            "RealVoice publishes dedicated [hotel call center](https://www.realvoice.com/hotel-services/) and [vacation rental answering](https://www.realvoice.com/vacation-rental-answering-service/) services. Its offering includes reservation sales, after-hours guest calls, access troubleshooting and coordination with local teams. Its [service FAQ](https://www.realvoice.com/frequently-asked-question-faq/) describes working with live inventory systems and handling calls, texts and emails.",
+            "**Best fit:** Hotels and rental managers prioritizing reservations and guest service in one contact center.",
+            "**Confirm:** Booking-related fees, supported PMS and OTA inboxes, and the exact coverage available across your properties."
+          ]
+        },
+        {
+          "id": "conci",
+          "heading": "3. Conci — for a hybrid concierge model",
+          "paragraphs": [
+            "Conci markets [outsourced hotel guest support](https://helloconci.com/hotel-guest-support) and a [virtual concierge for short-term rentals](https://helloconci.com/virtual-concierge). The latter combines live personnel with AI for calls, messaging and concierge requests. Its hotel service also describes ticket-based guest request management.",
+            "**Best fit:** Operators exploring automation alongside human assistance and concierge services.",
+            "**Confirm:** Which calls initially reach AI, when a live agent takes over, who can modify accommodation bookings and which integrations are included."
+          ]
+        },
+        {
+          "id": "map-communications",
+          "heading": "4. MAP Communications — for customized phone reception",
+          "paragraphs": [
+            "MAP's [lodging service](https://www.mapcommunications.com/industries/hospitality/lodging/) covers hotels and vacation rentals, with live receptionists, customized scripts and booking assistance. Its [published pricing](https://www.mapcommunications.com/pricing/) includes a $49 monthly plan plus $1.37 per minute, with no included minutes.",
+            "**Best fit:** Properties needing telephone overflow, booking inquiry support and flexible usage-based reception.",
+            "**Confirm:** Direct booking completion, beyond-script access troubleshooting and whether guest inbox monitoring is available."
+          ]
+        },
+        {
+          "id": "apollo",
+          "heading": "5. Apollo Answering Service — for bilingual reception and on-call alerts",
+          "paragraphs": [
+            "Apollo's [hospitality service](https://apolloansweringservice.com/answering-service-for-hospitality/) explicitly serves hotels and short-term rentals, with English and Spanish support, call routing and property-specific instructions. Its [Essentials plan](https://apolloansweringservice.com/pricing/) advertises 100 minutes for $119 every 28 days, with $2 per excess minute.",
+            "**Best fit:** Businesses needing bilingual telephone support and structured handoff procedures.",
+            "**Confirm:** Which plan lets agents work within your booking systems, and whether they complete reservations or follow your callback instructions."
+          ]
+        },
+        {
+          "id": "clementine",
+          "heading": "6. Clementine Live Answering — for occasional and seasonal calls",
+          "paragraphs": [
+            "Clementine's [hospitality offering](https://www.clementineanswers.com/hospitality-answering/) includes hotels and vacation rental properties, with round-the-clock reception, tailored scripts and call transfers. Its [Liftoff plan](https://www.clementineanswers.com/pricing/) lists $47 per month plus $1.37 per minute.",
+            "**Best fit:** Smaller or seasonal operators primarily needing live call reception.",
+            "**Confirm:** Reservation-processing capabilities and how unresolved access problems reach your property team."
+          ]
+        }
+      ],
+      "resourceCta": {
+        "heading": "Managing both hotels and vacation rentals?",
+        "text": "Share your property's coverage needs, guest channels and booking systems. We can help you identify which responsibilities a remote team could take on.",
+        "label": "Discuss Your Portfolio Coverage",
+        "slot": "article_inline_portfolio"
+      }
+    },
+    {
+      "id": "cost-comparison",
+      "heading": "Compare the cost of the same workload",
+      "paragraphs": [
+        "For an illustrative 100 billable phone minutes per billing period, the advertised entry plans produce:"
+      ],
+      "table": {
+        "caption": "Illustrative base charge for 100 billable minutes",
+        "headers": [
+          "Provider",
+          "Illustrative base charge"
+        ],
+        "rows": [
+          [
+            "MAP Communications",
+            "$186/month"
+          ],
+          [
+            "Apollo",
+            "$119/28 days"
+          ],
+          [
+            "Clementine",
+            "$184/month"
+          ]
+        ]
+      },
+      "after": [
+        "A 28-day cycle is approximately 13 billing cycles per year, rather than 12 monthly payments. These are phone-minute examples, not equivalent managed-operations quotes, and exclude any additional charges or services. Ask all six providers for the same calls, messages, hours and duties.",
+        "See our [hotel answering service pricing guide](/resources/hotel-answering-service-cost) and [vacation rental cost guide](/resources/vacation-rental-answering-service-cost) for a deeper comparison."
+      ]
+    },
+    {
+      "id": "two-property-test",
+      "heading": "Run the two-property test before you choose",
+      "paragraphs": [
+        "Ask every shortlisted provider to demonstrate these four situations with fictional reservations and property-approved test information."
+      ],
+      "table": {
+        "caption": "Four situations to demonstrate",
+        "headers": [
+          "Situation",
+          "What a successful demonstration shows"
+        ],
+        "rows": [
+          [
+            "Hotel reservation inquiry",
+            "Accurate rate and availability; approved booking or clear follow-up"
+          ],
+          [
+            "Vacation rental lockout",
+            "Guest verification, correct listing guidance and local escalation when needed"
+          ],
+          [
+            "Unanswered OTA message",
+            "Correct reservation context, authorized guest reply and logged action"
+          ],
+          [
+            "Overnight unresolved issue",
+            "Named owner, next action and documented handover in the correct property record"
+          ]
+        ]
+      },
+      "after": [
+        "Use a simulated environment without live guest data or genuine access codes. Check that each provider keeps hotel room information and rental listing instructions separate.",
+        "A phone-only provider may be all you need if your local team handles bookings and inboxes. If nobody else is available overnight, prioritize the provider that can demonstrate the required guest-support tasks and clearly define responsibilities."
+      ]
+    }
+  ],
+  "relatedCards": [
+    {
+      "href": "/resources/best-hotel-answering-services",
+      "title": "6 Hotel Answering Services Compared",
+      "description": "Compare hotel-specific provider options."
+    },
+    {
+      "href": "/resources/how-to-choose-hotel-answering-service",
+      "title": "How to Choose a Hotel Answering Service",
+      "description": "Eight questions to ask before signing."
+    },
+    {
+      "href": "/resources/hotel-answering-service-cost",
+      "title": "How Much Does an Answering Service Cost for a Hotel?",
+      "description": "Compare hotel coverage pricing models."
+    },
+    {
+      "href": "/resources/vacation-rental-answering-service-cost",
+      "title": "How Much Does a Vacation Rental Answering Service Cost?",
+      "description": "Understand the costs of short-term rental support."
+    }
+  ],
+  "closing": {
+    "heading": "One portfolio. Different properties. Clear guest coverage.",
+    "paragraphs": [
+      "Tell us how your hotels and vacation rentals operate. We'll discuss the calls, messages, reservations and coverage hours you need."
+    ],
+    "label": "Get a Coverage Quote",
+    "location": "article_closing"
+  }
+};
+
+export const callCenterGuide: GuideArticleData = {
+  "slug": "how-to-choose-hotel-reservation-call-center",
+  "title": "How to Choose a Hotel Reservation Call Center in 2027: 5 Tests Before You Sign",
+  "description": "Five practical tests for hotel owners and management companies evaluating outsourced reservations, from accurate rate quotes to direct bookings across multiple properties.",
+  "metaTitle": "How to Choose a Hotel Reservation Call Center in 2027",
+  "metaDescription": "Choosing a hotel reservation call center in 2027? Use five practical tests for rate accuracy, direct bookings, portfolio coverage, escalation and reporting.",
+  "eyebrow": "Buying Guide",
+  "datePublished": "2027-01-02T00:00:00+00:00",
+  "dateModified": "2027-01-02T00:00:00+00:00",
+  "byline": "By Khadija Khalid, Co-founder · Published 2 January 2027",
+  "author": {
+    "@type": "Person",
+    "@id": "https://guestsquad.com/about#khadija-khalid",
+    "name": "Khadija Khalid",
+    "jobTitle": "Co-founder",
+    "url": "https://guestsquad.com/about"
+  },
+  "faqs": [],
+  "relatedServiceSlugs": [],
+  "hideHeroButton": true,
+  "schemaAbout": {
+    "@id": "https://guestsquad.com/services/central-reservations#service"
+  },
+  "hero": {
+    "src": "/images/hotel-reservation-call-center-evaluation-2027.webp",
+    "width": 1200,
+    "height": 630,
+    "alt": "Five hotel reservation call center tests: rate accuracy, completed bookings, cross-property alternatives, policy exceptions and booking-outcome reporting."
+  },
+  "image": {
+    "url": "https://guestsquad.com/images/hotel-reservation-call-center-evaluation-2027.png",
+    "width": 1200,
+    "height": 630
+  },
+  "intro": [
+    "A caller wants two rooms for a weekend stay at one of your hotels. That property is sold out, but another hotel in your portfolio has availability. Can your reservations team offer the alternative, explain its different policies and confirm the booking before the caller hangs up?",
+    "As you plan your hotel's 2027 operations, this is a useful test of what your reservation coverage can actually accomplish.",
+    "**A hotel reservation call center handles booking inquiries, quotes rates, checks availability and, when authorized, creates or changes reservations in a hotel's approved systems.** A [central reservations desk](/services/central-reservations) can extend these responsibilities across multiple properties.",
+    "When choosing a provider, test five capabilities: accurate quotes, completed bookings, cross-property alternatives, exception handling and booking-outcome reporting. Use the same scenarios with every shortlisted provider so you can compare like with like."
+  ],
+  "sections": [
+    {
+      "id": "rate-accuracy",
+      "heading": "1. Can agents quote the correct rate for the right hotel?",
+      "paragraphs": [
+        "Start with a booking inquiry that requires more than reading a script. Ask an agent to quote a two-night stay for two adults, including parking, taxes, mandatory fees and the cancellation deadline.",
+        "If you operate more than one property, use hotels with different policies or similarly named room types. The agent should confirm the correct property, dates, occupancy and room requirements before quoting.",
+        "**Pass:** The quote matches the approved booking system, includes applicable charges and clearly explains the rate conditions.",
+        "**Red flag:** The agent relies on an outdated rate sheet or guesses at a policy."
+      ]
+    },
+    {
+      "id": "complete-reservation",
+      "heading": "2. Can they complete a reservation during the call?",
+      "paragraphs": [
+        "Ask the provider to demonstrate a direct booking in your property management system (PMS), central reservation system (CRS) or authorized booking platform.",
+        "The demonstration should cover checking live availability, selecting the appropriate room and rate, using your approved payment process, recording the reservation and issuing confirmation.",
+        "Confirm which actions agents can perform and which require hotel approval. Give agents individual, appropriately restricted access. Run demonstrations in a test environment using fictional guest details and no real payment information.",
+        "**Pass:** The reservation appears correctly in the approved system and the guest receives the expected confirmation.",
+        "**Red flag:** The inquiry is recorded as resolved even though the front desk still has to create the booking.",
+        "If you need primarily telephone coverage or guest assistance rather than reservation processing, use our broader guide to [choosing a hotel answering service](/resources/how-to-choose-hotel-answering-service)."
+      ]
+    },
+    {
+      "id": "cross-property-bookings",
+      "heading": "3. Can they recover a booking across your hotel portfolio?",
+      "paragraphs": [
+        "This test is especially important for management companies and hotel groups.",
+        "Give the agent a scenario where Hotel A is sold out but Hotel B has a suitable room. Ask the agent to confirm the caller's travel needs, check the second property's availability and explain differences in location, rates, amenities and policies.",
+        "The alternative must be offered with the guest's agreement. A central reservations team should also respect each hotel's brand rules and restrictions on cross-property referrals.",
+        "**Pass:** The agent offers an appropriate alternative and, with permission, confirms it at the correct property.",
+        "**Red flag:** The call ends at “we're fully booked,” even though an authorized, suitable alternative exists."
+      ],
+      "resourceCta": {
+        "heading": "Planning reservation coverage across multiple hotels?",
+        "text": "See how a [central reservations desk](/services/central-reservations) could work with your properties, booking systems and coverage hours.",
+        "label": "Discuss Your Reservation Coverage",
+        "slot": "article_inline_test_3"
+      }
+    },
+    {
+      "id": "changes-exceptions",
+      "heading": "4. How do they handle changes and exceptions?",
+      "paragraphs": [
+        "Booking calls can become complicated when a guest needs to modify a prepaid reservation, asks for an exception to a cancellation policy or requests a group rate.",
+        "Give the provider an example of each. Agree in advance which actions agents can take, which require approval and who takes ownership when an exception cannot be resolved immediately.",
+        "Require a documented handoff with the property, relevant reservation reference, guest request, next action and responsible person.",
+        "**Pass:** Permitted changes are recorded accurately, and exceptions reach the correct decision-maker without unauthorized promises.",
+        "**Red flag:** Agents promise refunds, waive policies or change restricted bookings without approval."
+      ]
+    },
+    {
+      "id": "booking-outcomes",
+      "heading": "5. Can they show which calls become bookings?",
+      "paragraphs": [
+        "Ask for a sample report that separates new booking inquiries, existing-reservation support, confirmed reservations, cross-property referrals and unresolved requests.",
+        "For example, if 40 unique, qualified reservation inquiries reach an agent and 12 result in confirmed bookings within an agreed attribution period, the inquiry-to-booking conversion rate is 30%. Those figures are illustrative.",
+        "Agree on the denominator, attribution window and treatment of duplicate inquiries and cancellations before comparing providers.",
+        "Compare quotes using the same call volume, coverage hours and responsibilities. Include setup, usage, system access and after-hours charges where applicable. Our [hotel answering service cost guide](/resources/hotel-answering-service-cost) explains common pricing models.",
+        "**Pass:** Reports connect booking inquiries to outcomes at property level, with portfolio totals where applicable.",
+        "**Red flag:** Reporting stops at calls answered, with no visibility into unresolved inquiries or reservation outcomes."
+      ]
+    },
+    {
+      "id": "evaluation-checklist",
+      "heading": "Hotel reservation call center evaluation checklist",
+      "paragraphs": [
+        "Use this scorecard on a demonstration call. Mark each test as pass, needs follow-up or fail, and record the evidence."
+      ],
+      "table": {
+        "caption": "Evaluation checklist",
+        "headers": [
+          "Test",
+          "Evidence to request"
+        ],
+        "rows": [
+          [
+            "Rate accuracy",
+            "Correct quote for a sample stay"
+          ],
+          [
+            "Booking completion",
+            "Test reservation and confirmation"
+          ],
+          [
+            "Cross-property recovery",
+            "Suitable alternative offered and accepted"
+          ],
+          [
+            "Exceptions",
+            "Documented change or escalation"
+          ],
+          [
+            "Reporting",
+            "Sample outcome report and itemized quote"
+          ]
+        ]
+      },
+      "after": [
+        "For a single hotel, replace the cross-property test with a scenario involving alternative dates or room types. Treat unauthorized booking actions, payment handling or policy overrides as blockers regardless of the overall score."
+      ]
+    },
+    {
+      "id": "reservation-coverage",
+      "heading": "Start 2027 with the right reservations coverage",
+      "paragraphs": [
+        "Review a representative period of your own call and booking records. Identify when inquiries go unanswered, how often bookings need front desk follow-up and which properties or shifts have the largest coverage gaps.",
+        "The [missed booking calculator](/resources/missed-booking-calculator) can help estimate the gross booking revenue opportunity from eligible unanswered inquiries using your own assumptions.",
+        "Choose a reservation call center that demonstrates the responsibilities you need, offers a clear onboarding plan and can show what happens after the phone is answered."
+      ]
+    }
+  ],
+  "relatedCards": [
+    {
+      "href": "/resources/outsourced-hotel-reservation-vs-in-house",
+      "title": "In-House vs. Outsourced Hotel Reservations",
+      "description": "Compare three approaches to managing reservation demand and coverage."
+    },
+    {
+      "href": "/resources/how-to-choose-hotel-answering-service",
+      "title": "How to Choose a Hotel Answering Service: 8 Questions to Ask",
+      "description": "Evaluate providers for broader telephone and guest support."
+    },
+    {
+      "href": "/resources/hotel-answering-service-cost",
+      "title": "How Much Does an Answering Service Cost for a Hotel?",
+      "description": "Understand pricing models and compare costs."
+    },
+    {
+      "href": "/resources/missed-booking-calculator",
+      "title": "Missed Booking Calculator",
+      "description": "Estimate the potential revenue opportunity behind missed booking inquiries."
+    }
+  ],
+  "closing": {
+    "heading": "Ready to put your reservation coverage to the test?",
+    "paragraphs": [
+      "Tell us how your hotels manage bookings today. We'll discuss your systems, coverage hours and reservation responsibilities."
+    ],
+    "label": "Get a Coverage Quote",
+    "location": "article_closing"
+  }
+};
+
 export const GUIDE_ARTICLES: Record<string, GuideArticleData> = {
+  "best-hotel-and-vacation-rental-answering-services": mixedPortfolioGuide,
+  "how-to-choose-hotel-reservation-call-center": callCenterGuide,
   "outsourced-hotel-reservation-vs-in-house": reservationModelsGuide,
   "vacation-rental-answering-service-cost": strCostGuide,
   "airbnb-virtual-assistant-vs-managed-guest-support": airbnbModelsGuide,

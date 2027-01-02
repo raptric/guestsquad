@@ -19,9 +19,9 @@ const DESCRIPTION =
   "Compare six hotel answering services by pricing, reservations, PMS access and overnight support. Use our practical scorecard to evaluate providers.";
 const CATEGORY = "Comparison Guide";
 const DATE_PUBLISHED = "2026-12-21T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-23T00:00:00+00:00";
+const DATE_MODIFIED = "2027-01-02T00:00:00+00:00";
 const DATE_LABEL = "21 December 2026";
-const UPDATED_LABEL = "23 December 2026";
+const UPDATED_LABEL = "2 January 2027";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 
 const AUTHOR = {
@@ -70,6 +70,7 @@ const OPENING = [
   "A guest calls at 11:40 p.m. “I sent you a message through Booking.com. My flight was delayed. Can I still get into my room?”",
   "At a hotel with a night manager, a warm transfer might solve the problem. At an inn where the owner is asleep, someone needs to read the message, check the reservation and help the guest get inside. A receptionist who successfully transfers that call to an empty desk leaves the guest exactly where they started.",
   "**To find the best hotel answering service for your property, decide who needs to finish the job after the phone rings.** If staff are available, look at message taking or overflow coverage. If the hotel closes reception at night, start with access procedures, system permissions and the backup plan for a failed lock. If the problem is lost bookings, ask who can confirm a reservation during the call.",
+  "If your portfolio also includes short-term rentals, [compare answering services that cover both property types](/resources/best-hotel-and-vacation-rental-answering-services).",
 ];
 
 const DISCLOSURE =

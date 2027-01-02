@@ -18,9 +18,9 @@ const META_TITLE = "How to Choose a Hotel Answering Service | Guest Squad";
 const DESCRIPTION =
   "Choosing a hotel answering service? Ask these eight questions about PMS access, reservations, guest support, escalation, coverage and pricing before outsourcing.";
 const DATE_PUBLISHED = "2026-12-18T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
+const DATE_MODIFIED = "2027-01-02T00:00:00+00:00";
 const DATE_LABEL = "18 December 2026";
-const UPDATED_LABEL = "22 December 2026";
+const UPDATED_LABEL = "2 January 2027";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 const IMAGE_SRC = "/images/hotel-answering-service-buying-guide.webp";
 const IMAGE_ALT = "Eight considerations for choosing a hotel answering service: live agents, reservations, guest messaging, existing systems, flexible coverage, property knowledge, pricing and reporting.";

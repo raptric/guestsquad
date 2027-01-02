@@ -81,7 +81,7 @@ export default function CentralReservationsPage() {
             description:
               "Outsourced hotel reservation call center for hotel groups and portfolios. Managed teams handle direct bookings, central reservations and 24/7 coverage.",
             inLanguage: "en",
-            dateModified: "2026-12-14",
+            dateModified: "2027-01-02",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -806,7 +806,7 @@ export default function CentralReservationsPage() {
         </div>
         <div className="mt-5 rounded-lg border border-line bg-paper px-6 py-4">
           <p className="text-sm leading-relaxed text-ink-soft">
-            Portfolio onboarding can be phased across selected properties or implemented according to an agreed transition plan.
+            Portfolio onboarding can be phased across selected properties or implemented according to an agreed transition plan. Comparing providers first? Use our <Link href="/resources/how-to-choose-hotel-reservation-call-center" className="text-gold-dark underline underline-offset-4 hover:text-gold">hotel reservation call center evaluation checklist</Link>.
           </p>
         </div>
       </Section>

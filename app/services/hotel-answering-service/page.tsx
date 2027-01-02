@@ -161,7 +161,7 @@ export default function HotelAnsweringServicePage() {
             "name": "24/7 Hotel Answering Service for Independent Hotels | Guest Squad",
             "description": d.description,
             "inLanguage": "en",
-            "dateModified": "2026-12-28",
+            "dateModified": "2027-01-02",
             "isPartOf": { "@id": `${SITE.url}/#website` },
             "about": { "@id": `${SITE.url}${PATH}#service` },
             "breadcrumb": { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -564,12 +564,6 @@ export default function HotelAnsweringServicePage() {
             </div>
           ))}
         </div>
-        <p className="mt-5 text-sm text-ink-soft">
-          Running several hotels?{" "}
-          <Link href="/services/central-reservations" className="text-gold-dark underline underline-offset-2 hover:text-gold">Central reservation services for hotel groups</Link>.{" "}
-          Managing rentals?{" "}
-          <Link href="/services/vacation-rental-answering-service" className="text-gold-dark underline underline-offset-2 hover:text-gold">Vacation rental answering service</Link>.
-        </p>
       </Section>
 
       {/* MID-PAGE CTA */}
@@ -605,7 +599,7 @@ export default function HotelAnsweringServicePage() {
           to understand what matters before outsourcing your front desk calls. Weighing an extra hire? See{" "}
           <Link href="/resources/dedicated-hotel-staff-vs-managed-operations" className="text-gold-dark underline underline-offset-4 hover:text-gold">
             remote staffing versus managed guest coverage
-          </Link>.
+          </Link>. If your portfolio also includes short-term rentals, <Link href="/resources/best-hotel-and-vacation-rental-answering-services" className="text-gold-dark underline underline-offset-4 hover:text-gold">compare answering services that cover both property types</Link>.
         </p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[

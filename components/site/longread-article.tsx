@@ -26,12 +26,15 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
     { name: "Resources", path: "/resources" },
     { name: data.title, path },
   ];
-  const toc = [...data.sections.map((s) => s.heading), ...(data.ending ? ["Common questions"] : [])];
+  const toc = [
+    ...data.sections.map((s) => ({ id: s.id ?? toId(s.heading), heading: s.heading, children: s.subsections ?? [] })),
+    ...(data.ending ? [{ id: toId("Common questions"), heading: "Common questions", children: [] }] : []),
+  ];
 
   const words = [
     ...data.intro,
     ...(data.takeaways ?? []),
-    ...data.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.checklist ?? []), ...(s.after ?? []), ...(s.table?.rows.flat() ?? [])]),
+    ...data.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.checklist ?? []), ...(s.after ?? []), ...(s.subsections?.flatMap((x) => [x.heading, ...x.paragraphs]) ?? []), ...(s.table?.rows.flat() ?? [])]),
     ...(data.closing ? [data.closing.heading, ...data.closing.paragraphs] : []),
     ...(data.ending ? data.faqs.flatMap((f) => [f.q, f.a]) : []),
   ].join(" ").split(/\s+/).length;
@@ -84,7 +87,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
               )}{" "}
               · {minutes} min read
             </p>
-            {!data.readingLayout && (
+            {!data.readingLayout && !data.hideHeroButton && (
               <CoverageReviewButton size="lg" className="mt-6" ctaLocation={data.heroCtaLocation}>{data.ctaLabel}</CoverageReviewButton>
             )}
           </div>
@@ -92,6 +95,9 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
 
         <Section compact>
           <div className="mx-auto max-w-3xl">
+            {data.hero && (
+              <Image src={data.hero.src} alt={data.hero.alt} width={data.hero.width} height={data.hero.height} priority sizes="(min-width: 768px) 768px, 100vw" className="mb-8 h-auto w-full rounded-lg" />
+            )}
             {data.intro.map((p) => <p key={p} className={P}>{rich(p)}</p>)}
 
             {data.takeaways && (
@@ -106,16 +112,23 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
             <Contents aria-label="On this page" className="my-10 rounded-lg border border-line bg-surface p-6 print:hidden">
               <ContentsLabel className={`text-xs font-semibold uppercase tracking-[0.18em] text-gold-dark ${data.readingLayout ? "cursor-pointer py-2" : "mb-3"}`}>On this page</ContentsLabel>
               <ul className="space-y-2">
-                {toc.map((heading) => (
-                  <li key={heading} className="text-sm leading-snug">
-                    <a href={`#${toId(heading)}`} className="text-ink-soft hover:text-gold-dark">{heading}</a>
+                {toc.map((item) => (
+                  <li key={item.id} className="text-sm leading-snug">
+                    <a href={`#${item.id}`} className="text-ink-soft hover:text-gold-dark">{item.heading}</a>
+                    {item.children.length > 0 && (
+                      <ul className="mt-2 grid gap-x-6 gap-y-1.5 pl-4 sm:grid-cols-2">
+                        {item.children.map((c) => (
+                          <li key={c.id}><a href={`#${c.id}`} className="text-ink-muted hover:text-gold-dark">{c.heading}</a></li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
             </Contents>
 
             {data.sections.map((s) => (
-              <section key={s.heading} id={toId(s.heading)} className="mt-12 scroll-mt-24">
+              <section key={s.heading} id={s.id ?? toId(s.heading)} className="mt-12 scroll-mt-24">
                 <h2 className={H2}>{s.heading}</h2>
                 <div className="mt-4">
                   {s.paragraphs.map((p) => <p key={p} className={P}>{rich(p)}</p>)}
@@ -153,6 +166,12 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
                   )}
                   {s.note && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{rich(s.note, "underline underline-offset-2 hover:text-ink-soft")}</p>}
                   {s.after && <div className="mt-5">{s.after.map((p) => <p key={p} className={P}>{rich(p)}</p>)}</div>}
+                  {s.subsections?.map((x) => (
+                    <div key={x.id} id={x.id} className="mt-8 scroll-mt-24">
+                      <h3 className="mb-3 text-lg font-medium leading-snug text-ink">{x.heading}</h3>
+                      {x.paragraphs.map((p) => <p key={p} className={P}>{rich(p)}</p>)}
+                    </div>
+                  ))}
                   {s.resourceCta && <ResourceCta {...s.resourceCta} article={data.slug} />}
                 </div>
               </section>
@@ -167,6 +186,7 @@ export function LongreadArticle({ data }: { data: GuideArticleData }) {
         <ResourceClose
           article={data.slug}
           related={data.relatedResourceSlugs ?? []}
+          cards={data.relatedCards}
           closing={data.closing}
           label={data.ctaLabel}
         />

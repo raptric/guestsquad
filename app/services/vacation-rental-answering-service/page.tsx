@@ -139,7 +139,7 @@ export default function VacationRentalAnsweringServicePage() {
             description:
               "Vacation rental answering service: trained agents cover guest calls, Airbnb and Vrbo messages, late check-ins and lockouts, scoped to your listings.",
             inLanguage: "en",
-            dateModified: "2026-12-23",
+            dateModified: "2027-01-02",
             isPartOf: { "@id": `${SITE.url}/#website` },
             about: { "@id": `${SITE.url}${PATH}#service` },
             breadcrumb: { "@id": `${SITE.url}${PATH}#breadcrumb` },
@@ -479,7 +479,7 @@ export default function VacationRentalAnsweringServicePage() {
           ))}
         </div>
         <p className="mt-5 text-sm text-ink-soft">
-          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.{" "}Weighing a hire instead? Read{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">Airbnb virtual assistant vs. managed guest support</Link>.{" "}<Link href="/resources/vacation-rental-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">How much does a vacation rental answering service cost?</Link>
+          Coverage can be structured around seasonal demand, portfolio growth, weekends, peak check-in periods and temporary staffing requirements.{" "}Weighing a hire instead? Read{" "}<Link href="/resources/airbnb-virtual-assistant-vs-managed-guest-support" className="text-gold-dark underline underline-offset-2 hover:text-gold">Airbnb virtual assistant vs. managed guest support</Link>.{" "}<Link href="/resources/vacation-rental-answering-service-cost" className="text-gold-dark underline underline-offset-2 hover:text-gold">How much does a vacation rental answering service cost?</Link>{" "}If your portfolio also includes hotels,{" "}<Link href="/resources/best-hotel-and-vacation-rental-answering-services" className="text-gold-dark underline underline-offset-4 hover:text-gold">compare answering services that cover both property types</Link>.
         </p>
         <p className="mt-3 text-sm text-ink-soft">
           <span className="font-medium text-ink">Phone calls and inboxes work differently.</span>{" "}

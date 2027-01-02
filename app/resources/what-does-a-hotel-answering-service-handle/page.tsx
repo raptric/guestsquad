@@ -19,9 +19,9 @@ const DESCRIPTION =
   "Learn how a hotel answering service handles 10 common guest calls, from reservations and late arrivals to lockouts, complaints and emergency escalation.";
 const CATEGORY = "Operational Guides";
 const DATE_PUBLISHED = "2026-12-21T00:00:00+00:00";
-const DATE_MODIFIED = "2026-12-22T00:00:00+00:00";
+const DATE_MODIFIED = "2027-01-02T00:00:00+00:00";
 const DATE_LABEL = "21 December 2026";
-const UPDATED_LABEL = "22 December 2026";
+const UPDATED_LABEL = "2 January 2027";
 const SHOW_UPDATED = DATE_MODIFIED.slice(0, 10) !== DATE_PUBLISHED.slice(0, 10);
 
 const AUTHOR = {
